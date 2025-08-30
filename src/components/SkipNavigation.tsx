@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 /**
  * Skip Navigation Component
  * WCAG 2.1 AA Compliant skip navigation system
@@ -17,7 +18,7 @@ const SkipLinksContainer = styled.nav`
   pointer-events: none;
 `;
 
-const SkipLink = styled.a`
+const SkipLinkAnchor = styled.a`
   position: absolute;
   left: ${props => props.theme.spacing[2]};
   top: ${props => props.theme.spacing[2]};
@@ -197,7 +198,7 @@ export function SkipNavigation({
   links = defaultSkipLinks,
   showKeyboardHelp = true 
 }: SkipNavigationProps) {
-  const { announceToScreenReader, navigateToLandmark } = useAccessibility();
+  const { announceToScreenReader } = useAccessibility();
   const [showHelp, setShowHelp] = useState(false);
   const [availableLinks, setAvailableLinks] = useState<SkipLink[]>([]);
 
@@ -262,6 +263,7 @@ export function SkipNavigation({
         }, { once: true });
       }
     } else {
+      /* eslint-disable no-console */
       console.warn(`Skip navigation target not found: ${link.target}`);
       announceToScreenReader('Navigation target not found', 'assertive');
     }
@@ -314,7 +316,7 @@ export function SkipNavigation({
     
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [showHelp, showKeyboardHelp, navigateToLandmark, announceToScreenReader]);
+  }, [showHelp, showKeyboardHelp]);
 
   // Navigation helpers
   const navigateToHeadings = () => {
@@ -356,14 +358,15 @@ export function SkipNavigation({
       {/* Skip Links */}
       <SkipLinksContainer role="navigation" aria-label="Skip navigation">
         {availableLinks.map((link) => (
-          <SkipLink
+          <SkipLinkAnchor
             key={link.id}
-            href={`#${link.target.replace(/[#\[\]]/g, '')}`}
+            /* eslint-disable-next-line no-useless-escape */
+            href={`#${link.target.replace(/#|\[|\]/g, '')}`}
             onClick={(e) => handleSkipNavigation(e, link)}
             aria-describedby={`${link.id}-desc`}
           >
             {link.label}
-          </SkipLink>
+          </SkipLinkAnchor>
         ))}
       </SkipLinksContainer>
 

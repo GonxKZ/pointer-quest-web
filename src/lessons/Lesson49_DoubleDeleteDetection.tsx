@@ -91,7 +91,9 @@ const QuestionButton = styled.button<{ selected: boolean; correct?: boolean; inc
   text-align: left;
   
   &:hover {
-    background: ${props => !props.correct && !props.incorrect ? '#4a9eff' : props.background};
+    background: ${props => !props.correct && !props.incorrect 
+      ? '#4a9eff' 
+      : (props.correct ? '#4caf50' : '#f44336')};
     transform: translateX(5px);
   }
 `;
@@ -283,7 +285,7 @@ function DetectionVisualization({ scenario }: MemoryVisualizationProps) {
     }
   ];
 
-  const currentScenario = scenarios[scenario] || scenarios[0];
+  const currentScenario = scenarios[scenario] ?? scenarios[0]!;
 
   return (
     <>
@@ -400,7 +402,7 @@ export default function Lesson49_DoubleDeleteDetection({ onComplete, isCompleted
 
   const calculateScore = () => {
     const correctAnswers = selectedAnswers.filter((answer, index) => 
-      answer === questions[index].correct
+      answer === questions?.[index]?.correct
     ).length;
     return (correctAnswers / questions.length) * 100;
   };

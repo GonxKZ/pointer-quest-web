@@ -189,7 +189,7 @@ const MemoryDebuggingVisualization: React.FC<{
   });
 
   const renderMemoryVisualization = () => {
-    const blocks = [];
+    const blocks: JSX.Element[] = [];
     const gridSize = Math.ceil(Math.sqrt(memoryRegions.current.length));
     
     memoryRegions.current.forEach((region, index) => {
@@ -299,10 +299,13 @@ const Lesson80_MemoryDebugging: React.FC = () => {
   return (
     <LessonLayout
       title={state.language === 'en' ? "Lesson 80: Memory Debugging Techniques" : "Lección 80: Técnicas de Depuración de Memoria"}
-      description={state.language === 'en' ? 
-        "Master advanced memory debugging tools, sanitizers, and corruption detection techniques" : 
-        "Domina herramientas avanzadas de depuración de memoria, sanitizadores y técnicas de detección de corrupción"}
+      lessonNumber={80}
     >
+      <p>
+        {state.language === 'en'
+          ? 'Master advanced memory debugging tools, sanitizers, and corruption detection techniques'
+          : 'Domina herramientas avanzadas de depuración de memoria, sanitizadores y técnicas de detección de corrupción'}
+      </p>
       <AccessibilityAnnouncer 
         message={state.language === 'en' ? 
           `Memory debugging visualization showing ${state.debuggingTool} with ${state.detectedErrors} detected errors` :
@@ -394,15 +397,15 @@ const Lesson80_MemoryDebugging: React.FC = () => {
         </div>
 
         <PerformanceMonitor
-          metrics={{
-            [state.language === 'en' ? 'Detected Errors' : 'Errores Detectados']: state.detectedErrors,
-            [state.language === 'en' ? 'Memory Violations' : 'Violaciones de Memoria']: state.memoryViolations,
-            [state.language === 'en' ? 'Stack Overflows' : 'Desbordamientos de Stack']: state.stackOverflows,
-            [state.language === 'en' ? 'Heap Corruptions' : 'Corrupciones de Heap']: state.heapCorruptions,
-            [state.language === 'en' ? 'Double Frees' : 'Liberaciones Dobles']: state.doubleFreesDetected,
-            [state.language === 'en' ? 'Use After Free' : 'Uso Tras Liberación']: state.useAfterFrees,
-            [state.language === 'en' ? 'Corruption Level %' : 'Nivel de Corrupción %']: state.corruptionLevel
-          }}
+          metrics={[
+            { name: state.language === 'en' ? 'Detected Errors' : 'Errores Detectados', value: state.detectedErrors },
+            { name: state.language === 'en' ? 'Memory Violations' : 'Violaciones de Memoria', value: state.memoryViolations },
+            { name: state.language === 'en' ? 'Stack Overflows' : 'Desbordamientos de Stack', value: state.stackOverflows },
+            { name: state.language === 'en' ? 'Heap Corruptions' : 'Corrupciones de Heap', value: state.heapCorruptions },
+            { name: state.language === 'en' ? 'Double Frees' : 'Liberaciones Dobles', value: state.doubleFreesDetected },
+            { name: state.language === 'en' ? 'Use After Free' : 'Uso Tras Liberación', value: state.useAfterFrees },
+            { name: state.language === 'en' ? 'Corruption Level %' : 'Nivel de Corrupción %', value: state.corruptionLevel }
+          ]}
         />
       </InteractiveSection>
 

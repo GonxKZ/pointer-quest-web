@@ -3,7 +3,7 @@ import { useApp } from '../context/AppContext';
 import { 
   LessonLayout, Section, SectionTitle, InteractiveSection,
   LearningObjectives, Button, CodeBlock, PerformanceMonitor,
-  AccessibilityAnnouncer, theme, type LessonProgress 
+  AccessibilityAnnouncer, theme
 } from '../design-system';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Text, Box, Line } from '@react-three/drei';
@@ -124,6 +124,7 @@ const PlacementNewVisualization: React.FC<{ state: PlacementNewState }> = ({ sta
         
         {currentScenario.memoryLayout.map((block, index) => (
           <group key={index} position={block.position}>
+            <>
             {/* Memory block */}
             <Box args={[2, 1.2, 0.4]}>
               <meshStandardMaterial 
@@ -186,6 +187,7 @@ const PlacementNewVisualization: React.FC<{ state: PlacementNewState }> = ({ sta
                 [{index}]
               </Text>
             )}
+            </>
           </group>
         ))}
       </group>
@@ -354,7 +356,7 @@ const Lesson64_PlacementNew: React.FC = () => {
     }
   });
 
-  const [progress, setProgress] = useState<LessonProgress>({
+  const [progress, setProgress] = useState({
     currentStep: 0,
     totalSteps: 6,
     completedSteps: [],
@@ -474,7 +476,7 @@ void array_placement_new() {
     }
     
     // PROBLEM: How do we destroy? No array destructor syntax!
-    // array1->~int[N]();  // ❌ This doesn't exist!
+    // array1->~int[N]();  // ❌ This doesn\'t exist!
     
     // For trivial types like int, this works:
     // (No explicit destruction needed for trivial types)
@@ -738,7 +740,11 @@ void common_mistakes() {
     state.language === 'en' ? 'Handle manual object construction and destruction' : 'Manejar construcción y destrucción manual de objetos',
     state.language === 'en' ? 'Implement memory pools and custom allocators' : 'Implementar pools de memoria y allocators personalizados',
     state.language === 'en' ? 'Avoid common placement new pitfalls' : 'Evitar errores comunes de placement new'
-  ];
+  ].map((objective, index) => ({
+    id: `objective-${index}`,
+    objective,
+    completed: false
+  }));
 
   return (
     <LessonLayout
@@ -746,6 +752,10 @@ void common_mistakes() {
       subtitle={state.language === 'en' 
         ? "Master manual object construction in pre-allocated memory" 
         : "Domina la construcción manual de objetos en memoria pre-asignada"}
+      lessonNumber={64}
+      difficulty="Advanced"
+      topic="memory"
+      estimatedTime={30}
     >
       <LearningObjectives objectives={learningObjectives} />
 
@@ -810,10 +820,10 @@ void common_mistakes() {
 
             <h4 style={{ marginTop: '20px' }}>{state.language === 'en' ? 'Current Step' : 'Paso Actual'}</h4>
             <p>
-              {state.demonstrationType === 'basic' && (state.language === 'en' ? 'Basic placement new syntax' : 'Sintaxis básica de placement new')}
-              {state.demonstrationType === 'alignment' && (state.language === 'en' ? 'Memory alignment requirements' : 'Requisitos de alineación de memoria')}
-              {state.demonstrationType === 'array' && (state.language === 'en' ? 'Array construction patterns' : 'Patrones de construcción de arrays')}
-              {state.demonstrationType === 'lifetime' && (state.language === 'en' ? 'Object lifetime management' : 'Gestión del tiempo de vida del objeto')}
+              {lessonState.demonstrationType === 'basic' && (state.language === 'en' ? 'Basic placement new syntax' : 'Sintaxis básica de placement new')}
+              {lessonState.demonstrationType === 'alignment' && (state.language === 'en' ? 'Memory alignment requirements' : 'Requisitos de alineación de memoria')}
+              {lessonState.demonstrationType === 'array' && (state.language === 'en' ? 'Array construction patterns' : 'Patrones de construcción de arrays')}
+              {lessonState.demonstrationType === 'lifetime' && (state.language === 'en' ? 'Object lifetime management' : 'Gestión del tiempo de vida del objeto')}
             </p>
           </div>
         </div>

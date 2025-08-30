@@ -222,11 +222,12 @@ const Lesson86_RAIIScopeGuards: React.FC = () => {
     <LessonLayout
       title={state.language === 'en' ? "RAII Scope Guards" : "Guardias de Ámbito RAII"}
       lessonNumber={86}
-      description={state.language === 'en' 
-        ? "Master automatic cleanup patterns with RAII scope guards and exception-safe resource management"
-        : "Domina los patrones de limpieza automática con guardias de ámbito RAII y gestión de recursos segura ante excepciones"
-      }
     >
+      <p>
+        {state.language === 'en'
+          ? 'Master automatic cleanup patterns with RAII scope guards and exception-safe resource management'
+          : 'Domina los patrones de limpieza automática con guardias de ámbito RAII y gestión de recursos segura ante excepciones'}
+      </p>
       <AccessibilityAnnouncer 
         message={state.language === 'en' 
           ? `RAII Scope Guards lesson loaded. Current scenario: ${state.scenario}`
@@ -326,15 +327,15 @@ const Lesson86_RAIIScopeGuards: React.FC = () => {
         </div>
 
         <PerformanceMonitor
-          metrics={{
-            'Guards Active': state.guardsActive,
-            'Resources Managed': state.resourcesManaged,
-            'Cleanup Calls': state.cleanupCalls,
-            'Exceptions Handled': state.exceptionsHandled,
-            'Scope Entry (µs)': state.performanceMetrics.scopeEntryTime.toFixed(2),
-            'Scope Exit (µs)': state.performanceMetrics.scopeExitTime.toFixed(2),
-            'Cleanup Overhead (%)': state.performanceMetrics.cleanupOverhead.toFixed(1)
-          }}
+          metrics={[
+            { label: 'Guards Active', value: state.guardsActive },
+            { label: 'Resources Managed', value: state.resourcesManaged },
+            { label: 'Cleanup Calls', value: state.cleanupCalls },
+            { label: 'Exceptions Handled', value: state.exceptionsHandled },
+            { label: 'Scope Entry (µs)', value: state.performanceMetrics.scopeEntryTime.toFixed(2) },
+            { label: 'Scope Exit (µs)', value: state.performanceMetrics.scopeExitTime.toFixed(2) },
+            { label: 'Cleanup Overhead (%)', value: state.performanceMetrics.cleanupOverhead.toFixed(1) }
+          ]}
         />
       </Section>
 
@@ -553,10 +554,10 @@ void exception_safe_example() {
         />
         
         <UndefinedBehaviorWarning
-          warning={state.language === 'en' 
+          title={state.language === 'en' ? 'Exception Safety in Destructors' : 'Seguridad de Excepciones en Destructores'}
+          description={state.language === 'en' 
             ? 'Cleanup functions in scope guard destructors must be noexcept or handle all exceptions internally to prevent std::terminate during stack unwinding.'
-            : 'Las funciones de limpieza en los destructores de guardias de ámbito deben ser noexcept o manejar todas las excepciones internamente para prevenir std::terminate durante el desenrollado de pila.'
-          }
+            : 'Las funciones de limpieza en los destructores de guardias de ámbito deben ser noexcept o manejar todas las excepciones internamente para prevenir std::terminate durante el desenrollado de pila.'}
         />
       </Section>
 
@@ -1346,43 +1347,44 @@ void multi_resource_examples() {
         </SectionTitle>
         
         <PerformanceComparison
-          scenarios={[
+          title={state.language === 'en' ? 'Comparison of Approaches' : 'Comparación de Enfoques'}
+          approaches={[
             {
               name: state.language === 'en' ? 'Manual Cleanup' : 'Limpieza Manual',
-              complexity: 'O(1)',
-              performance: 85,
+              code: '',
+              performance: 'medium',
               description: state.language === 'en' 
                 ? 'Direct resource management without RAII protection'
                 : 'Gestión directa de recursos sin protección RAII'
             },
             {
               name: state.language === 'en' ? 'Basic Scope Guards' : 'Guardias Básicas',
-              complexity: 'O(1)',
-              performance: 92,
+              code: '',
+              performance: 'optimal',
               description: state.language === 'en' 
                 ? 'Simple scope guards with minimal overhead'
                 : 'Guardias de ámbito simples con sobrecarga mínima'
             },
             {
               name: state.language === 'en' ? 'Exception-Safe Guards' : 'Guardias Seguras',
-              complexity: 'O(1)',
-              performance: 88,
+              code: '',
+              performance: 'fast',
               description: state.language === 'en' 
                 ? 'Guards with exception detection and handling'
                 : 'Guardias con detección y manejo de excepciones'
             },
             {
               name: state.language === 'en' ? 'Lambda Guards' : 'Guardias Lambda',
-              complexity: 'O(1)',
-              performance: 94,
+              code: '',
+              performance: 'optimal',
               description: state.language === 'en' 
                 ? 'Modern lambda-based guards with optimization'
                 : 'Guardias modernas basadas en lambdas con optimización'
             },
             {
               name: state.language === 'en' ? 'Multi-Resource Guards' : 'Guardias Multi-Recurso',
-              complexity: 'O(n)',
-              performance: 78,
+              code: '',
+              performance: 'medium',
               description: state.language === 'en' 
                 ? 'Complex guards managing multiple resources'
                 : 'Guardias complejas gestionando múltiples recursos'

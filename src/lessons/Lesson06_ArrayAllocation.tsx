@@ -30,7 +30,7 @@ const ContractViolation: React.FC<{ children: React.ReactNode }> = ({ children }
     animation: 'contractError 2s infinite',
   }}>
     {children}
-    <style jsx>{`
+    <style>{`
       @keyframes contractError {
         0%, 100% { 
           border-color: #ff6b6b;
@@ -521,6 +521,7 @@ delete[] array; // Llama destructor de todos los elementos
   return (
     <LessonLayout
       title="Tarea 6: new[] vs delete[] - Contrato de Arrays"
+      lessonNumber={6}
       difficulty="Beginner"
       topic="basic"
       estimatedTime={15}

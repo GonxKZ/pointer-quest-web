@@ -31,7 +31,7 @@ interface ConcurrencyVisualizationProps {
 }
 
 const ConcurrencyVisualization: React.FC<ConcurrencyVisualizationProps> = ({ 
-  metrics, 
+  metrics: _metrics, 
   activePattern, 
   onPatternSelect 
 }) => {
@@ -56,7 +56,7 @@ const ConcurrencyVisualization: React.FC<ConcurrencyVisualizationProps> = ({
       {patterns.map((pattern, index) => (
         <group key={pattern.name}>
           <Box
-            position={pattern.position}
+            position={pattern.position as [number, number, number]}
             args={[1.2, 0.8, 0.4]}
             onClick={() => onPatternSelect(pattern.name)}
           >
@@ -68,7 +68,7 @@ const ConcurrencyVisualization: React.FC<ConcurrencyVisualizationProps> = ({
           </Box>
           
           <Text
-            position={[pattern.position[0], pattern.position[1] - 1.0, pattern.position[2]]}
+            position={[pattern.position[0]!, pattern.position[1]! - 1.0, pattern.position[2]!]}
             fontSize={0.2}
             color="#333"
             anchorX="center"
@@ -79,7 +79,7 @@ const ConcurrencyVisualization: React.FC<ConcurrencyVisualizationProps> = ({
           
           {/* Performance indicator */}
           <Sphere
-            position={[pattern.position[0], pattern.position[1] + 1.0, pattern.position[2]]}
+            position={[pattern.position[0]!, pattern.position[1]! + 1.0, pattern.position[2]!]}
             args={[0.1 + (pattern.performance * 0.25)]}
           >
             <meshPhongMaterial 
@@ -90,14 +90,14 @@ const ConcurrencyVisualization: React.FC<ConcurrencyVisualizationProps> = ({
           </Sphere>
           
           {/* Connection lines showing relationships */}
-          {index < patterns.length - 1 && (
+          {index < patterns.length - 1 && patterns[index + 1] && (
             <Cylinder
               args={[0.01, 0.01, 2]}
-              position={[(pattern.position[0] + patterns[index + 1].position[0]) / 2, 
-                        (pattern.position[1] + patterns[index + 1].position[1]) / 2, 0]}
+              position={[(pattern.position[0]! + patterns[index + 1]!.position[0]!) / 2, 
+                        (pattern.position[1]! + patterns[index + 1]!.position[1]!) / 2, 0]}
               rotation={[0, 0, Math.atan2(
-                patterns[index + 1].position[1] - pattern.position[1],
-                patterns[index + 1].position[0] - pattern.position[0]
+                patterns[index + 1]!.position[1]! - pattern.position[1]!,
+                patterns[index + 1]!.position[0]! - pattern.position[0]!
               )]}
             >
               <meshPhongMaterial color="#95a5a6" transparent opacity={0.4} />
@@ -215,7 +215,7 @@ public:
             do {
                 ptr = atomic_ptr.load(std::memory_order_acquire);
                 protect(ptr);
-                // Verify the pointer hasn't changed
+                // Verify the pointer hasn\'t changed
             } while (ptr != atomic_ptr.load(std::memory_order_acquire));
             
             return ptr;
@@ -500,7 +500,7 @@ public:
         T* data = next->data.exchange(nullptr, std::memory_order_relaxed);
         head_.store(next, std::memory_order_release);
         
-        delete head; // Safe because we're the only thread modifying head_
+        delete head; // Safe because we\'re the only thread modifying head_
         
         return std::unique_ptr<T>(data);
     }
@@ -715,7 +715,7 @@ public:
             entry.value.store(value, std::memory_order_release);
             return true;
         } else {
-            // Slot was already claimed, check if it's the same key
+            // Slot was already claimed, check if it\'s the same key
             if (entry.key.load(std::memory_order_acquire) == key) {
                 // Update existing entry
                 entry.value.store(value, std::memory_order_release);
@@ -1797,8 +1797,9 @@ public:
       'Atomic Shared': { throughput: 0.85, scalability: 0.80, contention: 0.25, memoryOrder: 0.90 }
     };
     
-    if (patternMetrics[pattern]) {
-      setMetrics(patternMetrics[pattern]);
+    const selectedMetrics = patternMetrics[pattern];
+    if (selectedMetrics) {
+      setMetrics(selectedMetrics);
     }
   };
 
@@ -1924,206 +1925,6 @@ public:
         </div>
       </div>
 
-      <style jsx>{`
-        .lesson-container {
-          max-width: 1200px;
-          margin: 0 auto;
-          padding: 20px;
-        }
-
-        .lesson-header {
-          text-align: center;
-          margin-bottom: 30px;
-        }
-
-        .lesson-header h1 {
-          color: #2c3e50;
-          font-size: 2.5em;
-          margin-bottom: 10px;
-        }
-
-        .lesson-description {
-          font-size: 1.1em;
-          color: #7f8c8d;
-          max-width: 800px;
-          margin: 0 auto;
-          line-height: 1.6;
-        }
-
-        .visualization-section {
-          margin-bottom: 30px;
-          padding: 20px;
-          background: white;
-          border-radius: 10px;
-          box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        .visualization-section h3 {
-          color: #2c3e50;
-          margin-bottom: 20px;
-        }
-
-        .pattern-info {
-          margin-top: 20px;
-        }
-
-        .pattern-info h4 {
-          margin-bottom: 15px;
-          color: #34495e;
-        }
-
-        .metrics-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-          gap: 15px;
-        }
-
-        .metric {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          padding: 10px;
-          background: #f8f9fa;
-          border-radius: 5px;
-          border-left: 4px solid #2ecc71;
-        }
-
-        .metric-label {
-          font-weight: 500;
-          color: #2c3e50;
-        }
-
-        .metric-value {
-          font-weight: bold;
-          color: #27ae60;
-          font-size: 1.1em;
-        }
-
-        .selected-pattern {
-          margin-top: 15px;
-          padding: 10px;
-          background: #e8f8f5;
-          border-radius: 5px;
-          color: #2c3e50;
-        }
-
-        .examples-section {
-          margin-bottom: 30px;
-          padding: 20px;
-          background: white;
-          border-radius: 10px;
-          box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        .examples-section h3 {
-          color: #2c3e50;
-          margin-bottom: 20px;
-        }
-
-        .example-tabs {
-          display: flex;
-          gap: 5px;
-          margin-bottom: 20px;
-          flex-wrap: wrap;
-        }
-
-        .tab-button {
-          padding: 10px 15px;
-          border: none;
-          background: #ecf0f1;
-          color: #2c3e50;
-          border-radius: 5px 5px 0 0;
-          cursor: pointer;
-          transition: all 0.3s ease;
-          white-space: nowrap;
-        }
-
-        .tab-button:hover {
-          background: #d5dbdb;
-        }
-
-        .tab-button.active {
-          background: #2ecc71;
-          color: white;
-        }
-
-        .example-content {
-          border: 1px solid #bdc3c7;
-          border-radius: 0 5px 5px 5px;
-          overflow: hidden;
-        }
-
-        .code-block {
-          background: #2c3e50;
-        }
-
-        .code-block h4 {
-          background: #34495e;
-          color: white;
-          padding: 15px;
-          margin: 0;
-          border-bottom: 1px solid #4a6741;
-        }
-
-        .code-block pre {
-          margin: 0;
-          padding: 20px;
-          background: #2c3e50;
-          color: #ecf0f1;
-          overflow-x: auto;
-          font-size: 14px;
-          line-height: 1.5;
-        }
-
-        .key-concepts-section {
-          padding: 20px;
-          background: white;
-          border-radius: 10px;
-          box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        .key-concepts-section h3 {
-          color: #2c3e50;
-          margin-bottom: 20px;
-        }
-
-        .concepts-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-          gap: 20px;
-        }
-
-        .concept-card {
-          padding: 20px;
-          background: #f8f9fa;
-          border-radius: 8px;
-          border-left: 4px solid #2ecc71;
-        }
-
-        .concept-card h4 {
-          color: #2c3e50;
-          margin-bottom: 15px;
-        }
-
-        .concept-card ul {
-          list-style: none;
-          padding: 0;
-        }
-
-        .concept-card li {
-          padding: 5px 0;
-          position: relative;
-          padding-left: 20px;
-        }
-
-        .concept-card li:before {
-          content: "✓";
-          position: absolute;
-          left: 0;
-          color: #27ae60;
-          font-weight: bold;
-        }
-      `}</style>
     </div>
   );
 };

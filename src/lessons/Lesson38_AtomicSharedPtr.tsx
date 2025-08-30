@@ -13,6 +13,13 @@ import {
   InteractiveSection,
   StatusDisplay,
   ButtonGroup,
+  Container,
+  Title,
+  Description,
+  CanvasContainer,
+  QuizContainer,
+  ScoreDisplay,
+  SimulationControls,
   theme
 } from '../design-system';
 
@@ -55,7 +62,11 @@ const QuestionButton = styled.button<{ selected: boolean; correct?: boolean; inc
   text-align: left;
   
   &:hover {
-    background: ${props => !props.correct && !props.incorrect ? '#4a9eff' : props.background};
+    background: ${props => !props.correct && !props.incorrect ? '#4a9eff' : (
+      props.correct ? '#4caf50' : 
+      props.incorrect ? '#f44336' : 
+      props.selected ? '#4a9eff' : 'rgba(255, 255, 255, 0.1)'
+    )};
     transform: translateX(5px);
   }
 `;
@@ -206,7 +217,7 @@ function SharedDataVisualization({ position, refCount, isAtomic, accessing }: Sh
 function AtomicSimulation({ scenario, isRunning }: { scenario: number; isRunning: boolean }) {
   const [time, setTime] = useState(0);
 
-  useFrame((state, delta) => {
+  useFrame((_state, delta) => {
     if (isRunning) {
       setTime(prev => prev + delta);
     }
@@ -257,7 +268,7 @@ function AtomicSimulation({ scenario, isRunning }: { scenario: number; isRunning
     }
   ];
 
-  const currentScenario = scenarios[scenario] || scenarios[0];
+  const currentScenario = scenarios?.[scenario] ?? scenarios?.[0];
 
   return (
     <>
@@ -265,7 +276,7 @@ function AtomicSimulation({ scenario, isRunning }: { scenario: number; isRunning
       <pointLight position={[10, 10, 10]} intensity={0.8} />
       <pointLight position={[-10, -10, -10]} intensity={0.4} color="#4a9eff" />
       
-      {currentScenario.threads.map((thread, index) => (
+      {currentScenario?.threads?.map((thread, index) => (
         <ThreadVisualization
           key={index}
           position={thread.pos as [number, number, number]}
@@ -278,8 +289,8 @@ function AtomicSimulation({ scenario, isRunning }: { scenario: number; isRunning
       
       <SharedDataVisualization
         position={[0, 0, 0]}
-        refCount={currentScenario.refCount}
-        isAtomic={currentScenario.isAtomic}
+        refCount={currentScenario?.refCount ?? 0}
+        isAtomic={currentScenario?.isAtomic ?? false}
         accessing={isRunning}
       />
 
@@ -292,7 +303,7 @@ function AtomicSimulation({ scenario, isRunning }: { scenario: number; isRunning
         maxWidth={16}
         textAlign="center"
       >
-        {currentScenario.message}
+        {currentScenario?.message ?? ''}
       </Text>
       
       <OrbitControls enableZoom={true} enablePan={true} enableRotate={true} />
@@ -370,7 +381,7 @@ export default function Lesson38_AtomicSharedPtr({ onComplete, isCompleted }: Le
 
   const calculateScore = () => {
     const correctAnswers = selectedAnswers.filter((answer, index) => 
-      answer === questions[index].correct
+      answer === questions?.[index]?.correct
     ).length;
     return (correctAnswers / questions.length) * 100;
   };

@@ -507,10 +507,12 @@ const Lesson14_SharedPtr: React.FC = () => {
       [-3, 2, 0], [3, 2, 0], [-3, -2, 0], [3, -2, 0], [0, 3, 0]
     ];
 
+    const idx = Math.min(newUseCount - 1, positions.length - 1);
+    const chosenPos = positions[idx] ?? positions[positions.length - 1];
     setSharedPtrs(prev => [...prev, {
       id: newPtrName,
       name: newPtrName,
-      position: positions[Math.min(newUseCount - 1, positions.length - 1)],
+      position: chosenPos as [number, number, number],
       hasObject: true,
       isActive: true,
       copyNumber: nextCopyNumber

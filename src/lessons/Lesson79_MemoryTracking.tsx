@@ -16,7 +16,8 @@ import {
   ButtonGroup,
   CodeBlock,
   PerformanceMonitor,
-  AccessibilityAnnouncer
+  AccessibilityAnnouncer as AccessibilityAnnouncerComponent,
+  AccessibilityAnnouncerClass
 } from '../design-system';
 
 interface MemoryTrackingState {
@@ -182,7 +183,7 @@ const MemoryTrackingVisualization: React.FC<{
     } else if (trackingMode === 'call_stack') {
       // Vertical stack visualization
       callStacks.current.forEach((stack, i) => {
-        stack.forEach((frame, j) => {
+        stack.forEach((_frame, j) => {
           const position: [number, number, number] = [i * 1.2 - 2, j * 0.4 - 1, 0];
           const hue = (i * 60 + j * 20) % 360;
           const color = `hsl(${hue}, 70%, 60%)`;
@@ -278,7 +279,7 @@ const Lesson79_MemoryTracking: React.FC = () => {
     allocationRate: 0
   });
 
-  const announcer = AccessibilityAnnouncer();
+  const announcer = AccessibilityAnnouncerClass.getInstance();
 
   const updateMetrics = useCallback((metrics: any) => {
     setState(prev => ({ ...prev, ...metrics }));
@@ -649,7 +650,7 @@ void demonstrate_tracked_allocation() {
         std::cout << "After 1 deallocation - Current usage: " << stats.current_usage << " bytes\\n";
         std::cout << "Active allocations: " << stats.active_allocations << "\\n";
         
-        // Simulate leak (don't delete ptr1 and ptr3)
+        // Simulate leak (don\'t delete ptr1 and ptr3)
         std::cout << "Simulating memory leaks...\\n";
     }
     
@@ -1161,7 +1162,7 @@ void recursive_function(int depth) {
     
     recursive_function(depth - 1);
     
-    // Simulate potential leak (sometimes don't clean up)
+    // Simulate potential leak (sometimes don\'t clean up)
     if (depth % 3 == 0) {
         // Keep reference alive longer
         static std::vector<std::unique_ptr<StackTrackedPtr<int>>> leaked_objects;
@@ -1283,7 +1284,7 @@ public:
             return true;
         }
         
-        // Heuristic 2: Large allocations that haven't been accessed
+        // Heuristic 2: Large allocations that haven\'t been accessed
         if (info.size > 1024 * 1024 && info.access_count == 0 && age > std::chrono::minutes(1)) {
             return true;
         }
@@ -1707,7 +1708,7 @@ void LeakDetector::run_leak_detection() {
         scan_for_leaks();
         
         // TODO: Implement automatic cleanup logic here
-        // This would require careful consideration of when it's safe to cleanup
+        // This would require careful consideration of when it\'s safe to cleanup
     }
 }
 
@@ -2386,7 +2387,11 @@ void demonstrate_real_time_profiling() {
   return (
     <LessonLayout
       title={state.language === 'en' ? "Lesson 79: Memory Tracking and Profiling" : "Lección 79: Memory Tracking y Profiling"}
+      lessonNumber={79}
       lessonId="lesson-79"
+      difficulty="Expert"
+      topic="memory"
+      estimatedTime={40}
     >
       <Section>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>

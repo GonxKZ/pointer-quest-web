@@ -14,6 +14,9 @@ import {
   InteractiveSection,
   StatusDisplay,
   ButtonGroup,
+  Button,
+  StepIndicator,
+  StatusPanel,
   theme
 } from '../design-system';
 import { useApp } from '../context/AppContext';
@@ -113,7 +116,7 @@ const Input = ({ type, min, max, value, onChange, ...props }: {
 
 
 
-const Button = styled.button<{ variant?: 'primary' | 'secondary' | 'danger' | 'success' | 'warning' }>`
+const ESFTButton = styled.button<{ variant?: 'primary' | 'secondary' | 'danger' | 'success' | 'warning' }>`
   background: ${props => 
     props.variant === 'danger' ? 'linear-gradient(45deg, #ff4444, #cc0000)' :
     props.variant === 'success' ? 'linear-gradient(45deg, #44ff44, #00cc00)' :
@@ -739,43 +742,43 @@ const Lesson18_EnableSharedFromThis: React.FC = () => {
           <SectionTitle>🎮 Creación de Objetos</SectionTitle>
             
             <ButtonGroup>
-            <Button onClick={createRawWidget} variant="warning">
+            <ESFTButton onClick={createRawWidget} variant="warning">
               1. ❌ new Widget()
-            </Button>
+            </ESFTButton>
             
-            <Button onClick={createSharedWidget} variant="success">
+            <ESFTButton onClick={createSharedWidget} variant="success">
               2. ✅ make_shared&lt;Widget&gt;()
-            </Button>
+            </ESFTButton>
           </ButtonGroup>
           </InteractiveSection>
 
           <InteractiveSection>
           <SectionTitle>🔄 shared_from_this()</SectionTitle>
 <ButtonGroup>
-            <Button 
+            <ESFTButton 
               onClick={callSharedFromThis}
               disabled={!state.widget.exists}
               variant="primary"
             >
               3. shared_from_this()
-            </Button>
+            </ESFTButton>
             
-            <Button onClick={demonstrateWrongUsage} variant="danger">
+            <ESFTButton onClick={demonstrateWrongUsage} variant="danger">
               ❌ Wrong Usage
-            </Button>
+            </ESFTButton>
           </ButtonGroup>
           </InteractiveSection>
 
           <InteractiveSection>
           <SectionTitle>🔬 Análisis Interno</SectionTitle>
 <ButtonGroup>
-            <Button onClick={showWeakPtrMechanism}>
+            <ESFTButton onClick={showWeakPtrMechanism}>
               4. Mostrar weak_ptr interno
-            </Button>
+            </ESFTButton>
             
-            <Button onClick={demonstrateMultipleInheritance}>
+            <ESFTButton onClick={demonstrateMultipleInheritance}>
               5. Multiple Inheritance
-            </Button>
+            </ESFTButton>
           </ButtonGroup>
           </InteractiveSection>
 
@@ -868,9 +871,9 @@ const Lesson18_EnableSharedFromThis: React.FC = () => {
             ].join('\n')}`}</CodeBlock>
           </Section>
 
-          <Button onClick={resetDemo} variant="secondary">
+          <ESFTButton onClick={resetDemo} variant="secondary">
             🔄 Reiniciar Demostración
-          </Button>
+          </ESFTButton>
               </TheoryPanel>
     </LessonLayout>
   );

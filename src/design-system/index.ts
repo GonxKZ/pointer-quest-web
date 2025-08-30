@@ -47,13 +47,52 @@ export type {
 export {
   LessonLayout,
   Section,
-  SectionTitle
+  SectionTitle,
+  TheoryPanel,
+  VisualizationPanel,
+  StatusDisplay,
+  // Additional common components
+  Container,
+  Title,
+  Subtitle,
+  Description,
+  Header,
+  MainContent,
+  LeftPanel,
+  RightPanel,
+  CenterPanel,
+  SystemControls,
+  SystemButtons,
+  SystemButton,
+  MetricsDisplay,
+  MetricsGrid,
+  MetricItem,
+  MetricLabel,
+  MetricValue,
+  TabContainer,
+  TabButton,
+  TabContent,
+  VisualizationSection,
+  VisualizationArea,
+  ControlsArea,
+  ExamplesSection,
+  PracticesGrid,
+  PracticeCard,
+  InsightsContent,
+  InsightItem,
+  Input,
+  CanvasContainer,
+  QuizContainer,
+  ScoreDisplay,
+  SimulationControls,
+  PerformanceChart,
+  WarningBox,
+  BenefitsList,
+  ComparisonSelector,
+  PatternSelector,
+  Grid,
+  Flex
 } from './components/Layout';
-
-// Legacy compatibility exports (temporary)
-export const TheoryPanel = Section;
-export const VisualizationPanel = Section;
-export const StatusDisplay = Section;
 
 // Button Components
 export {
@@ -73,18 +112,25 @@ export {
   LearningObjectives,
   StepExercise,
   MemoryVisualizerControls,
-  StepIndicator
+  StepIndicator,
+  StatusPanel,
+  TimingComparison,
+  ComparisonTable,
+  SignatureDisplay,
+  ConstAnalysisPanel
 } from './components/Interactive';
 
 // Educational Components
 export {
   AchievementNotification
 } from './components/Educational';
+export { SuccessBox } from './components/Educational';
 
 // Advanced Educational Components
 export {
   UndefinedBehaviorWarning,
-  PerformanceComparison
+  PerformanceComparison,
+  CriticalError
 } from './components/AdvancedEducational';
 
 // Accessible Components
@@ -92,6 +138,20 @@ export {
   ScreenReaderOnly,
   AccessibleHeading
 } from './components/AccessibleComponents';
+
+// Performance Components (JSX wrappers)
+export {
+  PerformanceMonitor,
+  PerformancePanel,
+  usePerformanceMetrics
+} from './components/PerformanceComponents';
+
+// Accessibility Components (JSX wrappers)  
+export {
+  AccessibilityAnnouncer,
+  AccessibilityStatus,
+  useAccessibilityAnnouncer
+} from './components/AccessibilityComponents';
 
 // Data Display Components
 export {
@@ -113,14 +173,14 @@ export type {
   ProgressProps
 } from './types/designSystem';
 
-// Utilities
+// Utilities (utility classes, not JSX components)
 export {
   generateAriaLabel,
-  AccessibilityAnnouncer
+  AccessibilityAnnouncer as AccessibilityAnnouncerClass
 } from './utils/accessibility';
 
 export {
-  PerformanceMonitor
+  PerformanceMonitor as PerformanceMonitorClass
 } from './utils/performance';
 
 export {

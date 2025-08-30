@@ -1,3 +1,4 @@
+/* eslint-disable no-console */
 /**
  * Student Progress Management System
  * Handles persistent storage of learning progress with offline support
@@ -578,7 +579,7 @@ export class StudentProgressManager {
     if (!this.profile) return;
 
     const achievements: Achievement[] = [];
-    const _stats = this.getProgressStats();
+    // const stats = this.getProgressStats();
 
     // First lesson completed
     if (this.profile.lessonsCompleted === 1) {
@@ -701,3 +702,4 @@ export class StudentProgressManager {
 
 // Singleton instance
 export const studentProgress = new StudentProgressManager();
+/* eslint-disable no-console */

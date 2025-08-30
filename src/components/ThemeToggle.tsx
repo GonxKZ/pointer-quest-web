@@ -3,10 +3,10 @@
  * Provides accessible theme switching controls with visual feedback
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import styled, { css } from 'styled-components';
 import { useTheme } from '../context/ThemeContext';
-import { ThemeName } from '../design-system/themes';
+import type { ThemeName as ThemeKey } from '../design-system/themes';
 
 // Styled components
 const ThemeToggleContainer = styled.div`
@@ -215,7 +215,7 @@ const ToggleSwitch = styled.label`
 `;
 
 // Theme configuration
-const themeConfig: Record<ThemeName, { icon: string; label: string; description: string }> = {
+const themeConfig: Record<ThemeKey, { icon: string; label: string; description: string }> = {
   dark: {
     icon: '🌙',
     label: 'Dark',
@@ -251,7 +251,6 @@ export function ThemeToggle({
   variant = 'dropdown'
 }: ThemeToggleProps) {
   const { 
-    theme: _theme, 
     themeName, 
     setTheme, 
     toggleTheme, 
@@ -282,7 +281,7 @@ export function ThemeToggle({
   };
 
   // Handle theme selection
-  const handleThemeSelect = (selectedTheme: ThemeName) => {
+  const handleThemeSelect = (selectedTheme: ThemeKey) => {
     setTheme(selectedTheme);
     setIsDropdownOpen(false);
   };

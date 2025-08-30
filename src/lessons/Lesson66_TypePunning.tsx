@@ -3,7 +3,7 @@ import { useApp } from '../context/AppContext';
 import { 
   LessonLayout, Section, SectionTitle, InteractiveSection,
   LearningObjectives, Button, CodeBlock, PerformanceMonitor,
-  AccessibilityAnnouncer, theme, type LessonProgress 
+  AccessibilityAnnouncer, theme
 } from '../design-system';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Text, Box, Line } from '@react-three/drei';
@@ -292,7 +292,8 @@ const Lesson66_TypePunning: React.FC = () => {
     warningLevel: 'safe'
   });
 
-  const [progress, setProgress] = useState<LessonProgress>({
+  type ProgressState = { currentStep: number; totalSteps: number; completedSteps: number[]; score: number };
+  const [progress, setProgress] = useState<ProgressState>({
     currentStep: 0,
     totalSteps: 7,
     completedSteps: [],
@@ -707,7 +708,7 @@ void dangerous_assumptions() {
     Point p{1.0f, 2.0f};
     
     // ⚠️ ASSUMPTION: No padding between x and y
-    // This might work on most platforms but isn't guaranteed
+    // This might work on most platforms but isn\'t guaranteed
     float* coords = reinterpret_cast<float*>(&p);
     
     std::cout << "X: " << coords[0] << ", Y: " << coords[1] << std::endl;
@@ -811,12 +812,12 @@ void optimization_implications() {
     
     // Compiler can optimize this because float* and uint32_t* cannot alias
     float original_f = f;
-    i = 100;  // Compiler knows this doesn't affect 'f'
+    i = 100;  // Compiler knows this doesn\'t affect 'f'
     float still_f = f;  // Compiler can reuse cached value of 'f'
     
     std::cout << "Original: " << original_f << ", After int assignment: " << still_f << std::endl;
     
-    // If we could alias float* and uint32_t*, the compiler couldn't make this optimization
+    // If we could alias float* and uint32_t*, the compiler couldn\'t make this optimization
 }`
   };
 
@@ -886,7 +887,11 @@ void optimization_implications() {
     state.language === 'en' ? 'Learn union-based type reinterpretation' : 'Aprender reinterpretación de tipos basada en union',
     state.language === 'en' ? 'Recognize and avoid undefined behavior patterns' : 'Reconocer y evitar patrones de comportamiento indefinido',
     state.language === 'en' ? 'Handle endianness and portability concerns' : 'Manejar preocupaciones de endianness y portabilidad'
-  ];
+  ].map((objective, index) => ({
+    id: `objective-${index}`,
+    objective,
+    completed: false
+  }));
 
   return (
     <LessonLayout
@@ -894,6 +899,10 @@ void optimization_implications() {
       subtitle={state.language === 'en' 
         ? "Master safe bit-level type reinterpretation without undefined behavior" 
         : "Domina la reinterpretación segura de tipos a nivel de bits sin comportamiento indefinido"}
+      lessonNumber={66}
+      difficulty="Advanced"
+      topic="memory"
+      estimatedTime={26}
     >
       <LearningObjectives objectives={learningObjectives} />
 
@@ -1184,7 +1193,7 @@ public:
     }
     
     bool has_value() const {
-        // Use knowledge that valid T objects won't have all-zero prefix
+        // Use knowledge that valid T objects won\'t have all-zero prefix
         return storage.null_indicator != nullptr;
     }
     

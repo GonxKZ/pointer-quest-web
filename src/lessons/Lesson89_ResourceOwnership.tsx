@@ -16,7 +16,8 @@ import {
   ButtonGroup,
   CodeBlock,
   PerformanceMonitor,
-  AccessibilityAnnouncer,
+  AccessibilityAnnouncer as AccessibilityAnnouncerComponent,
+  AccessibilityAnnouncerClass,
   UndefinedBehaviorWarning,
   PerformanceComparison
 } from '../design-system';
@@ -142,7 +143,7 @@ const Lesson89_ResourceOwnership: React.FC = () => {
     memoryEfficiency: 0
   });
 
-  const announcer = AccessibilityAnnouncer();
+  const announcer = AccessibilityAnnouncerClass.getInstance();
 
   const updateMetrics = useCallback((metrics: any) => {
     setState(prev => ({ ...prev, ...metrics }));
@@ -1904,7 +1905,11 @@ void demonstrate_thread_safe_ownership() {
   return (
     <LessonLayout
       title={state.language === 'en' ? "Lesson 89: Advanced Resource Ownership Models" : "Lección 89: Modelos Avanzados de Propiedad de Recursos"}
+      lessonNumber={89}
       lessonId="lesson-89"
+      difficulty="Expert"
+      topic="memory"
+      estimatedTime={35}
     >
       <Section>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
@@ -2067,26 +2072,29 @@ void demonstrate_thread_safe_ownership() {
           scenarios={[
             {
               name: state.language === 'en' ? 'Unique Ownership' : 'Propiedad Única',
+              code: 'std::unique_ptr<Resource> ptr = std::make_unique<Resource>();',
+              performance: 'optimal',
+              description: state.language === 'en' ? 'Single owner with move semantics, zero overhead abstraction' : 'Propietario único con semántica de movimiento, abstracción sin sobrecarga',
               metrics: {
-                [state.language === 'en' ? 'Memory Overhead' : 'Overhead Memoria']: 0,
-                [state.language === 'en' ? 'Thread Safety' : 'Seguridad Hilos']: 100,
-                [state.language === 'en' ? 'Performance' : 'Rendimiento']: 100
+                cacheMisses: 0
               }
             },
             {
               name: state.language === 'en' ? 'Shared Ownership' : 'Propiedad Compartida',
+              code: 'std::shared_ptr<Resource> ptr = std::make_shared<Resource>();',
+              performance: 'medium',
+              description: state.language === 'en' ? 'Reference counting with atomic operations for thread safety' : 'Conteo de referencias con operaciones atómicas para seguridad de hilos',
               metrics: {
-                [state.language === 'en' ? 'Memory Overhead' : 'Overhead Memoria']: 40,
-                [state.language === 'en' ? 'Thread Safety' : 'Seguridad Hilos']: 90,
-                [state.language === 'en' ? 'Performance' : 'Rendimiento']: 80
+                cacheMisses: 20
               }
             },
             {
               name: state.language === 'en' ? 'Custom Ownership' : 'Propiedad Personalizada',
+              code: 'CustomPtr<Resource, CustomDeleter> ptr(new Resource);',
+              performance: 'fast',
+              description: state.language === 'en' ? 'Tailored ownership semantics optimized for specific use cases' : 'Semántica de propiedad personalizada optimizada para casos de uso específicos',
               metrics: {
-                [state.language === 'en' ? 'Memory Overhead' : 'Overhead Memoria']: 20,
-                [state.language === 'en' ? 'Thread Safety' : 'Seguridad Hilos']: 95,
-                [state.language === 'en' ? 'Performance' : 'Rendimiento']: 95
+                cacheMisses: 5
               }
             }
           ]}

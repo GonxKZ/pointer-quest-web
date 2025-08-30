@@ -260,7 +260,7 @@ function AliasingVisualization({ scenario }: AliasingVisualizationProps) {
   );
 }
 
-export default function Lesson59_SharedOwnerWithViewAliasing({ onComplete, isCompleted }: Lesson59Props) {
+export default function Lesson59_SharedOwnerWithViewAliasing({ onComplete, isCompleted: _isCompleted }: Lesson59Props) {
   const [currentScenario, setCurrentScenario] = useState<'basic' | 'member' | 'array'>('basic');
   const [quizAnswers, setQuizAnswers] = useState<number[]>([]);
   const [showResults, setShowResults] = useState(false);
@@ -333,7 +333,8 @@ export default function Lesson59_SharedOwnerWithViewAliasing({ onComplete, isCom
     if (newAnswers.length === quizQuestions.length && newAnswers.every(a => a !== undefined)) {
       setShowResults(true);
       const score = newAnswers.reduce((acc, answer, index) => {
-        return acc + (answer === quizQuestions[index].correct ? 20 : 0);
+        const question = quizQuestions[index];
+        return acc + (question && answer === question.correct ? 20 : 0);
       }, 0);
       onComplete(score);
     }
@@ -981,7 +982,8 @@ void demonstrateAdvancedTechniques() {
         {showResults && (
           <ScoreDisplay>
             Your Score: {quizAnswers.reduce((acc, answer, index) => {
-              return acc + (answer === quizQuestions[index].correct ? 20 : 0);
+              const question = quizQuestions[index];
+              return acc + (question && answer === question.correct ? 20 : 0);
             }, 0)}/100
           </ScoreDisplay>
         )}

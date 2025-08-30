@@ -475,8 +475,10 @@ interface LearningObjective {
   description?: string;
 }
 
+type ObjectiveInput = LearningObjective[] | string[];
+
 interface LearningObjectivesProps {
-  objectives: LearningObjective[];
+  objectives: ObjectiveInput;
   onToggleObjective?: (id: string) => void;
   topic?: LessonTopic;
 }
@@ -553,11 +555,27 @@ const ObjectiveDescription = styled.p`
   margin: 0;
 `;
 
+function isStringArray(arr: ObjectiveInput): arr is string[] {
+  return Array.isArray(arr) && (arr.length === 0 || typeof arr[0] === 'string');
+}
+
+function normalizeObjectives(input: ObjectiveInput): LearningObjective[] {
+  if (isStringArray(input)) {
+    return input.map((text, idx) => ({
+      id: `obj-${idx}`,
+      objective: text,
+      completed: false,
+    }));
+  }
+  return input;
+}
+
 export const LearningObjectives: React.FC<LearningObjectivesProps> = ({
   objectives,
   onToggleObjective,
   topic
 }) => {
+  const normalized = normalizeObjectives(objectives);
   return (
     <ObjectivesList>
       <h4 style={{ 
@@ -569,7 +587,7 @@ export const LearningObjectives: React.FC<LearningObjectivesProps> = ({
         🎯 Learning Objectives
       </h4>
       
-      {objectives.map((objective) => (
+      {normalized.map((objective) => (
         <ObjectiveItem key={objective.id} completed={objective.completed} topic={topic}>
           <ObjectiveCheckbox
             completed={objective.completed}
@@ -595,4 +613,209 @@ export const LearningObjectives: React.FC<LearningObjectivesProps> = ({
     </ObjectivesList>
   );
 };
+
+// Additional missing components that lessons need
+
+// StatusPanel for status information display
+export const StatusPanel = styled.div<{ variant?: 'info' | 'warning' | 'error' | 'success' }>`
+  background: ${props => {
+    switch (props.variant) {
+      case 'success': return 'rgba(0, 255, 136, 0.1)';
+      case 'warning': return 'rgba(255, 202, 40, 0.1)';
+      case 'error': return 'rgba(255, 107, 107, 0.1)';
+      default: return theme.colors.background.tertiary;
+    }
+  }};
+  border: 1px solid ${props => {
+    switch (props.variant) {
+      case 'success': return theme.colors.success;
+      case 'warning': return theme.colors.warning;
+      case 'error': return theme.colors.error;
+      default: return 'rgba(255, 255, 255, 0.2)';
+    }
+  }};
+  border-radius: ${theme.borderRadius.lg};
+  padding: ${theme.spacing[4]};
+  margin: ${theme.spacing[3]} 0;
+  font-family: ${theme.typography.fontFamily.code};
+  
+  h4 {
+    color: ${theme.colors.text.primary};
+    margin: 0 0 ${theme.spacing[2]} 0;
+    font-size: ${theme.typography.fontSize.base};
+    font-weight: ${theme.typography.fontWeight.semibold};
+  }
+  
+  p {
+    color: ${theme.colors.text.secondary};
+    margin: ${theme.spacing[1]} 0;
+    font-size: ${theme.typography.fontSize.sm};
+    line-height: ${theme.typography.lineHeight.relaxed};
+  }
+`;
+
+// TimingComparison for performance comparisons
+export const TimingComparison = styled.div`
+  background: ${theme.colors.background.tertiary};
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: ${theme.borderRadius.lg};
+  padding: ${theme.spacing[4]};
+  margin: ${theme.spacing[3]} 0;
+  
+  .comparison-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: ${theme.spacing[2]} 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    
+    &:last-child {
+      border-bottom: none;
+    }
+    
+    .method {
+      color: ${theme.colors.text.primary};
+      font-weight: ${theme.typography.fontWeight.medium};
+    }
+    
+    .timing {
+      color: ${theme.colors.primary[500]};
+      font-family: ${theme.typography.fontFamily.code};
+      font-weight: ${theme.typography.fontWeight.semibold};
+    }
+  }
+`;
+
+// ComparisonTable for data comparisons
+export const ComparisonTable = styled.div`
+  background: ${theme.colors.background.secondary};
+  border-radius: ${theme.borderRadius.lg};
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin: ${theme.spacing[4]} 0;
+  
+  .table-header {
+    background: ${theme.colors.background.dark};
+    padding: ${theme.spacing[3]} ${theme.spacing[4]};
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: ${theme.spacing[3]};
+    
+    .header-cell {
+      color: ${theme.colors.text.primary};
+      font-weight: ${theme.typography.fontWeight.semibold};
+      font-size: ${theme.typography.fontSize.sm};
+      text-align: center;
+    }
+  }
+  
+  .table-row {
+    padding: ${theme.spacing[3]} ${theme.spacing[4]};
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: ${theme.spacing[3]};
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    
+    &:last-child {
+      border-bottom: none;
+    }
+    
+    .cell {
+      color: ${theme.colors.text.secondary};
+      font-size: ${theme.typography.fontSize.sm};
+      text-align: center;
+    }
+    
+    .cell-header {
+      color: ${theme.colors.text.primary};
+      font-weight: ${theme.typography.fontWeight.medium};
+    }
+  }
+`;
+
+// SignatureDisplay for function signatures
+export const SignatureDisplay = styled.div`
+  background: ${theme.colors.background.code};
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  border-radius: ${theme.borderRadius.lg};
+  padding: ${theme.spacing[3]};
+  margin: ${theme.spacing[2]} 0;
+  font-family: ${theme.typography.fontFamily.code};
+  
+  .signature {
+    color: ${theme.colors.text.code};
+    font-size: ${theme.typography.fontSize.sm};
+    line-height: ${theme.typography.lineHeight.relaxed};
+    white-space: pre-wrap;
+  }
+  
+  .return-type {
+    color: ${theme.colors.primary[400]};
+  }
+  
+  .function-name {
+    color: ${theme.colors.secondary[400]};
+    font-weight: ${theme.typography.fontWeight.semibold};
+  }
+  
+  .parameter {
+    color: ${theme.colors.accent[400]};
+  }
+`;
+
+// ConstAnalysisPanel for const analysis
+export const ConstAnalysisPanel = styled.div`
+  background: linear-gradient(135deg, rgba(139, 69, 19, 0.1), rgba(160, 82, 45, 0.1));
+  border: 1px solid rgba(160, 82, 45, 0.3);
+  border-radius: ${theme.borderRadius.lg};
+  padding: ${theme.spacing[4]};
+  margin: ${theme.spacing[4]} 0;
+  
+  .analysis-title {
+    color: ${theme.colors.text.primary};
+    font-size: ${theme.typography.fontSize.lg};
+    font-weight: ${theme.typography.fontWeight.semibold};
+    margin: 0 0 ${theme.spacing[3]} 0;
+    display: flex;
+    align-items: center;
+    gap: ${theme.spacing[2]};
+    
+    &::before {
+      content: '🔒';
+    }
+  }
+  
+  .analysis-item {
+    display: flex;
+    align-items: flex-start;
+    gap: ${theme.spacing[3]};
+    padding: ${theme.spacing[2]} 0;
+    border-bottom: 1px solid rgba(160, 82, 45, 0.2);
+    
+    &:last-child {
+      border-bottom: none;
+    }
+    
+    .analysis-icon {
+      font-size: ${theme.typography.fontSize.lg};
+      flex-shrink: 0;
+    }
+    
+    .analysis-content {
+      flex: 1;
+      
+      .analysis-label {
+        color: ${theme.colors.text.primary};
+        font-weight: ${theme.typography.fontWeight.medium};
+        margin-bottom: ${theme.spacing[1]};
+      }
+      
+      .analysis-description {
+        color: ${theme.colors.text.secondary};
+        font-size: ${theme.typography.fontSize.sm};
+        line-height: ${theme.typography.lineHeight.relaxed};
+      }
+    }
+  }
+`;
 

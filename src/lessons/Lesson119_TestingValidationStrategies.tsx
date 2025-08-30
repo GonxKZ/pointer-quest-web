@@ -212,7 +212,7 @@ const TestingVisualization: React.FC<TestingVisualizationProps> = ({
         testingFrameworks.slice(index + 1).map((otherFramework, otherIndex) => (
           <Line
             key={`connection-${index}-${otherIndex}`}
-            points={[framework.position, otherFramework.position]}
+            points={[framework.position as [number, number, number], otherFramework.position as [number, number, number]]}
             color="#34495e"
             lineWidth={2}
             transparent
@@ -225,7 +225,7 @@ const TestingVisualization: React.FC<TestingVisualizationProps> = ({
       {testingFrameworks.map((framework, index) => (
         <Text
           key={`coverage-${index}`}
-          position={[framework.position[0], framework.position[1] + 1.5, framework.position[2]]}
+          position={[framework.position[0] ?? 0, (framework.position[1] ?? 0) + 1.5, framework.position[2] ?? 0]}
           fontSize={0.3}
           color="white"
           anchorX="center"
@@ -349,7 +349,7 @@ TEST_F(ResourceManagerTest, ObserverNotification_WeakPtrSafety) {
     // Act
     manager_->addResource(resource1_);
     
-    // Verify weak_ptr doesn't prevent destruction
+    // Verify weak_ptr doesn\'t prevent destruction
     observer_.reset();  // Release our reference
     
     // Observer should be automatically cleaned up

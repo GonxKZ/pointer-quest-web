@@ -16,7 +16,8 @@ import {
   ButtonGroup,
   CodeBlock,
   PerformanceMonitor,
-  AccessibilityAnnouncer
+  AccessibilityAnnouncer as AccessibilityAnnouncerComponent,
+  AccessibilityAnnouncerClass
 } from '../design-system';
 
 interface ResourceGuardsState {
@@ -36,8 +37,8 @@ const ResourceGuardsVisualization: React.FC<{ scenario: string; isAnimating: boo
   scenario, isAnimating, onMetrics 
 }) => {
   const groupRef = useRef<Group>(null);
-  const lockRef = useRef<Group>(null);
-  const guardRef = useRef<Group>(null);
+  const lockRef = useRef<THREE.Mesh>(null);
+  const guardRef = useRef<THREE.Mesh>(null);
   const animationRef = useRef<number>(0);
 
   useFrame(() => {
@@ -133,8 +134,8 @@ const ResourceGuardsVisualization: React.FC<{ scenario: string; isAnimating: boo
   const renderCenterStructure = () => {
     if (scenario === 'lock_guards') {
       return (
-        <group ref={lockRef}>
-          <mesh position={[0, 0, 0]}>
+        <group>
+          <mesh ref={lockRef} position={[0, 0, 0]}>
             <cylinderGeometry args={[0.6, 0.8, 1.2, 8]} />
             <meshStandardMaterial color="#00ff80" transparent opacity={0.7} />
           </mesh>
@@ -142,8 +143,8 @@ const ResourceGuardsVisualization: React.FC<{ scenario: string; isAnimating: boo
       );
     } else if (scenario === 'unique_lock') {
       return (
-        <group ref={guardRef}>
-          <mesh position={[0, 0, 0]}>
+        <group>
+          <mesh ref={guardRef} position={[0, 0, 0]}>
             <dodecahedronGeometry args={[0.9]} />
             <meshStandardMaterial color="#ff4040" transparent opacity={0.6} />
           </mesh>
@@ -204,7 +205,7 @@ const Lesson76_ResourceGuards: React.FC = () => {
     deadlocksAvoided: 0
   });
 
-  const announcer = AccessibilityAnnouncer();
+  const announcer = AccessibilityAnnouncerClass.getInstance();
 
   const updateMetrics = useCallback((metrics: any) => {
     setState(prev => ({ ...prev, ...metrics }));
@@ -1852,7 +1853,11 @@ int main() {
   return (
     <LessonLayout
       title={state.language === 'en' ? "Lesson 76: Resource Guards" : "Lección 76: Resource Guards"}
+      lessonNumber={76}
       lessonId="lesson-76"
+      difficulty="Advanced"
+      topic="memory"
+      estimatedTime={28}
     >
       <Section>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>

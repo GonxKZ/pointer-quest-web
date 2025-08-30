@@ -16,7 +16,7 @@ import {
   ButtonGroup,
   CodeBlock,
   PerformanceMonitor,
-  AccessibilityAnnouncer,
+  useAccessibilityAnnouncer,
   UndefinedBehaviorWarning,
   PerformanceComparison
 } from '../design-system';
@@ -154,7 +154,7 @@ const Lesson97_ThreadSafePointers: React.FC = () => {
     contentionLevel: 0
   });
 
-  const announcer = AccessibilityAnnouncer();
+  const { announce } = useAccessibilityAnnouncer();
 
   const updateMetrics = useCallback((metrics: any) => {
     setState(prev => ({ ...prev, ...metrics }));
@@ -162,12 +162,12 @@ const Lesson97_ThreadSafePointers: React.FC = () => {
 
   const runScenario = useCallback((newScenario: ThreadSafePointerState['scenario']) => {
     setState(prev => ({ ...prev, scenario: newScenario, isAnimating: true }));
-    announcer.announce(
+    announce(
       state.language === 'en' 
         ? `Running thread-safe pointer demonstration`
         : `Ejecutando demostración de punteros thread-safe`
     );
-  }, [state.language, announcer]);
+  }, [state.language, announce]);
 
   const codeExamples = {
     atomic_ref_counting: `// Thread-Safe Reference Counting with Atomics
@@ -535,7 +535,7 @@ public:
             // Set hazard pointer to protect current_head
             HazardManager::set_hazard_pointer(0, current_head);
             
-            // Verify head hasn't changed after setting hazard pointer
+            // Verify head hasn\'t changed after setting hazard pointer
             if (head_.load(std::memory_order_acquire) != current_head) {
                 continue; // Head changed, retry
             }
@@ -1995,7 +1995,10 @@ void demonstrate_memory_ordering() {
   return (
     <LessonLayout
       title={state.language === 'en' ? "Lesson 97: Thread-Safe Pointer Techniques" : "Lección 97: Técnicas de Punteros Thread-Safe"}
-      lessonId="lesson-97"
+      lessonNumber={97}
+      difficulty="Expert"
+      topic="advanced"
+      estimatedTime={45}
     >
       <Section>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
@@ -2014,20 +2017,20 @@ void demonstrate_memory_ordering() {
           objectives={
             state.language === 'en' 
               ? [
-                  'Implement atomic reference counting for safe shared pointer operations',
-                  'Design hazard pointer systems for lock-free data structure protection',
-                  'Apply RCU (Read-Copy-Update) patterns for high-performance concurrent access',
-                  'Master double-checked locking with proper memory ordering semantics',
-                  'Create thread-safe lazy initialization patterns with minimal overhead',
-                  'Understand and optimize memory ordering for different concurrency scenarios'
+                  { id: '1', objective: 'Implement atomic reference counting for safe shared pointer operations', completed: false },
+                  { id: '2', objective: 'Design hazard pointer systems for lock-free data structure protection', completed: false },
+                  { id: '3', objective: 'Apply RCU (Read-Copy-Update) patterns for high-performance concurrent access', completed: false },
+                  { id: '4', objective: 'Master double-checked locking with proper memory ordering semantics', completed: false },
+                  { id: '5', objective: 'Create thread-safe lazy initialization patterns with minimal overhead', completed: false },
+                  { id: '6', objective: 'Understand and optimize memory ordering for different concurrency scenarios', completed: false }
                 ]
               : [
-                  'Implementar conteo de referencias atómico para operaciones seguras de punteros compartidos',
-                  'Diseñar sistemas de punteros hazard para protección de estructuras de datos lock-free',
-                  'Aplicar patrones RCU (Read-Copy-Update) para acceso concurrente de alto rendimiento',
-                  'Dominar double-checked locking con semánticas apropiadas de memory ordering',
-                  'Crear patrones de inicialización lazy thread-safe con overhead mínimo',
-                  'Entender y optimizar memory ordering para diferentes escenarios de concurrencia'
+                  { id: '1', objective: 'Implementar conteo de referencias atómico para operaciones seguras de punteros compartidos', completed: false },
+                  { id: '2', objective: 'Diseñar sistemas de punteros hazard para protección de estructuras de datos lock-free', completed: false },
+                  { id: '3', objective: 'Aplicar patrones RCU (Read-Copy-Update) para acceso concurrente de alto rendimiento', completed: false },
+                  { id: '4', objective: 'Dominar double-checked locking con semánticas apropiadas de memory ordering', completed: false },
+                  { id: '5', objective: 'Crear patrones de inicialización lazy thread-safe con overhead mínimo', completed: false },
+                  { id: '6', objective: 'Entender y optimizar memory ordering para diferentes escenarios de concurrencia', completed: false }
                 ]
           }
         />
@@ -2158,38 +2161,42 @@ void demonstrate_memory_ordering() {
           scenarios={[
             {
               name: state.language === 'en' ? 'Atomic Ref Counting' : 'Conteo Ref Atómico',
+              code: `std::atomic<int> ref_count{1};`,
+              performance: 'medium' as const,
+              description: state.language === 'en' ? 'Atomic operations for reference counting' : 'Operaciones atómicas para conteo de referencias',
               metrics: {
-                [state.language === 'en' ? 'Performance' : 'Rendimiento']: 75,
-                [state.language === 'en' ? 'Safety' : 'Seguridad']: 90,
-                [state.language === 'en' ? 'Scalability' : 'Escalabilidad']: 70,
-                [state.language === 'en' ? 'Complexity' : 'Complejidad']: 60
+                time: state.language === 'en' ? '~10ns per inc/dec' : '~10ns por inc/dec',
+                memory: state.language === 'en' ? '4 bytes overhead' : '4 bytes overhead'
               }
             },
             {
               name: state.language === 'en' ? 'Hazard Pointers' : 'Punteros Hazard',
+              code: `thread_local hazard_ptr hp[MAX_HP];`,
+              performance: 'fast' as const,
+              description: state.language === 'en' ? 'Lock-free memory reclamation system' : 'Sistema de recuperación de memoria lock-free',
               metrics: {
-                [state.language === 'en' ? 'Performance' : 'Rendimiento']: 95,
-                [state.language === 'en' ? 'Safety' : 'Seguridad']: 95,
-                [state.language === 'en' ? 'Scalability' : 'Escalabilidad']: 90,
-                [state.language === 'en' ? 'Complexity' : 'Complejidad']: 85
+                time: state.language === 'en' ? '~5ns lookup' : '~5ns búsqueda',
+                memory: state.language === 'en' ? '8 bytes per thread' : '8 bytes por hilo'
               }
             },
             {
               name: state.language === 'en' ? 'RCU Patterns' : 'Patrones RCU',
+              code: `rcu_read_lock(); ptr = rcu_dereference(global_ptr);`,
+              performance: 'optimal' as const,
+              description: state.language === 'en' ? 'Read-Copy-Update for high performance reads' : 'Read-Copy-Update para lecturas de alto rendimiento',
               metrics: {
-                [state.language === 'en' ? 'Performance' : 'Rendimiento']: 98,
-                [state.language === 'en' ? 'Safety' : 'Seguridad']: 85,
-                [state.language === 'en' ? 'Scalability' : 'Escalabilidad']: 95,
-                [state.language === 'en' ? 'Complexity' : 'Complejidad']: 80
+                time: state.language === 'en' ? '~1ns read access' : '~1ns acceso lectura',
+                memory: state.language === 'en' ? 'Minimal overhead' : 'Overhead mínimo'
               }
             },
             {
               name: state.language === 'en' ? 'Double-Checked Locking' : 'Double-Checked Locking',
+              code: `if (!ptr.load()) { lock_guard lg(mtx); if (!ptr) ptr = new T(); }`,
+              performance: 'medium' as const,
+              description: state.language === 'en' ? 'Lazy initialization with minimal locking' : 'Inicialización lazy con bloqueo mínimo',
               metrics: {
-                [state.language === 'en' ? 'Performance' : 'Rendimiento']: 85,
-                [state.language === 'en' ? 'Safety' : 'Seguridad']: 80,
-                [state.language === 'en' ? 'Scalability' : 'Escalabilidad']: 75,
-                [state.language === 'en' ? 'Complexity' : 'Complejidad']: 70
+                time: state.language === 'en' ? '~2ns after init' : '~2ns después init',
+                memory: state.language === 'en' ? 'Mutex overhead' : 'Overhead de mutex'
               }
             }
           ]}

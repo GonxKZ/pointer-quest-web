@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
+// Note: Use native <canvas> for WASM demo rendering
 import { useWebAssembly, useAnimationLoop } from '../hooks/useWebAssembly';
+import { Container } from '../design-system';
 
 
 
@@ -53,6 +55,44 @@ const Button = styled.button<{ variant?: 'primary' | 'secondary' | 'danger' }>`
 
 
 
+
+const Stats = styled.div`
+  display: flex;
+  gap: 20px;
+  margin: 20px 0;
+  justify-content: center;
+  flex-wrap: wrap;
+`;
+
+const Stat = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 15px;
+  min-width: 120px;
+`;
+
+const StatLabel = styled.div`
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 5px;
+`;
+
+const StatValue = styled.div`
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #00d4ff;
+`;
+
+const Controls = styled.div`
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+  justify-content: center;
+  flex-wrap: wrap;
+`;
 
 export default function LessonDemoWasm() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -204,11 +244,12 @@ export default function LessonDemoWasm() {
         desarrollado en Rust y compilado a WebAssembly.
       </p>
 
-      <Canvas
+      <canvas
         ref={canvasRef}
         id="wasm-canvas"
         width={400}
         height={300}
+        style={{ border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8 }}
       />
 
       <Stats>

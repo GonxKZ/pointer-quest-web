@@ -151,14 +151,14 @@ const StrictAliasingVisualization: React.FC<{ state: AliasingState }> = ({ state
             </Text>
             
             {/* Violation indicator */}
-            {mem.violation && (
+            {'violation' in (mem as any) && (mem as any).violation && (
               <Text
                 position={[0, 0.7, 0]}
                 fontSize={0.08}
                 color="#ff4757"
                 anchorX="center"
               >
-                ⚠️ {mem.violation} violation
+                ⚠️ {(mem as any).violation} violation
               </Text>
             )}
           </group>
@@ -293,7 +293,7 @@ const Lesson61_StrictAliasing: React.FC = () => {
     }
   });
 
-  const [progress, setProgress] = useState<LessonProgress>({
+  const [progress, setProgress] = useState({
     currentStep: 0,
     totalSteps: 8,
     completedSteps: [],
@@ -396,7 +396,7 @@ void potential_aliasing(int* a, int* b) {
     
     restrict_keyword: `// Using restrict keyword (C99, GCC extension)
 void optimized_function(int* restrict a, int* restrict b, size_t n) {
-    // restrict tells compiler: a and b don't alias
+    // restrict tells compiler: a and b don\'t alias
     for (size_t i = 0; i < n; ++i) {
         a[i] = b[i] * 2;  // Can vectorize, reorder, optimize aggressively
     }
@@ -465,7 +465,11 @@ void conservative_function(int* a, int* b, size_t n) {
     state.language === 'en' ? 'Learn safe type punning techniques' : 'Aprender técnicas seguras de type punning',
     state.language === 'en' ? 'Understand compiler optimization implications' : 'Entender las implicaciones de optimización del compilador',
     state.language === 'en' ? 'Master the restrict keyword usage' : 'Dominar el uso de la palabra clave restrict'
-  ];
+  ].map((objective, index) => ({
+    id: `objective-${index}`,
+    objective,
+    completed: false
+  }));
 
   return (
     <LessonLayout
@@ -473,6 +477,10 @@ void conservative_function(int* a, int* b, size_t n) {
       subtitle={state.language === 'en' 
         ? "Master type-based aliasing rules and compiler optimizations in C++" 
         : "Domina las reglas de aliasing basadas en tipos y optimizaciones del compilador en C++"}
+      lessonNumber={61}
+      difficulty="Advanced"
+      topic="memory"
+      estimatedTime={25}
     >
       <LearningObjectives objectives={learningObjectives} />
 

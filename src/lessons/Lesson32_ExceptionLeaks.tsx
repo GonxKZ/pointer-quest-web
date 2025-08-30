@@ -218,7 +218,7 @@ function ExceptionLeakVisualization({ state }: { state: ExceptionLeakState }) {
           { step: 2, text: '2. operation', color: exceptionPoint === 'between_new_delete' ? '#ff4757' : '#00d4ff', position: -0.7 },
           { step: 3, text: '3. EXCEPTION!', color: '#ff4757', position: 0.7 },
           { step: 4, text: '4. delete skipped', color: '#57606f', position: 2 }
-        ].map((item, index) => (
+        ].map((item, _index) => (
           <group key={`step-${item.step}`} position={[item.position, 0, 0]}>
             <Box args={[1.2, 0.4, 0.2]}>
               <meshStandardMaterial color={item.color} transparent opacity={0.7} />
@@ -318,7 +318,7 @@ function ExceptionLeakVisualization({ state }: { state: ExceptionLeakState }) {
           { step: 2, text: '2. Operation', color: '#00d4ff', position: -0.7 },
           { step: 3, text: '3. EXCEPTION!', color: '#ff4757', position: 0.7 },
           { step: 4, text: '4. Auto cleanup', color: '#2ed573', position: 2 }
-        ].map((item, index) => (
+        ].map((item, _index) => (
           <group key={`raii-step-${item.step}`} position={[item.position, 0, 0]}>
             <Box args={[1.2, 0.4, 0.2]}>
               <meshStandardMaterial color={item.color} transparent opacity={0.7} />
@@ -350,8 +350,8 @@ function ExceptionLeakVisualization({ state }: { state: ExceptionLeakState }) {
           { name: 'unique_ptr<Widget>', status: 'destructor called', color: '#2ed573' },
           { name: 'vector<Data>', status: 'destructor called', color: '#2ed573' },
           { name: 'string filename', status: 'destructor called', color: '#2ed573' }
-        ].map((item, index) => (
-          <group key={`stack-${index}`} position={[0, 0.4 - index * 0.3, 0]}>
+        ].map((item, _index) => (
+          <group key={`stack-${_index}`} position={[0, 0.4 - _index * 0.3, 0]}>
             <Box args={[3, 0.25, 0.2]}>
               <meshStandardMaterial color={item.color} transparent opacity={0.6} />
             </Box>
@@ -477,8 +477,8 @@ function ExceptionLeakVisualization({ state }: { state: ExceptionLeakState }) {
           { level: 'Basic Guarantee', color: '#ffa500', desc: 'No leaks, but state may change' },
           { level: 'Strong Guarantee', color: '#00d4ff', desc: 'No leaks, state unchanged on failure' },
           { level: 'No-throw Guarantee', color: '#2ed573', desc: 'Never throws exceptions' }
-        ].map((item, index) => (
-          <group key={`safety-${index}`} position={[0, 1.2 - index * 0.4, 0]}>
+        ].map((item, _index) => (
+          <group key={`safety-${_index}`} position={[0, 1.2 - _index * 0.4, 0]}>
             <Box args={[4.5, 0.3, 0.2]}>
               <meshStandardMaterial color={item.color} transparent opacity={0.7} />
             </Box>

@@ -14,7 +14,8 @@ import {
   InteractiveSection,
   theme,
   StatusDisplay,
-  ButtonGroup
+  ButtonGroup,
+  Button
 } from '../design-system';
 
 interface DeleterState {
@@ -89,7 +90,7 @@ const Input = ({ type, min, max, value, onChange, ...props }: {
   />
 );
 
-const Button = ({ onClick, disabled, variant, children, ...props }: {
+const DeleterButton = ({ onClick, disabled, variant, children, ...props }: {
   onClick?: () => void;
   disabled?: boolean;
   variant?: 'primary' | 'secondary' | 'danger' | 'success' | 'warning';
@@ -372,7 +373,7 @@ const MemoryVisualization: React.FC<{
         />
       )}
 
-      {deleters.length > 0 && (
+      {deleters.length > 0 && deleters[0] && (
         <OwnershipArrow 
           from={[0, 1.5, 0]} 
           to={deleters[0].position} 
@@ -670,38 +671,38 @@ std::unique_ptr<FILE, FileCloser> file_functor(
           <InteractiveSection>
           <SectionTitle>🎮 Tipos de Deleters</SectionTitle>
 <ButtonGroup>
-            <Button onClick={createFileWithFunctionPointer} variant="primary">
+            <DeleterButton onClick={createFileWithFunctionPointer} variant="primary">
               Function Pointer
-            </Button>
+            </DeleterButton>
             
-            <Button onClick={createFileWithLambda} variant="success">
+            <DeleterButton onClick={createFileWithLambda} variant="success">
               Stateless Lambda
-            </Button>
+            </DeleterButton>
             
-            <Button onClick={createFileWithFunctor} variant="secondary">
+            <DeleterButton onClick={createFileWithFunctor} variant="secondary">
               Functor Class
-            </Button>
+            </DeleterButton>
             
-            <Button onClick={createFileWithStatefulDeleter} variant="warning">
+            <DeleterButton onClick={createFileWithStatefulDeleter} variant="warning">
               Stateful Deleter
-            </Button>
+            </DeleterButton>
           </ButtonGroup>
           </InteractiveSection>
 
           <InteractiveSection>
           <SectionTitle>🔧 Operaciones</SectionTitle>
 <ButtonGroup>
-            <Button 
+            <DeleterButton 
               onClick={demonstrateCustomDestruction}
               disabled={!state.hasFile}
               variant="danger"
             >
               Ejecutar Deleter
-            </Button>
+            </DeleterButton>
             
-            <Button onClick={resetExample} variant="secondary">
+            <DeleterButton onClick={resetExample} variant="secondary">
               🔄 Reiniciar
-            </Button>
+            </DeleterButton>
           </ButtonGroup>
           </InteractiveSection>
 

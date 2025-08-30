@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Text, Box, Sphere, Cylinder, Cone } from '@react-three/drei';
+import { THREE } from '../utils/three';
 import { useApp } from '../context/AppContext';
 import {
   LessonLayout,
@@ -17,8 +18,16 @@ import {
 
 
 
+interface FeatureStatus {
+  active: boolean;
+  complexity: number;
+  performance: number;
+}
+
+type FeatureName = 'concepts' | 'ranges' | 'coroutines' | 'modules' | 'span' | 'metaprogramming';
+
 function ModernCppFeaturesVisualization() {
-  const [featureStatus, setFeatureStatus] = useState({
+  const [featureStatus, setFeatureStatus] = useState<Record<FeatureName, FeatureStatus>>({
     concepts: { active: false, complexity: 85, performance: 95 },
     ranges: { active: false, complexity: 75, performance: 88 },
     coroutines: { active: false, complexity: 95, performance: 92 },
@@ -27,14 +36,14 @@ function ModernCppFeaturesVisualization() {
     metaprogramming: { active: false, complexity: 98, performance: 85 }
   });
   
-  const [activeFeature, setActiveFeature] = useState('concepts');
+  const [activeFeature, setActiveFeature] = useState<FeatureName>('concepts');
   const [integrationLevel, setIntegrationLevel] = useState(0);
   
   useEffect(() => {
     const interval = setInterval(() => {
       setFeatureStatus(prev => {
         const newStatus = { ...prev };
-        Object.keys(newStatus).forEach(feature => {
+        (Object.keys(newStatus) as FeatureName[]).forEach(feature => {
           newStatus[feature].performance = Math.max(70, 
             newStatus[feature].performance + (Math.random() - 0.5) * 3);
         });
@@ -47,7 +56,7 @@ function ModernCppFeaturesVisualization() {
     return () => clearInterval(interval);
   }, []);
 
-  const features = [
+  const features: Array<{ name: FeatureName; pos: [number, number, number]; color: string; label: string }> = [
     { name: 'concepts', pos: [-3, 2, 0], color: '#ff6b6b', label: 'Concepts C++20' },
     { name: 'ranges', pos: [-1, 2, 0], color: '#4ecdc4', label: 'Ranges/Views' },
     { name: 'coroutines', pos: [1, 2, 0], color: '#45b7d1', label: 'Coroutines' },
@@ -58,8 +67,9 @@ function ModernCppFeaturesVisualization() {
 
   return (
     <group>
-      {features.map((feature, index) => {
+      {features.map((feature) => {
         const status = featureStatus[feature.name];
+        if (!status) return null;
         const isActive = activeFeature === feature.name;
         const scale = isActive ? 1.3 : 1.0;
         const opacity = status.active ? 1.0 : 0.7;
@@ -125,8 +135,10 @@ function ModernCppFeaturesVisualization() {
           <meshStandardMaterial color={feature.color} opacity={0.4} transparent />
           <primitive object={(() => {
             const obj = new THREE.Object3D();
-            obj.position.set(feature.pos[0] / 2, feature.pos[1] / 2 - 0.75, feature.pos[2] / 2);
-            obj.lookAt(feature.pos[0], feature.pos[1], feature.pos[2]);
+            if (feature.pos && feature.pos.length >= 3) {
+              obj.position.set(feature.pos[0] / 2, feature.pos[1] / 2 - 0.75, feature.pos[2] / 2);
+              obj.lookAt(feature.pos[0], feature.pos[1], feature.pos[2]);
+            }
             obj.rotateX(Math.PI / 2);
             return obj;
           })()} />
@@ -1451,7 +1463,7 @@ auto safe_transform(const PtrType& ptr,
 
 module pointer_interfaces;
 
-// Implementation details that don't need to be exported
+// Implementation details that don\'t need to be exported
 namespace pointer_interfaces::detail {
     
 // Global pointer registry for debugging/tracking

@@ -16,7 +16,8 @@ import {
   ButtonGroup,
   CodeBlock,
   PerformanceMonitor,
-  AccessibilityAnnouncer,
+  AccessibilityAnnouncer as AccessibilityAnnouncerComponent,
+  AccessibilityAnnouncerClass,
   PerformanceComparison
 } from '../design-system';
 
@@ -135,7 +136,7 @@ const Lesson84_ResourcePooling: React.FC = () => {
     cacheHits: 0
   });
 
-  const announcer = AccessibilityAnnouncer();
+  const announcer = AccessibilityAnnouncerClass.getInstance();
 
   const updateMetrics = useCallback((metrics: any) => {
     setState(prev => ({ ...prev, ...metrics }));
@@ -500,7 +501,7 @@ public:
                     try {
                         connection_->rollback_transaction();
                     } catch (...) {
-                        // Log error but don't throw from destructor
+                        // Log error but don\'t throw from destructor
                     }
                 }
                 pool_->return_connection(std::move(connection_));
@@ -675,7 +676,7 @@ private:
                 task();
                 completed_tasks_++;
             } catch (...) {
-                // Log error but don't crash thread
+                // Log error but don\'t crash thread
             }
             
             active_threads_--;
@@ -1199,7 +1200,11 @@ void demonstrate_memory_pools() {
   return (
     <LessonLayout
       title={state.language === 'en' ? "Lesson 84: Advanced Resource Pooling" : "Lección 84: Resource Pooling Avanzado"}
+      lessonNumber={84}
       lessonId="lesson-84"
+      difficulty="Advanced"
+      topic="memory"
+      estimatedTime={28}
     >
       <Section>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
@@ -1338,18 +1343,20 @@ void demonstrate_memory_pools() {
           scenarios={[
             {
               name: state.language === 'en' ? 'Direct Allocation' : 'Allocación Directa',
+              code: 'Object* obj = new Object();',
+              performance: 'slow',
+              description: state.language === 'en' ? 'Individual heap allocations with system overhead' : 'Allocaciones individuales en heap con sobrecarga del sistema',
               metrics: {
-                [state.language === 'en' ? 'Allocation Time' : 'Tiempo Allocación']: 100,
-                [state.language === 'en' ? 'Memory Fragmentation' : 'Fragmentación Memoria']: 85,
-                [state.language === 'en' ? 'Cache Misses' : 'Cache Misses']: 75
+                cacheMisses: 75
               }
             },
             {
               name: state.language === 'en' ? 'Pool Allocation' : 'Allocación Pool',
+              code: 'Object* obj = pool.acquire();',
+              performance: 'optimal',
+              description: state.language === 'en' ? 'Pre-allocated memory blocks with constant-time allocation' : 'Bloques de memoria pre-allocados con allocación en tiempo constante',
               metrics: {
-                [state.language === 'en' ? 'Allocation Time' : 'Tiempo Allocación']: 15,
-                [state.language === 'en' ? 'Memory Fragmentation' : 'Fragmentación Memoria']: 20,
-                [state.language === 'en' ? 'Cache Misses' : 'Cache Misses']: 30
+                cacheMisses: 30
               }
             }
           ]}

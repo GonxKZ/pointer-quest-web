@@ -16,6 +16,7 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { OrbitControls, Text } from '@react-three/drei';
 import { Mesh, Group } from 'three';
 import { THREE } from '../utils/three';
+import { useApp } from '../context/AppContext';
 
 interface MoveState {
   ptr1: {
@@ -100,7 +101,7 @@ const Input = ({ type, min, max, value, onChange, ...props }: {
 
 
 
-const Button = styled.button<{ variant?: 'primary' | 'secondary' | 'danger' | 'success' }>`
+const ActionButton = styled.button<{ variant?: 'primary' | 'secondary' | 'danger' | 'success' }>`
   background: ${props => 
     props.variant === 'danger' ? 'linear-gradient(45deg, #ff4444, #cc0000)' :
     props.variant === 'success' ? 'linear-gradient(45deg, #44ff44, #00cc00)' :
@@ -370,16 +371,16 @@ const MemoryVisualization: React.FC<{
 
       {smartPtrs.length >= 2 && memoryBlocks.length > 0 && !state.ptr1.isMoved && state.ptr1.hasObject && (
         <OwnershipArrow 
-          from={smartPtrs[0].position} 
-          to={memoryBlocks[0].position} 
+          from={smartPtrs[0]?.position ?? [0, 0, 0]} 
+          to={memoryBlocks[0]?.position ?? [0, 0, 0]} 
           color="#00ff88"
         />
       )}
 
       {smartPtrs.length >= 2 && memoryBlocks.length > 0 && !state.ptr2.isMoved && state.ptr2.hasObject && (
         <OwnershipArrow 
-          from={smartPtrs[1].position} 
-          to={memoryBlocks[0].position} 
+          from={smartPtrs[1]?.position ?? [0, 0, 0]} 
+          to={memoryBlocks[0]?.position ?? [0, 0, 0]} 
           color="#00ff88"
         />
       )}
@@ -677,50 +678,50 @@ ptr3 = ptr2;       // deleted function`}</CodeBlock>
           <SectionTitle>🎮 Demostración Paso a Paso</SectionTitle>
             
             <ButtonGroup>
-            <Button onClick={createPtr1} variant="primary">
+            <ActionButton onClick={createPtr1} variant="primary">
               1. Crear ptr1
-            </Button>
+            </ActionButton>
             
-            <Button 
+            <ActionButton 
               onClick={demonstrateMoveConstructor}
               disabled={!state.ptr1.hasObject || state.ptr1.isMoved}
               variant="success"
             >
               2. Move Constructor
-            </Button>
+            </ActionButton>
             
-            <Button onClick={demonstrateMoveAssignment} variant="success">
+            <ActionButton onClick={demonstrateMoveAssignment} variant="success">
               3. Move Assignment
-            </Button>
+            </ActionButton>
             
-            <Button onClick={attemptCopy} variant="danger">
+            <ActionButton onClick={attemptCopy} variant="danger">
               4. ❌ Intentar Copy
-            </Button>
+            </ActionButton>
           </ButtonGroup>
         </InteractiveSection>
 
           <InteractiveSection>
           <SectionTitle>📤 Return Patterns</SectionTitle>
 <ButtonGroup>
-            <Button onClick={demonstrateReturnMove} variant="secondary">
+            <ActionButton onClick={demonstrateReturnMove} variant="secondary">
               return std::move(ptr)
-            </Button>
+            </ActionButton>
             
-            <Button onClick={demonstrateAutoMove} variant="secondary">
+            <ActionButton onClick={demonstrateAutoMove} variant="secondary">
               return ptr (RVO)
-            </Button>
+            </ActionButton>
           </ButtonGroup>
           </InteractiveSection>
 
           <InteractiveSection>
           <SectionTitle>🔍 Estado Moved-From</SectionTitle>
-            <Button 
+            <ActionButton 
               onClick={accessMovedFrom}
               disabled={!state.ptr1.isMoved}
               variant="secondary"
             >
               Acceder ptr1 moved-from
-            </Button>
+            </ActionButton>
           </InteractiveSection>
 
           <ErrorPanel show={!!state.error}>
@@ -767,9 +768,9 @@ ptr1.reset();                    // ✅ Válido (no-op)
 ptr1 = std::make_unique<int>(99); // ✅ Reutilizable`}</CodeBlock>
           </Section>
 
-          <Button onClick={resetScene} variant="secondary">
+          <ActionButton onClick={resetScene} variant="secondary">
             🔄 Reiniciar Demostración
-          </Button>
+          </ActionButton>
               </TheoryPanel>
     </LessonLayout>
   );

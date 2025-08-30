@@ -3,7 +3,7 @@ import { useApp } from '../context/AppContext';
 import { 
   LessonLayout, Section, SectionTitle, InteractiveSection,
   LearningObjectives, Button, CodeBlock, PerformanceMonitor,
-  AccessibilityAnnouncer, theme, type LessonProgress 
+  AccessibilityAnnouncer, theme
 } from '../design-system';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Text, Box, Line } from '@react-three/drei';
@@ -329,7 +329,8 @@ const Lesson68_ObjectLifetime: React.FC = () => {
     virtualInheritanceComplexity: 3
   });
 
-  const [progress, setProgress] = useState<LessonProgress>({
+  type ProgressState = { currentStep: number; totalSteps: number; completedSteps: number[]; score: number };
+  const [progress, setProgress] = useState<ProgressState>({
     currentStep: 0,
     totalSteps: 8,
     completedSteps: [],
@@ -365,7 +366,7 @@ public:
     NonTrivial(const std::string& s) : data(s) {}
 };
 // std::string itself is actually trivially relocatable in practice
-// but the standard doesn't guarantee it
+// but the standard doesn\'t guarantee it
 
 // Example 2: Manual relocation for optimization
 template<typename T>
@@ -378,7 +379,7 @@ void unsafe_relocate(T* from, T* to) {
     std::memcpy(to, from, sizeof(T));
     
     // 2. Mark source as "moved-from" (conceptually)
-    // Don't call destructor on 'from' - it's now at 'to'
+    // Don't call destructor on 'from' - it\'s now at 'to'
     
     // For non-trivially relocatable types, you'd need:
     // new(to) T(std::move(*from));
@@ -514,7 +515,7 @@ void demonstrate_performance_difference() {
         std::cout << "Non-trivially relocatable (string): " << nontrivial_time.count() << " μs\\n";
         
         // Note: std::string is often optimized to be trivially relocatable in practice
-        // even though the standard doesn't guarantee it
+        // even though the standard doesn\'t guarantee it
     }
 }`,
 
@@ -1342,7 +1343,7 @@ public:
         TrivialStruct* ts2 = new(trivial_buffer) TrivialStruct{3, 4};
         
         // For trivial types, some compilers may not require laundering
-        // But it's safer to use std::launder or fresh pointers anyway
+        // But it\'s safer to use std::launder or fresh pointers anyway
         
         std::cout << "Trivial member (potentially UB): " << *member_ptr << "\\n";
         std::cout << "Safe access: " << ts2->a << "\\n";
@@ -1502,7 +1503,11 @@ void demonstrate_all_launder_cases() {
     state.language === 'en' ? 'Navigate virtual inheritance object lifetimes' : 'Navegar tiempos de vida de objetos en herencia virtual',
     state.language === 'en' ? 'Master std::launder for pointer validity' : 'Dominar std::launder para validez de punteros',
     state.language === 'en' ? 'Handle object replacement scenarios safely' : 'Manejar escenarios de reemplazo de objetos de forma segura'
-  ];
+  ].map((objective, index) => ({
+    id: `objective-${index}`,
+    objective,
+    completed: false
+  }));
 
   return (
     <LessonLayout
@@ -1510,6 +1515,10 @@ void demonstrate_all_launder_cases() {
       subtitle={state.language === 'en' 
         ? "Master complex object lifetime scenarios and edge cases in modern C++" 
         : "Domina escenarios complejos de tiempo de vida de objetos y casos extremos en C++ moderno"}
+      lessonNumber={68}
+      difficulty="Expert"
+      topic="memory"
+      estimatedTime={30}
     >
       <LearningObjectives objectives={learningObjectives} />
 

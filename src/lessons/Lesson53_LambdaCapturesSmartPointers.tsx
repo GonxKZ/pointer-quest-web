@@ -230,7 +230,7 @@ function CaptureVisualization({ captureType }: CaptureVisualizationProps) {
   );
 }
 
-export default function Lesson53_LambdaCapturesSmartPointers({ onComplete, isCompleted }: Lesson53Props) {
+export default function Lesson53_LambdaCapturesSmartPointers({ onComplete, isCompleted: _isCompleted }: Lesson53Props) {
   const [currentCaptureType, setCurrentCaptureType] = useState<'value' | 'reference' | 'move' | 'weak'>('value');
   const [quizAnswers, setQuizAnswers] = useState<number[]>([]);
   const [showResults, setShowResults] = useState(false);
@@ -265,7 +265,7 @@ export default function Lesson53_LambdaCapturesSmartPointers({ onComplete, isCom
       options: [
         "Always, for better performance",
         "When transferring unique ownership to the lambda",
-        "Never, it's always unsafe",
+        "Never, it\'s always unsafe",
         "Only with shared_ptr"
       ],
       correct: 1,
@@ -303,7 +303,8 @@ export default function Lesson53_LambdaCapturesSmartPointers({ onComplete, isCom
     if (newAnswers.length === quizQuestions.length && newAnswers.every(a => a !== undefined)) {
       setShowResults(true);
       const score = newAnswers.reduce((acc, answer, index) => {
-        return acc + (answer === quizQuestions[index].correct ? 20 : 0);
+        const question = quizQuestions[index];
+        return acc + (question && answer === question.correct ? 20 : 0);
       }, 0);
       onComplete(score);
     }
@@ -854,7 +855,7 @@ public:
     static void demonstrateUniquePtrCapture() {
         auto resource = std::make_unique<Resource>(1);
         
-        // BAD: Trying to capture unique_ptr by value (won't compile)
+        // BAD: Trying to capture unique_ptr by value (won\'t compile)
         // auto badLambda = [resource]() { resource->process(); };
         
         // GOOD: Move capture
@@ -929,7 +930,8 @@ public:
         {showResults && (
           <ScoreDisplay>
             Your Score: {quizAnswers.reduce((acc, answer, index) => {
-              return acc + (answer === quizQuestions[index].correct ? 20 : 0);
+              const question = quizQuestions[index];
+              return acc + (question && answer === question.correct ? 20 : 0);
             }, 0)}/100
           </ScoreDisplay>
         )}

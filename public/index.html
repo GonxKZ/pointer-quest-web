@@ -26,8 +26,9 @@
     <meta name="twitter:description" content="Interactive C++ pointers and memory management learning platform with 3D visualizations and hands-on exercises." />
     <meta name="twitter:image" content="%PUBLIC_URL%/logo512.png" />
     
-    <!-- Apple Meta Tags -->
+    <!-- Apple/Android PWA Meta Tags -->
     <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="PointerQuest" />
     
@@ -35,10 +36,7 @@
     <meta name="msapplication-TileColor" content="#00d4ff" />
     <meta name="msapplication-config" content="%PUBLIC_URL%/browserconfig.xml" />
     
-    <!-- Security Headers -->
-    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-    <meta http-equiv="X-Frame-Options" content="DENY" />
-    <meta http-equiv="X-XSS-Protection" content="1; mode=block" />
+    <!-- Security headers must be set by the HTTP server, not via meta tags. -->
     
     <!-- Preload critical resources -->
     <link rel="preload" href="%PUBLIC_URL%/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
@@ -95,23 +93,34 @@
     </noscript>
     <div id="root" role="application" aria-label="Pointer Quest Interactive Learning Platform"></div>
     
-    <!-- Service Worker Registration -->
+    <!-- Service Worker Registration (disabled on localhost to avoid cache + HMR conflicts) -->
     <script>
-      // Register service worker for PWA functionality
-      if ('serviceWorker' in navigator) {
+      (function() {
+        const isLocalhost = ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
+        if (!('serviceWorker' in navigator)) {
+          console.log('[PWA] Service Worker not supported');
+          return;
+        }
         window.addEventListener('load', function() {
+          if (isLocalhost) {
+            navigator.serviceWorker.getRegistrations().then(regs => {
+              regs.forEach(r => r.unregister());
+              if ('caches' in window) {
+                caches.keys().then(keys => keys.forEach(k => caches.delete(k)));
+              }
+              console.log('[PWA] SW disabled and unregistered in development');
+            });
+            return;
+          }
           navigator.serviceWorker.register('/sw.js')
             .then(function(registration) {
               console.log('[PWA] Service Worker registered successfully:', registration.scope);
-              
-              // Check for updates
               registration.addEventListener('updatefound', function() {
                 const newWorker = registration.installing;
-                newWorker.addEventListener('statechange', function() {
+                newWorker && newWorker.addEventListener('statechange', function() {
                   if (newWorker.state === 'installed') {
                     if (navigator.serviceWorker.controller) {
                       console.log('[PWA] New content available, will refresh on next visit.');
-                      // Could show update notification here
                     } else {
                       console.log('[PWA] Content cached for offline use.');
                     }
@@ -123,9 +132,8 @@
               console.log('[PWA] Service Worker registration failed:', error);
             });
         });
-      } else {
-        console.log('[PWA] Service Worker not supported');
-      }
+      })();
+    </script>
       
       // PWA install prompt handling
       let deferredPrompt;

@@ -2,6 +2,7 @@ import React, { lazy, Suspense } from 'react';
 import { useParams } from 'react-router-dom';
 import LoadingSpinner from './LoadingSpinner';
 import LessonView from './LessonView';
+import StepPanel from '../visualization/StepPanel';
 
 // ============= BASIC LESSONS (1-10) =============
 // Migrated to design system
@@ -321,14 +322,23 @@ const LessonRouter: React.FC = () => {
           />
         }
       >
-        <LessonComponent />
+        <div>
+          <StepPanel lessonId={lessonId} />
+          <LessonComponent />
+        </div>
       </Suspense>
     );
   }
 
   // This should not happen with complete migration, but fallback for safety
+  /* eslint-disable no-console */
   console.warn(`Lesson ${lessonId} component not found, using fallback view`);
-  return <LessonView />;
+  return (
+    <div>
+      <StepPanel lessonId={lessonId} />
+      <LessonView />
+    </div>
+  );
 };
 
 export default LessonRouter;

@@ -289,7 +289,7 @@ const Lesson62_BitCast: React.FC = () => {
     currentExample: 0
   });
 
-  const [progress, setProgress] = useState<LessonProgress>({
+  const [progress, setProgress] = useState({
     currentStep: 0,
     totalSteps: 6,
     completedSteps: [],
@@ -310,7 +310,7 @@ const Lesson62_BitCast: React.FC = () => {
       description: 'Extract full bit pattern from IEEE 754 double',
       source: { type: 'double', value: '2.718281828' },
       target: { type: 'uint64', value: '0x4005BF0A8B145769' },
-      bits: new Array(64).fill('0').map((_, i) => Math.random() > 0.5 ? '1' : '0'), // Simplified
+      bits: new Array(64).fill('0').map((_) => Math.random() > 0.5 ? '1' : '0'), // Simplified
       legal: true
     },
     {
@@ -360,7 +360,11 @@ const Lesson62_BitCast: React.FC = () => {
     state.language === 'en' ? 'Compare bit_cast with alternative approaches' : 'Comparar bit_cast con enfoques alternativos',
     state.language === 'en' ? 'Learn IEEE 754 floating-point representation' : 'Aprender la representación de punto flotante IEEE 754',
     state.language === 'en' ? 'Implement safe bit-level operations' : 'Implementar operaciones seguras a nivel de bits'
-  ];
+  ].map((objective, index) => ({
+    id: `objective-${index}`,
+    objective,
+    completed: false
+  }));
 
   return (
     <LessonLayout
@@ -368,6 +372,10 @@ const Lesson62_BitCast: React.FC = () => {
       subtitle={state.language === 'en' 
         ? "Master C++20's type-safe alternative to reinterpret_cast for bit-level operations" 
         : "Domina la alternativa type-safe de C++20 a reinterpret_cast para operaciones a nivel de bits"}
+      lessonNumber={62}
+      difficulty="Advanced"
+      topic="memory"
+      estimatedTime={22}
     >
       <LearningObjectives objectives={learningObjectives} />
 
@@ -407,25 +415,25 @@ const Lesson62_BitCast: React.FC = () => {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px', marginBottom: '20px' }}>
           <Button 
             onClick={() => performConversion('bit_cast')}
-            style={{ backgroundColor: lessonState.conversionMethod === 'bit_cast' ? theme.colors.primary : theme.colors.secondary }}
+            style={{ backgroundColor: lessonState.conversionMethod === 'bit_cast' ? theme.colors.primary[500] : theme.colors.secondary[500] }}
           >
             std::bit_cast
           </Button>
           <Button 
             onClick={() => performConversion('memcpy')}
-            style={{ backgroundColor: lessonState.conversionMethod === 'memcpy' ? theme.colors.primary : theme.colors.secondary }}
+            style={{ backgroundColor: lessonState.conversionMethod === 'memcpy' ? theme.colors.primary[500] : theme.colors.secondary[500] }}
           >
             memcpy
           </Button>
           <Button 
             onClick={() => performConversion('union')}
-            style={{ backgroundColor: lessonState.conversionMethod === 'union' ? theme.colors.primary : theme.colors.secondary }}
+            style={{ backgroundColor: lessonState.conversionMethod === 'union' ? theme.colors.primary[500] : theme.colors.secondary[500] }}
           >
             union
           </Button>
           <Button 
             onClick={() => performConversion('reinterpret_cast')}
-            style={{ backgroundColor: lessonState.conversionMethod === 'reinterpret_cast' ? theme.colors.primary : theme.colors.secondary }}
+            style={{ backgroundColor: lessonState.conversionMethod === 'reinterpret_cast' ? theme.colors.primary[500] : theme.colors.secondary[500] }}
           >
             reinterpret_cast
           </Button>
@@ -465,7 +473,7 @@ void basic_bit_cast() {
 // 2. To and From are TriviallyCopyable
 // 3. No overlap in object representation
 
-// ❌ This won't compile - size mismatch
+// ❌ This won\'t compile - size mismatch
 // auto invalid = std::bit_cast<std::uint64_t>(3.14f); // float(4) -> uint64_t(8)
 
 // ✅ This works - same size

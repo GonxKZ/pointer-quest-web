@@ -55,7 +55,18 @@ const darkTheme = {
       error: '#FF6B6B',
       success: '#00FF88',
       warning: '#FFCA28'
-    }
+    },
+
+    // Dark mode status colors
+    status: {
+      success: '#00FF88',
+      warning: '#FFCA28',
+      error: '#FF6B6B',
+      info: '#00D4FF'
+    },
+
+    // Dark mode accent color
+    accent: '#00D4FF'
   }
 };
 
@@ -112,7 +123,10 @@ const lightTheme = {
       warning: '#d69e2e', 
       error: '#e53e3e',
       info: '#0099CC',
-    }
+    },
+
+    // Light mode accent color
+    accent: '#0099CC'
   }
 };
 
@@ -142,7 +156,18 @@ const highContrastTheme = {
       ...darkTheme.colors.border,
       primary: '#ffffff',
       secondary: '#cccccc'
-    }
+    },
+
+    status: {
+      ...darkTheme.colors.status,
+      success: '#00ff00',
+      warning: '#ffff00',
+      error: '#ff0000',
+      info: '#00ffff'
+    },
+
+    // High contrast accent color
+    accent: '#00ffff'
   }
 };
 

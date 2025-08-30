@@ -381,7 +381,7 @@ const Lesson63_Launder: React.FC = () => {
     ]
   });
 
-  const [progress, setProgress] = useState<LessonProgress>({
+  const [progress, setProgress] = useState({
     currentStep: 0,
     totalSteps: 6,
     completedSteps: [],
@@ -444,7 +444,11 @@ const Lesson63_Launder: React.FC = () => {
     state.language === 'en' ? 'Master pointer validation after object changes' : 'Dominar validación de punteros después de cambios de objetos',
     state.language === 'en' ? 'Understand compiler optimization assumptions' : 'Entender asunciones de optimización del compilador',
     state.language === 'en' ? 'Implement safe object lifetime management' : 'Implementar gestión segura del ciclo de vida de objetos'
-  ];
+  ].map((objective, index) => ({
+    id: `objective-${index}`,
+    objective,
+    completed: false
+  }));
 
   return (
     <LessonLayout
@@ -452,6 +456,10 @@ const Lesson63_Launder: React.FC = () => {
       subtitle={state.language === 'en' 
         ? "Master C++17's pointer validation tool for placement new scenarios" 
         : "Domina la herramienta de validación de punteros de C++17 para escenarios de placement new"}
+      lessonNumber={63}
+      difficulty="Advanced"
+      topic="memory"
+      estimatedTime={25}
     >
       <LearningObjectives objectives={learningObjectives} />
 
@@ -479,25 +487,25 @@ const Lesson63_Launder: React.FC = () => {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px', marginBottom: '20px' }}>
           <Button 
             onClick={() => changeScenario('basic')}
-            style={{ backgroundColor: lessonState.scenario === 'basic' ? theme.colors.primary : theme.colors.secondary }}
+            style={{ backgroundColor: lessonState.scenario === 'basic' ? theme.colors.primary[500] : theme.colors.secondary[500] }}
           >
             {state.language === 'en' ? 'Basic Replacement' : 'Reemplazo Básico'}
           </Button>
           <Button 
             onClick={() => changeScenario('const_change')}
-            style={{ backgroundColor: lessonState.scenario === 'const_change' ? theme.colors.primary : theme.colors.secondary }}
+            style={{ backgroundColor: lessonState.scenario === 'const_change' ? theme.colors.primary[500] : theme.colors.secondary[500] }}
           >
             {state.language === 'en' ? 'const Change' : 'Cambio de const'}
           </Button>
           <Button 
             onClick={() => changeScenario('virtual_change')}
-            style={{ backgroundColor: lessonState.scenario === 'virtual_change' ? theme.colors.primary : theme.colors.secondary }}
+            style={{ backgroundColor: lessonState.scenario === 'virtual_change' ? theme.colors.primary[500] : theme.colors.secondary[500] }}
           >
             {state.language === 'en' ? 'Virtual Change' : 'Cambio Virtual'}
           </Button>
           <Button 
             onClick={() => changeScenario('placement_new')}
-            style={{ backgroundColor: lessonState.scenario === 'placement_new' ? theme.colors.primary : theme.colors.secondary }}
+            style={{ backgroundColor: lessonState.scenario === 'placement_new' ? theme.colors.primary[500] : theme.colors.secondary[500] }}
           >
             {state.language === 'en' ? 'Complex Placement' : 'Placement Complejo'}
           </Button>
@@ -615,7 +623,7 @@ A* ptr = new(storage) A{42};
 ptr->~A();
 new(storage) B{100, 200};
 
-// ❌ UB: compiler assumes B members don't exist
+// ❌ UB: compiler assumes B members don\'t exist
 // auto y = reinterpret_cast<B*>(ptr)->y;
 
 // ✅ Required: launder for safe access

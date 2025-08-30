@@ -1095,6 +1095,7 @@ export default function LessonView() {
       });
       
     } catch (error) {
+      /* eslint-disable no-console */
       console.error('Error completing lesson:', error);
       dispatch({
         type: 'SHOW_ERROR',

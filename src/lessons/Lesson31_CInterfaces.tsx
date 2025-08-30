@@ -256,7 +256,7 @@ function CInterfaceVisualization({ state }: { state: CInterfaceState }) {
         </Text>
         
         {/* Pointer array */}
-        {argv.map((arg, index) => (
+        {argv.map((_arg, index) => (
           <group key={`ptr-${index}`} position={[index * 0.8 - (argc * 0.8) / 2, 0, 0]}>
             <Box args={[0.6, 0.4, 0.2]}>
               <meshStandardMaterial 
@@ -302,9 +302,9 @@ function CInterfaceVisualization({ state }: { state: CInterfaceState }) {
           String Contents
         </Text>
         
-        {argv.map((arg, index) => (
+        {argv.map((_arg, index) => (
           <group key={`str-${index}`} position={[index * 0.8 - (argc * 0.8) / 2, 0, 0]}>
-            <Box args={[Math.max(0.6, arg.length * 0.08), 0.4, 0.2]}>
+            <Box args={[Math.max(0.6, _arg.length * 0.08), 0.4, 0.2]}>
               <meshStandardMaterial 
                 color={selectedArg === index ? '#2ed573' : '#ffa500'}
                 transparent 
@@ -319,7 +319,7 @@ function CInterfaceVisualization({ state }: { state: CInterfaceState }) {
                 color="white"
                 anchorX="center"
               >
-                "{arg}"
+                "{_arg}"
               </Text>
             )}
             
@@ -329,7 +329,7 @@ function CInterfaceVisualization({ state }: { state: CInterfaceState }) {
               color="#888"
               anchorX="center"
             >
-              {arg.length + 1} bytes
+              {_arg.length + 1} bytes
             </Text>
           </group>
         ))}
@@ -664,8 +664,8 @@ int main(int argc, char** argv) {
 }`,
       const_correct: `// Const-correct interface
 int main(int argc, const char* const* argv) {
-    // argv[i] = "new";     // Error: can't modify pointers
-    // argv[0][0] = 'X';    // Error: can't modify strings
+    // argv[i] = "new";     // Error: can\'t modify pointers
+    // argv[0][0] = 'X';    // Error: can\'t modify strings
     
     // But can still iterate and read
     for (const char* const* arg = argv; *arg; ++arg) {

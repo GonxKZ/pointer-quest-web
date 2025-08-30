@@ -1,3 +1,4 @@
+/* eslint-disable no-console */
 /**
  * WCAG AA Contrast Checker for Pointer Quest Design System
  * Validates color contrast ratios for accessibility compliance
@@ -359,7 +360,7 @@ export function useContrastValidation(enabled: boolean = process.env.NODE_ENV ==
   }
 }
 
-export default {
+const ContrastChecker = {
   calculateContrastRatio,
   checkWCAGCompliance,
   testThemeContrast,
@@ -368,3 +369,6 @@ export default {
   logContrastReport,
   useContrastValidation
 };
+/* eslint-disable no-console */
+
+export default ContrastChecker;

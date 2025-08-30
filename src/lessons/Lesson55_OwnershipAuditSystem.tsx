@@ -325,7 +325,7 @@ function OwnershipVisualization({ audit }: OwnershipVisualizationProps) {
   );
 }
 
-export default function Lesson55_OwnershipAuditSystem({ onComplete, isCompleted }: Lesson55Props) {
+export default function Lesson55_OwnershipAuditSystem({ onComplete, isCompleted: _isCompleted }: Lesson55Props) {
   const [codeInput, setCodeInput] = useState('');
   const [audit, setAudit] = useState<OwnershipAudit | null>(null);
   const [quizAnswers, setQuizAnswers] = useState<number[]>([]);
@@ -549,7 +549,7 @@ public:
         "Recommend removing early returns"
       ],
       correct: 1,
-      explanation: "Early returns after allocation can cause memory leaks if cleanup doesn't happen before the return statement."
+      explanation: "Early returns after allocation can cause memory leaks if cleanup doesn\'t happen before the return statement."
     },
     {
       question: "What information should an ownership audit system track?",
@@ -572,7 +572,8 @@ public:
     if (newAnswers.length === quizQuestions.length && newAnswers.every(a => a !== undefined)) {
       setShowResults(true);
       const score = newAnswers.reduce((acc, answer, index) => {
-        return acc + (answer === quizQuestions[index].correct ? 20 : 0);
+        const question = quizQuestions[index];
+        return acc + (question && answer === question.correct ? 20 : 0);
       }, 0);
       onComplete(score);
     }
@@ -1145,7 +1146,8 @@ void demonstrateAdvancedAnalysis() {
         {showResults && (
           <ScoreDisplay>
             Your Score: {quizAnswers.reduce((acc, answer, index) => {
-              return acc + (answer === quizQuestions[index].correct ? 20 : 0);
+              const question = quizQuestions[index];
+              return acc + (question && answer === question.correct ? 20 : 0);
             }, 0)}/100
           </ScoreDisplay>
         )}

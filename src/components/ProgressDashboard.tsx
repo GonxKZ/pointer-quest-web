@@ -273,13 +273,11 @@ export function ProgressDashboard({ className }: ProgressDashboardProps) {
               label="Promedio/Día"
               value={consistency.averageLessonsPerDay.toFixed(1)}
               variant="info"
-              size="small"
             />
             <Metric
               label="Días Activos"
               value={`${recentActivity.filter(d => d.lessonsCompleted > 0).length}/7`}
               variant="success"
-              size="small"
             />
           </StatsGrid>
         </Card>

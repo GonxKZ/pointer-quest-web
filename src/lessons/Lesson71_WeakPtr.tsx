@@ -3,7 +3,7 @@ import { useApp } from '../context/AppContext';
 import { 
   LessonLayout, Section, SectionTitle, InteractiveSection,
   LearningObjectives, Button, CodeBlock, PerformanceMonitor,
-  AccessibilityAnnouncer, theme, type LessonProgress 
+  AccessibilityAnnouncer, theme
 } from '../design-system';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Text, Box, Line } from '@react-three/drei';
@@ -161,7 +161,7 @@ const WeakPtrVisualization: React.FC<{ state: WeakPtrAdvancedState }> = ({ state
         return (
           <Line
             key={`connection-${index}`}
-            points={[start, end]}
+            points={[start as [number, number, number], end as [number, number, number]]}
             color={index % 2 === 0 ? '#2980b9' : '#27ae60'}
             lineWidth={3}
             dashed={index % 2 !== 0}
@@ -459,7 +459,8 @@ const Lesson71_WeakPtr: React.FC = () => {
     }
   });
 
-  const [progress, setProgress] = useState<LessonProgress>({
+  type ProgressState = { currentStep: number; totalSteps: number; completedSteps: number[]; score: number };
+  const [progress, setProgress] = useState<ProgressState>({
     currentStep: 0,
     totalSteps: 12,
     completedSteps: [],
@@ -567,7 +568,7 @@ public:
     }
 };
 
-// Cache that doesn't prevent object destruction
+// Cache that doesn\'t prevent object destruction
 template<typename Key, typename Value>
 class WeakCache {
     mutable std::unordered_map<Key, std::weak_ptr<Value>> cache_;
@@ -976,7 +977,7 @@ public:
     }
 };
 
-// Weak reference cache that doesn't prevent destruction
+// Weak reference cache that doesn\'t prevent destruction
 template<typename Key, typename Value>
 class WeakPtrCache {
 public:
@@ -1769,7 +1770,11 @@ void demonstrateThreadSafety() {
     state.language === 'en' ? 'Implement safe observer patterns with weak references' : 'Implementar patrones observer seguros con referencias débiles',
     state.language === 'en' ? 'Create efficient caching systems using weak_ptr' : 'Crear sistemas de caché eficientes usando weak_ptr',
     state.language === 'en' ? 'Ensure thread safety in multi-threaded weak_ptr scenarios' : 'Asegurar thread safety en escenarios multi-hilo con weak_ptr'
-  ];
+  ].map((objective, index) => ({
+    id: `objective-${index}`,
+    objective,
+    completed: false
+  }));
 
   return (
     <LessonLayout
@@ -1777,6 +1782,10 @@ void demonstrateThreadSafety() {
       subtitle={state.language === 'en' 
         ? "Master sophisticated weak reference patterns for production-ready C++ applications" 
         : "Domina patrones sofisticados de referencias débiles para aplicaciones C++ listas para producción"}
+      lessonNumber={71}
+      difficulty="Advanced"
+      topic="smart"
+      estimatedTime={30}
     >
       <LearningObjectives objectives={learningObjectives} />
 

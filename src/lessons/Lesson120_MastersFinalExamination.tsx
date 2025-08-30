@@ -107,7 +107,7 @@ const MasterVisualization: React.FC<MasterVisualizationProps> = ({
     }
   });
 
-  const getChallengeColor = (challenge: any, index: number) => {
+  const getChallengeColor = (challenge: any, _index: number) => {
     const colors = {
       'mastered': '#00ff88',
       'completed': '#00d4ff', 
@@ -118,7 +118,7 @@ const MasterVisualization: React.FC<MasterVisualizationProps> = ({
     return colors[challenge.status as keyof typeof colors] || '#666666';
   };
 
-  const getDifficultyShape = (difficulty: string, index: number) => {
+  const getDifficultyShape = (difficulty: string, _index: number) => {
     switch (difficulty) {
       case 'legend':
         return <Dodecahedron args={[0.8]} />;
@@ -171,7 +171,7 @@ const MasterVisualization: React.FC<MasterVisualizationProps> = ({
       {state.challenges.map((challenge, index) => (
         <group 
           key={`challenge-${challenge.id}`}
-          ref={(el) => { if (el) orbitRefs.current[index] = el; }}
+          ref={(el: any) => { if (el) orbitRefs.current[index] = el; }}
           onClick={() => onChallengeSelect(index)}
         >
           {getDifficultyShape(challenge.difficulty, index)}
@@ -255,7 +255,7 @@ const MasterVisualization: React.FC<MasterVisualizationProps> = ({
         </Box>
         
         {/* Project phases */}
-        {['Design', 'Implementation', 'Testing', 'Optimization'].map((phase, index) => (
+        {['Design', 'Implementation', 'Testing', 'Optimization'].map((_phase, index) => (
           <Box 
             key={`phase-${index}`}
             args={[1.2, 0.6, 1.2]} 
@@ -1449,7 +1449,7 @@ void testRealTimeSystem() {
 
   const selectChallenge = (index: number) => {
     const challenge = examinationState.challenges[index];
-    if (challenge.status === 'locked') return;
+    if (!challenge || challenge.status === 'locked') return;
     
     setExaminationState(prev => ({
       ...prev,
@@ -1458,7 +1458,7 @@ void testRealTimeSystem() {
       showRealWorldContext: false
     }));
     
-    if (challenge.status === 'available') {
+    if (challenge && challenge.status === 'available') {
       setTimeRemaining(challenge.timeLimit);
       setExaminationState(prev => ({
         ...prev,
@@ -1471,6 +1471,7 @@ void testRealTimeSystem() {
 
   const completeChallenge = (mastered: boolean = false) => {
     const currentChallenge = examinationState.challenges[examinationState.currentChallenge];
+    if (!currentChallenge) return;
     
     setExaminationState(prev => ({
       ...prev,
@@ -1483,9 +1484,9 @@ void testRealTimeSystem() {
         ...prev.masterStats,
         completed: prev.masterStats.completed + 1,
         mastered: prev.masterStats.mastered + (mastered ? 1 : 0),
-        totalPoints: prev.masterStats.totalPoints + currentChallenge.points * (mastered ? 1.5 : 1),
+        totalPoints: prev.masterStats.totalPoints + (currentChallenge?.points ?? 0) * (mastered ? 1.5 : 1),
         expertLevel: calculateExpertLevel(
-          prev.masterStats.totalPoints + currentChallenge.points * (mastered ? 1.5 : 1),
+          prev.masterStats.totalPoints + (currentChallenge?.points ?? 0) * (mastered ? 1.5 : 1),
           prev.masterStats.mastered + (mastered ? 1 : 0)
         )
       }
@@ -1529,7 +1530,7 @@ void testRealTimeSystem() {
     return `${minutes}:${secs.toString().padStart(2, '0')}`;
   };
 
-  const currentChallenge = examinationState.challenges[examinationState.currentChallenge];
+  const currentChallenge = examinationState.challenges?.[examinationState.currentChallenge];
   const progressPercentage = (examinationState.masterStats.completed / examinationState.masterStats.totalChallenges) * 100;
 
   return (

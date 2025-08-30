@@ -298,6 +298,7 @@ export function KeyboardShortcutsGuide({ className }: KeyboardShortcutsGuideProp
   const { announceToScreenReader } = useAccessibility();
 
   // Listen for F1 key to show help
+  /* eslint-disable react-hooks/exhaustive-deps */
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'F1') {

@@ -673,7 +673,7 @@ const Lesson34_SharedPtrArray: React.FC = () => {
       type,
       useCount: 1,
       elementType: 'int' as const,
-      elements: Array.from({ length: size }, (_, i) => Math.floor(Math.random() * 100))
+      elements: Array.from({ length: size }, (_, _i) => Math.floor(Math.random() * 100))
     };
     
     setState(prev => ({
@@ -738,7 +738,7 @@ arr.reset();               // ✅ Release ownership
 // NOT available (removed for arrays):
 // *arr;                   // ❌ No operator* 
 // arr->method();          // ❌ No operator->
-// arr.get()->method();    // ❌ Arrays don't have methods
+// arr.get()->method();    // ❌ Arrays don\'t have methods
 
 // Automatic delete[] called when use_count reaches 0
 // No need for custom deleter like regular shared_ptr`;

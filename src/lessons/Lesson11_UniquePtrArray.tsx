@@ -273,10 +273,10 @@ const MemoryVisualization: React.FC<{
         <ArrayElement key={element.index} element={element} />
       ))}
 
-      {state.hasArray && elements.length > 0 && (
+      {state.hasArray && elements.length > 0 && elements[0] && (
         <OwnershipArrow 
           from={[0, 3, 0]} 
-          to={elements[0].position} 
+          to={elements[0]?.position ?? [0, 0, 0]} 
           color="#00ff88"
         />
       )}
@@ -389,11 +389,14 @@ const Lesson11_UniquePtrArray: React.FC = () => {
       return;
     }
 
+    const element = elements[accessIndex];
+    if (!element) return; // Additional safety check
+    
     setState(prev => ({
       ...prev,
       operation: 'access',
       currentIndex: accessIndex,
-      message: `arr[${accessIndex}] = ${elements[accessIndex].value} - acceso por índice`
+      message: `arr[${accessIndex}] = ${element.value} - acceso por índice`
     }));
 
     setElements(prev => prev.map(el => 
@@ -462,7 +465,7 @@ const Lesson11_UniquePtrArray: React.FC = () => {
       message: 'Memoria contigua: arr[0] a arr[n-1] con automatic cleanup'
     }));
 
-    setElements(prev => prev.map((el, idx) => ({
+    setElements(prev => prev.map((el) => ({
       ...el,
       isAccessed: true
     })));
@@ -478,7 +481,9 @@ const Lesson11_UniquePtrArray: React.FC = () => {
   const { updateProgress } = useApp();
   
   useEffect(() => {
+    // Initialize lesson 11 as current lesson
     updateProgress(11, {
+      lessonId: 11,
       completed: false,
       timeSpent: 0,
       hintsUsed: 0,
@@ -556,7 +561,7 @@ arr.reset();  // delete[] llamado automáticamente`}</CodeBlock>
             <Input
               type="number"
               min="0"
-              max={state.arraySize - 1}
+              max={String(state.arraySize - 1)}
               value={accessIndex}
               onChange={(e) => setAccessIndex(parseInt(e.target.value) || 0)}
             />

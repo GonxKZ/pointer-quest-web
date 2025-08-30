@@ -16,7 +16,8 @@ import {
   ButtonGroup,
   CodeBlock,
   PerformanceMonitor,
-  AccessibilityAnnouncer,
+  AccessibilityAnnouncer as AccessibilityAnnouncerComponent,
+  AccessibilityAnnouncerClass,
   UndefinedBehaviorWarning,
   PerformanceComparison
 } from '../design-system';
@@ -103,7 +104,7 @@ const Lesson90_AdvancedRAIIPatterns: React.FC = () => {
     destructionTime: 0
   });
 
-  const announcer = AccessibilityAnnouncer();
+  const announcer = AccessibilityAnnouncerClass.getInstance();
 
   const updateMetrics = useCallback((metrics: any) => {
     setState(prev => ({ ...prev, ...metrics }));
@@ -514,7 +515,11 @@ void demonstrate_performance_raii() {
   return (
     <LessonLayout
       title={state.language === 'en' ? "Lesson 90: Advanced RAII Patterns - Masterclass" : "Lección 90: Patrones RAII Avanzados - Masterclass"}
+      lessonNumber={90}
       lessonId="lesson-90"
+      difficulty="Expert"
+      topic="memory"
+      estimatedTime={40}
     >
       <Section>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
@@ -674,30 +679,27 @@ void demonstrate_performance_raii() {
         
         <PerformanceComparison
           title={state.language === 'en' ? 'Advanced RAII Pattern Comparison' : 'Comparación de Patrones RAII Avanzados'}
-          scenarios={[
+          approaches={[
             {
               name: state.language === 'en' ? 'Basic RAII' : 'RAII Básico',
-              metrics: {
-                [state.language === 'en' ? 'Flexibility' : 'Flexibilidad']: 30,
-                [state.language === 'en' ? 'Performance' : 'Rendimiento']: 80,
-                [state.language === 'en' ? 'Complexity' : 'Complejidad']: 20
-              }
+              code: '',
+              performance: 'fast',
+              description: state.language === 'en' ? 'Simple RAII wrappers' : 'Envoltorios RAII simples',
+              metrics: { time: '—', memory: '—', cacheMisses: 0 }
             },
             {
               name: state.language === 'en' ? 'Template RAII' : 'RAII Template',
-              metrics: {
-                [state.language === 'en' ? 'Flexibility' : 'Flexibilidad']: 85,
-                [state.language === 'en' ? 'Performance' : 'Rendimiento']: 95,
-                [state.language === 'en' ? 'Complexity' : 'Complejidad']: 70
-              }
+              code: '',
+              performance: 'optimal',
+              description: state.language === 'en' ? 'Generic RAII with templates' : 'RAII genérico con templates',
+              metrics: { time: '—', memory: '—', cacheMisses: 0 }
             },
             {
               name: state.language === 'en' ? 'Policy-Based RAII' : 'RAII Basado en Políticas',
-              metrics: {
-                [state.language === 'en' ? 'Flexibility' : 'Flexibilidad']: 95,
-                [state.language === 'en' ? 'Performance' : 'Rendimiento']: 90,
-                [state.language === 'en' ? 'Complexity' : 'Complejidad']: 85
-              }
+              code: '',
+              performance: 'fast',
+              description: state.language === 'en' ? 'Configurable via policies' : 'Configurable mediante políticas',
+              metrics: { time: '—', memory: '—', cacheMisses: 0 }
             }
           ]}
         />

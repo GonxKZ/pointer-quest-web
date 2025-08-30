@@ -35,6 +35,7 @@ export class PerformanceMonitor {
     try {
       const longTaskObserver = new PerformanceObserver((list) => {
         list.getEntries().forEach((entry) => {
+          /* eslint-disable no-console */
           console.warn(`Long task detected: ${entry.duration}ms`);
           this.recordMetric('long-tasks', {
             time: entry.duration,
@@ -46,6 +47,7 @@ export class PerformanceMonitor {
       longTaskObserver.observe({ entryTypes: ['longtask'] });
       this.observers.push(longTaskObserver);
     } catch (e) {
+      /* eslint-disable no-console */
       console.warn('Long task monitoring not available');
     }
     
@@ -54,6 +56,7 @@ export class PerformanceMonitor {
       const layoutShiftObserver = new PerformanceObserver((list) => {
         list.getEntries().forEach((entry: any) => {
           if (entry.value > 0.1) {
+            /* eslint-disable no-console */
             console.warn(`Layout shift detected: ${entry.value}`);
           }
         });
@@ -61,6 +64,7 @@ export class PerformanceMonitor {
       layoutShiftObserver.observe({ entryTypes: ['layout-shift'] });
       this.observers.push(layoutShiftObserver);
     } catch (e) {
+      /* eslint-disable no-console */
       console.warn('Layout shift monitoring not available');
     }
   }
@@ -72,6 +76,7 @@ export class PerformanceMonitor {
   endTiming(name: string): number {
     const startTime = this.startTimes.get(name);
     if (!startTime) {
+      /* eslint-disable no-console */
       console.warn(`No start time found for: ${name}`);
       return 0;
     }
@@ -436,8 +441,9 @@ export const benchmarkCode = async (
   }
   
   const average = results.reduce((sum, time) => sum + time, 0) / results.length;
-  const _min = Math.min(...results);
-  const _max = Math.max(...results);
+  // capture min/max for potential future UI usage (kept for dev tooling)
+  // const min = Math.min(...results);
+  // const max = Math.max(...results);
   
   return {
     name: 'Code Benchmark',
@@ -496,7 +502,7 @@ export const optimize3DRendering = {
   },
 };
 
-export default {
+const PerformanceToolkit = {
   PerformanceMonitor,
   MemoryManager,
   usePerformanceMonitor,
@@ -507,3 +513,5 @@ export default {
   benchmarkCode,
   optimize3DRendering,
 };
+
+export default PerformanceToolkit;

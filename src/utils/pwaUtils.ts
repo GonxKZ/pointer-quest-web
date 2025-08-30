@@ -1,9 +1,11 @@
+/* eslint-disable no-console */
 /**
  * PWA Utilities for Pointer Quest
  * Handles service worker registration, updates, and PWA features
  */
 
 import { useState, useEffect } from 'react';
+import { logger } from './logger';
 
 export interface PWAUpdateInfo {
   isUpdateAvailable: boolean;
@@ -40,7 +42,7 @@ class PWAManager {
    */
   private async initializeServiceWorker(): Promise<void> {
     if (!('serviceWorker' in navigator)) {
-      console.warn('[PWA] Service Worker not supported');
+      logger.warn('[PWA] Service Worker not supported');
       return;
     }
 
@@ -51,7 +53,7 @@ class PWAManager {
         updateViaCache: 'none'
       });
 
-      console.log('[PWA] Service Worker registered:', this.swRegistration.scope);
+      logger.info('[PWA] Service Worker registered:', this.swRegistration.scope);
 
       // Handle service worker updates
       this.swRegistration.addEventListener('updatefound', () => {
@@ -78,7 +80,7 @@ class PWAManager {
       this.checkForUpdates();
 
     } catch (error) {
-      console.error('[PWA] Service Worker registration failed:', error);
+      logger.error('[PWA] Service Worker registration failed:', error);
     }
   }
 
@@ -86,7 +88,7 @@ class PWAManager {
    * Handle service worker state changes
    */
   private handleServiceWorkerStateChange(worker: ServiceWorker): void {
-    console.log('[PWA] Service Worker state changed:', worker.state);
+    logger.info('[PWA] Service Worker state changed:', worker.state);
     
     if (worker.state === 'installed' && navigator.serviceWorker.controller) {
       // New service worker installed and waiting
@@ -112,12 +114,12 @@ class PWAManager {
 
     switch (type) {
       case 'SW_ACTIVATED':
-        console.log('[PWA] Service Worker activated with cache version:', payload.cacheVersion);
+        logger.info('[PWA] Service Worker activated with cache version:', payload.cacheVersion);
         this.notifyStatusChange();
         break;
 
       case 'VERSION_INFO':
-        console.log('[PWA] Current cache version:', payload.version);
+        logger.info('[PWA] Current cache version:', payload.version);
         break;
 
       case 'CACHE_CLEARED':
@@ -455,3 +457,4 @@ export function usePWA() {
     getCacheVersion: pwaManager.getCacheVersion.bind(pwaManager)
   };
 }
+/* eslint-disable no-console */

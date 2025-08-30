@@ -18,6 +18,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   isFullWidth?: boolean;
   leftIcon?: ReactNode;
   rightIcon?: ReactNode;
+  annotation?: string; // Educational annotation/tooltip text
   children: ReactNode;
 }
 
@@ -303,6 +304,7 @@ export const Button: React.FC<ButtonProps> = ({
   isFullWidth = false,
   leftIcon,
   rightIcon,
+  annotation,
   children,
   disabled,
   ...props
@@ -314,6 +316,8 @@ export const Button: React.FC<ButtonProps> = ({
       isLoading={isLoading}
       isFullWidth={isFullWidth}
       disabled={disabled || isLoading}
+      title={annotation} // Use annotation as tooltip
+      aria-label={annotation ? `${children} - ${annotation}` : undefined}
       {...props}
     >
       {isLoading && <LoadingSpinner />}

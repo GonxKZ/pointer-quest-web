@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import styled from 'styled-components';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Text } from '@react-three/drei';
+import { OrbitControls, Text, Line as DreiLine } from '@react-three/drei';
 import { THREE } from '../utils/three';
 import {
   LessonLayout,
@@ -13,6 +13,13 @@ import {
   InteractiveSection,
   StatusDisplay,
   ButtonGroup,
+  Container,
+  Title,
+  Description,
+  CanvasContainer,
+  QuizContainer,
+  ScoreDisplay,
+  BenefitsList,
   theme
 } from '../design-system';
 
@@ -55,7 +62,9 @@ const QuestionButton = styled.button<{ selected: boolean; correct?: boolean; inc
   text-align: left;
   
   &:hover {
-    background: ${props => !props.correct && !props.incorrect ? '#4a9eff' : props.background};
+    background: ${props => !props.correct && !props.incorrect 
+      ? '#4a9eff' 
+      : (props.correct ? '#4caf50' : '#f44336')};
     transform: translateX(5px);
   }
 `;
@@ -138,27 +147,28 @@ function DependencyArrow({
   end: [number, number, number];
   hidden: boolean;
 }) {
-  const lineRef = useRef<THREE.Line>(null);
+  const materialRef = useRef<THREE.LineBasicMaterial | null>(null);
   
-  useFrame((state) => {
-    if (lineRef.current) {
-      const material = lineRef.current.material as THREE.LineBasicMaterial;
-      material.opacity = hidden ? 0.3 : 0.8;
+  useFrame(() => {
+    if (materialRef.current) {
+      materialRef.current.opacity = hidden ? 0.3 : 0.8;
     }
   });
 
   const points = [new THREE.Vector3(...start), new THREE.Vector3(...end)];
-  const geometry = new THREE.BufferGeometry().setFromPoints(points);
 
   return (
-    <line ref={lineRef} geometry={geometry}>
-      <lineBasicMaterial 
-        color={hidden ? "#666" : "#ff9800"} 
-        linewidth={2} 
-        transparent 
-        linecap="round"
-      />
-    </line>
+    <DreiLine
+      points={points}
+      color={hidden ? "#666" : "#ff9800"}
+      lineWidth={2}
+      transparent
+      onUpdate={(obj) => {
+        if (obj && (obj as any).material) {
+          materialRef.current = (obj as any).material as THREE.LineBasicMaterial;
+        }
+      }}
+    />
   );
 }
 
@@ -322,7 +332,7 @@ export default function Lesson46_PimplIdiom({ onComplete, isCompleted }: Lesson4
 
   const calculateScore = () => {
     const correctAnswers = selectedAnswers.filter((answer, index) => 
-      answer === questions[index].correct
+      answer === questions?.[index]?.correct
     ).length;
     return (correctAnswers / questions.length) * 100;
   };

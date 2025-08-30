@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Text, Box, Sphere, Cylinder, Cone, Line } from '@react-three/drei';
+import { THREE, Group } from '../utils/three';
 import { useApp } from '../context/AppContext';
 import {
   LessonLayout,
@@ -31,11 +32,11 @@ interface MetaprogrammingVisualizationProps {
 }
 
 const MetaprogrammingVisualization: React.FC<MetaprogrammingVisualizationProps> = ({ 
-  metrics, 
+  metrics: _metrics, 
   activePattern, 
   onPatternSelect 
 }) => {
-  const groupRef = useRef<any>();
+  const groupRef = useRef<Group>(null);
 
   useFrame((state) => {
     if (groupRef.current) {
@@ -58,7 +59,7 @@ const MetaprogrammingVisualization: React.FC<MetaprogrammingVisualizationProps> 
       {patterns.map((pattern, index) => (
         <group key={pattern.name}>
           <Box
-            position={pattern.position}
+            position={pattern.position as [number, number, number]}
             args={[1.0, 0.6, 0.4]}
             onClick={() => onPatternSelect(pattern.name)}
           >
@@ -70,7 +71,7 @@ const MetaprogrammingVisualization: React.FC<MetaprogrammingVisualizationProps> 
           </Box>
           
           <Text
-            position={[pattern.position[0], pattern.position[1] - 1.0, pattern.position[2]]}
+            position={[pattern.position[0]!, pattern.position[1]! - 1.0, pattern.position[2]!]}
             fontSize={0.2}
             color="#333"
             anchorX="center"
@@ -81,7 +82,7 @@ const MetaprogrammingVisualization: React.FC<MetaprogrammingVisualizationProps> 
           
           {/* Complexity indicator */}
           <Cone
-            position={[pattern.position[0], pattern.position[1] + 1.0, pattern.position[2]]}
+            position={[pattern.position[0]!, pattern.position[1]! + 1.0, pattern.position[2]!]}
             args={[0.1 + (pattern.complexity * 0.2), 0.5, 8]}
           >
             <meshPhongMaterial 
@@ -92,9 +93,12 @@ const MetaprogrammingVisualization: React.FC<MetaprogrammingVisualizationProps> 
           </Cone>
           
           {/* Connection lines for template relationships */}
-          {index > 0 && (
+          {index > 0 && patterns[index - 1] && (
             <Line
-              points={[patterns[index - 1].position, pattern.position]}
+              points={[
+                patterns[index - 1]!.position as [number, number, number], 
+                pattern.position as [number, number, number]
+              ]}
               color="#bdc3c7"
               lineWidth={1}
               transparent
@@ -202,7 +206,7 @@ get_reference_count(const SmartPtr& ptr) {
 template<typename T>
 std::enable_if_t<std::is_pointer_v<T>, size_t>
 get_reference_count(T ptr) {
-    return ptr ? 1 : 0; // Raw pointers don't have reference counting
+    return ptr ? 1 : 0; // Raw pointers don\'t have reference counting
 }
 
 // Advanced SFINAE for method detection
@@ -339,7 +343,7 @@ public:
     std::enable_if_t<!supports_reset_v<T>, void>
     safe_reset() {
         // Cannot reset this pointer type
-        static_assert(supports_reset_v<T>, "Pointer type doesn't support reset");
+        static_assert(supports_reset_v<T>, "Pointer type doesn\'t support reset");
     }
     
     template<typename T = SmartPtr>
@@ -423,7 +427,7 @@ template<typename T>
 concept ObservablePointer = requires(T t) {
     { t.get() } -> std::convertible_to<const void*>;
 } && !requires(T t) {
-    t.reset(); // Observable pointers shouldn't be resettable
+    t.reset(); // Observable pointers shouldn\'t be resettable
 };
 
 // Custom deleter support concept
@@ -1232,7 +1236,7 @@ struct PerformanceEstimator {
     
     static constexpr int get_cost = category::is_smart_pointer ? 1 : 0;
     static constexpr int reset_cost = category::is_shared_ptr ? 3 : category::is_unique_ptr ? 2 : 1;
-    static constexpr int copy_cost = category::is_shared_ptr ? 2 : category::is_unique_ptr ? 100 : 1; // unique_ptr can't be copied
+    static constexpr int copy_cost = category::is_shared_ptr ? 2 : category::is_unique_ptr ? 100 : 1; // unique_ptr can\'t be copied
     static constexpr int move_cost = 1; // Move is always cheap
     
     static constexpr int memory_overhead = 
@@ -1303,8 +1307,9 @@ struct PointerValidator {
       'Type Traits': { compilationComplexity: 0.60, runtimePerformance: 0.92, codeGeneration: 0.75, typeChecking: 0.95 }
     };
     
-    if (patternMetrics[pattern]) {
-      setMetrics(patternMetrics[pattern]);
+    const selectedMetrics = patternMetrics[pattern];
+    if (selectedMetrics) {
+      setMetrics(selectedMetrics);
     }
   };
 
@@ -1430,206 +1435,6 @@ struct PointerValidator {
         </div>
       </div>
 
-      <style jsx>{`
-        .lesson-container {
-          max-width: 1200px;
-          margin: 0 auto;
-          padding: 20px;
-        }
-
-        .lesson-header {
-          text-align: center;
-          margin-bottom: 30px;
-        }
-
-        .lesson-header h1 {
-          color: #2c3e50;
-          font-size: 2.5em;
-          margin-bottom: 10px;
-        }
-
-        .lesson-description {
-          font-size: 1.1em;
-          color: #7f8c8d;
-          max-width: 800px;
-          margin: 0 auto;
-          line-height: 1.6;
-        }
-
-        .visualization-section {
-          margin-bottom: 30px;
-          padding: 20px;
-          background: white;
-          border-radius: 10px;
-          box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        .visualization-section h3 {
-          color: #2c3e50;
-          margin-bottom: 20px;
-        }
-
-        .pattern-info {
-          margin-top: 20px;
-        }
-
-        .pattern-info h4 {
-          margin-bottom: 15px;
-          color: #34495e;
-        }
-
-        .metrics-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-          gap: 15px;
-        }
-
-        .metric {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          padding: 10px;
-          background: #f8f9fa;
-          border-radius: 5px;
-          border-left: 4px solid #9b59b6;
-        }
-
-        .metric-label {
-          font-weight: 500;
-          color: #2c3e50;
-        }
-
-        .metric-value {
-          font-weight: bold;
-          color: #27ae60;
-          font-size: 1.1em;
-        }
-
-        .selected-pattern {
-          margin-top: 15px;
-          padding: 10px;
-          background: #e8f4f8;
-          border-radius: 5px;
-          color: #2c3e50;
-        }
-
-        .examples-section {
-          margin-bottom: 30px;
-          padding: 20px;
-          background: white;
-          border-radius: 10px;
-          box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        .examples-section h3 {
-          color: #2c3e50;
-          margin-bottom: 20px;
-        }
-
-        .example-tabs {
-          display: flex;
-          gap: 5px;
-          margin-bottom: 20px;
-          flex-wrap: wrap;
-        }
-
-        .tab-button {
-          padding: 10px 15px;
-          border: none;
-          background: #ecf0f1;
-          color: #2c3e50;
-          border-radius: 5px 5px 0 0;
-          cursor: pointer;
-          transition: all 0.3s ease;
-          white-space: nowrap;
-        }
-
-        .tab-button:hover {
-          background: #d5dbdb;
-        }
-
-        .tab-button.active {
-          background: #9b59b6;
-          color: white;
-        }
-
-        .example-content {
-          border: 1px solid #bdc3c7;
-          border-radius: 0 5px 5px 5px;
-          overflow: hidden;
-        }
-
-        .code-block {
-          background: #2c3e50;
-        }
-
-        .code-block h4 {
-          background: #34495e;
-          color: white;
-          padding: 15px;
-          margin: 0;
-          border-bottom: 1px solid #4a6741;
-        }
-
-        .code-block pre {
-          margin: 0;
-          padding: 20px;
-          background: #2c3e50;
-          color: #ecf0f1;
-          overflow-x: auto;
-          font-size: 14px;
-          line-height: 1.5;
-        }
-
-        .key-concepts-section {
-          padding: 20px;
-          background: white;
-          border-radius: 10px;
-          box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        .key-concepts-section h3 {
-          color: #2c3e50;
-          margin-bottom: 20px;
-        }
-
-        .concepts-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-          gap: 20px;
-        }
-
-        .concept-card {
-          padding: 20px;
-          background: #f8f9fa;
-          border-radius: 8px;
-          border-left: 4px solid #9b59b6;
-        }
-
-        .concept-card h4 {
-          color: #2c3e50;
-          margin-bottom: 15px;
-        }
-
-        .concept-card ul {
-          list-style: none;
-          padding: 0;
-        }
-
-        .concept-card li {
-          padding: 5px 0;
-          position: relative;
-          padding-left: 20px;
-        }
-
-        .concept-card li:before {
-          content: "✓";
-          position: absolute;
-          left: 0;
-          color: #27ae60;
-          font-weight: bold;
-        }
-      `}</style>
     </div>
   );
 };

@@ -12,6 +12,19 @@ import {
   CodeBlock,
   InteractiveSection,
   ButtonGroup,
+  Button,
+  Container,
+  Title,
+  Subtitle,
+  Header,
+  MainContent,
+  LeftPanel,
+  RightPanel,
+  VisualizationArea,
+  ControlsArea,
+  Input,
+  Grid,
+  Card,
   theme
 } from '../design-system';
 
@@ -51,7 +64,7 @@ interface PointerArithmeticState {
 
 
 
-const Button = styled.button<{ $variant?: 'primary' | 'secondary' | 'danger' }>`
+const ArithmeticButton = styled.button<{ $variant?: 'primary' | 'secondary' | 'danger' }>`
   padding: 0.7rem 1.2rem;
   margin: 0.3rem;
   border: none;
@@ -484,7 +497,7 @@ const Lesson24_PointerArithmetic: React.FC = () => {
 
           <SectionTitle>🎯 Valid Operations</SectionTitle>
           <Grid>
-            <InfoCard>
+            <Card>
               <SectionTitle>Basic Operations</SectionTitle>
               <CodeBlock language="cpp">{`int arr[5] = {10, 20, 30, 40, 50};
 int* ptr = &arr[2];  // Points to 30
@@ -497,9 +510,9 @@ ptr -= 1;     // Points to 40
 // Offset access
 *(ptr + 1);   // Value at ptr+1
 ptr[1];       // Same as *(ptr + 1)`}</CodeBlock>
-            </InfoCard>
+            </Card>
 
-            <InfoCard>
+            <Card>
               <SectionTitle>Address Calculation</SectionTitle>
               <CodeBlock language="cpp">{`// ptr + n means:
 // ptr + (n * sizeof(T))
@@ -509,9 +522,9 @@ ptr + 1;  // arr + 1*sizeof(int) = arr + 4 bytes
 ptr + 2;  // arr + 2*sizeof(int) = arr + 8 bytes
 
 // Not just +1 byte!`}</CodeBlock>
-            </InfoCard>
+            </Card>
 
-            <InfoCard>
+            <Card>
               <SectionTitle>Pointer Comparison</SectionTitle>
               <CodeBlock language="cpp">{`int arr[5];
 int* p1 = &arr[1];
@@ -522,9 +535,9 @@ ptrdiff_t diff = p2 - p1; // 2 elements
 
 // Only valid within same array
 // or one past end`}</CodeBlock>
-            </InfoCard>
+            </Card>
 
-            <InfoCard>
+            <Card>
               <SectionTitle>One-Past-End</SectionTitle>
               <CodeBlock language="cpp">{`int arr[5];
 int* begin = arr;
@@ -537,7 +550,7 @@ int* end = arr + 5;  // One past end - LEGAL
 for (int* p = begin; p != end; ++p) {
     std::cout << *p << " ";
 }`}</CodeBlock>
-            </InfoCard>
+            </Card>
           </Grid>
 
           <SectionTitle>⚠️ Undefined Behavior Cases</SectionTitle>
@@ -590,44 +603,44 @@ ${isValidAccess ? `*ptr = ${state.array[currentPointerIndex]};  // Safe access` 
             <div>
               <strong>Visualization Mode:</strong><br/>
               <ButtonGroup>
-            <Button 
+            <ArithmeticButton 
                 $variant={state.visualization === 'linear' ? 'primary' : 'secondary'}
                 onClick={() => setState(prev => ({ ...prev, visualization: 'linear' }))}
               >
                 Linear View
-              </Button>
-              <Button 
+              </ArithmeticButton>
+              <ArithmeticButton 
                 $variant={state.visualization === 'memory_layout' ? 'primary' : 'secondary'}
                 onClick={() => setState(prev => ({ ...prev, visualization: 'memory_layout' }))}
               >
                 Memory Layout
-              </Button>
-              <Button 
+              </ArithmeticButton>
+              <ArithmeticButton 
                 $variant={state.visualization === 'bounds_check' ? 'primary' : 'secondary'}
                 onClick={() => setState(prev => ({ ...prev, visualization: 'bounds_check' }))}
               >
                 Bounds Check
-              </Button>
+              </ArithmeticButton>
           </ButtonGroup></div>
 
             <div style={{ marginTop: '1rem' }}>
               <strong>Basic Operations:</strong><br/>
               <ButtonGroup>
-            <Button 
+            <ArithmeticButton 
                 onClick={() => setState(prev => ({ ...prev, operation: 'increment' }))}
                 disabled={!isValidAccess}
               >
                 ptr++ (increment)
-              </Button>
-              <Button 
+              </ArithmeticButton>
+              <ArithmeticButton 
                 onClick={() => setState(prev => ({ ...prev, operation: 'decrement' }))}
                 disabled={!isValidAccess}
               >
                 ptr-- (decrement)
-              </Button>
-              <Button onClick={performOperation}>
+              </ArithmeticButton>
+              <ArithmeticButton onClick={performOperation}>
                 Perform Operation
-              </Button>
+              </ArithmeticButton>
           </ButtonGroup></div>
 
             <div style={{ marginTop: '1rem' }}>
@@ -652,36 +665,36 @@ ${isValidAccess ? `*ptr = ${state.array[currentPointerIndex]};  // Safe access` 
                 onChange={(e) => setState(prev => ({ ...prev, operationValue: parseInt(e.target.value) || 0 }))}
                 placeholder="offset"
               />
-              <Button onClick={performOperation}>Apply</Button>
+              <ArithmeticButton onClick={performOperation}>Apply</ArithmeticButton>
             </div>
 
             <div style={{ marginTop: '1rem' }}>
               <strong>UB Demonstrations:</strong><br/>
               <ButtonGroup>
-            <Button 
+            <ArithmeticButton 
                 $variant="danger"
                 onClick={() => demonstrateUB('out_of_bounds')}
               >
                 Past End Access
-              </Button>
-              <Button 
+              </ArithmeticButton>
+              <ArithmeticButton 
                 $variant="danger"
                 onClick={() => demonstrateUB('negative')}
               >
                 Before Start
-              </Button>
-              <Button 
+              </ArithmeticButton>
+              <ArithmeticButton 
                 $variant="danger"
                 onClick={() => demonstrateUB('far_access')}
               >
                 Far Beyond
-              </Button>
+              </ArithmeticButton>
           </ButtonGroup></div>
 
             <div style={{ marginTop: '1rem' }}>
-              <Button onClick={resetArray}>
+              <ArithmeticButton onClick={resetArray}>
                 🔄 Reset Array
-              </Button>
+              </ArithmeticButton>
             </div>
 
             <StatusDisplay $type={state.showUB ? 'error' : 'info'}>

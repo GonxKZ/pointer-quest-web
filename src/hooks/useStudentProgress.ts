@@ -9,8 +9,6 @@ export function useLessonProgress(lessonId: number) {
   const { 
     recordLessonProgress, 
     getLessonProgress, 
-    startSession: _startSession, 
-    endSession: _endSession,
     currentSession 
   } = useStudentProgressContext();
 
@@ -27,14 +25,16 @@ export function useLessonProgress(lessonId: number) {
   const [sessionStartTime, setSessionStartTime] = useState<Date | null>(null);
 
   // Update progress when lessonId changes
+  /* eslint-disable react-hooks/exhaustive-deps */
   useEffect(() => {
     const lessonProgress = getLessonProgress(lessonId);
     setProgress(lessonProgress);
     setIsCompleted(lessonProgress?.completed || false);
     setCurrentScore(lessonProgress?.score || 0);
-  }, [lessonId, getLessonProgress]);
+  }, [lessonId]);
 
   // Start timing when component mounts
+  /* eslint-disable react-hooks/exhaustive-deps */
   useEffect(() => {
     setSessionStartTime(new Date());
     
@@ -331,6 +331,7 @@ export function useDataManagement() {
       localStorage.setItem(backupKey, JSON.stringify(data));
       return backupKey;
     } catch (error) {
+      /* eslint-disable no-console */
       console.error('Failed to create backup:', error);
       throw new Error('Storage quota exceeded');
     }

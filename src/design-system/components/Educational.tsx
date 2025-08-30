@@ -680,3 +680,19 @@ export const LessonMap: React.FC<LessonMapProps> = ({
   );
 };
 
+// Simple feedback boxes
+export const WarningBox = styled.div`
+  border: 1px solid #ff6b6b;
+  background: rgba(255,107,107,0.1);
+  color: #ff6b6b;
+  padding: ${theme.spacing[3]};
+  border-radius: ${theme.borderRadius.lg};
+`;
+
+export const SuccessBox = styled.div`
+  border: 1px solid #00ff88;
+  background: rgba(0,255,136,0.1);
+  color: #00ff88;
+  padding: ${theme.spacing[3]};
+  border-radius: ${theme.borderRadius.lg};
+`;

@@ -16,7 +16,8 @@ import {
   ButtonGroup,
   CodeBlock,
   PerformanceMonitor,
-  AccessibilityAnnouncer,
+  AccessibilityAnnouncer as AccessibilityAnnouncerComponent,
+  AccessibilityAnnouncerClass,
   PerformanceComparison
 } from '../design-system';
 
@@ -162,7 +163,7 @@ const Lesson83_RAIIHandles: React.FC = () => {
     cleanupSuccess: 0
   });
 
-  const announcer = AccessibilityAnnouncer();
+  const announcer = AccessibilityAnnouncerClass.getInstance();
 
   const updateMetrics = useCallback((metrics: any) => {
     setState(prev => ({ ...prev, ...metrics }));
@@ -329,7 +330,7 @@ public:
             if (std::filesystem::exists(path_)) {
                 exists_ = true;
             } else {
-                // Create directory if it doesn't exist
+                // Create directory if it doesn\'t exist
                 std::filesystem::create_directories(path_);
                 exists_ = std::filesystem::exists(path_);
             }
@@ -1990,7 +1991,11 @@ void demonstrate_custom_handles() {
   return (
     <LessonLayout
       title={state.language === 'en' ? "Lesson 83: RAII Handles" : "Lección 83: RAII Handles"}
+      lessonNumber={83}
       lessonId="lesson-83"
+      difficulty="Advanced"
+      topic="memory"
+      estimatedTime={32}
     >
       <Section>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
@@ -2100,18 +2105,20 @@ void demonstrate_custom_handles() {
           scenarios={[
             {
               name: state.language === 'en' ? 'Manual Management' : 'Gestión Manual',
+              code: 'Resource* r = acquire(); /* manual cleanup */ release(r);',
+              performance: 'medium',
+              description: state.language === 'en' ? 'Requires explicit cleanup, prone to leaks and errors' : 'Requiere limpieza explícita, propenso a fugas y errores',
               metrics: {
-                [state.language === 'en' ? 'Memory Leaks' : 'Fugas Memoria']: 15,
-                [state.language === 'en' ? 'Exception Safety' : 'Seguridad Excepciones']: 65,
-                [state.language === 'en' ? 'Code Complexity' : 'Complejidad Código']: 85
+                cacheMisses: 15
               }
             },
             {
               name: state.language === 'en' ? 'RAII Handles' : 'RAII Handles',
+              code: 'ResourceHandle handle; // automatic cleanup',
+              performance: 'optimal',
+              description: state.language === 'en' ? 'Automatic cleanup, exception safe, deterministic behavior' : 'Limpieza automática, seguro ante excepciones, comportamiento determinístico',
               metrics: {
-                [state.language === 'en' ? 'Memory Leaks' : 'Fugas Memoria']: 0,
-                [state.language === 'en' ? 'Exception Safety' : 'Seguridad Excepciones']: 98,
-                [state.language === 'en' ? 'Code Complexity' : 'Complejidad Código']: 45
+                cacheMisses: 0
               }
             }
           ]}

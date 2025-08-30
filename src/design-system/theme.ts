@@ -40,7 +40,9 @@ export const theme = {
     success: '#00FF88',
     warning: '#FFCA28',
     error: '#FF6B6B',
+    danger: '#FF4444', // Added for consistency with memory.danger
     info: '#00D4FF',
+    accent: '#00D4FF',
 
     // Border Colors
     border: {
@@ -94,6 +96,7 @@ export const theme = {
     text: {
       primary: '#FFFFFF',
       secondary: '#B8C5D6',
+      textSecondary: '#B8C5D6', // Alias for secondary
       tertiary: '#9E9E9E',
       accent: '#00D4FF',
       code: '#F8F8F2',
@@ -101,15 +104,24 @@ export const theme = {
       inverse: '#FFFFFF'
     },
 
-    // Educational Topic Colors (120 lessons across 6 categories)
+    // Educational Topic Colors (120 lessons across 7 categories)
     topics: {
-      // Basic Pointers (Lessons 1-20) - Blue family
+      // Basic Pointers (Lessons 1-9) - Blue family
       basic: {
         primary: '#00d4ff',
         secondary: '#0099CC',
         light: '#BAE7FF',
         dark: '#006B99',
         accent: '#40A9FF'
+      },
+      
+      // Intermediate Concepts (Lessons 10-20) - Teal family
+      intermediate: {
+        primary: '#4ECDC4',
+        secondary: '#40A9FF',
+        light: '#80E5FF',
+        dark: '#2C9FB3',
+        accent: '#00D4FF'
       },
       
       // Smart Pointers (Lessons 21-40) - Gold/Orange family
@@ -174,7 +186,28 @@ export const theme = {
       null: '#757575',
       danger: '#FF4444',
       modified: '#FFCA28'
-    }
+    },
+
+    // Intermediate lesson colors (for lessons 10-20)
+    intermediate: {
+      primary: '#4ECDC4',
+      secondary: '#40A9FF',
+      light: '#80E5FF',
+      dark: '#2C9FB3',
+      accent: '#00D4FF',
+      background: 'rgba(78, 205, 196, 0.1)',
+      border: 'rgba(78, 205, 196, 0.3)'
+    },
+
+    // Dark theme color group for compatibility
+    dark: {
+      primary: '#212121',
+      secondary: '#424242',
+      tertiary: '#616161'
+    },
+
+    // Direct color aliases for backward compatibility
+    textSecondary: '#B8C5D6'
   },
 
   // Typography Scale
@@ -250,6 +283,10 @@ export const theme = {
     48: '12rem',    // 192px
     56: '14rem',    // 224px
     64: '16rem',    // 256px
+    // Semantic size aliases
+    small: '0.5rem',    // 8px - alias for spacing[2]
+    medium: '1rem',     // 16px - alias for spacing[4]
+    large: '1.5rem',    // 24px - alias for spacing[6]
     // Default border radius for quick access
     borderRadius: '0.5rem'
   },
@@ -342,7 +379,7 @@ export type ThemeSpacing = typeof theme.spacing;
 export type ThemeTypography = typeof theme.typography;
 
 // Educational topic types
-export type LessonTopic = 'basic' | 'smart' | 'memory' | 'advanced' | 'atomic' | 'performance';
+export type LessonTopic = 'basic' | 'intermediate' | 'smart' | 'memory' | 'advanced' | 'atomic' | 'performance';
 export type LessonDifficulty = 'Beginner' | 'Intermediate' | 'Advanced' | 'Expert';
 
 // Helper functions for common theme usage
@@ -367,7 +404,8 @@ export const getThemeFontSize = (size: keyof typeof theme.typography.fontSize) =
 
 // Educational helper functions
 export const getLessonTopic = (lessonNumber: number): LessonTopic => {
-  if (lessonNumber <= 20) return 'basic';
+  if (lessonNumber <= 9) return 'basic';
+  if (lessonNumber <= 20) return 'intermediate';
   if (lessonNumber <= 40) return 'smart';
   if (lessonNumber <= 60) return 'memory';
   if (lessonNumber <= 80) return 'advanced';
@@ -402,6 +440,7 @@ export const getDifficultyColor = (difficulty: LessonDifficulty): string => {
 export const getTopicName = (topic: LessonTopic): string => {
   const topicNames = {
     basic: 'Basic Pointers',
+    intermediate: 'Intermediate Concepts',
     smart: 'Smart Pointers',
     memory: 'Memory Management',
     advanced: 'Advanced/UB',

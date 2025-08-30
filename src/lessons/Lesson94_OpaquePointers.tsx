@@ -39,7 +39,7 @@ const OpaquePointerVisualization: React.FC<{
   isAnimating: boolean; 
   language: 'en' | 'es';
   onMetrics: (metrics: any) => void 
-}> = ({ scenario, isAnimating, language, onMetrics }) => {
+}> = ({ scenario, isAnimating, language: _, onMetrics }) => {
   const groupRef = useRef<Group>(null);
   const opaqueRef = useRef<Mesh>(null);
   const interfaceRef = useRef<Mesh>(null);
@@ -69,7 +69,8 @@ const OpaquePointerVisualization: React.FC<{
       const visibility = scenario === 'c_style_opaque' ? 0.2 : 
                         scenario === 'type_safe' ? 0.1 :
                         scenario === 'api_design' ? 0.15 : 0.05;
-      hiddenImplRef.current.material.opacity = visibility + Math.sin(animationRef.current * 3) * 0.05;
+      const mat = hiddenImplRef.current.material as THREE.Material;
+      mat.opacity = visibility + Math.sin(animationRef.current * 3) * 0.05;
     }
 
     // Update metrics based on scenario
@@ -352,15 +353,14 @@ export default function Lesson94_OpaquePointers() {
   return (
     <LessonLayout
       title={lessonState.language === 'en' ? "🔒 Lesson 94: Opaque Pointers" : "🔒 Lección 94: Punteros Opacos"}
-      language={lessonState.language}
+      lessonNumber={94}
     >
       <LearningObjectives 
         objectives={learningObjectives}
-        language={lessonState.language}
       />
 
       <Section>
-        <SectionTitle level={2}>
+        <SectionTitle>
           {lessonState.language === 'en' ? "Introduction to Opaque Pointers" : "Introducción a los Punteros Opacos"}
         </SectionTitle>
         
@@ -378,7 +378,7 @@ export default function Lesson94_OpaquePointers() {
 extern "C" {
 #endif
 
-// Opaque handle - clients can't see the implementation
+// Opaque handle - clients can\'t see the implementation
 typedef struct Database* DatabaseHandle;
 
 // Public API functions
@@ -419,7 +419,7 @@ DatabaseHandle db_create(const char* connection_string) {
       </Section>
 
       <Section>
-        <SectionTitle level={2}>
+        <SectionTitle>
           {lessonState.language === 'en' ? "C-Style Opaque Pointers with void*" : "Punteros Opacos Estilo C con void*"}
         </SectionTitle>
 
@@ -527,7 +527,7 @@ void widget_set_size(WidgetHandle handle, int width, int height) {
       </Section>
 
       <Section>
-        <SectionTitle level={2}>
+        <SectionTitle>
           {lessonState.language === 'en' ? "Type-Safe Opaque Pointer Implementations" : "Implementaciones Type-Safe de Punteros Opacos"}
         </SectionTitle>
 
@@ -680,7 +680,7 @@ using SqliteHandle = CApiWrapper<void, sqlite3_close>;`}
       </Section>
 
       <Section>
-        <SectionTitle level={2}>
+        <SectionTitle>
           {lessonState.language === 'en' ? "Interactive Visualization" : "Visualización Interactiva"}
         </SectionTitle>
 
@@ -744,36 +744,19 @@ using SqliteHandle = CApiWrapper<void, sqlite3_close>;`}
             </Button>
           </div>
 
-          <PerformanceComparison 
+          <PerformanceMonitor
             metrics={[
-              { 
-                name: lessonState.language === 'en' ? 'Encapsulation Level' : 'Nivel de Encapsulación', 
-                value: lessonState.encapsulationLevel,
-                unit: '%'
-              },
-              { 
-                name: lessonState.language === 'en' ? 'API Stability' : 'Estabilidad de API', 
-                value: lessonState.apiStability,
-                unit: '%' 
-              },
-              { 
-                name: lessonState.language === 'en' ? 'Performance Overhead' : 'Sobrecarga de Rendimiento', 
-                value: lessonState.performanceOverhead,
-                unit: '%' 
-              },
-              { 
-                name: lessonState.language === 'en' ? 'Type Safety' : 'Seguridad de Tipos', 
-                value: lessonState.typeSafety,
-                unit: '%' 
-              }
+              { label: lessonState.language === 'en' ? 'Encapsulation Level (%)' : 'Nivel de Encapsulación (%)', value: lessonState.encapsulationLevel },
+              { label: lessonState.language === 'en' ? 'API Stability (%)' : 'Estabilidad de API (%)', value: lessonState.apiStability },
+              { label: lessonState.language === 'en' ? 'Performance Overhead (%)' : 'Sobrecarga de Rendimiento (%)', value: lessonState.performanceOverhead },
+              { label: lessonState.language === 'en' ? 'Type Safety (%)' : 'Seguridad de Tipos (%)', value: lessonState.typeSafety }
             ]}
-            language={lessonState.language}
           />
         </InteractiveSection>
       </Section>
 
       <Section>
-        <SectionTitle level={2}>
+        <SectionTitle>
           {lessonState.language === 'en' ? "API Design with Opaque Handles" : "Diseño de API con Handles Opacos"}
         </SectionTitle>
 
@@ -983,7 +966,7 @@ const char* graphics_get_error_string(GraphicsResult result) {
       </Section>
 
       <Section>
-        <SectionTitle level={2}>
+        <SectionTitle>
           {lessonState.language === 'en' ? "Template-Based Opaque Pointers" : "Punteros Opacos Basados en Templates"}
         </SectionTitle>
 
@@ -1222,7 +1205,7 @@ SocketHandle create_socket(int domain, int type, int protocol) {
       </Section>
 
       <Section>
-        <SectionTitle level={2}>
+        <SectionTitle>
           {lessonState.language === 'en' ? "Reference Counting with Opaque Pointers" : "Conteo de Referencias con Punteros Opacos"}
         </SectionTitle>
 
@@ -1462,7 +1445,7 @@ OpaqueResourcePtr create_resource(const std::string& name) {
       </Section>
 
       <Section>
-        <SectionTitle level={2}>
+        <SectionTitle>
           {lessonState.language === 'en' ? "Thread Safety and Performance Considerations" : "Consideraciones de Thread Safety y Rendimiento"}
         </SectionTitle>
 
@@ -1737,7 +1720,7 @@ private:
       </Section>
 
       <Section>
-        <SectionTitle level={2}>
+        <SectionTitle>
           {lessonState.language === 'en' ? "Real-World Applications" : "Aplicaciones del Mundo Real"}
         </SectionTitle>
 
@@ -1926,7 +1909,7 @@ private:
       </Section>
 
       <Section>
-        <SectionTitle level={2}>
+        <SectionTitle>
           {lessonState.language === 'en' ? "Knowledge Assessment" : "Evaluación de Conocimientos"}
         </SectionTitle>
 
@@ -1990,7 +1973,7 @@ private:
       </Section>
 
       <Section>
-        <SectionTitle level={2}>
+        <SectionTitle>
           {lessonState.language === 'en' ? "Best Practices Summary" : "Resumen de Mejores Prácticas"}
         </SectionTitle>
         

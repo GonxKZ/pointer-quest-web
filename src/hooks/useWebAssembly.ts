@@ -35,7 +35,7 @@ interface WebAssemblyEngine {
   remove_memory_block: (id: string) => void;
   update_pointer_position: (id: string, end_x: number, end_y: number, end_z: number) => void;
   animate: (delta_time: number) => void;
-  render: (canvas_id: string) => Promise<void>;
+  render: (canvas_id: string) => void | Promise<void>;
   get_pointer_count: () => number;
   get_memory_block_count: () => number;
   set_animation_speed: (speed: number) => void;
@@ -80,47 +80,55 @@ export function useWebAssembly(): UseWebAssemblyReturn {
       try {
         // Attempt to load WASM module
         const wasmModule = await import('../wasm/pointer_quest_wasm');
+        // Inicializa el runtime WASM
         await wasmModule.default();
-        
+        // Crea instancia del motor expuesto por wasm-bindgen
+        const engineInstance = new wasmModule.AnimationEngine();
+
+        // Adaptador hacia nuestra interfaz estable de motor
         wasmEngine = {
-          add_pointer: wasmModule.add_pointer,
-          add_memory_block: wasmModule.add_memory_block,
-          remove_pointer: wasmModule.remove_pointer,
-          remove_memory_block: wasmModule.remove_memory_block,
-          update_pointer_position: wasmModule.update_pointer_position,
-          animate: wasmModule.animate,
-          render: wasmModule.render,
-          get_pointer_count: wasmModule.get_pointer_count,
-          get_memory_block_count: wasmModule.get_memory_block_count,
-          set_animation_speed: wasmModule.set_animation_speed,
-          reset: wasmModule.reset
+          add_pointer: (pointer: PointerData) => engineInstance.add_pointer(pointer as unknown as any),
+          add_memory_block: (block: MemoryBlockData) => engineInstance.add_memory_block(block as unknown as any),
+          remove_pointer: (id: string) => engineInstance.remove_pointer(id),
+          remove_memory_block: (id: string) => engineInstance.remove_memory_block(id),
+          update_pointer_position: (id: string, end_x: number, end_y: number, end_z: number) =>
+            engineInstance.update_pointer_position(id, end_x, end_y, end_z),
+          animate: (delta_time: number) => engineInstance.animate(delta_time),
+          render: (canvas_id: string) => engineInstance.render(canvas_id),
+          get_pointer_count: () => engineInstance.get_pointer_count(),
+          get_memory_block_count: () => engineInstance.get_memory_block_count(),
+          set_animation_speed: (speed: number) => engineInstance.set_animation_speed(speed),
+          reset: () => engineInstance.reset(),
         };
-        
+
         logger.log('✅ WebAssembly engine loaded successfully');
       } catch (wasmError) {
         logger.warn('⚠️ WebAssembly loading failed, using JavaScript fallback:', wasmError);
       }
 
       // Enhanced fallback engine with actual functionality
+      // Estado interno del fallback (sin depender de `this`)
+      const fallbackState = {
+        pointers: new Map<string, PointerData>(),
+        memoryBlocks: new Map<string, MemoryBlockData>(),
+        animationSpeed: 1.0,
+      };
+
       const fallbackEngine: WebAssemblyEngine = {
-        _pointers: new Map<string, PointerData>(),
-        _memoryBlocks: new Map<string, MemoryBlockData>(),
-        _animationSpeed: 1.0,
-        
         add_pointer(pointer: PointerData) {
-          this._pointers.set(pointer.id, { ...pointer });
+          fallbackState.pointers.set(pointer.id, { ...pointer });
         },
         add_memory_block(block: MemoryBlockData) {
-          this._memoryBlocks.set(block.id, { ...block });
+          fallbackState.memoryBlocks.set(block.id, { ...block });
         },
         remove_pointer(id: string) {
-          this._pointers.delete(id);
+          fallbackState.pointers.delete(id);
         },
         remove_memory_block(id: string) {
-          this._memoryBlocks.delete(id);
+          fallbackState.memoryBlocks.delete(id);
         },
         update_pointer_position(id: string, end_x: number, end_y: number, end_z: number) {
-          const pointer = this._pointers.get(id);
+          const pointer = fallbackState.pointers.get(id);
           if (pointer) {
             pointer.end_x = end_x;
             pointer.end_y = end_y;
@@ -128,58 +136,49 @@ export function useWebAssembly(): UseWebAssemblyReturn {
           }
         },
         animate(_delta_time: number) {
-          // Implement basic animation logic for fallback
-          const time = performance.now() * 0.001 * this._animationSpeed;
-          this._pointers.forEach((pointer) => {
+          // Implementación simple de animación para el fallback
+          const time = performance.now() * 0.001 * fallbackState.animationSpeed;
+          fallbackState.pointers.forEach((pointer) => {
             if (pointer.animated) {
-              // Simple sine wave animation
               const offset = Math.sin(time * 2) * 0.1;
               pointer.end_y += offset;
             }
           });
         },
-        async render(canvas_id: string) {
-          // Simulate rendering with performance monitoring
+        render(canvas_id: string) {
+          // Renderizado mínimo 2D para el fallback
           const start = performance.now();
-          await new Promise(resolve => {
-            requestAnimationFrame(() => {
-              // Basic rendering simulation
-              const canvas = document.getElementById(canvas_id) as HTMLCanvasElement;
-              if (canvas) {
-                const ctx = canvas.getContext('2d');
-                if (ctx) {
-                  ctx.clearRect(0, 0, canvas.width, canvas.height);
-                  // Draw simple representations
-                  this._memoryBlocks.forEach((block, _id) => {
-                    ctx.fillStyle = block.color;
-                    ctx.fillRect(block.x * 10, block.y * 10, block.width * 10, block.height * 10);
-                  });
-                }
-              }
-              resolve(undefined);
-            });
-          });
-          
+          const canvas = document.getElementById(canvas_id) as HTMLCanvasElement | null;
+          if (canvas) {
+            const ctx = canvas.getContext('2d');
+            if (ctx) {
+              ctx.clearRect(0, 0, canvas.width, canvas.height);
+              fallbackState.memoryBlocks.forEach((block) => {
+                ctx.fillStyle = block.color;
+                ctx.fillRect(block.x * 10, block.y * 10, block.width * 10, block.height * 10);
+              });
+            }
+          }
           const renderTime = performance.now() - start;
-          if (renderTime > 16.67) { // Alert if frame time > 60fps
+          if (renderTime > 16.67) {
             logger.warn(`⚠️ Slow render frame: ${renderTime.toFixed(2)}ms`);
           }
         },
         get_pointer_count() {
-          return this._pointers.size;
+          return fallbackState.pointers.size;
         },
         get_memory_block_count() {
-          return this._memoryBlocks.size;
+          return fallbackState.memoryBlocks.size;
         },
         set_animation_speed(speed: number) {
-          this._animationSpeed = Math.max(0.1, Math.min(5.0, speed));
+          fallbackState.animationSpeed = Math.max(0.1, Math.min(5.0, speed));
         },
         reset() {
-          this._pointers.clear();
-          this._memoryBlocks.clear();
-          this._animationSpeed = 1.0;
-        }
-      } as WebAssemblyEngine;
+          fallbackState.pointers.clear();
+          fallbackState.memoryBlocks.clear();
+          fallbackState.animationSpeed = 1.0;
+        },
+      };
 
       setEngine(wasmEngine || fallbackEngine);
 
@@ -229,7 +228,11 @@ export function useWebAssembly(): UseWebAssemblyReturn {
   const render = useCallback(async (canvasId: string) => {
     if (engine) {
       try {
-        await engine.render(canvasId);
+        // `render` puede ser sync desde WASM; unifica como promesa
+        const maybePromise = engine.render(canvasId);
+        if (maybePromise instanceof Promise) {
+          await maybePromise;
+        }
       } catch (err) {
         setError('Error during rendering');
       }

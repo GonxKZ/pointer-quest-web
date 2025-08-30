@@ -535,7 +535,7 @@ export const respectMotionPreferences = css`
   }
 `;
 
-export default {
+const ResponsiveExports = {
   media,
   responsive,
   containerStyles,
@@ -551,3 +551,5 @@ export default {
   responsiveSpacing,
   respectMotionPreferences
 };
+
+export default ResponsiveExports;

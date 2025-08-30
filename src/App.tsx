@@ -12,25 +12,31 @@ import PWAManager from './components/PWAComponents';
 import ThemeToggle from './components/ThemeToggle';
 import AccessibilityPanel from './components/AccessibilityPanel';
 import { useContrastValidation } from './utils/contrastChecker';
-import AccessibilityAuditor from './components/AccessibilityAuditor';
-import AxeDevTools from './components/AxeDevTools';
 import KeyboardShortcutsGuide from './components/KeyboardShortcutsGuide';
+// Heavy dev tools are lazy-loaded only in development
+const AccessibilityAuditor = process.env.NODE_ENV === 'development'
+  ? lazy(() => import(/* webpackChunkName: "accessibility-auditor" */ './components/AccessibilityAuditor'))
+  : ((): any => null) as any;
+const AxeDevTools = process.env.NODE_ENV === 'development'
+  ? lazy(() => import(/* webpackChunkName: "axe-devtools" */ './components/AxeDevTools'))
+  : ((): any => null) as any;
+ 
 
 // Optimized lazy loading with better chunk splitting
 const MemoryVisualizer3D = lazy(() => 
-  import(/* webpackChunkName: "3d-visualizer" */ './3d/MemoryVisualizer3D')
+  import(/* webpackChunkName: "3d-visualizer", webpackPrefetch: true */ './3d/MemoryVisualizer3D')
 );
 const LessonRouter = lazy(() => 
-  import(/* webpackChunkName: "lesson-router" */ './components/LessonRouter')
+  import(/* webpackChunkName: "lesson-router", webpackPrefetch: true */ './components/LessonRouter')
 );
 const HomePage = lazy(() => 
-  import(/* webpackChunkName: "home-page" */ './pages/HomePage')
+  import(/* webpackChunkName: "home-page", webpackPrefetch: true */ './pages/HomePage')
 );
 const Navbar = lazy(() => 
-  import(/* webpackChunkName: "navbar" */ './components/Navbar')
+  import(/* webpackChunkName: "navbar", webpackPrefetch: true */ './components/Navbar')
 );
 const LessonList = lazy(() => 
-  import(/* webpackChunkName: "lesson-list" */ './components/LessonList')
+  import(/* webpackChunkName: "lesson-list", webpackPrefetch: true */ './components/LessonList')
 );
 const ErrorModal = lazy(() => 
   import(/* webpackChunkName: "error-modal" */ './components/ErrorModal')
@@ -552,11 +558,19 @@ function AppContent() {
         </Suspense>
       )}
       
-      {/* Accessibility Auditor - always available for testing */}
-      <AccessibilityAuditor />
+      {/* Accessibility Auditor - dev only, lazy-loaded */}
+      {process.env.NODE_ENV === 'development' && (
+        <Suspense fallback={null}>
+          <AccessibilityAuditor />
+        </Suspense>
+      )}
       
-      {/* Axe DevTools - development only */}
-      <AxeDevTools />
+      {/* Axe DevTools - development only, lazy-loaded */}
+      {process.env.NODE_ENV === 'development' && (
+        <Suspense fallback={null}>
+          <AxeDevTools />
+        </Suspense>
+      )}
       
       {/* Keyboard Shortcuts Guide - WCAG 2.1 AA */}
       <KeyboardShortcutsGuide />

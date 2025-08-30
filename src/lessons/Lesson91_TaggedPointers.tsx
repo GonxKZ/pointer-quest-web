@@ -16,7 +16,8 @@ import {
   ButtonGroup,
   CodeBlock,
   PerformanceMonitor,
-  AccessibilityAnnouncer,
+  AccessibilityAnnouncer as AccessibilityAnnouncerComponent,
+  AccessibilityAnnouncerClass,
   UndefinedBehaviorWarning,
   PerformanceComparison
 } from '../design-system';
@@ -194,7 +195,7 @@ const Lesson91_TaggedPointers: React.FC = () => {
     performanceGain: 0
   });
 
-  const announcer = AccessibilityAnnouncer();
+  const announcer = AccessibilityAnnouncerClass.getInstance();
 
   const updateMetrics = useCallback((metrics: any) => {
     setState(prev => ({ ...prev, ...metrics }));
@@ -1002,7 +1003,11 @@ void demonstrate_performance_analysis() {
   return (
     <LessonLayout
       title={state.language === 'en' ? "Lesson 91: Tagged Pointers - Advanced Memory Optimization" : "Lección 91: Tagged Pointers - Optimización Avanzada de Memoria"}
+      lessonNumber={91}
       lessonId="lesson-91"
+      difficulty="Expert"
+      topic="advanced"
+      estimatedTime={35}
     >
       <Section>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
@@ -1166,30 +1171,27 @@ void demonstrate_performance_analysis() {
         
         <PerformanceComparison
           title={state.language === 'en' ? 'Tagged Pointer Implementation Comparison' : 'Comparación de Implementaciones Tagged Pointer'}
-          scenarios={[
+          approaches={[
             {
               name: state.language === 'en' ? 'Basic Tagging' : 'Tagging Básico',
-              metrics: {
-                [state.language === 'en' ? 'Simplicity' : 'Simplicidad']: 90,
-                [state.language === 'en' ? 'Performance' : 'Rendimiento']: 75,
-                [state.language === 'en' ? 'Type Safety' : 'Seguridad de Tipos']: 40
-              }
+              code: '',
+              performance: 'medium',
+              description: state.language === 'en' ? 'Simple mask and shift' : 'Máscara y desplazamiento simples',
+              metrics: { time: '—', memory: '—', cacheMisses: 0 }
             },
             {
               name: state.language === 'en' ? 'Template-Based' : 'Basado en Template',
-              metrics: {
-                [state.language === 'en' ? 'Simplicity' : 'Simplicidad']: 60,
-                [state.language === 'en' ? 'Performance' : 'Rendimiento']: 95,
-                [state.language === 'en' ? 'Type Safety' : 'Seguridad de Tipos']: 95
-              }
+              code: '',
+              performance: 'optimal',
+              description: state.language === 'en' ? 'Generic tagging with templates' : 'Tagging genérico con templates',
+              metrics: { time: '—', memory: '—', cacheMisses: 0 }
             },
             {
               name: state.language === 'en' ? 'Platform-Optimized' : 'Optimizado para Plataforma',
-              metrics: {
-                [state.language === 'en' ? 'Simplicity' : 'Simplicidad']: 40,
-                [state.language === 'en' ? 'Performance' : 'Rendimiento']: 100,
-                [state.language === 'en' ? 'Type Safety' : 'Seguridad de Tipos']: 70
-              }
+              code: '',
+              performance: 'fast',
+              description: state.language === 'en' ? 'Uses platform-specific features' : 'Usa características específicas de plataforma',
+              metrics: { time: '—', memory: '—', cacheMisses: 0 }
             }
           ]}
         />

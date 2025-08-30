@@ -496,7 +496,7 @@ void modern_function(const int& value) {  // Más claro que const int*
     <LessonLayout
       title="Tarea 7: const con Punteros - Mutabilidad Selectiva"
       lessonNumber={7}
-      topic="pointers"
+      topic="basic"
       difficulty="Intermediate"
       estimatedTime={25}
       progress={Math.round((currentStep + 1) / steps.length * 100)}

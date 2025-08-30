@@ -27,8 +27,8 @@ import {
   CodeBlock,
   
   // Utilities
-  PerformanceMonitor,
-  AccessibilityAnnouncer,
+  PerformanceMonitorClass,
+  AccessibilityAnnouncerClass,
   generateAriaLabel,
   
   // Theme and types
@@ -55,8 +55,8 @@ interface EnhancedMemoryState extends MemoryState {
 
 export const RefactoredLesson01_RawPtr: React.FC = () => {
   const { state } = useApp();
-  const performanceMonitor = PerformanceMonitor.getInstance();
-  const announcer = AccessibilityAnnouncer.getInstance();
+  const performanceMonitor = PerformanceMonitorClass.getInstance();
+  const announcer = AccessibilityAnnouncerClass.getInstance();
   
   // Enhanced state management
   const [memoryState, setMemoryState] = useState<EnhancedMemoryState>({
@@ -247,8 +247,8 @@ int main() {
       progress={(currentStep / steps.length) * 100}
       showProgress
       showNavigation
-      onNext={() => console.log('Navigate to lesson 2')}
-      onPrevious={() => console.log('Navigate to introduction')}
+      onNext={() => { /* eslint-disable no-console */ console.log('Navigate to lesson 2'); }}
+      onPrevious={() => { /* eslint-disable no-console */ console.log('Navigate to introduction'); }}
       canGoNext={currentStep >= steps.length - 1}
       canGoPrevious={true}
     >

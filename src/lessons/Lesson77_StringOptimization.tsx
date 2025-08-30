@@ -16,7 +16,8 @@ import {
   ButtonGroup,
   CodeBlock,
   PerformanceMonitor,
-  AccessibilityAnnouncer
+  AccessibilityAnnouncer as AccessibilityAnnouncerComponent,
+  AccessibilityAnnouncerClass
 } from '../design-system';
 
 interface StringOptState {
@@ -111,7 +112,7 @@ const Lesson77_StringOptimization: React.FC = () => {
     memoryUsage: 0
   });
 
-  const announcer = AccessibilityAnnouncer();
+  const announcer = AccessibilityAnnouncerClass.getInstance();
 
   const updateMetrics = useCallback((metrics: any) => {
     setState(prev => ({ ...prev, ...metrics }));
@@ -829,7 +830,11 @@ void benchmark_rope_operations() {
   return (
     <LessonLayout
       title={state.language === 'en' ? "Lesson 77: String Optimization Techniques" : "Lección 77: Técnicas de Optimización de Strings"}
+      lessonNumber={77}
       lessonId="lesson-77"
+      difficulty="Advanced"
+      topic="memory"
+      estimatedTime={22}
     >
       <Section>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>

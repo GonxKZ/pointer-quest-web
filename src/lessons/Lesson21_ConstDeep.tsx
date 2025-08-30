@@ -14,6 +14,8 @@ import {
   InteractiveSection,
   StatusDisplay,
   ButtonGroup,
+  Button,
+  ConstAnalysisPanel,
   theme
 } from '../design-system';
 import { useApp } from '../context/AppContext';
@@ -113,7 +115,7 @@ const Input = ({ type, min, max, value, onChange, ...props }: {
 
 
 
-const Button = styled.button<{ variant?: 'primary' | 'secondary' | 'danger' | 'success' | 'warning' }>`
+const ConstButton = styled.button<{ variant?: 'primary' | 'secondary' | 'danger' | 'success' | 'warning' }>`
   background: ${props => 
     props.variant === 'danger' ? 'linear-gradient(45deg, #ff4444, #cc0000)' :
     props.variant === 'success' ? 'linear-gradient(45deg, #44ff44, #00cc00)' :
@@ -763,54 +765,54 @@ const Lesson21_ConstDeep: React.FC = () => {
           <SectionTitle>🎮 Crear Variaciones</SectionTitle>
                 
                 <ButtonGroup>
-            <Button onClick={createBasicExample} variant="primary">
+            <ConstButton onClick={createBasicExample} variant="primary">
                   1. Mutable ptr & pointee
-                </Button>
+                </ConstButton>
                 
-                <Button 
+                <ConstButton 
                   onClick={createConstPointer}
                   disabled={state.currentStep < 1}
                   variant="warning"
                 >
                   2. const Pointer
-                </Button>
+                </ConstButton>
                 
-                <Button 
+                <ConstButton 
                   onClick={createConstPointee}
                   disabled={state.currentStep < 2}
                   variant="warning"
                 >
                   3. const Pointee
-                </Button>
+                </ConstButton>
                 
-                <Button 
+                <ConstButton 
                   onClick={createConstBoth}
                   disabled={state.currentStep < 3}
                   variant="danger"
                 >
                   4. const Both
-                </Button>
+                </ConstButton>
           </ButtonGroup>
         </InteractiveSection>
 
               <InteractiveSection>
           <SectionTitle>🔧 Probar Modificaciones</SectionTitle>
 <ButtonGroup>
-            <Button onClick={() => attemptModification('ptr_mutable', 'pointer')}>
+            <ConstButton onClick={() => attemptModification('ptr_mutable', 'pointer')}>
                   Reasignar ptr mutable
-                </Button>
+                </ConstButton>
                 
-                <Button onClick={() => attemptModification('const_ptr', 'pointer')}>
+                <ConstButton onClick={() => attemptModification('const_ptr', 'pointer')}>
                   ❌ Reasignar const ptr
-                </Button>
+                </ConstButton>
                 
-                <Button onClick={() => attemptModification('ptr_mutable', 'pointee')}>
+                <ConstButton onClick={() => attemptModification('ptr_mutable', 'pointee')}>
                   Modificar mutable pointee
-                </Button>
+                </ConstButton>
                 
-                <Button onClick={() => attemptModification('ptr_const_pointee', 'pointee')}>
+                <ConstButton onClick={() => attemptModification('ptr_const_pointee', 'pointee')}>
                   ❌ Modificar const pointee
-                </Button>
+                </ConstButton>
           </ButtonGroup>
           </InteractiveSection>
             </>
@@ -827,7 +829,7 @@ const Lesson21_ConstDeep: React.FC = () => {
                   'public:',
                   '    // ❌ SHALLOW const - widget_ pointer es const, pero Widget no',
                   '    void shallow_const() const {',
-                  "        // widget_.reset(...);     // ERROR: can't modify pointer",
+                  "        // widget_.reset(...);     // ERROR: can\'t modify pointer",
                   '        widget_->modify();         // ✅ OK: Widget is not const!',
                   '    }',
                   '    ',
@@ -1024,9 +1026,9 @@ const Lesson21_ConstDeep: React.FC = () => {
             </ul>
           </Section>
 
-          <Button onClick={resetDemo} variant="secondary">
+          <ConstButton onClick={resetDemo} variant="secondary">
             🔄 Reiniciar Demostración
-          </Button>
+          </ConstButton>
               </TheoryPanel>
     </LessonLayout>
   );

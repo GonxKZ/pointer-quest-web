@@ -212,7 +212,7 @@ function InheritanceVisualization({ stage }: InheritanceVisualizationProps) {
   );
 }
 
-export default function Lesson51_SharedPtrMultipleInheritance({ onComplete, isCompleted }: Lesson51Props) {
+export default function Lesson51_SharedPtrMultipleInheritance({ onComplete, isCompleted: _isCompleted }: Lesson51Props) {
   const [currentStage, setCurrentStage] = useState(0);
   const [quizAnswers, setQuizAnswers] = useState<number[]>([]);
   const [showResults, setShowResults] = useState(false);
@@ -271,7 +271,7 @@ export default function Lesson51_SharedPtrMultipleInheritance({ onComplete, isCo
         "Both B and C are correct"
       ],
       correct: 3,
-      explanation: "dynamic_pointer_cast safely returns nullptr for invalid casts, while static_pointer_cast doesn't check validity but performs the cast."
+      explanation: "dynamic_pointer_cast safely returns nullptr for invalid casts, while static_pointer_cast doesn\'t check validity but performs the cast."
     }
   ];
 
@@ -283,7 +283,8 @@ export default function Lesson51_SharedPtrMultipleInheritance({ onComplete, isCo
     if (newAnswers.length === quizQuestions.length && newAnswers.every(a => a !== undefined)) {
       setShowResults(true);
       const score = newAnswers.reduce((acc, answer, index) => {
-        return acc + (answer === quizQuestions[index].correct ? 20 : 0);
+        const question = quizQuestions[index];
+        return acc + (question && answer === question.correct ? 20 : 0);
       }, 0);
       onComplete(score);
     }
@@ -686,7 +687,8 @@ void demonstrateCommonPitfall() {
         {showResults && (
           <ScoreDisplay>
             Your Score: {quizAnswers.reduce((acc, answer, index) => {
-              return acc + (answer === quizQuestions[index].correct ? 20 : 0);
+              const question = quizQuestions[index];
+              return acc + (question && answer === question.correct ? 20 : 0);
             }, 0)}/100
           </ScoreDisplay>
         )}

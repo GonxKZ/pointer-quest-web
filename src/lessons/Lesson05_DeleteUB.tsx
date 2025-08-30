@@ -14,6 +14,7 @@ import {
   InteractiveSection,
   StatusDisplay,
   ButtonGroup,
+  CriticalError,
   theme
 } from '../design-system';
 
@@ -591,7 +592,7 @@ delete ptr;  // OK - no hace nada
           <p><strong>Paso {currentStep + 1} de {steps.length}:</strong> {steps[currentStep]}</p>
           
           <InteractiveSection>
-            <ButtonGroup orientation="horizontal" spacing="2">
+            <ButtonGroup orientation="horizontal" spacing={2}>
               <Button 
                 onClick={performDelete} 
                 variant={state.deleteCount === 0 ? "success" : "danger"}

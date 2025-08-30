@@ -16,7 +16,8 @@ import {
   ButtonGroup,
   CodeBlock,
   PerformanceMonitor,
-  AccessibilityAnnouncer,
+  AccessibilityAnnouncer as AccessibilityAnnouncerComponent,
+  AccessibilityAnnouncerClass,
   PerformanceComparison
 } from '../design-system';
 
@@ -123,7 +124,7 @@ const Lesson82_MakeShared: React.FC = () => {
     exceptionsSafe: 0
   });
 
-  const announcer = AccessibilityAnnouncer();
+  const announcer = AccessibilityAnnouncerClass.getInstance();
 
   const updateMetrics = useCallback((metrics: any) => {
     setState(prev => ({ ...prev, ...metrics }));
@@ -890,7 +891,11 @@ void demonstrate_custom_implementations() {
   return (
     <LessonLayout
       title={state.language === 'en' ? "Lesson 82: Advanced std::make_shared" : "Lección 82: std::make_shared Avanzado"}
+      lessonNumber={82}
       lessonId="lesson-82"
+      difficulty="Advanced"
+      topic="smart"
+      estimatedTime={25}
     >
       <Section>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
@@ -1000,18 +1005,20 @@ void demonstrate_custom_implementations() {
           scenarios={[
             {
               name: state.language === 'en' ? 'shared_ptr constructor' : 'constructor shared_ptr',
+              code: 'std::shared_ptr<Object> ptr(new Object);',
+              performance: 'medium',
+              description: state.language === 'en' ? 'Two separate allocations, potential for exceptions between them' : 'Dos allocaciones separadas, potencial para excepciones entre ellas',
               metrics: {
-                [state.language === 'en' ? 'Allocations' : 'Allocaciones']: 2,
-                [state.language === 'en' ? 'Cache Misses' : 'Cache Misses']: 45,
-                [state.language === 'en' ? 'Exception Safety' : 'Seguridad Excepciones']: 60
+                cacheMisses: 45
               }
             },
             {
               name: state.language === 'en' ? 'make_shared' : 'make_shared',
+              code: 'auto ptr = std::make_shared<Object>();',
+              performance: 'optimal',
+              description: state.language === 'en' ? 'Single allocation, exception safe, better cache locality' : 'Allocación única, seguro ante excepciones, mejor localidad de cache',
               metrics: {
-                [state.language === 'en' ? 'Allocations' : 'Allocaciones']: 1,
-                [state.language === 'en' ? 'Cache Misses' : 'Cache Misses']: 20,
-                [state.language === 'en' ? 'Exception Safety' : 'Seguridad Excepciones']: 100
+                cacheMisses: 20
               }
             }
           ]}

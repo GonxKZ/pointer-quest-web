@@ -41,9 +41,9 @@ export interface Lesson {
 export interface LessonProgress {
   lessonId: number;
   completed: boolean;
-  score: number;
-  attempts: number;
   timeSpent: number;
+  hintsUsed: number;
+  errors: number;
 }
 
 export interface UserProgress {
@@ -51,6 +51,7 @@ export interface UserProgress {
   completedLessons: number[];
   totalScore: number;
   achievements: string[];
+  lessonProgress: Record<number, LessonProgress>;
 }
 
 export interface ThreeDVisualization {

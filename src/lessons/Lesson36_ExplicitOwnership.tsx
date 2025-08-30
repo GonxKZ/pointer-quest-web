@@ -612,14 +612,14 @@ void clear_api(owner<Widget*> widget) {
 }
 
 void observe_only(Widget* widget) {
-    // Clear: I don't own widget, someone else manages it
+    // Clear: I don\'t own widget, someone else manages it
     widget->process();
     // No delete - not my responsibility
 }`;
     }
     
     if (demonstration === 'api_clarity') {
-      return state.codeSnippets[currentExample].code;
+      return state.codeSnippets[currentExample]?.code ?? '';
     }
     
     if (demonstration === 'migration') {
@@ -799,7 +799,7 @@ void check_ownership(owner<Widget*> w) {
 }
 
 void check_observer(Widget* w) {
-    // delete w;  // ⚠️ Warning - non-owner shouldn't delete
+    // delete w;  // ⚠️ Warning - non-owner shouldn\'t delete
 }
 
 // 3. API contract clarity
@@ -888,14 +888,14 @@ public:
                 ➡️ Next Example
               </Button>
               
-              {state.codeSnippets[state.currentExample] && (
+              {state.codeSnippets?.[state.currentExample] && (
                 <div style={{ marginTop: '0.5rem', fontSize: '0.9rem' }}>
-                  <div><strong>{state.codeSnippets[state.currentExample].title}</strong></div>
+                  <div><strong>{state.codeSnippets[state.currentExample]?.title}</strong></div>
                   <div style={{ color: 
-                    state.codeSnippets[state.currentExample].ownershipClarity === 'clear' ? '#2ed573' : 
-                    state.codeSnippets[state.currentExample].ownershipClarity === 'ambiguous' ? '#ffa500' : '#ff4757'
+                    state.codeSnippets[state.currentExample]?.ownershipClarity === 'clear' ? '#2ed573' : 
+                    state.codeSnippets[state.currentExample]?.ownershipClarity === 'ambiguous' ? '#ffa500' : '#ff4757'
                   }}>
-                    Clarity: {state.codeSnippets[state.currentExample].ownershipClarity}
+                    Clarity: {state.codeSnippets[state.currentExample]?.ownershipClarity}
                   </div>
                 </div>
               )}

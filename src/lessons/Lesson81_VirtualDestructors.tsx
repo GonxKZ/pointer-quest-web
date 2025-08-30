@@ -233,7 +233,7 @@ const VirtualDestructorVisualization: React.FC<{
   });
 
   const renderClassHierarchy = () => {
-    const hierarchyBlocks = [];
+    const hierarchyBlocks: JSX.Element[] = [];
     const maxLevel = Math.max(...classHierarchy.current.map(c => c.level));
     
     classHierarchy.current.forEach((cls, index) => {
@@ -296,7 +296,7 @@ const VirtualDestructorVisualization: React.FC<{
   };
 
   const renderInheritanceConnections = () => {
-    const connections = [];
+    const connections: JSX.Element[] = [];
     
     // Draw inheritance arrows
     for (let i = 1; i < classHierarchy.current.length; i++) {
@@ -386,10 +386,13 @@ const Lesson81_VirtualDestructors: React.FC = () => {
   return (
     <LessonLayout
       title={state.language === 'en' ? "Lesson 81: Virtual Destructors and Polymorphism" : "Lección 81: Destructores Virtuales y Polimorfismo"}
-      description={state.language === 'en' ? 
-        "Master virtual destructors, inheritance hierarchies, and safe polymorphic destruction patterns" : 
-        "Domina destructores virtuales, jerarquías de herencia y patrones de destrucción polimórfica segura"}
+      lessonNumber={81}
     >
+      <p>
+        {state.language === 'en'
+          ? 'Master virtual destructors, inheritance hierarchies, and safe polymorphic destruction patterns'
+          : 'Domina destructores virtuales, jerarquías de herencia y patrones de destrucción polimórfica segura'}
+      </p>
       <AccessibilityAnnouncer 
         message={state.language === 'en' ? 
           `Virtual destructor visualization showing ${state.scenario} with ${state.memoryLeaks} memory leaks` :
@@ -487,22 +490,23 @@ const Lesson81_VirtualDestructors: React.FC = () => {
         </div>
 
         <PerformanceMonitor
-          metrics={{
-            [state.language === 'en' ? 'Virtual Destructors' : 'Destructores Virtuales']: state.virtualDestructors,
-            [state.language === 'en' ? 'Memory Leaks' : 'Fugas de Memoria']: state.memoryLeaks,
-            [state.language === 'en' ? 'Destructor Calls' : 'Llamadas de Destructor']: state.destructorCalls,
-            [state.language === 'en' ? 'VTable Overhead (bytes)' : 'Sobrecarga VTable (bytes)']: state.vtableOverhead,
-            [state.language === 'en' ? 'Polymorphic Objects' : 'Objetos Polimórficos']: state.polymorphicObjects,
-            [state.language === 'en' ? 'Exception Safety %' : 'Seguridad de Excepciones %']: state.exceptionSafety
-          }}
+          metrics={[
+            { name: state.language === 'en' ? 'Virtual Destructors' : 'Destructores Virtuales', value: state.virtualDestructors },
+            { name: state.language === 'en' ? 'Memory Leaks' : 'Fugas de Memoria', value: state.memoryLeaks },
+            { name: state.language === 'en' ? 'Destructor Calls' : 'Llamadas de Destructor', value: state.destructorCalls },
+            { name: state.language === 'en' ? 'VTable Overhead (bytes)' : 'Sobrecarga VTable (bytes)', value: state.vtableOverhead },
+            { name: state.language === 'en' ? 'Polymorphic Objects' : 'Objetos Polimórficos', value: state.polymorphicObjects },
+            { name: state.language === 'en' ? 'Exception Safety %' : 'Seguridad de Excepciones %', value: state.exceptionSafety }
+          ]}
         />
       </InteractiveSection>
 
       {state.memoryLeaks > 0 && (
         <UndefinedBehaviorWarning
-          warning={state.language === 'en' ? 
-            "Memory leaks detected! Non-virtual destructors in polymorphic base classes cause undefined behavior and resource leaks." :
-            "¡Fugas de memoria detectadas! Los destructores no virtuales en clases base polimórficas causan comportamiento indefinido y fugas de recursos."
+          title={state.language === 'en' ? 'Memory Leaks Detected' : '¡Fugas de Memoria Detectadas!'}
+          description={state.language === 'en' ? 
+            'Non-virtual destructors in polymorphic base classes cause undefined behavior and resource leaks.' :
+            'Los destructores no virtuales en clases base polimórficas causan comportamiento indefinido y fugas de recursos.' 
           }
         />
       )}
@@ -854,7 +858,7 @@ void analizar_costo_destructor_virtual() {
         
         <p>
           {state.language === 'en' ? 
-            "Pure virtual destructors are used in abstract base classes to prevent instantiation while ensuring virtual destruction. Unlike other pure virtual functions, pure virtual destructors must still have an implementation because they're called during the destruction chain." :
+            "Pure virtual destructors are used in abstract base classes to prevent instantiation while ensuring virtual destruction. Unlike other pure virtual functions, pure virtual destructors must still have an implementation because they\'re called during the destruction chain." :
             "Los destructores virtuales puros se usan en clases base abstractas para prevenir instanciación mientras aseguran destrucción virtual. A diferencia de otras funciones virtuales puras, los destructores virtuales puros deben tener una implementación porque son llamados durante la cadena de destrucción."
           }
         </p>
@@ -2056,32 +2060,36 @@ void demostrar_raii_destructores_virtuales() {
       </Section>
 
       <PerformanceComparison
+        title={state.language === 'en' ? 'Destructor Pattern Comparison' : 'Comparación de Patrones de Destructor'}
         scenarios={[
           {
             name: state.language === 'en' ? 'Non-Virtual Destructor' : 'Destructor No Virtual',
+            code: 'class Base { ~Base() { } };',
+            performance: 'fast',
+            description: state.language === 'en' ? 'No overhead but unsafe for polymorphic deletion' : 'Sin sobrecarga pero inseguro para eliminación polimórfica',
             metrics: {
-              [state.language === 'en' ? 'Memory Overhead' : 'Sobrecarga Memoria']: '0 bytes',
-              [state.language === 'en' ? 'Call Overhead' : 'Sobrecarga Llamada']: '0 cycles',
-              [state.language === 'en' ? 'Memory Safety' : 'Seguridad Memoria']: state.language === 'en' ? 'UNSAFE' : 'INSEGURO',
-              [state.language === 'en' ? 'Polymorphic Support' : 'Soporte Polimórfico']: state.language === 'en' ? 'None' : 'Ninguno'
+              memory: '0 bytes',
+              time: '0 cycles'
             }
           },
           {
             name: state.language === 'en' ? 'Virtual Destructor' : 'Destructor Virtual',
+            code: 'class Base { virtual ~Base() { } };',
+            performance: 'optimal',
+            description: state.language === 'en' ? 'Safe polymorphic deletion with minimal overhead' : 'Eliminación polimórfica segura con sobrecarga mínima',
             metrics: {
-              [state.language === 'en' ? 'Memory Overhead' : 'Sobrecarga Memoria']: '8 bytes/object',
-              [state.language === 'en' ? 'Call Overhead' : 'Sobrecarga Llamada']: '2-3 cycles',
-              [state.language === 'en' ? 'Memory Safety' : 'Seguridad Memoria']: state.language === 'en' ? 'SAFE' : 'SEGURO',
-              [state.language === 'en' ? 'Polymorphic Support' : 'Soporte Polimórfico']: state.language === 'en' ? 'Complete' : 'Completo'
+              memory: '8 bytes/object',
+              time: '2-3 cycles'
             }
           },
           {
             name: state.language === 'en' ? 'Pure Virtual Destructor' : 'Destructor Virtual Puro',
+            code: 'class Base { virtual ~Base() = 0; };',
+            performance: 'optimal',
+            description: state.language === 'en' ? 'Forces abstract base class with safe destruction' : 'Fuerza clase base abstracta con destrucción segura',
             metrics: {
-              [state.language === 'en' ? 'Memory Overhead' : 'Sobrecarga Memoria']: '8 bytes/object',
-              [state.language === 'en' ? 'Call Overhead' : 'Sobrecarga Llamada']: '2-3 cycles',
-              [state.language === 'en' ? 'Memory Safety' : 'Seguridad Memoria']: state.language === 'en' ? 'SAFE' : 'SEGURO',
-              [state.language === 'en' ? 'Polymorphic Support' : 'Soporte Polimórfico']: state.language === 'en' ? 'Abstract Base' : 'Base Abstracta'
+              memory: '8 bytes/object',
+              time: '2-3 cycles'
             }
           }
         ]}

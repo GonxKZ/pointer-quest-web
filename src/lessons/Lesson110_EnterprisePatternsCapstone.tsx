@@ -12,6 +12,28 @@ import {
   InteractiveSection,
   StatusDisplay,
   ButtonGroup,
+  Container,
+  Title,
+  Subtitle,
+  Header,
+  MainContent,
+  SystemControls,
+  SystemButtons,
+  SystemButton,
+  MetricsDisplay,
+  MetricsGrid,
+  MetricItem,
+  MetricLabel,
+  MetricValue,
+  TabContainer,
+  TabButton,
+  TabContent,
+  VisualizationSection,
+  ExamplesSection,
+  PracticesGrid,
+  PracticeCard,
+  InsightsContent,
+  InsightItem,
   theme
 } from '../design-system';
 
@@ -39,7 +61,7 @@ const EnterpriseArchitectureVisualization: React.FC<EnterpriseVisualizationProps
     }
   });
 
-  const systems = [
+  const systems: Array<{ name: string; position: [number, number, number]; color: string; size: number }> = [
     { name: 'Memory Manager', position: [0, 2, 0], color: '#ff6b6b', size: metrics.memoryEfficiency },
     { name: 'Resource Pool', position: [-3, 0, 0], color: '#4ecdc4', size: metrics.scalability },
     { name: 'Error Handler', position: [3, 0, 0], color: '#45b7d1', size: metrics.errorHandling },
@@ -49,7 +71,7 @@ const EnterpriseArchitectureVisualization: React.FC<EnterpriseVisualizationProps
 
   return (
     <group ref={groupRef}>
-      {systems.map((system, index) => (
+      {systems.map((system) => (
         <group key={system.name} position={system.position}>
           <Box
             args={[system.size, system.size, system.size]}
@@ -1693,19 +1715,18 @@ std::atomic<size_t> MemoryLeakDetector::total_freed_{0};
   };
 
   return (
-    <div className="lesson-container">
-      <header className="lesson-header">
-        <h1>{state.language === 'en' ? 'Lesson 110: Enterprise Patterns Capstone' : 'Lección 110: Capstone de Patrones Empresariales'}</h1>
-        <p className="lesson-description">
+    <MainContent>
+      <Header>
+        <Title>{state.language === 'en' ? 'Lesson 110: Enterprise Patterns Capstone' : 'Lección 110: Capstone de Patrones Empresariales'}</Title>
+        <Subtitle>
           {state.language === 'en' 
             ? 'Master enterprise-level C++ patterns for production systems, integrating memory management, RAII, performance optimization, error handling, scalability, and comprehensive monitoring.'
             : 'Domina patrones C++ de nivel empresarial para sistemas de producción, integrando gestión de memoria, RAII, optimización de rendimiento, manejo de errores, escalabilidad y monitoreo integral.'}
-        </p>
-      </header>
+        </Subtitle>
+      </Header>
 
-      <div className="lesson-content">
-        <div className="visualization-section">
-          <SectionTitle>{state.language === 'en' ? 'Enterprise Architecture Visualization' : 'Visualización de Arquitectura Empresarial'}</SectionTitle>
+        <VisualizationSection>
+          <h3>{state.language === 'en' ? 'Enterprise Architecture Visualization' : 'Visualización de Arquitectura Empresarial'}</h3>
 <div className="canvas-container" style={{ height: '400px', background: '#f0f0f0', borderRadius: '8px', marginBottom: '20px' }}>
             <Canvas camera={{ position: [8, 8, 8] }}>
               <ambientLight intensity={0.6} />
@@ -1717,75 +1738,72 @@ std::atomic<size_t> MemoryLeakDetector::total_freed_{0};
             </Canvas>
           </div>
           
-          <div className="system-controls">
-            <SectionTitle>{state.language === 'en' ? 'Enterprise Systems' : 'Sistemas Empresariales'}</SectionTitle>
-<div className="system-buttons">
+          <SystemControls>
+            <h4>{state.language === 'en' ? 'Enterprise Systems' : 'Sistemas Empresariales'}</h4>
+            <SystemButtons>
               {['Memory Manager', 'Resource Pool', 'Error Handler', 'Monitor System', 'Core Engine'].map(system => (
-                <button
+                <SystemButton
                   key={system}
-                  className={`system-button ${selectedSystem === system ? 'active' : ''}`}
+                  active={selectedSystem === system}
                   onClick={() => handleSystemClick(system)}
                 >
                   {system}
-                </button>
+                </SystemButton>
               ))}
-          </div>
-          </div>
+            </SystemButtons>
+          </SystemControls>
           
-          <div className="metrics-display">
-            <SectionTitle>{state.language === 'en' ? 'System Metrics' : 'Métricas del Sistema'}</SectionTitle>
-<div className="metrics-grid">
-              <div className="metric">
-                <span className="metric-label">{state.language === 'en' ? 'Throughput' : 'Rendimiento'}:</span>
-                <span className="metric-value">{(metrics.throughput * 100).toFixed(1)}%</span>
-          </div>
-              <div className="metric">
-                <span className="metric-label">{state.language === 'en' ? 'Memory Efficiency' : 'Eficiencia de Memoria'}:</span>
-                <span className="metric-value">{(metrics.memoryEfficiency * 100).toFixed(1)}%</span>
-              </div>
-              <div className="metric">
-                <span className="metric-label">{state.language === 'en' ? 'Error Handling' : 'Manejo de Errores'}:</span>
-                <span className="metric-value">{(metrics.errorHandling * 100).toFixed(1)}%</span>
-              </div>
-              <div className="metric">
-                <span className="metric-label">{state.language === 'en' ? 'Scalability' : 'Escalabilidad'}:</span>
-                <span className="metric-value">{(metrics.scalability * 100).toFixed(1)}%</span>
-              </div>
-              <div className="metric">
-                <span className="metric-label">{state.language === 'en' ? 'Monitoring' : 'Monitoreo'}:</span>
-                <span className="metric-value">{(metrics.monitoring * 100).toFixed(1)}%</span>
-              </div>
-            </div>
-          </div>
-        </div>
+          <MetricsDisplay>
+            <h4>{state.language === 'en' ? 'System Metrics' : 'Métricas del Sistema'}</h4>
+            <MetricsGrid>
+              <MetricItem>
+                <MetricLabel>{state.language === 'en' ? 'Throughput' : 'Rendimiento'}:</MetricLabel>
+                <MetricValue>{(metrics.throughput * 100).toFixed(1)}%</MetricValue>
+              </MetricItem>
+              <MetricItem>
+                <MetricLabel>{state.language === 'en' ? 'Memory Efficiency' : 'Eficiencia de Memoria'}:</MetricLabel>
+                <MetricValue>{(metrics.memoryEfficiency * 100).toFixed(1)}%</MetricValue>
+              </MetricItem>
+              <MetricItem>
+                <MetricLabel>{state.language === 'en' ? 'Error Handling' : 'Manejo de Errores'}:</MetricLabel>
+                <MetricValue>{(metrics.errorHandling * 100).toFixed(1)}%</MetricValue>
+              </MetricItem>
+              <MetricItem>
+                <MetricLabel>{state.language === 'en' ? 'Scalability' : 'Escalabilidad'}:</MetricLabel>
+                <MetricValue>{(metrics.scalability * 100).toFixed(1)}%</MetricValue>
+              </MetricItem>
+              <MetricItem>
+                <MetricLabel>{state.language === 'en' ? 'Monitoring' : 'Monitoreo'}:</MetricLabel>
+                <MetricValue>{(metrics.monitoring * 100).toFixed(1)}%</MetricValue>
+              </MetricItem>
+            </MetricsGrid>
+          </MetricsDisplay>
+        </VisualizationSection>
 
-        <div className="examples-section">
-          <SectionTitle>{state.language === 'en' ? 'Enterprise Pattern Examples' : 'Ejemplos de Patrones Empresariales'}</SectionTitle>
-<div className="example-tabs">
+        <ExamplesSection>
+          <h3>{state.language === 'en' ? 'Enterprise Pattern Examples' : 'Ejemplos de Patrones Empresariales'}</h3>
+          <TabContainer>
             {Object.keys(examples).map(key => (
-              <button
+              <TabButton
                 key={key}
-                className={`tab-button ${activeExample === key ? 'active' : ''}`}
+                active={activeExample === key}
                 onClick={() => setActiveExample(key)}
               >
                 {examples[key as keyof typeof examples].title}
-              </button>
+              </TabButton>
             ))}
-          </div>
+          </TabContainer>
 
-          <div className="example-content">
-            <div className="code-block">
-              <SectionTitle>{currentExample.title}</SectionTitle>
-<pre>
-                <code>{currentExample.code}</code>
-              </pre>
-          </div>
-          </div>
-        </div>
+          <TabContent>
+            <CodeBlock language="cpp" title={currentExample.title}>
+              {currentExample.code}
+            </CodeBlock>
+          </TabContent>
+        </ExamplesSection>
 
-        <div className="best-practices-section">
-          <SectionTitle>{state.language === 'en' ? 'Enterprise Best Practices' : 'Mejores Prácticas Empresariales'}</SectionTitle>
-<div className="practices-grid">
+        <ExamplesSection>
+          <h3>{state.language === 'en' ? 'Enterprise Best Practices' : 'Mejores Prácticas Empresariales'}</h3>
+          <PracticesGrid>
             <div className="practice-card">
               <SectionTitle>{state.language === 'en' ? 'Memory Management' : 'Gestión de Memoria'}</SectionTitle>
               <ul>
@@ -1845,8 +1863,8 @@ std::atomic<size_t> MemoryLeakDetector::total_freed_{0};
                 <li>{state.language === 'en' ? 'Automated reporting systems' : 'Sistemas de reporte automatizados'}</li>
               </ul>
           </div>
-          </div>
-        </div>
+          </PracticesGrid>
+        </ExamplesSection>
 
         <div className="expert-insights-section">
           <SectionTitle>{state.language === 'en' ? 'Expert Insights' : 'Conocimientos Expertos'}</SectionTitle>
@@ -1888,273 +1906,7 @@ std::atomic<size_t> MemoryLeakDetector::total_freed_{0};
           </div>
           </div>
         </div>
-      </div>
-
-      <style jsx>{`
-        .lesson-container {
-          max-width: 1200px;
-          margin: 0 auto;
-          padding: 20px;
-        }
-
-        .lesson-header {
-          text-align: center;
-          margin-bottom: 30px;
-        }
-
-        .lesson-header h1 {
-          color: #2c3e50;
-          font-size: 2.5em;
-          margin-bottom: 10px;
-        }
-
-        .lesson-description {
-          font-size: 1.1em;
-          color: #7f8c8d;
-          max-width: 800px;
-          margin: 0 auto;
-          line-height: 1.6;
-        }
-
-        .visualization-section {
-          margin-bottom: 30px;
-          padding: 20px;
-          background: white;
-          border-radius: 10px;
-          box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        .visualization-section h3 {
-          color: #2c3e50;
-          margin-bottom: 20px;
-        }
-
-        .system-controls {
-          margin-bottom: 20px;
-        }
-
-        .system-controls h4 {
-          margin-bottom: 10px;
-          color: #34495e;
-        }
-
-        .system-buttons {
-          display: flex;
-          gap: 10px;
-          flex-wrap: wrap;
-        }
-
-        .system-button {
-          padding: 8px 16px;
-          border: 2px solid #3498db;
-          background: white;
-          color: #3498db;
-          border-radius: 5px;
-          cursor: pointer;
-          transition: all 0.3s ease;
-        }
-
-        .system-button:hover {
-          background: #3498db;
-          color: white;
-        }
-
-        .system-button.active {
-          background: #3498db;
-          color: white;
-        }
-
-        .metrics-display {
-          margin-top: 20px;
-        }
-
-        .metrics-display h4 {
-          margin-bottom: 15px;
-          color: #34495e;
-        }
-
-        .metrics-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-          gap: 15px;
-        }
-
-        .metric {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          padding: 10px;
-          background: #f8f9fa;
-          border-radius: 5px;
-          border-left: 4px solid #3498db;
-        }
-
-        .metric-label {
-          font-weight: 500;
-          color: #2c3e50;
-        }
-
-        .metric-value {
-          font-weight: bold;
-          color: #27ae60;
-          font-size: 1.1em;
-        }
-
-        .examples-section {
-          margin-bottom: 30px;
-          padding: 20px;
-          background: white;
-          border-radius: 10px;
-          box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        .examples-section h3 {
-          color: #2c3e50;
-          margin-bottom: 20px;
-        }
-
-        .example-tabs {
-          display: flex;
-          gap: 5px;
-          margin-bottom: 20px;
-          flex-wrap: wrap;
-        }
-
-        .tab-button {
-          padding: 10px 15px;
-          border: none;
-          background: #ecf0f1;
-          color: #2c3e50;
-          border-radius: 5px 5px 0 0;
-          cursor: pointer;
-          transition: all 0.3s ease;
-          white-space: nowrap;
-        }
-
-        .tab-button:hover {
-          background: #d5dbdb;
-        }
-
-        .tab-button.active {
-          background: #3498db;
-          color: white;
-        }
-
-        .example-content {
-          border: 1px solid #bdc3c7;
-          border-radius: 0 5px 5px 5px;
-          overflow: hidden;
-        }
-
-        .code-block {
-          background: #2c3e50;
-        }
-
-        .code-block h4 {
-          background: #34495e;
-          color: white;
-          padding: 15px;
-          margin: 0;
-          border-bottom: 1px solid #4a6741;
-        }
-
-        .code-block pre {
-          margin: 0;
-          padding: 20px;
-          background: #2c3e50;
-          color: #ecf0f1;
-          overflow-x: auto;
-          font-size: 14px;
-          line-height: 1.5;
-        }
-
-        .best-practices-section {
-          margin-bottom: 30px;
-          padding: 20px;
-          background: white;
-          border-radius: 10px;
-          box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        .best-practices-section h3 {
-          color: #2c3e50;
-          margin-bottom: 20px;
-        }
-
-        .practices-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-          gap: 20px;
-        }
-
-        .practice-card {
-          padding: 20px;
-          background: #f8f9fa;
-          border-radius: 8px;
-          border-left: 4px solid #e74c3c;
-        }
-
-        .practice-card h4 {
-          color: #2c3e50;
-          margin-bottom: 15px;
-        }
-
-        .practice-card ul {
-          list-style: none;
-          padding: 0;
-        }
-
-        .practice-card li {
-          padding: 5px 0;
-          position: relative;
-          padding-left: 20px;
-        }
-
-        .practice-card li:before {
-          content: "✓";
-          position: absolute;
-          left: 0;
-          color: #27ae60;
-          font-weight: bold;
-        }
-
-        .expert-insights-section {
-          padding: 20px;
-          background: white;
-          border-radius: 10px;
-          box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        .expert-insights-section h3 {
-          color: #2c3e50;
-          margin-bottom: 20px;
-        }
-
-        .insights-content {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-          gap: 20px;
-        }
-
-        .insight-item {
-          padding: 20px;
-          background: #f8f9fa;
-          border-radius: 8px;
-          border-left: 4px solid #9b59b6;
-        }
-
-        .insight-item h4 {
-          color: #2c3e50;
-          margin-bottom: 10px;
-        }
-
-        .insight-item p {
-          color: #5d6d7e;
-          line-height: 1.6;
-          margin: 0;
-        }
-      `}</style>
-    </div>
+    </MainContent>
   );
 };
 

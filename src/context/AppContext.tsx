@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useReducer, ReactNode } from 'react';
-import { UserProgress, MemoryVisualization } from '../types';
+import { UserProgress, MemoryVisualization, LessonProgress } from '../types';
 
 interface AppState {
   userProgress: UserProgress;
@@ -14,6 +14,7 @@ interface AppState {
 type AppAction =
   | { type: 'SET_CURRENT_LESSON'; payload: number }
   | { type: 'UPDATE_PROGRESS'; payload: Partial<UserProgress> }
+  | { type: 'UPDATE_LESSON_PROGRESS'; payload: { lessonNumber: number; progress: Partial<LessonProgress> } }
   | { type: 'UPDATE_MEMORY'; payload: Partial<MemoryVisualization> }
   | { type: 'TOGGLE_3D_MODE' }
   | { type: 'SHOW_ERROR'; payload: string }
@@ -27,6 +28,7 @@ const initialState: AppState = {
     completedLessons: [],
     totalScore: 0,
     achievements: [],
+    lessonProgress: {},
   },
   currentLesson: 1,
   memoryVisualization: {
@@ -60,6 +62,27 @@ function appReducer(state: AppState, action: AppAction): AppState {
       return {
         ...state,
         userProgress: { ...state.userProgress, ...action.payload },
+      };
+
+    case 'UPDATE_LESSON_PROGRESS':
+      const { lessonNumber, progress } = action.payload;
+      const currentLessonProgress = state.userProgress.lessonProgress[lessonNumber] || {
+        lessonId: lessonNumber,
+        completed: false,
+        timeSpent: 0,
+        hintsUsed: 0,
+        errors: 0
+      };
+      
+      return {
+        ...state,
+        userProgress: {
+          ...state.userProgress,
+          lessonProgress: {
+            ...state.userProgress.lessonProgress,
+            [lessonNumber]: { ...currentLessonProgress, ...progress }
+          }
+        },
       };
 
     case 'UPDATE_MEMORY':
@@ -103,6 +126,8 @@ function appReducer(state: AppState, action: AppAction): AppState {
 interface AppContextType {
   state: AppState;
   dispatch: React.Dispatch<AppAction>;
+  updateProgress: (lessonNumber: number, progress: Partial<LessonProgress>) => void;
+  updateUserProgress: (progress: Partial<UserProgress>) => void;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -122,8 +147,35 @@ interface AppProviderProps {
 export function AppProvider({ children }: AppProviderProps) {
   const [state, dispatch] = useReducer(appReducer, initialState);
 
+  const updateProgress = (lessonNumber: number, progress: Partial<LessonProgress>) => {
+    dispatch({
+      type: 'UPDATE_LESSON_PROGRESS',
+      payload: { lessonNumber, progress }
+    });
+    
+    // If lesson is completed, update overall progress
+    if (progress.completed) {
+      dispatch({
+        type: 'UPDATE_PROGRESS',
+        payload: {
+          currentLesson: Math.max(state.userProgress.currentLesson, lessonNumber),
+          completedLessons: Array.from(
+            new Set([...state.userProgress.completedLessons, lessonNumber])
+          ).sort((a, b) => a - b)
+        }
+      });
+    }
+  };
+
+  const updateUserProgress = (progress: Partial<UserProgress>) => {
+    dispatch({
+      type: 'UPDATE_PROGRESS',
+      payload: progress
+    });
+  };
+
   return (
-    <AppContext.Provider value={{ state, dispatch }}>
+    <AppContext.Provider value={{ state, dispatch, updateProgress, updateUserProgress }}>
       {children}
     </AppContext.Provider>
   );

@@ -3,7 +3,7 @@ import { useApp } from '../context/AppContext';
 import { 
   LessonLayout, Section, SectionTitle, InteractiveSection,
   LearningObjectives, Button, CodeBlock, PerformanceMonitor,
-  AccessibilityAnnouncer, theme, type LessonProgress 
+  AccessibilityAnnouncer, theme
 } from '../design-system';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Text, Box, Line } from '@react-three/drei';
@@ -259,7 +259,7 @@ const MemoryAliasingVisualization: React.FC<{ state: MemoryAliasingState }> = ({
           <Text position={[0, 0.1, 0.2]} fontSize={0.06} color="white" anchorX="center">
             Flow Analysis
           </Text>
-          <Text position={[0, -0.1, 0.2]} fontSize={0.05} color="white" anchorx="center">
+          <Text position={[0, -0.1, 0.2]} fontSize={0.05} color="white" anchorX="center">
             Data Flow Graph
           </Text>
         </group>
@@ -432,7 +432,8 @@ const Lesson67_MemoryAliasing: React.FC = () => {
     }
   });
 
-  const [progress, setProgress] = useState<LessonProgress>({
+  type ProgressState = { currentStep: number; totalSteps: number; completedSteps: number[]; score: number };
+  const [progress, setProgress] = useState<ProgressState>({
     currentStep: 0,
     totalSteps: 8,
     completedSteps: [],
@@ -548,7 +549,7 @@ void demonstrate_optimization_levels() {
     auto start = std::chrono::high_resolution_clock::now();
     
     // This can be heavily optimized:
-    // - Different types don't alias
+    // - Different types don\'t alias
     // - Loop can be vectorized
     // - Operations can be pipelined
     for (size_t i = 0; i < N; ++i) {
@@ -625,7 +626,7 @@ void copy_array_basic(int* dest, const int* src, size_t n) {
 }
 
 void copy_array_restrict(int* restrict dest, const int* restrict src, size_t n) {
-    // With restrict: programmer guarantees dest and src don't overlap
+    // With restrict: programmer guarantees dest and src don\'t overlap
     // Compiler can optimize aggressively
     
     for (size_t i = 0; i < n; ++i) {
@@ -914,7 +915,7 @@ public:
     // Static analysis of address relationships
     template<typename T>
     static bool definitely_no_overlap(T* ptr1, size_t size1, T* ptr2, size_t size2) {
-        // Check if memory regions definitely don't overlap
+        // Check if memory regions definitely don\'t overlap
         uintptr_t addr1 = reinterpret_cast<uintptr_t>(ptr1);
         uintptr_t addr2 = reinterpret_cast<uintptr_t>(ptr2);
         
@@ -961,7 +962,7 @@ public:
     #ifdef __GNUC__
     template<typename T>
     static void optimized_loop_with_hints(T* restrict a, T* restrict b, size_t n) {
-        // Tell compiler these pointers don't alias
+        // Tell compiler these pointers don\'t alias
         __builtin_assume_aligned(a, 64);  // Hint about alignment
         __builtin_assume_aligned(b, 64);
         
@@ -1515,7 +1516,11 @@ void run_all_demonstrations() {
     state.language === 'en' ? 'Learn memory disambiguation strategies' : 'Aprender estrategias de desambiguación de memoria',
     state.language === 'en' ? 'Measure optimization impact of aliasing rules' : 'Medir impacto de optimización de reglas de aliasing',
     state.language === 'en' ? 'Implement aliasing-aware high-performance code' : 'Implementar código de alto rendimiento consciente de aliasing'
-  ];
+  ].map((objective, index) => ({
+    id: `objective-${index}`,
+    objective,
+    completed: false
+  }));
 
   return (
     <LessonLayout
@@ -1523,6 +1528,10 @@ void run_all_demonstrations() {
       subtitle={state.language === 'en' 
         ? "Master compiler aliasing analysis and disambiguation for maximum performance" 
         : "Domina el análisis de aliasing del compilador y desambiguación para máximo rendimiento"}
+      lessonNumber={67}
+      difficulty="Expert"
+      topic="memory"
+      estimatedTime={32}
     >
       <LearningObjectives objectives={learningObjectives} />
 

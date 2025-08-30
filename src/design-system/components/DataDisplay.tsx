@@ -5,7 +5,7 @@
 
 import * as React from 'react';
 import styled, { css, keyframes } from 'styled-components';
-import { BadgeVariant, BaseComponentProps, MetricProps as DesignSystemMetricProps, CardProps as DesignSystemCardProps, BadgeProps as DesignSystemBadgeProps, ProgressProps as DesignSystemProgressProps } from '../types/designSystem';
+import { BadgeVariant, BaseComponentProps } from '../types/designSystem';
 
 // Default theme values as fallbacks
 const defaultTheme = {

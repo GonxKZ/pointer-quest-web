@@ -18,7 +18,7 @@ import {
 } from '../design-system';
 
 
-const IndirectionLevel: React.FC<{ level: number; active: boolean; children: React.ReactNode }> = ({ level, active, children }) => (
+const IndirectionLevel: React.FC<{ level: number; active: boolean; children: React.ReactNode }> = ({ level: _level, active, children }) => (
   <div style={{
     background: active ? 'rgba(233, 30, 99, 0.2)' : 'rgba(233, 30, 99, 0.05)',
     border: `2px solid ${active ? '#e91e63' : 'rgba(233, 30, 99, 0.3)'}`,
@@ -485,7 +485,8 @@ ppp = &other_ppp;       // Modifica el puntero triple
   return (
     <LessonLayout
       title="Tarea 8: Double Pointers - Indirección Múltiple"
-      difficulty="Básico"
+      lessonNumber={8}
+      difficulty="Beginner"
       topic="basic"
       estimatedTime={18}
     >

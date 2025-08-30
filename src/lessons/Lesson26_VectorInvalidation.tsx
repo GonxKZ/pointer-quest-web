@@ -276,7 +276,7 @@ function VectorVisualization({ state }: { state: VectorInvalidationState }) {
           Iterators & Pointers
         </Text>
         
-        {iterators.map((iter, index) => (
+        {iterators.map((iter, _index) => (
           <group key={`iter-${iter.name}`} position={[iter.index * 0.8 - (capacity * 0.8) / 2, 0.3, 0]}>
             <Box args={[0.2, 0.2, 0.2]}>
               <meshStandardMaterial color={iter.valid ? iter.color : '#ff4757'} />
@@ -302,7 +302,7 @@ function VectorVisualization({ state }: { state: VectorInvalidationState }) {
           </group>
         ))}
         
-        {pointers.map((ptr, index) => (
+        {pointers.map((ptr, _index) => (
           <group key={`ptr-${ptr.name}`} position={[ptr.index * 0.8 - (capacity * 0.8) / 2, -0.3, 0]}>
             <Box args={[0.2, 0.2, 0.2]}>
               <meshStandardMaterial color={ptr.valid ? ptr.color : '#ff4757'} />
@@ -619,7 +619,7 @@ const Lesson26_VectorInvalidation: React.FC = () => {
       name: `it_${state.iterators.length}`,
       index: newIndex,
       valid: true,
-      color: colors[state.iterators.length % colors.length]
+      color: colors[state.iterators.length % colors.length] ?? '#888'
     };
     
     setState(prev => ({

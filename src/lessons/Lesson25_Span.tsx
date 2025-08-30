@@ -479,7 +479,7 @@ ${showSubspan ? `\n// Create subspan\nauto sub = span.subspan(${subspanStart}, $
           <Grid>
             <InfoCard>
               <h4>Non-owning View</h4>
-              <CodeBlock>{`// std::span doesn't own data
+              <CodeBlock>{`// std::span doesn\'t own data
 std::span<int> span(data, size);
 
 // Just stores pointer + size

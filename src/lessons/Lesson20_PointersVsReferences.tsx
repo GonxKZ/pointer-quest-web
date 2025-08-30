@@ -14,6 +14,8 @@ import {
   InteractiveSection,
   StatusDisplay,
   ButtonGroup,
+  Button,
+  ComparisonTable,
   theme
 } from '../design-system';
 import { useApp } from '../context/AppContext';
@@ -111,7 +113,7 @@ const Input = ({ type, min, max, value, onChange, ...props }: {
 
 
 
-const Button = styled.button<{ variant?: 'primary' | 'secondary' | 'danger' | 'success' | 'warning' }>`
+const ComparisonButton = styled.button<{ variant?: 'primary' | 'secondary' | 'danger' | 'success' | 'warning' }>`
   background: ${props => 
     props.variant === 'danger' ? 'linear-gradient(45deg, #ff4444, #cc0000)' :
     props.variant === 'success' ? 'linear-gradient(45deg, #44ff44, #00cc00)' :
@@ -659,25 +661,25 @@ int& ref = target;
           <SectionTitle>🎮 Demostración Básica</SectionTitle>
                 
                 <ButtonGroup>
-            <Button onClick={createBasicComparison} variant="primary">
+            <ComparisonButton onClick={createBasicComparison} variant="primary">
                   1. Crear ptr y ref
-                </Button>
+                </ComparisonButton>
                 
-                <Button 
+                <ComparisonButton 
                   onClick={demonstrateNullPointer}
                   disabled={state.currentStep < 1}
                   variant="warning"
                 >
                   2. ⚠️ Null pointer
-                </Button>
+                </ComparisonButton>
                 
-                <Button 
+                <ComparisonButton 
                   onClick={demonstrateReassignment}
                   disabled={state.currentStep < 2}
                   variant="secondary"
                 >
                   3. Reasignar pointer
-                </Button>
+                </ComparisonButton>
           </ButtonGroup>
         </InteractiveSection>
 
@@ -747,13 +749,13 @@ void process(gsl::not_null<Widget*> widget) {
               <InteractiveSection>
           <SectionTitle>🔧 not_null Demo</SectionTitle>
                 
-                <Button 
+                <ComparisonButton 
                   onClick={introduceNotNull}
                   disabled={state.currentStep < 3}
                   variant="success"
                 >
                   4. Introducir not_null
-                </Button>
+                </ComparisonButton>
           </InteractiveSection>
 
               <SafetyPanel level={state.safetyAnalysis.nullSafety}>
@@ -797,9 +799,9 @@ void process(gsl::not_null<Widget*> widget) {  // ✅ Best of both
               <InteractiveSection>
           <SectionTitle>🎯 Guidelines Compliance</SectionTitle>
                 
-                <Button onClick={showGuidelinesCompliance} variant="success">
+                <ComparisonButton onClick={showGuidelinesCompliance} variant="success">
                   5. Mostrar Guidelines
-                </Button>
+                </ComparisonButton>
           </InteractiveSection>
 
               <Section>
@@ -839,7 +841,7 @@ std::optional<int&> opt_ref;  // ERROR: references no optionals
 // ❌ Reference reassignment confusion
 void confusing(int& ref) {
     int other = 99;
-    ref = other;      // Assigns VALUE, doesn't rebind!
+    ref = other;      // Assigns VALUE, doesn\'t rebind!
 }
 
 // ✅ Correct patterns
@@ -850,9 +852,9 @@ auto& ref = get_valid_object();                     // ✅`}</CodeBlock>
             </>
           )}
 
-          <Button onClick={resetDemo} variant="secondary">
+          <ComparisonButton onClick={resetDemo} variant="secondary">
             🔄 Reiniciar Demostración
-          </Button>
+          </ComparisonButton>
               </TheoryPanel>
     </LessonLayout>
   );

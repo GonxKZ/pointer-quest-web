@@ -130,6 +130,7 @@ export function ThemeProvider({
         setIsSystemTheme(false);
       }
     } catch (error) {
+      /* eslint-disable no-console */
       console.warn('[Theme] Failed to load theme from storage:', error);
     }
   }, [storageKey, detectSystemTheme, availableThemes]);
@@ -142,6 +143,7 @@ export function ThemeProvider({
       localStorage.setItem(storageKey, mode);
       localStorage.setItem(STORAGE_KEYS.THEME_PREFERENCES, JSON.stringify(preferences));
     } catch (error) {
+      /* eslint-disable no-console */
       console.warn('[Theme] Failed to save theme to storage:', error);
     }
   }, [storageKey]);

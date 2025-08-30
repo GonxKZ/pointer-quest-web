@@ -14,6 +14,8 @@ import {
   InteractiveSection,
   StatusDisplay,
   ButtonGroup,
+  Button,
+  StatusPanel,
   theme
 } from '../design-system';
 import { useApp } from '../context/AppContext';
@@ -114,7 +116,7 @@ const Input = ({ type, min, max, value, onChange, ...props }: {
 
 
 
-const Button = styled.button<{ variant?: 'primary' | 'secondary' | 'danger' | 'success' | 'warning' }>`
+const AliasingButton = styled.button<{ variant?: 'primary' | 'secondary' | 'danger' | 'success' | 'warning' }>`
   background: ${props => 
     props.variant === 'danger' ? 'linear-gradient(45deg, #ff4444, #cc0000)' :
     props.variant === 'success' ? 'linear-gradient(45deg, #44ff44, #00cc00)' :
@@ -747,46 +749,46 @@ auto& elem = (*vec_ptr)[index];  // Siempre válido`}</CodeBlock>
           <SectionTitle>🎮 Demostración del Problema</SectionTitle>
             
             <ButtonGroup>
-            <Button onClick={createVector} variant="primary">
+            <AliasingButton onClick={createVector} variant="primary">
               1. Crear vector compartido
-            </Button>
+            </AliasingButton>
             
-            <Button 
+            <AliasingButton 
               onClick={createAliasingPtr}
               disabled={!state.vector.exists}
               variant="warning"
             >
               2. ⚠️ Aliasing a elemento
-            </Button>
+            </AliasingButton>
             
-            <Button 
+            <AliasingButton 
               onClick={triggerReallocation}
               disabled={state.currentStep < 2}
               variant="danger"
             >
               3. 💥 Trigger reallocation
-            </Button>
+            </AliasingButton>
             
-            <Button 
+            <AliasingButton 
               onClick={attemptAccessAfterRealloc}
               disabled={state.currentStep < 3}
               variant="danger"
             >
               4. ❌ Access invalidated ptr
-            </Button>
+            </AliasingButton>
           </ButtonGroup>
           </InteractiveSection>
 
           <InteractiveSection>
           <SectionTitle>✅ Buenas Prácticas</SectionTitle>
 <ButtonGroup>
-            <Button onClick={demonstrateSafePractice} variant="success">
+            <AliasingButton onClick={demonstrateSafePractice} variant="success">
               5. Mostrar solución segura
-            </Button>
+            </AliasingButton>
             
-            <Button onClick={showProperPattern}>
+            <AliasingButton onClick={showProperPattern}>
               Patrón correcto
-            </Button>
+            </AliasingButton>
           </ButtonGroup>
           </InteractiveSection>
 
@@ -886,9 +888,9 @@ std::shared_ptr<int> create_alias(std::shared_ptr<std::vector<int>> vec) {
 #endif`}</CodeBlock>
           </Section>
 
-          <Button onClick={resetDemo} variant="secondary">
+          <AliasingButton onClick={resetDemo} variant="secondary">
             🔄 Reiniciar Demostración
-          </Button>
+          </AliasingButton>
               </TheoryPanel>
     </LessonLayout>
   );

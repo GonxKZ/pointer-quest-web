@@ -15,7 +15,8 @@ import {
   theme,
   StatusDisplay,
   ButtonGroup,
-  Button
+  Button,
+  StepIndicator
 } from '../design-system';
 
 interface Node {
@@ -102,18 +103,7 @@ const LeakWarning = ({ show, children }: { show: boolean; children: React.ReactN
   </div>
 );
 
-const StepIndicator = ({ children }: { children: React.ReactNode }) => (
-  <div style={{
-    display: 'flex',
-    alignItems: 'center',
-    gap: '8px',
-    fontFamily: 'monospace',
-    fontSize: '0.9em',
-    color: '#cccccc'
-  }}>
-    {children}
-  </div>
-);
+// StepIndicator now imported from design-system
 
 const MemoryVisualization: React.FC<{
   state: CycleState;

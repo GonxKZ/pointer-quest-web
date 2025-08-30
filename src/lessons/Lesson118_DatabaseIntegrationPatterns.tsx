@@ -170,8 +170,8 @@ const DatabaseVisualization: React.FC<DatabaseVisualizationProps> = ({
       </group>
 
       {/* Database Component Labels */}
-      {databaseComponents.map((comp, index) => (
-        <group key={comp.name} position={comp.position}>
+      {databaseComponents.map((comp, _index) => (
+        <group key={comp.name} position={comp.position as [number, number, number]}>
           <Sphere args={[0.3]} onClick={() => onPatternSelect(comp.name)}>
             <meshStandardMaterial 
               color={activePattern === comp.name ? comp.color : '#bdc3c7'} 
@@ -196,7 +196,7 @@ const DatabaseVisualization: React.FC<DatabaseVisualizationProps> = ({
         <Box
           key={`indicator-${index}`}
           args={[0.08, comp.efficiency * 2.5, 0.08]}
-          position={[comp.position[0], comp.efficiency * 1.25 - 1.5, comp.position[2] - 2]}
+          position={[comp.position?.[0] ?? 0, comp.efficiency * 1.25 - 1.5, comp.position?.[2] ?? 0 - 2]}
         >
           <meshStandardMaterial color={comp.color} />
         </Box>
@@ -210,7 +210,7 @@ const DatabaseVisualization: React.FC<DatabaseVisualizationProps> = ({
       ].map((line, index) => (
         <Line
           key={`dataflow-${index}`}
-          points={line}
+          points={line as [number, number, number][]}
           color="#34495e"
           lineWidth={2}
           transparent
@@ -710,7 +710,7 @@ public:
     
     void flush() {
         // Force write dirty entities to database
-        // but don't commit transaction
+        // but don\'t commit transaction
     }
     
     size_t cache_size() const {
@@ -1099,7 +1099,7 @@ public:
         available_connections_.pop();
         
         if (!conn->acquire()) {
-            // Connection couldn't be acquired, try another
+            // Connection couldn\'t be acquired, try another
             return acquire_connection();
         }
         
@@ -2192,7 +2192,7 @@ public:
                     try {
                         callback();
                     } catch (...) {
-                        // Log callback errors but don't fail the transaction
+                        // Log callback errors but don\'t fail the transaction
                     }
                 }
                 
@@ -2332,7 +2332,7 @@ inline bool TransactionScope::rollback() {
     }
     
     rolled_back_ = manager_->rollback_transaction();
-    committed_ = false; // Ensure we don't try to commit after rollback
+    committed_ = false; // Ensure we don\'t try to commit after rollback
     return rolled_back_;
 }
 
@@ -2435,7 +2435,7 @@ public:
             
             try {
                 perform_risky_operation();
-                savepoint->release(); // Success, don't rollback
+                savepoint->release(); // Success, don\'t rollback
             } catch (...) {
                 savepoint->rollback_to_savepoint();
                 // Continue with main transaction

@@ -474,6 +474,7 @@ export function PWAManager(): JSX.Element {
 
       return () => clearTimeout(timer);
     }
+    return; // Explicit return for else branch
   }, [installInfo.canInstall, status.isInstalled, dismissedInstall]);
 
   // Handle update installation

@@ -324,7 +324,7 @@ const Lesson65_AdvancedPlacementNew: React.FC = () => {
     }
   });
 
-  const [progress, setProgress] = useState<LessonProgress>({
+  const [progress, setProgress] = useState({
     currentStep: 0,
     totalSteps: 8,
     completedSteps: [],
@@ -494,7 +494,7 @@ public:
     
     void destroy(T* obj) {
         obj->~T();
-        // Note: We don't reclaim individual objects in this simple pool
+        // Note: We don\'t reclaim individual objects in this simple pool
         // In a real implementation, you might maintain a free list
     }
     
@@ -1098,7 +1098,11 @@ void array_management_examples() {
     state.language === 'en' ? 'Optimize performance with cache-friendly patterns' : 'Optimizar rendimiento con patrones amigables al caché',
     state.language === 'en' ? 'Handle complex array construction scenarios' : 'Manejar escenarios complejos de construcción de arrays',
     state.language === 'en' ? 'Implement NUMA-aware memory allocation' : 'Implementar asignación de memoria consciente de NUMA'
-  ];
+  ].map((objective, index) => ({
+    id: `objective-${index}`,
+    objective,
+    completed: false
+  }));
 
   return (
     <LessonLayout
@@ -1106,6 +1110,10 @@ void array_management_examples() {
       subtitle={state.language === 'en' 
         ? "Master advanced placement new techniques for high-performance applications" 
         : "Domina técnicas avanzadas de placement new para aplicaciones de alto rendimiento"}
+      lessonNumber={65}
+      difficulty="Expert"
+      topic="memory"
+      estimatedTime={35}
     >
       <LearningObjectives objectives={learningObjectives} />
 

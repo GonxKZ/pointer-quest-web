@@ -133,7 +133,7 @@ function VectorVisualization({ stage }: VectorVisualizationProps) {
       { capacity: 8, used: 5, color: '#ff6b6b' },
     ];
     
-    const currentPhase = phases[stage % phases.length];
+    const currentPhase = phases[stage % phases.length]!;
     
     for (let i = 0; i < currentPhase.capacity; i++) {
       const isUsed = i < currentPhase.used;
@@ -195,7 +195,7 @@ function VectorVisualization({ stage }: VectorVisualizationProps) {
   );
 }
 
-export default function Lesson50_VectorUniquePtrReallocation({ onComplete, isCompleted }: Lesson50Props) {
+export default function Lesson50_VectorUniquePtrReallocation({ onComplete, isCompleted: _isCompleted }: Lesson50Props) {
   const [currentStage, setCurrentStage] = useState(0);
   const [quizAnswers, setQuizAnswers] = useState<number[]>([]);
   const [showResults, setShowResults] = useState(false);
@@ -240,7 +240,7 @@ export default function Lesson50_VectorUniquePtrReallocation({ onComplete, isCom
         "When capacity is exceeded",
         "When elements are accessed",
         "When the vector is destroyed",
-        "Never, it's prevented"
+        "Never, it\'s prevented"
       ],
       correct: 0,
       explanation: "Reallocation occurs when adding elements would exceed the current capacity."
@@ -266,7 +266,8 @@ export default function Lesson50_VectorUniquePtrReallocation({ onComplete, isCom
     if (newAnswers.length === quizQuestions.length && newAnswers.every(a => a !== undefined)) {
       setShowResults(true);
       const score = newAnswers.reduce((acc, answer, index) => {
-        return acc + (answer === quizQuestions[index].correct ? 20 : 0);
+        const question = quizQuestions[index];
+        return acc + (question && answer === question.correct ? 20 : 0);
       }, 0);
       onComplete(score);
     }
@@ -409,7 +410,7 @@ void demonstrateExceptionSafety() {
         }
     } catch (const std::exception& e) {
         // If exception occurs during make_unique, vector remains unchanged
-        // If exception occurs during reallocation, it's handled safely
+        // If exception occurs during reallocation, it\'s handled safely
         std::cout << "Exception caught: " << e.what() << "\\n";
         std::cout << "Vector size remains: " << vec.size() << "\\n";
     }
@@ -569,7 +570,8 @@ public:
         {showResults && (
           <ScoreDisplay>
             Your Score: {quizAnswers.reduce((acc, answer, index) => {
-              return acc + (answer === quizQuestions[index].correct ? 20 : 0);
+              const question = quizQuestions[index];
+              return acc + (question && answer === question.correct ? 20 : 0);
             }, 0)}/100
           </ScoreDisplay>
         )}

@@ -56,7 +56,7 @@ const DebtIndicator: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     animation: 'debtPulse 2s infinite',
   }}>
     {children}
-    <style jsx>{`
+    <style>{`
       @keyframes debtPulse {
         0%, 100% { opacity: 1; }
         50% { opacity: 0.7; }
@@ -554,7 +554,8 @@ auto create_widget() -> std::unique_ptr<Widget> {
   return (
     <LessonLayout
       title="Tarea 9: Output Parameters - Legacy vs Modern"
-      difficulty="Básico"
+      lessonNumber={9}
+      difficulty="Beginner"
       topic="basic"
       estimatedTime={20}
     >

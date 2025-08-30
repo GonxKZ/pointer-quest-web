@@ -13,6 +13,13 @@ import {
   InteractiveSection,
   StatusDisplay,
   ButtonGroup,
+  Container,
+  Title,
+  Description,
+  CanvasContainer,
+  QuizContainer,
+  ScoreDisplay,
+  WarningBox,
   theme
 } from '../design-system';
 
@@ -55,7 +62,9 @@ const QuestionButton = styled.button<{ selected: boolean; correct?: boolean; inc
   text-align: left;
   
   &:hover {
-    background: ${props => !props.correct && !props.incorrect ? '#4a9eff' : props.background};
+    background: ${props => !props.correct && !props.incorrect 
+      ? '#4a9eff' 
+      : (props.correct ? '#4caf50' : '#f44336')};
     transform: translateX(5px);
   }
 `;
@@ -65,6 +74,14 @@ const QuestionButton = styled.button<{ selected: boolean; correct?: boolean; inc
 
 
 
+
+const ScenarioSelector = styled.div`
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+  justify-content: center;
+  flex-wrap: wrap;
+`;
 
 const ScenarioButton = styled.button<{ active: boolean; danger?: boolean }>`
   padding: 10px 20px;
@@ -253,7 +270,7 @@ function ConstCastScenario({ scenario }: ConstCastVisualizationProps) {
     }
   ];
 
-  const currentScenario = scenarios[scenario] || scenarios[0];
+  const currentScenario = scenarios?.[scenario] ?? scenarios?.[0];
 
   return (
     <>
@@ -261,7 +278,7 @@ function ConstCastScenario({ scenario }: ConstCastVisualizationProps) {
       <pointLight position={[10, 10, 10]} intensity={0.8} />
       <pointLight position={[-10, -10, -10]} intensity={0.4} color="#4a9eff" />
       
-      {currentScenario.objects.map((obj, index) => (
+      {currentScenario?.objects?.map((obj, index) => (
         <ObjectVisualization
           key={index}
           position={obj.pos as [number, number, number]}
@@ -282,19 +299,19 @@ function ConstCastScenario({ scenario }: ConstCastVisualizationProps) {
         maxWidth={20}
         textAlign="center"
       >
-        {currentScenario.title}
+        {currentScenario?.title ?? ''}
       </Text>
 
       <Text
         position={[0, -4, 0]}
         fontSize={0.3}
-        color={currentScenario.description.includes("UNDEFINED") ? "#ff3333" : "#4caf50"}
+        color={currentScenario?.description?.includes("UNDEFINED") ? "#ff3333" : "#4caf50"}
         anchorX="center"
         anchorY="middle"
         maxWidth={16}
         textAlign="center"
       >
-        {currentScenario.description}
+        {currentScenario?.description ?? ''}
       </Text>
       
       <OrbitControls enableZoom={true} enablePan={true} enableRotate={true} />
@@ -371,7 +388,7 @@ export default function Lesson41_ConstCastTraps({ onComplete, isCompleted }: Les
 
   const calculateScore = () => {
     const correctAnswers = selectedAnswers.filter((answer, index) => 
-      answer === questions[index].correct
+      answer === questions?.[index]?.correct
     ).length;
     return (correctAnswers / questions.length) * 100;
   };

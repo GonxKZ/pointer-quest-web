@@ -126,8 +126,8 @@ const NetworkVisualization: React.FC<NetworkVisualizationProps> = ({
       </group>
 
       {/* Network Connections */}
-      {networkComponents.map((comp, index) => (
-        <group key={comp.name} position={comp.position}>
+      {networkComponents.map((comp) => (
+        <group key={comp.name} position={comp.position as [number, number, number]}>
           <Sphere args={[0.4]} onClick={() => onPatternSelect(comp.name)}>
             <meshStandardMaterial 
               color={activePattern === comp.name ? comp.color : '#bdc3c7'} 
@@ -152,7 +152,7 @@ const NetworkVisualization: React.FC<NetworkVisualizationProps> = ({
         <Box
           key={`indicator-${index}`}
           args={[0.1, comp.efficiency * 2, 0.1]}
-          position={[comp.position[0], comp.efficiency - 1, comp.position[2] - 1.5]}
+          position={[comp.position[0] ?? 0, comp.efficiency - 1, (comp.position[2] ?? 0) - 1.5]}
         >
           <meshStandardMaterial color={comp.color} />
         </Box>

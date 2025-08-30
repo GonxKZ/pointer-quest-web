@@ -228,11 +228,12 @@ const Lesson88_RAIILifetimeManagement: React.FC = () => {
     <LessonLayout
       title={state.language === 'en' ? "RAII Lifetime Management" : "Gestión de Tiempo de Vida RAII"}
       lessonNumber={88}
-      description={state.language === 'en' 
-        ? "Master deterministic object lifetime control and resource dependency management with advanced RAII patterns"
-        : "Domina el control determinístico del tiempo de vida de objetos y gestión de dependencias de recursos con patrones RAII avanzados"
-      }
     >
+      <p>
+        {state.language === 'en'
+          ? 'Master deterministic object lifetime control and resource dependency management with advanced RAII patterns'
+          : 'Domina el control determinístico del tiempo de vida de objetos y gestión de dependencias de recursos con patrones RAII avanzados'}
+      </p>
       <AccessibilityAnnouncer 
         message={state.language === 'en' 
           ? `RAII Lifetime Management lesson loaded. Current scenario: ${state.scenario}`
@@ -334,15 +335,15 @@ const Lesson88_RAIILifetimeManagement: React.FC = () => {
         </div>
 
         <PerformanceMonitor
-          metrics={{
-            'Objects Alive': state.objectsAlive,
-            'Lifetime Violations': state.lifetimeViolations,
-            'Resource Leaks': state.resourceLeaks,
-            'Lifetime Extensions': state.lifetimeExtensions,
-            'Lifetime Overhead (%)': state.performanceMetrics.lifetimeOverhead.toFixed(1),
-            'Determinism Level (%)': state.performanceMetrics.determinismLevel.toFixed(0),
-            'Memory Efficiency (%)': state.performanceMetrics.memoryEfficiency.toFixed(0)
-          }}
+          metrics={[
+            { label: 'Objects Alive', value: state.objectsAlive },
+            { label: 'Lifetime Violations', value: state.lifetimeViolations },
+            { label: 'Resource Leaks', value: state.resourceLeaks },
+            { label: 'Lifetime Extensions', value: state.lifetimeExtensions },
+            { label: 'Lifetime Overhead (%)', value: state.performanceMetrics.lifetimeOverhead.toFixed(1) },
+            { label: 'Determinism Level (%)', value: state.performanceMetrics.determinismLevel.toFixed(0) },
+            { label: 'Memory Efficiency (%)', value: state.performanceMetrics.memoryEfficiency.toFixed(0) }
+          ]}
         />
       </Section>
 
@@ -823,10 +824,10 @@ void demonstrate_lifetime_extension() {
         />
         
         <UndefinedBehaviorWarning
-          warning={state.language === 'en' 
+          title={state.language === 'en' ? 'Lifetime Extension Caveats' : 'Advertencias sobre Extensión de Tiempo de Vida'}
+          description={state.language === 'en' 
             ? 'Lifetime extension through shared_ptr can lead to unexpected object lifetimes. Always consider the implications of extending object lifetimes, especially in async contexts where objects might outlive their intended scope.'
-            : 'La extensión de tiempo de vida a través de shared_ptr puede llevar a tiempos de vida de objetos inesperados. Siempre considera las implicaciones de extender tiempos de vida de objetos, especialmente en contextos asíncronos donde los objetos podrían sobrevivir a su ámbito previsto.'
-          }
+            : 'La extensión de tiempo de vida a través de shared_ptr puede llevar a tiempos de vida de objetos inesperados. Siempre considera las implicaciones de extender tiempos de vida de objetos, especialmente en contextos asíncronos donde los objetos podrían sobrevivir a su ámbito previsto.'}
         />
       </Section>
 
@@ -1267,7 +1268,7 @@ namespace CircularReferenceBreaking {
             
             visited.insert(this);
             
-            // Check strong children only (weak references don't create cycles)
+            // Check strong children only (weak references don\'t create cycles)
             for (const auto& child : strong_children_) {
                 if (child->has_path_to(target, visited)) {
                     return true;
@@ -1816,7 +1817,7 @@ namespace ThreadSafeLifetime {
             // Try to get resource
             auto resource = manager->get_resource(resource_name);
             if (!resource) {
-                // Resource doesn't exist, try to create it
+                // Resource doesn\'t exist, try to create it
                 resource = manager->create_resource(resource_name);
             }
             
@@ -1987,10 +1988,10 @@ void demonstrate_thread_safe_lifetime() {
         />
         
         <UndefinedBehaviorWarning
-          warning={state.language === 'en' 
+          title={state.language === 'en' ? 'Thread-Safe Lifetime Management' : 'Gestión de Tiempo de Vida Thread-Safe'}
+          description={state.language === 'en' 
             ? 'Thread-safe lifetime management requires careful synchronization. Always use proper locking mechanisms, atomic operations, and be aware of race conditions when managing object lifetimes across multiple threads.'
-            : 'La gestión de tiempo de vida thread-safe requiere sincronización cuidadosa. Siempre usa mecanismos de bloqueo adecuados, operaciones atómicas y ten cuidado con las condiciones de carrera al gestionar tiempos de vida de objetos a través de múltiples hilos.'
-          }
+            : 'La gestión de tiempo de vida thread-safe requiere sincronización cuidadosa. Siempre usa mecanismos de bloqueo adecuados, operaciones atómicas y ten cuidado con las condiciones de carrera al gestionar tiempos de vida de objetos a través de múltiples hilos.'}
         />
       </Section>
 
@@ -2000,51 +2001,52 @@ void demonstrate_thread_safe_lifetime() {
         </SectionTitle>
         
         <PerformanceComparison
-          scenarios={[
+          title={state.language === 'en' ? 'Approach Comparison' : 'Comparación de Enfoques'}
+          approaches={[
             {
               name: state.language === 'en' ? 'Manual Lifetime Control' : 'Control Manual de Tiempo de Vida',
-              complexity: 'O(1)',
-              performance: 95,
+              code: '',
+              performance: 'optimal',
               description: state.language === 'en' 
                 ? 'Direct memory management with manual new/delete calls'
                 : 'Gestión directa de memoria con llamadas manuales new/delete'
             },
             {
               name: state.language === 'en' ? 'Scope-Based RAII' : 'RAII Basado en Ámbito',
-              complexity: 'O(1)',
-              performance: 98,
+              code: '',
+              performance: 'optimal',
               description: state.language === 'en' 
                 ? 'Automatic deterministic cleanup with minimal overhead'
                 : 'Limpieza determinística automática con sobrecarga mínima'
             },
             {
               name: state.language === 'en' ? 'Smart Pointer Lifetime Extension' : 'Extensión con Smart Pointers',
-              complexity: 'O(1)',
-              performance: 85,
+              code: '',
+              performance: 'fast',
               description: state.language === 'en' 
                 ? 'Reference counting overhead but safe lifetime management'
                 : 'Sobrecarga de conteo de referencias pero gestión segura de tiempo de vida'
             },
             {
               name: state.language === 'en' ? 'Weak Reference Patterns' : 'Patrones de Referencia Débil',
-              complexity: 'O(1)',
-              performance: 88,
+              code: '',
+              performance: 'fast',
               description: state.language === 'en' 
                 ? 'Prevents cycles with minimal performance impact'
                 : 'Previene ciclos con impacto mínimo en rendimiento'
             },
             {
               name: state.language === 'en' ? 'Circular Reference Breaking' : 'Ruptura de Referencias Circulares',
-              complexity: 'O(n)',
-              performance: 75,
+              code: '',
+              performance: 'medium',
               description: state.language === 'en' 
                 ? 'Cycle detection algorithms with graph traversal overhead'
                 : 'Algoritmos de detección de ciclos con sobrecarga de recorrido de grafo'
             },
             {
               name: state.language === 'en' ? 'Thread-Safe Lifetime Management' : 'Gestión Thread-Safe',
-              complexity: 'O(1) to O(n)',
-              performance: 70,
+              code: '',
+              performance: 'slow',
               description: state.language === 'en' 
                 ? 'Synchronization overhead but safe concurrent access'
                 : 'Sobrecarga de sincronización pero acceso concurrente seguro'

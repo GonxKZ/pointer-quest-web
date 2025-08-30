@@ -101,7 +101,7 @@ const PerformanceProfilingVisualization: React.FC<{
   });
 
   const getProfilerOverhead = (tool: string, component: string): number => {
-    const overheads = {
+    const overheads: Record<string, Record<string, number>> = {
       'perf': { overall: 1.5, sampling: 0.8, tracing: 3.2 },
       'vtune': { overall: 2.1, sampling: 1.2, tracing: 4.8 },
       'valgrind': { overall: 15.5, sampling: 12.0, tracing: 25.0 },
@@ -113,7 +113,7 @@ const PerformanceProfilingVisualization: React.FC<{
   };
 
   const getProfilerColor = (tool: string): string => {
-    const colors = {
+    const colors: Record<string, string> = {
       'perf': '#00ff88',
       'vtune': '#0099ff',
       'valgrind': '#ff6b6b',
@@ -286,10 +286,15 @@ const Lesson107_PerformanceProfiling: React.FC = () => {
   });
 
   const [progress, setProgress] = useState<LessonProgress>({
-    currentStep: 0,
-    totalSteps: 12,
-    completedSteps: [],
-    score: 0
+    lessonNumber: 107,
+    completed: false,
+    timeSpent: 0,
+    score: 0,
+    attempts: 1,
+    objectivesCompleted: [],
+    mistakesMade: [],
+    conceptsUnderstood: [],
+    lastAccessed: new Date()
   });
 
   const handleProfilerChange = useCallback((tool: PerformanceProfilingState['profilerTool']) => {
@@ -308,9 +313,10 @@ const Lesson107_PerformanceProfiling: React.FC = () => {
     
     setProgress(prev => ({
       ...prev,
-      currentStep: Math.min(prev.currentStep + 1, prev.totalSteps),
-      completedSteps: [...prev.completedSteps, prev.currentStep],
-      score: (prev.score ?? 0) + 10
+      attempts: prev.attempts + 1,
+      score: Math.min((prev.score ?? 0) + 10, 100),
+      conceptsUnderstood: [...prev.conceptsUnderstood, `profiler-${tool}`],
+      lastAccessed: new Date()
     }));
   }, []);
 
@@ -986,19 +992,67 @@ void sigusr1_handler(int sig) {
   };
 
   const learningObjectives = lessonState.language === 'en' ? [
-    'Master CPU profiling with perf, Intel VTune, and advanced profilers',
-    'Implement comprehensive memory profiling and allocation tracking',
-    'Analyze cache performance and optimize memory access patterns',
-    'Understand branch prediction analysis and pipeline optimization',
-    'Build custom profiling infrastructure with minimal overhead',
-    'Deploy production-safe profiling for live systems'
+    {
+      id: 'cpu-profiling',
+      objective: 'Master CPU profiling with perf, Intel VTune, and advanced profilers',
+      completed: false
+    },
+    {
+      id: 'memory-profiling',
+      objective: 'Implement comprehensive memory profiling and allocation tracking',
+      completed: false
+    },
+    {
+      id: 'cache-analysis',
+      objective: 'Analyze cache performance and optimize memory access patterns',
+      completed: false
+    },
+    {
+      id: 'branch-prediction',
+      objective: 'Understand branch prediction analysis and pipeline optimization',
+      completed: false
+    },
+    {
+      id: 'custom-profiling',
+      objective: 'Build custom profiling infrastructure with minimal overhead',
+      completed: false
+    },
+    {
+      id: 'production-profiling',
+      objective: 'Deploy production-safe profiling for live systems',
+      completed: false
+    }
   ] : [
-    'Dominar el perfilado de CPU con perf, Intel VTune y perfiladores avanzados',
-    'Implementar perfilado integral de memoria y seguimiento de asignaciones',
-    'Analizar rendimiento de caché y optimizar patrones de acceso a memoria',
-    'Entender análisis de predicción de ramas y optimización de pipeline',
-    'Construir infraestructura de perfilado personalizada con sobrecarga mínima',
-    'Desplegar perfilado seguro para producción en sistemas en vivo'
+    {
+      id: 'cpu-profiling',
+      objective: 'Dominar el perfilado de CPU con perf, Intel VTune y perfiladores avanzados',
+      completed: false
+    },
+    {
+      id: 'memory-profiling',
+      objective: 'Implementar perfilado integral de memoria y seguimiento de asignaciones',
+      completed: false
+    },
+    {
+      id: 'cache-analysis',
+      objective: 'Analizar rendimiento de caché y optimizar patrones de acceso a memoria',
+      completed: false
+    },
+    {
+      id: 'branch-prediction',
+      objective: 'Entender análisis de predicción de ramas y optimización de pipeline',
+      completed: false
+    },
+    {
+      id: 'custom-profiling',
+      objective: 'Construir infraestructura de perfilado personalizada con sobrecarga mínima',
+      completed: false
+    },
+    {
+      id: 'production-profiling',
+      objective: 'Desplegar perfilado seguro para producción en sistemas en vivo',
+      completed: false
+    }
   ];
 
   const profilerDescriptions = {
@@ -1031,9 +1085,10 @@ void sigusr1_handler(int sig) {
   return (
     <LessonLayout
       title={lessonState.language === 'en' ? "Advanced Performance Profiling" : "Perfilado Avanzado de Rendimiento"}
-      currentLesson={107}
-      totalLessons={107}
-      progress={progress}
+      lessonNumber={107}
+      topic="performance"
+      difficulty="Expert"
+      estimatedTime={50}
     >
       <LearningObjectives objectives={learningObjectives} />
 
@@ -1072,7 +1127,7 @@ void sigusr1_handler(int sig) {
             background: theme.colors.dark.tertiary, 
             borderRadius: theme.borderRadius.md 
           }}>
-            <div style={{ color: theme.colors.primary, fontSize: '0.9rem', marginBottom: '0.5rem' }}>
+            <div style={{ color: theme.colors.primary[500], fontSize: '0.9rem', marginBottom: '0.5rem' }}>
               {lessonState.language === 'en' ? 'CPU Utilization' : 'Utilización de CPU'}
             </div>
             <div style={{ color: '#ffffff', fontSize: '1.2rem', fontWeight: 'bold' }}>
@@ -1085,7 +1140,7 @@ void sigusr1_handler(int sig) {
             background: theme.colors.dark.tertiary, 
             borderRadius: theme.borderRadius.md 
           }}>
-            <div style={{ color: theme.colors.primary, fontSize: '0.9rem', marginBottom: '0.5rem' }}>
+            <div style={{ color: theme.colors.primary[500], fontSize: '0.9rem', marginBottom: '0.5rem' }}>
               {lessonState.language === 'en' ? 'Cache Hit Ratio' : 'Ratio de Aciertos de Caché'}
             </div>
             <div style={{ color: '#2ed573', fontSize: '1.2rem', fontWeight: 'bold' }}>
@@ -1098,7 +1153,7 @@ void sigusr1_handler(int sig) {
             background: theme.colors.dark.tertiary, 
             borderRadius: theme.borderRadius.md 
           }}>
-            <div style={{ color: theme.colors.primary, fontSize: '0.9rem', marginBottom: '0.5rem' }}>
+            <div style={{ color: theme.colors.primary[500], fontSize: '0.9rem', marginBottom: '0.5rem' }}>
               {lessonState.language === 'en' ? 'Branch Misprediction' : 'Predicción de Ramas Errónea'}
             </div>
             <div style={{ color: '#ff4757', fontSize: '1.2rem', fontWeight: 'bold' }}>
@@ -1111,7 +1166,7 @@ void sigusr1_handler(int sig) {
             background: theme.colors.dark.tertiary, 
             borderRadius: theme.borderRadius.md 
           }}>
-            <div style={{ color: theme.colors.primary, fontSize: '0.9rem', marginBottom: '0.5rem' }}>
+            <div style={{ color: theme.colors.primary[500], fontSize: '0.9rem', marginBottom: '0.5rem' }}>
               {lessonState.language === 'en' ? 'Profiling Overhead' : 'Sobrecarga de Perfilado'}
             </div>
             <div style={{ 
@@ -1269,7 +1324,7 @@ void sigusr1_handler(int sig) {
           borderRadius: theme.borderRadius.md,
           marginBottom: theme.spacing.medium 
         }}>
-          <h4 style={{ color: theme.colors.primary, marginBottom: theme.spacing.small }}>
+          <h4 style={{ color: theme.colors.primary[500], marginBottom: theme.spacing.small }}>
             {lessonState.language === 'en' ? 'Top Performance Hotspots' : 'Principales Puntos Calientes de Rendimiento'}
           </h4>
           
@@ -1308,7 +1363,7 @@ void sigusr1_handler(int sig) {
           padding: theme.spacing.medium,
           borderRadius: theme.borderRadius.md 
         }}>
-          <h4 style={{ color: theme.colors.primary, marginBottom: theme.spacing.small }}>
+          <h4 style={{ color: theme.colors.primary[500], marginBottom: theme.spacing.small }}>
             {lessonState.language === 'en' ? 'Memory Profile Summary' : 'Resumen del Perfil de Memoria'}
           </h4>
           
@@ -1380,13 +1435,13 @@ void sigusr1_handler(int sig) {
           padding: theme.spacing.large,
           borderRadius: theme.borderRadius.md 
         }}>
-          <h3 style={{ color: theme.colors.primary, marginBottom: theme.spacing.medium }}>
+          <h3 style={{ color: theme.colors.primary[500], marginBottom: theme.spacing.medium }}>
             {lessonState.language === 'en' ? 'Key Takeaways' : 'Puntos Clave'}
           </h3>
           
           <ul style={{ color: '#ffffff', lineHeight: 1.6 }}>
             <li>
-              <strong style={{ color: theme.colors.primary }}>
+              <strong style={{ color: theme.colors.primary[500] }}>
                 {lessonState.language === 'en' ? 'Profiler Selection:' : 'Selección de Perfilador:'}
               </strong>
               {lessonState.language === 'en' 
@@ -1395,7 +1450,7 @@ void sigusr1_handler(int sig) {
               }
             </li>
             <li>
-              <strong style={{ color: theme.colors.primary }}>
+              <strong style={{ color: theme.colors.primary[500] }}>
                 {lessonState.language === 'en' ? 'Statistical Sampling:' : 'Muestreo Estadístico:'}
               </strong>
               {lessonState.language === 'en'
@@ -1404,7 +1459,7 @@ void sigusr1_handler(int sig) {
               }
             </li>
             <li>
-              <strong style={{ color: theme.colors.primary }}>
+              <strong style={{ color: theme.colors.primary[500] }}>
                 {lessonState.language === 'en' ? 'Instrumentation Strategy:' : 'Estrategia de Instrumentación:'}
               </strong>
               {lessonState.language === 'en'
@@ -1413,7 +1468,7 @@ void sigusr1_handler(int sig) {
               }
             </li>
             <li>
-              <strong style={{ color: theme.colors.primary }}>
+              <strong style={{ color: theme.colors.primary[500] }}>
                 {lessonState.language === 'en' ? 'Multi-dimensional Analysis:' : 'Análisis Multidimensional:'}
               </strong>
               {lessonState.language === 'en'
@@ -1422,7 +1477,7 @@ void sigusr1_handler(int sig) {
               }
             </li>
             <li>
-              <strong style={{ color: theme.colors.primary }}>
+              <strong style={{ color: theme.colors.primary[500] }}>
                 {lessonState.language === 'en' ? 'Production Integration:' : 'Integración en Producción:'}
               </strong>
               {lessonState.language === 'en'

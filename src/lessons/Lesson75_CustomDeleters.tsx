@@ -16,7 +16,8 @@ import {
   ButtonGroup,
   CodeBlock,
   PerformanceMonitor,
-  AccessibilityAnnouncer
+  AccessibilityAnnouncer as AccessibilityAnnouncerComponent,
+  AccessibilityAnnouncerClass
 } from '../design-system';
 
 interface CustomDeletersState {
@@ -163,7 +164,7 @@ const Lesson75_CustomDeleters: React.FC = () => {
     leaksDetected: 0
   });
 
-  const announcer = AccessibilityAnnouncer();
+  const announcer = AccessibilityAnnouncerClass.getInstance();
 
   const updateMetrics = useCallback((metrics: any) => {
     setState(prev => ({ ...prev, ...metrics }));
@@ -1342,7 +1343,11 @@ int main() {
   return (
     <LessonLayout
       title={state.language === 'en' ? "Lesson 75: Custom Deleters" : "Lección 75: Deleters Personalizados"}
+      lessonNumber={75}
       lessonId="lesson-75"
+      difficulty="Advanced"
+      topic="smart"
+      estimatedTime={25}
     >
       <Section>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>

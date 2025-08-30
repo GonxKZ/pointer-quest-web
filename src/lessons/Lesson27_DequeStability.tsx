@@ -265,7 +265,7 @@ function DequeVisualization({ state }: { state: DequeStabilityState }) {
         ))}
         
         {/* Deque pointers */}
-        {dequePointers.map((ptr, index) => (
+        {dequePointers.map((ptr, _index) => (
           <group key={`deque-ptr-${ptr.name}`} position={[0, 1.5, 0]}>
             <Box args={[0.2, 0.2, 0.2]} position={[ptr.index * 0.7 - dequeData.length * 0.35, 0, 0]}>
               <meshStandardMaterial color={ptr.valid ? ptr.color : '#ff4757'} />
@@ -337,7 +337,7 @@ function DequeVisualization({ state }: { state: DequeStabilityState }) {
         </Box>
         
         {/* Vector pointers */}
-        {vectorPointers.map((ptr, index) => (
+        {vectorPointers.map((ptr, _index) => (
           <group key={`vector-ptr-${ptr.name}`} position={[0, 1.5, 0]}>
             <Box args={[0.2, 0.2, 0.2]} position={[ptr.index * 0.7 - vectorData.length * 0.35, 0, 0]}>
               <meshStandardMaterial color={ptr.valid ? ptr.color : '#ff4757'} />
@@ -610,7 +610,7 @@ const Lesson27_DequeStability: React.FC = () => {
       switch (prev.operation) {
         case 'push_front':
           newDequeData.unshift(prev.operationValue);
-          // Vector doesn't have push_front - simulate with insert at beginning
+          // Vector doesn\'t have push_front - simulate with insert at beginning
           newVectorData.unshift(prev.operationValue);
           break;
         case 'push_back':

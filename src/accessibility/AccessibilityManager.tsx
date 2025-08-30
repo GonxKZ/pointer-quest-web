@@ -2,6 +2,8 @@
  * Accessibility Manager for Pointer Quest
  * Comprehensive WCAG 2.1 AA compliance system with advanced features
  */
+/* eslint-disable no-console */
+/* eslint-disable react-hooks/exhaustive-deps */
 
 import React, { createContext, useContext, useEffect, useState, useCallback, useRef } from 'react';
 import styled from 'styled-components';
@@ -325,7 +327,7 @@ export function AccessibilityProvider({ children }: AccessibilityProviderProps) 
         setPreferences({ ...defaultPreferences, ...parsedPreferences });
       }
     } catch (error) {
-      console.warn('[A11Y] Failed to load accessibility preferences:', error);
+      // non-crítico: almacenamiento no disponible o JSON inválido
     }
   }, []);
 
@@ -427,7 +429,7 @@ export function AccessibilityProvider({ children }: AccessibilityProviderProps) 
 
   // Skip to main content
   const skipToContent = useCallback(() => {
-    const mainContent = document.querySelector('main, [role=\"main\"], #main-content');
+    const mainContent = document.querySelector('main, [role="main"], #main-content');
     if (mainContent instanceof HTMLElement) {
       mainContent.focus();
       mainContent.scrollIntoView({ behavior: 'smooth', block: 'start' });

@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import styled from 'styled-components';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Text } from '@react-three/drei';
+import { OrbitControls, Text, Line as DreiLine } from '@react-three/drei';
 import { THREE } from '../utils/three';
 import {
   LessonLayout,
@@ -13,6 +13,13 @@ import {
   InteractiveSection,
   StatusDisplay,
   ButtonGroup,
+  Container,
+  Title,
+  Description,
+  PatternSelector,
+  CanvasContainer,
+  QuizContainer,
+  ScoreDisplay,
   theme
 } from '../design-system';
 
@@ -55,7 +62,9 @@ const QuestionButton = styled.button<{ selected: boolean; correct?: boolean; inc
   text-align: left;
   
   &:hover {
-    background: ${props => !props.correct && !props.incorrect ? '#4a9eff' : props.background};
+    background: ${props => !props.correct && !props.incorrect 
+      ? '#4a9eff' 
+      : (props.correct ? '#4caf50' : '#f44336')};
     transform: translateX(5px);
   }
 `;
@@ -167,17 +176,15 @@ function ConnectionArrow({
   label: string;
   animated: boolean;
 }) {
-  const lineRef = useRef<THREE.Line>(null);
+  const materialRef = useRef<THREE.LineBasicMaterial | null>(null);
   
   useFrame((state) => {
-    if (lineRef.current && animated) {
-      const material = lineRef.current.material as THREE.LineBasicMaterial;
-      material.opacity = 0.5 + Math.sin(state.clock.getElapsedTime() * 3) * 0.3;
+    if (materialRef.current && animated) {
+      materialRef.current.opacity = 0.5 + Math.sin(state.clock.getElapsedTime() * 3) * 0.3;
     }
   });
 
   const points = [new THREE.Vector3(...start), new THREE.Vector3(...end)];
-  const geometry = new THREE.BufferGeometry().setFromPoints(points);
 
   const midPoint: [number, number, number] = [
     (start[0] + end[0]) / 2,
@@ -187,9 +194,18 @@ function ConnectionArrow({
 
   return (
     <>
-      <line ref={lineRef} geometry={geometry}>
-        <lineBasicMaterial color="#ffeb3b" linewidth={2} transparent />
-      </line>
+      <DreiLine
+        points={points}
+        color="#ffeb3b"
+        lineWidth={2}
+        transparent
+        onUpdate={(obj) => {
+          // Capture material ref for opacity animation
+          if (obj && (obj as any).material) {
+            materialRef.current = (obj as any).material as THREE.LineBasicMaterial;
+          }
+        }}
+      />
       <Text
         position={midPoint}
         fontSize={0.2}
@@ -271,7 +287,7 @@ function FactoryPatternVisualization({ pattern }: FactoryVisualizationProps) {
     }
   ];
 
-  const currentPattern = patterns[pattern] || patterns[0];
+  const currentPattern = patterns?.[pattern] ?? patterns?.[0];
 
   return (
     <>
@@ -279,7 +295,7 @@ function FactoryPatternVisualization({ pattern }: FactoryVisualizationProps) {
       <pointLight position={[10, 10, 10]} intensity={0.8} />
       <pointLight position={[-10, -10, -10]} intensity={0.4} color="#4a9eff" />
       
-      {currentPattern.nodes.map((node, index) => (
+      {currentPattern?.nodes?.map((node, index) => (
         <ObjectNode
           key={index}
           position={node.pos as [number, number, number]}
@@ -291,7 +307,7 @@ function FactoryPatternVisualization({ pattern }: FactoryVisualizationProps) {
         />
       ))}
 
-      {currentPattern.arrows.map((arrow, index) => (
+      {currentPattern?.arrows?.map((arrow, index) => (
         <ConnectionArrow
           key={index}
           start={arrow.start}
@@ -310,7 +326,7 @@ function FactoryPatternVisualization({ pattern }: FactoryVisualizationProps) {
         maxWidth={20}
         textAlign="center"
       >
-        {currentPattern.title}
+        {currentPattern?.title ?? ''}
       </Text>
       
       <OrbitControls enableZoom={true} enablePan={true} enableRotate={true} />
@@ -387,7 +403,7 @@ export default function Lesson42_FactoryPatterns({ onComplete, isCompleted }: Le
 
   const calculateScore = () => {
     const correctAnswers = selectedAnswers.filter((answer, index) => 
-      answer === questions[index].correct
+      answer === questions?.[index]?.correct
     ).length;
     return (correctAnswers / questions.length) * 100;
   };

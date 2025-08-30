@@ -16,7 +16,7 @@ import {
   ButtonGroup,
   CodeBlock,
   PerformanceMonitor,
-  AccessibilityAnnouncer,
+  useAccessibilityAnnouncer,
   UndefinedBehaviorWarning,
   PerformanceComparison
 } from '../design-system';
@@ -103,7 +103,7 @@ const Lesson95_HandleSystems: React.FC = () => {
     lookupTime: 0
   });
 
-  const announcer = AccessibilityAnnouncer();
+  const { announce } = useAccessibilityAnnouncer();
 
   const updateMetrics = useCallback((metrics: any) => {
     setState(prev => ({ ...prev, ...metrics }));
@@ -111,12 +111,12 @@ const Lesson95_HandleSystems: React.FC = () => {
 
   const runScenario = useCallback((newScenario: HandleSystemState['scenario']) => {
     setState(prev => ({ ...prev, scenario: newScenario, isAnimating: true }));
-    announcer.announce(
+    announce(
       state.language === 'en' 
         ? `Running handle system demonstration`
         : `Ejecutando demostración de sistemas de handles`
     );
-  }, [state.language, announcer]);
+  }, [state.language, announce]);
 
   const codeExamples = {
     basic_handles: `// Basic Handle System Implementation
@@ -776,7 +776,7 @@ void demonstrate_type_safe_handles() {
     
     auto jump_sound = manager.load_sound(0.5f, 44100, "jump.wav");
     
-    // Type safety: These won't compile due to type mismatch
+    // Type safety: These won\'t compile due to type mismatch
     // auto* entity_data = manager.get_texture(player); // ERROR!
     // auto* texture_data = manager.get_entity(player_texture); // ERROR!
     
@@ -1295,7 +1295,7 @@ public:
                 if (type_ != HandleType::Process) {
                     ::close(native_handle_);
                 }
-                // For processes, we don't close the PID
+                // For processes, we don\'t close the PID
             #endif
             native_handle_ = INVALID_NATIVE_HANDLE;
         }
@@ -1429,7 +1429,10 @@ void demonstrate_cross_platform_handles() {
   return (
     <LessonLayout
       title={state.language === 'en' ? "Lesson 95: Advanced Handle Systems" : "Lección 95: Sistemas de Handle Avanzados"}
-      lessonId="lesson-95"
+      lessonNumber={95}
+      difficulty="Expert"
+      topic="advanced"
+      estimatedTime={45}
     >
       <Section>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
@@ -1448,20 +1451,20 @@ void demonstrate_cross_platform_handles() {
           objectives={
             state.language === 'en' 
               ? [
-                  'Design robust handle-based architecture patterns for resource management',
-                  'Implement generational handles to prevent use-after-free vulnerabilities',
-                  'Create high-performance handle tables with indirection layers',
-                  'Build type-safe handle systems using modern C++ template techniques',
-                  'Optimize handle validation and lookup performance for critical systems',
-                  'Apply cross-platform handle management in real-world applications'
+                  { id: '1', objective: 'Design robust handle-based architecture patterns for resource management', completed: false },
+                  { id: '2', objective: 'Implement generational handles to prevent use-after-free vulnerabilities', completed: false },
+                  { id: '3', objective: 'Create high-performance handle tables with indirection layers', completed: false },
+                  { id: '4', objective: 'Build type-safe handle systems using modern C++ template techniques', completed: false },
+                  { id: '5', objective: 'Optimize handle validation and lookup performance for critical systems', completed: false },
+                  { id: '6', objective: 'Apply cross-platform handle management in real-world applications', completed: false }
                 ]
               : [
-                  'Diseñar patrones de arquitectura robustos basados en handles para gestión de recursos',
-                  'Implementar handles generacionales para prevenir vulnerabilidades use-after-free',
-                  'Crear tablas de handles de alto rendimiento con capas de indirección',
-                  'Construir sistemas de handles type-safe usando técnicas modernas de templates C++',
-                  'Optimizar rendimiento de validación y búsqueda de handles para sistemas críticos',
-                  'Aplicar gestión de handles multiplataforma en aplicaciones del mundo real'
+                  { id: '1', objective: 'Diseñar patrones de arquitectura robustos basados en handles para gestión de recursos', completed: false },
+                  { id: '2', objective: 'Implementar handles generacionales para prevenir vulnerabilidades use-after-free', completed: false },
+                  { id: '3', objective: 'Crear tablas de handles de alto rendimiento con capas de indirección', completed: false },
+                  { id: '4', objective: 'Construir sistemas de handles type-safe usando técnicas modernas de templates C++', completed: false },
+                  { id: '5', objective: 'Optimizar rendimiento de validación y búsqueda de handles para sistemas críticos', completed: false },
+                  { id: '6', objective: 'Aplicar gestión de handles multiplataforma en aplicaciones del mundo real', completed: false }
                 ]
           }
         />
@@ -1592,26 +1595,32 @@ void demonstrate_cross_platform_handles() {
           scenarios={[
             {
               name: state.language === 'en' ? 'Basic Handles' : 'Handles Básicos',
+              code: `struct Handle { uint32_t id; };`,
+              performance: 'fast' as const,
+              description: state.language === 'en' ? 'Simple index-based handles with minimal overhead' : 'Handles simples basados en índices con overhead mínimo',
               metrics: {
-                [state.language === 'en' ? 'Safety' : 'Seguridad']: 60,
-                [state.language === 'en' ? 'Performance' : 'Rendimiento']: 95,
-                [state.language === 'en' ? 'Memory Overhead' : 'Overhead Memoria']: 20
+                time: state.language === 'en' ? '~1ns lookup' : '~1ns búsqueda',
+                memory: state.language === 'en' ? '4 bytes per handle' : '4 bytes por handle'
               }
             },
             {
               name: state.language === 'en' ? 'Generational Handles' : 'Handles Generacionales',
+              code: `struct GenHandle { uint32_t index; uint32_t generation; };`,
+              performance: 'medium' as const,
+              description: state.language === 'en' ? 'Use-after-free safe handles with generation counter' : 'Handles seguros contra use-after-free con contador generacional',
               metrics: {
-                [state.language === 'en' ? 'Safety' : 'Seguridad']: 95,
-                [state.language === 'en' ? 'Performance' : 'Rendimiento']: 85,
-                [state.language === 'en' ? 'Memory Overhead' : 'Overhead Memoria']: 30
+                time: state.language === 'en' ? '~2ns lookup' : '~2ns búsqueda',
+                memory: state.language === 'en' ? '8 bytes per handle' : '8 bytes por handle'
               }
             },
             {
               name: state.language === 'en' ? 'Type-Safe Handles' : 'Handles Type-Safe',
+              code: `template<typename T> struct TypedHandle { uint32_t id; };`,
+              performance: 'medium' as const,
+              description: state.language === 'en' ? 'Compile-time type safety with templates' : 'Seguridad de tipos en tiempo de compilación con templates',
               metrics: {
-                [state.language === 'en' ? 'Safety' : 'Seguridad']: 90,
-                [state.language === 'en' ? 'Performance' : 'Rendimiento']: 80,
-                [state.language === 'en' ? 'Memory Overhead' : 'Overhead Memoria']: 25
+                time: state.language === 'en' ? '~1.5ns lookup' : '~1.5ns búsqueda',
+                memory: state.language === 'en' ? '4 bytes per handle' : '4 bytes por handle'
               }
             }
           ]}

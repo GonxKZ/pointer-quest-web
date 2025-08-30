@@ -576,12 +576,13 @@ const Lesson16_WeakPtr: React.FC = () => {
       return;
     }
 
-    const activeWeakPtr = state.weakPtrs[0];
+    const activeWeakPtr = state.weakPtrs?.[0];
+    if (!activeWeakPtr) return;
     const lockSuccess = state.objectLifetime === 'alive';
 
     // Animate lock attempt
     setWeakPtrs(prev => prev.map(ptr => 
-      ptr.id === activeWeakPtr.id 
+      ptr.id === activeWeakPtr?.id 
         ? { ...ptr, lockAttempting: true }
         : ptr
     ));
@@ -589,10 +590,10 @@ const Lesson16_WeakPtr: React.FC = () => {
     setState(prev => ({
       ...prev,
       operation: 'lock_weak',
-      message: `${activeWeakPtr.name}.lock() ${lockSuccess ? 'SUCCESS' : 'FAILED'} - ${lockSuccess ? 'shared_ptr válido retornado' : 'nullptr retornado'}`,
+      message: `${activeWeakPtr?.name ?? 'weak_ptr'}.lock() ${lockSuccess ? 'SUCCESS' : 'FAILED'} - ${lockSuccess ? 'shared_ptr válido retornado' : 'nullptr retornado'}`,
       demonstrationStep: Math.max(prev.demonstrationStep, 3),
       weakPtrs: prev.weakPtrs.map(ptr =>
-        ptr.id === activeWeakPtr.id
+        ptr.id === activeWeakPtr?.id
           ? { ...ptr, lastLockResult: lockSuccess ? 'success' : 'failed' }
           : ptr
       )
@@ -600,7 +601,7 @@ const Lesson16_WeakPtr: React.FC = () => {
 
     setTimeout(() => {
       setWeakPtrs(prev => prev.map(ptr => 
-        ptr.id === activeWeakPtr.id 
+        ptr.id === activeWeakPtr?.id 
           ? { ...ptr, lockAttempting: false }
           : ptr
       ));
@@ -838,17 +839,17 @@ const Lesson16_WeakPtr: React.FC = () => {
             <SectionTitle>🔒 Resultado de lock()</SectionTitle>
 {state.weakPtrs.length > 0 && (
               <div>
-                {state.weakPtrs[0].lastLockResult === 'success' && (
+                {state.weakPtrs?.[0]?.lastLockResult === 'success' && (
                   <div style={{ color: '#00ff88' }}>
                     ✅ lock() retornó shared_ptr válido - acceso seguro garantizado
           </div>
                 )}
-                {state.weakPtrs[0].lastLockResult === 'failed' && (
+                {state.weakPtrs?.[0]?.lastLockResult === 'failed' && (
                   <div style={{ color: '#ff6666' }}>
                     ❌ lock() retornó nullptr - objeto fue destruido
                   </div>
                 )}
-                {state.weakPtrs[0].lastLockResult === 'not_attempted' && (
+                {state.weakPtrs?.[0]?.lastLockResult === 'not_attempted' && (
                   <div style={{ color: '#cccccc' }}>
                     ⏳ Aún no se ha intentado lock()
                   </div>

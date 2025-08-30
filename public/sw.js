@@ -3,16 +3,18 @@
  * Implements caching strategies for offline functionality and performance
  */
 
-const CACHE_NAME = 'pointer-quest-v1.0.0';
+const CACHE_NAME = 'pointer-quest-v1.0.1';
+const IS_DEV = /localhost|127\.0\.0\.1|\[::1\]/.test(self.location.hostname || new URL(self.location.href).hostname);
 const OFFLINE_URL = '/offline.html';
 
 // Critical resources to cache immediately
+// Note: In development, bundlers may not serve stable /static/* paths.
+// We keep this list minimal and add each item defensively so install never fails.
 const CORE_CACHE_RESOURCES = [
   '/',
-  '/static/css/main.css',
-  '/static/js/main.js',
   '/manifest.json',
   '/offline.html'
+  // Do not list dev-only asset paths here; use Workbox in production builds.
 ];
 
 // Lesson content to cache for offline learning
@@ -48,9 +50,15 @@ self.addEventListener('install', (event) => {
       try {
         const cache = await caches.open(CACHE_NAME);
         
-        // Cache core resources
-        await cache.addAll(CORE_CACHE_RESOURCES);
-        console.log('[SW] Core resources cached');
+        // Cache core resources defensively (avoid failing install in dev)
+        for (const url of CORE_CACHE_RESOURCES) {
+          try {
+            await cache.add(url);
+          } catch (e) {
+            console.warn('[SW] Skipped caching core resource (likely missing in dev):', url, e);
+          }
+        }
+        console.log('[SW] Core resources cached (best effort)');
         
         // Pre-cache first 5 lessons for offline learning
         try {
@@ -114,6 +122,10 @@ self.addEventListener('activate', (event) => {
  * Implement different caching strategies based on resource type
  */
 self.addEventListener('fetch', (event) => {
+  // In development, do not intercept any requests; let dev server handle HMR
+  if (IS_DEV) {
+    return;
+  }
   const { request } = event;
   const { url, method } = request;
   

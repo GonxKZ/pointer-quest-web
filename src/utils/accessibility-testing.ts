@@ -1,3 +1,4 @@
+/* eslint-disable no-console */
 /**
  * Pointer Quest - Comprehensive Accessibility Testing Suite
  * 
@@ -529,7 +530,7 @@ export const logA11yResults = (testSuite: A11yTestSuite): void => {
   console.groupEnd();
 };
 
-export default {
+const AccessibilityTesting = {
   runA11yTests,
   generateA11yReport,
   logA11yResults,
@@ -540,3 +541,6 @@ export default {
   test3DVisualizationAccessibility,
   testCodeBlockAccessibility
 };
+/* eslint-disable no-console */
+
+export default AccessibilityTesting;

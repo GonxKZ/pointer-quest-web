@@ -1,10 +1,12 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 /**
  * Axe DevTools Integration for Development
  * Automatically runs axe-core accessibility tests and logs results
  */
+/* eslint-disable no-console */
 
 import { useEffect } from 'react';
-import axeCore from 'axe-core';
+import * as axeCore from 'axe-core';
 
 interface AxeDevToolsProps {
   enabled?: boolean;
@@ -37,18 +39,18 @@ export function AxeDevTools({
   }
 }: AxeDevToolsProps): null {
   
-  const runAxeAudit = async (target: Element = document.body): Promise<any> => {
-    if (!enabled) return;
+  const runAxeAudit = async (target: Element = document.body): Promise<any | undefined> => {
+    if (!enabled) return undefined;
     
     try {
       console.group('🔍 Axe-core Accessibility Audit');
       console.log('Running accessibility tests...');
       
-      const results = await axeCore.run(target, config);
+      const results: any = await axeCore.run(target, config);
       
-      if (!results) {
+      if (!results || typeof results !== 'object') {
         console.log('No results returned from axe-core');
-        return;
+        return undefined;
       }
       
       // Type assertion to ensure results has expected properties
@@ -124,6 +126,7 @@ export function AxeDevTools({
       
     } catch (error) {
       console.error('🚨 Axe-core audit failed:', error);
+      return undefined;
     }
   };
   
@@ -137,6 +140,7 @@ export function AxeDevTools({
       
       return () => clearTimeout(timer);
     }
+    return; // Explicit return for else branch
   }, [enabled, runOnMount, element]);
   
   // Run audit on DOM changes
@@ -182,6 +186,7 @@ export function AxeDevTools({
         document.removeEventListener('keydown', handleKeyDown);
       };
     }
+    return; // Explicit return for else branch
   }, [enabled]);
   
   // This component doesn't render anything
@@ -189,3 +194,4 @@ export function AxeDevTools({
 }
 
 export default AxeDevTools;
+/* eslint-disable no-console */

@@ -39,7 +39,7 @@ const AdvancedPimplVisualization: React.FC<{
   isAnimating: boolean; 
   language: 'en' | 'es';
   onMetrics: (metrics: any) => void 
-}> = ({ scenario, isAnimating, language, onMetrics }) => {
+}> = ({ scenario, isAnimating, language: _, onMetrics }) => {
   const groupRef = useRef<Group>(null);
   const interfaceRef = useRef<Mesh>(null);
   const implRef = useRef<Mesh>(null);
@@ -307,15 +307,14 @@ export default function Lesson93_PimplIdiom() {
   return (
     <LessonLayout
       title={lessonState.language === 'en' ? "🚀 Lesson 93: Advanced Pimpl Idiom" : "🚀 Lección 93: Pimpl Idiom Avanzado"}
-      language={lessonState.language}
+      lessonNumber={93}
     >
       <LearningObjectives 
         objectives={learningObjectives}
-        language={lessonState.language}
       />
 
       <Section>
-        <SectionTitle level={2}>
+        <SectionTitle>
           {lessonState.language === 'en' ? "Template Pimpl: Zero-Cost Abstractions" : "Template Pimpl: Abstracciones de Costo Cero"}
         </SectionTitle>
         
@@ -372,7 +371,7 @@ private:
       </Section>
 
       <Section>
-        <SectionTitle level={2}>
+        <SectionTitle>
           {lessonState.language === 'en' ? "Fast Pimpl: Performance-Critical Implementation" : "Fast Pimpl: Implementación Crítica en Rendimiento"}
         </SectionTitle>
 
@@ -448,7 +447,7 @@ public:
       </Section>
 
       <Section>
-        <SectionTitle level={2}>
+        <SectionTitle>
           {lessonState.language === 'en' ? "Interactive Visualization" : "Visualización Interactiva"}
         </SectionTitle>
 
@@ -512,36 +511,19 @@ public:
             </Button>
           </div>
 
-          <PerformanceComparison 
+          <PerformanceMonitor
             metrics={[
-              { 
-                name: lessonState.language === 'en' ? 'Compilation Time' : 'Tiempo de Compilación', 
-                value: lessonState.compilationTime,
-                unit: '%'
-              },
-              { 
-                name: lessonState.language === 'en' ? 'Binary Compatibility' : 'Compatibilidad Binaria', 
-                value: lessonState.binaryCompatibility,
-                unit: '%' 
-              },
-              { 
-                name: lessonState.language === 'en' ? 'Performance Overhead' : 'Sobrecarga de Rendimiento', 
-                value: lessonState.performanceOverhead,
-                unit: '%' 
-              },
-              { 
-                name: lessonState.language === 'en' ? 'Memory Usage' : 'Uso de Memoria', 
-                value: lessonState.memoryUsage,
-                unit: '%' 
-              }
+              { label: lessonState.language === 'en' ? 'Compilation Time (%)' : 'Tiempo de Compilación (%)', value: lessonState.compilationTime },
+              { label: lessonState.language === 'en' ? 'Binary Compatibility (%)' : 'Compatibilidad Binaria (%)', value: lessonState.binaryCompatibility },
+              { label: lessonState.language === 'en' ? 'Performance Overhead (%)' : 'Sobrecarga de Rendimiento (%)', value: lessonState.performanceOverhead },
+              { label: lessonState.language === 'en' ? 'Memory Usage (%)' : 'Uso de Memoria (%)', value: lessonState.memoryUsage }
             ]}
-            language={lessonState.language}
           />
         </InteractiveSection>
       </Section>
 
       <Section>
-        <SectionTitle level={2}>
+        <SectionTitle>
           {lessonState.language === 'en' ? "Exception-Safe Pimpl Implementation" : "Implementación Pimpl Segura ante Excepciones"}
         </SectionTitle>
 
@@ -641,13 +623,13 @@ void process_data(ExceptionSafeWidget& widget, const std::vector<Data>& data) {
     
     // If we get here, all operations succeeded
     guard.commit();
-    // Destructor won't rollback now
+    // Destructor won\'t rollback now
 }`}
         </CodeBlock>
       </Section>
 
       <Section>
-        <SectionTitle level={2}>
+        <SectionTitle>
           {lessonState.language === 'en' ? "Move Semantics Optimization" : "Optimización de Semántica de Movimiento"}
         </SectionTitle>
 
@@ -725,7 +707,7 @@ private:
       </Section>
 
       <Section>
-        <SectionTitle level={2}>
+        <SectionTitle>
           {lessonState.language === 'en' ? "Real-World Applications" : "Aplicaciones del Mundo Real"}
         </SectionTitle>
 
@@ -846,7 +828,7 @@ private:
       </Section>
 
       <Section>
-        <SectionTitle level={2}>
+        <SectionTitle>
           {lessonState.language === 'en' ? "Performance Analysis & Best Practices" : "Análisis de Rendimiento y Mejores Prácticas"}
         </SectionTitle>
 
@@ -914,7 +896,7 @@ namespace pimpl_best_practices {
       </Section>
 
       <Section>
-        <SectionTitle level={2}>
+        <SectionTitle>
           {lessonState.language === 'en' ? "Knowledge Assessment" : "Evaluación de Conocimientos"}
         </SectionTitle>
 

@@ -3,7 +3,7 @@ import { useApp } from '../context/AppContext';
 import { 
   LessonLayout, Section, SectionTitle, InteractiveSection,
   LearningObjectives, Button, CodeBlock, PerformanceMonitor,
-  AccessibilityAnnouncer, theme, type LessonProgress 
+  AccessibilityAnnouncer, theme
 } from '../design-system';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Text, Box, Line } from '@react-three/drei';
@@ -472,7 +472,8 @@ const Lesson72_StringView: React.FC = () => {
     }
   });
 
-  const [progress, setProgress] = useState<LessonProgress>({
+  type ProgressState = { currentStep: number; totalSteps: number; completedSteps: number[]; score: number };
+  const [progress, setProgress] = useState<ProgressState>({
     currentStep: 0,
     totalSteps: 10,
     completedSteps: [],
@@ -1540,7 +1541,7 @@ public:
         std::cout << "Safe view: " << safe_view << "\\n";
         
         // persistent goes out of scope after this function returns,
-        // but we don't use the view after that
+        // but we don\'t use the view after that
     }
 };
 
@@ -1891,7 +1892,11 @@ max_connections=100
     state.language === 'en' ? 'Implement efficient parsers and tokenizers' : 'Implementar parsers y tokenizadores eficientes',
     state.language === 'en' ? 'Learn safe lifetime management patterns' : 'Aprender patrones seguros de gestión de lifetime',
     state.language === 'en' ? 'Avoid common string_view pitfalls and undefined behavior' : 'Evitar problemas comunes de string_view y comportamiento indefinido'
-  ];
+  ].map((objective, index) => ({
+    id: `objective-${index}`,
+    objective,
+    completed: false
+  }));
 
   return (
     <LessonLayout
@@ -1899,6 +1904,10 @@ max_connections=100
       subtitle={state.language === 'en' 
         ? "Master efficient string operations with zero-copy views and advanced parsing techniques" 
         : "Domina operaciones eficientes de strings con vistas sin copias y técnicas de parsing avanzadas"}
+      lessonNumber={72}
+      difficulty="Advanced"
+      topic="memory"
+      estimatedTime={25}
     >
       <LearningObjectives objectives={learningObjectives} />
 

@@ -476,10 +476,10 @@ const Lesson106_AdvancedDebuggingTechniques: React.FC = () => {
   return (
     <LessonLayout
       title={state.language === 'en' ? "Lesson 106: Advanced Debugging Techniques" : "Lección 106: Técnicas Avanzadas de Depuración"}
-      description={state.language === 'en' ? 
-        "Master expert-level debugging methodologies for pointer-related issues in production C++ systems" : 
-        "Domina metodologías de depuración de nivel experto para problemas relacionados con punteros en sistemas C++ de producción"
-      }
+      lessonNumber={106}
+      topic="advanced"
+      difficulty="Expert"
+      estimatedTime={45}
     >
       <div style={{ position: 'absolute', top: '1rem', right: '1rem' }}>
         <Button onClick={toggleLanguage} variant="secondary">
@@ -489,17 +489,57 @@ const Lesson106_AdvancedDebuggingTechniques: React.FC = () => {
 
       <LearningObjectives
         objectives={state.language === 'en' ? [
-          "Master advanced sanitizer configurations and shadow memory techniques",
-          "Implement sophisticated GDB/LLDB debugging workflows with scripting",
-          "Deploy production-grade debugging infrastructure with minimal overhead",
-          "Utilize hardware debugging features for pointer authentication and bounds checking",
-          "Design comprehensive debugging strategies for large-scale C++ applications"
+          {
+            id: "sanitizer-config",
+            objective: "Master advanced sanitizer configurations and shadow memory techniques",
+            completed: false
+          },
+          {
+            id: "gdb-workflows",
+            objective: "Implement sophisticated GDB/LLDB debugging workflows with scripting",
+            completed: false
+          },
+          {
+            id: "production-debug",
+            objective: "Deploy production-grade debugging infrastructure with minimal overhead",
+            completed: false
+          },
+          {
+            id: "hardware-debug",
+            objective: "Utilize hardware debugging features for pointer authentication and bounds checking",
+            completed: false
+          },
+          {
+            id: "debug-strategies",
+            objective: "Design comprehensive debugging strategies for large-scale C++ applications",
+            completed: false
+          }
         ] : [
-          "Dominar configuraciones avanzadas de sanitizadores y técnicas de memoria sombra",
-          "Implementar flujos de trabajo sofisticados de depuración GDB/LLDB con scripting",
-          "Desplegar infraestructura de depuración de grado de producción con sobrecarga mínima",
-          "Utilizar características de depuración de hardware para autenticación de punteros y verificación de límites",
-          "Diseñar estrategias integrales de depuración para aplicaciones C++ de gran escala"
+          {
+            id: "sanitizer-config",
+            objective: "Dominar configuraciones avanzadas de sanitizadores y técnicas de memoria sombra",
+            completed: false
+          },
+          {
+            id: "gdb-workflows",
+            objective: "Implementar flujos de trabajo sofisticados de depuración GDB/LLDB con scripting",
+            completed: false
+          },
+          {
+            id: "production-debug",
+            objective: "Desplegar infraestructura de depuración de grado de producción con sobrecarga mínima",
+            completed: false
+          },
+          {
+            id: "hardware-debug",
+            objective: "Utilizar características de depuración de hardware para autenticación de punteros y verificación de límites",
+            completed: false
+          },
+          {
+            id: "debug-strategies",
+            objective: "Diseñar estrategias integrales de depuración para aplicaciones C++ de gran escala",
+            completed: false
+          }
         ]}
       />
 
@@ -1092,7 +1132,7 @@ public:
         </p>
 
         <CodeBlock
-          language="python"
+          language="text"
           code={`# Advanced GDB Python Scripts for Pointer Debugging
 
 import gdb
@@ -1242,7 +1282,7 @@ class PointerAnalysisCommand(gdb.Command):
             
             if target_type.code == gdb.TYPE_CODE_PTR:
                 print("Type: Pointer to pointer")
-                # Recursively analyze if it's a pointer to pointer
+                # Recursively analyze if it\'s a pointer to pointer
                 indirect_val = ptr_val.dereference()
                 print(f"Indirect target: {indirect_val}")
             

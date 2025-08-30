@@ -16,7 +16,8 @@ import {
   ButtonGroup,
   CodeBlock,
   PerformanceMonitor,
-  AccessibilityAnnouncer,
+  AccessibilityAnnouncer as AccessibilityAnnouncerComponent,
+  AccessibilityAnnouncerClass,
   PerformanceComparison,
   UndefinedBehaviorWarning
 } from '../design-system';
@@ -227,7 +228,7 @@ const Lesson85_SmartHandlePatterns: React.FC = () => {
     observabilityLevel: 0
   });
 
-  const announcer = AccessibilityAnnouncer();
+  const announcer = AccessibilityAnnouncerClass.getInstance();
 
   const updateMetrics = useCallback((metrics: any) => {
     setState(prev => ({ ...prev, ...metrics }));
@@ -2431,7 +2432,11 @@ void demonstrate_observability() {
   return (
     <LessonLayout
       title={state.language === 'en' ? "Lesson 85: Smart Handle Patterns" : "Lección 85: Patrones de Smart Handles"}
+      lessonNumber={85}
       lessonId="lesson-85"
+      difficulty="Advanced"
+      topic="smart"
+      estimatedTime={30}
     >
       <Section>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
@@ -2595,29 +2600,29 @@ void demonstrate_observability() {
           scenarios={[
             {
               name: state.language === 'en' ? 'Raw Pointers' : 'Punteros Raw',
+              code: 'Resource* ptr = new Resource();',
+              performance: 'fast',
+              description: state.language === 'en' ? 'Maximum performance but no safety guarantees' : 'Máximo rendimiento pero sin garantías de seguridad',
               metrics: {
-                [state.language === 'en' ? 'Memory Safety' : 'Seguridad Memoria']: 20,
-                [state.language === 'en' ? 'Performance' : 'Rendimiento']: 100,
-                [state.language === 'en' ? 'Maintainability' : 'Mantenibilidad']: 30,
-                [state.language === 'en' ? 'Debug Support' : 'Soporte Debug']: 10
+                cacheMisses: 10
               }
             },
             {
               name: state.language === 'en' ? 'Template Handles' : 'Handles Template',
+              code: 'SmartHandle<Resource> handle = create_handle();',
+              performance: 'optimal',
+              description: state.language === 'en' ? 'Type-safe handles with compile-time optimization' : 'Handles type-safe con optimización en tiempo de compilación',
               metrics: {
-                [state.language === 'en' ? 'Memory Safety' : 'Seguridad Memoria']: 90,
-                [state.language === 'en' ? 'Performance' : 'Rendimiento']: 85,
-                [state.language === 'en' ? 'Maintainability' : 'Mantenibilidad']: 85,
-                [state.language === 'en' ? 'Debug Support' : 'Soporte Debug']: 70
+                cacheMisses: 15
               }
             },
             {
               name: state.language === 'en' ? 'Observable Handles' : 'Handles Observables',
+              code: 'ObservableHandle<Resource> handle = observe(resource);',
+              performance: 'medium',
+              description: state.language === 'en' ? 'Full observability and debugging capabilities with moderate overhead' : 'Capacidades completas de observabilidad y depuración con sobrecarga moderada',
               metrics: {
-                [state.language === 'en' ? 'Memory Safety' : 'Seguridad Memoria']: 95,
-                [state.language === 'en' ? 'Performance' : 'Rendimiento']: 75,
-                [state.language === 'en' ? 'Maintainability' : 'Mantenibilidad']: 95,
-                [state.language === 'en' ? 'Debug Support' : 'Soporte Debug']: 100
+                cacheMisses: 25
               }
             }
           ]}
@@ -2666,10 +2671,11 @@ void demonstrate_observability() {
         </div>
 
         <UndefinedBehaviorWarning
-          title={state.language === 'en' ? 'Smart Handle Implementation Pitfalls' : 'Trampas en Implementación de Smart Handles'}
-          warnings={[
-            {
-              code: `// ❌ Dangerous: Circular references in hierarchical handles
+          title={state.language === 'en' ? 'Avoid Cycles in Handle Hierarchies' : 'Evitar Ciclos en Jerarquías de Handles'}
+          description={state.language === 'en' 
+            ? 'Circular references in handle hierarchies can cause memory leaks. Use weak handles for back-references.'
+            : 'Las referencias circulares en jerarquías de handles pueden causar memory leaks. Usa handles débiles para referencias hacia atrás.'}
+          codeExample={`// ❌ Dangerous: Circular references in hierarchical handles
 auto parent = make_handle<Node>("parent");
 auto child = make_handle<Node>("child");
 parent->add_child(child);
@@ -2679,13 +2685,15 @@ child->set_parent(parent); // Creates cycle!
 class Node {
     std::vector<Handle<Node>> children_;
     WeakHandle<Node> parent_; // Weak reference breaks cycle
-};`,
-              explanation: state.language === 'en' 
-                ? 'Circular references in handle hierarchies can cause memory leaks. Use weak handles for back-references.'
-                : 'Las referencias circulares en jerarquías de handles pueden causar memory leaks. Usa handles débiles para referencias hacia atrás.'
-            },
-            {
-              code: `// ❌ Race condition in thread-safe handles
+};`}
+        />
+
+        <UndefinedBehaviorWarning
+          title={state.language === 'en' ? 'Thread-Safe Handle Access' : 'Acceso Thread-Safe a Handles'}
+          description={state.language === 'en'
+            ? 'Thread-safe handles require atomic access patterns to prevent race conditions during object access.'
+            : 'Los handles thread-safe requieren patrones de acceso atómico para prevenir condiciones de carrera durante el acceso a objetos.'}
+          codeExample={`// ❌ Race condition in thread-safe handles
 auto handle = shared_handle;
 if (handle.is_valid()) {
     handle->do_work(); // Object might be destroyed here!
@@ -2695,12 +2703,7 @@ if (handle.is_valid()) {
 auto accessor = handle.access(); // Atomic lock
 if (accessor) {
     accessor->do_work(); // Safe until destructor
-}`,
-              explanation: state.language === 'en'
-                ? 'Thread-safe handles require atomic access patterns to prevent race conditions during object access.'
-                : 'Los handles thread-safe requieren patrones de acceso atómico para prevenir condiciones de carrera durante el acceso a objetos.'
-            }
-          ]}
+}`}
         />
 
         <div style={{ 

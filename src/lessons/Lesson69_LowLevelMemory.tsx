@@ -3,7 +3,7 @@ import { useApp } from '../context/AppContext';
 import { 
   LessonLayout, Section, SectionTitle, InteractiveSection,
   LearningObjectives, Button, CodeBlock, PerformanceMonitor,
-  AccessibilityAnnouncer, theme, type LessonProgress 
+  AccessibilityAnnouncer, theme
 } from '../design-system';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Text, Box, Line } from '@react-three/drei';
@@ -404,7 +404,8 @@ const Lesson69_LowLevelMemory: React.FC = () => {
     }
   });
 
-  const [progress, setProgress] = useState<LessonProgress>({
+  type ProgressState = { currentStep: number; totalSteps: number; completedSteps: number[]; score: number };
+  const [progress, setProgress] = useState<ProgressState>({
     currentStep: 0,
     totalSteps: 10,
     completedSteps: [],
@@ -866,7 +867,7 @@ namespace MemoryPrefetching {
         TEMPORAL_L1_L2_L3,     // Data will be used again soon
         TEMPORAL_L2_L3,        // Skip L1, data for near future
         TEMPORAL_L3,           // Skip L1/L2, data for distant future  
-        NON_TEMPORAL           // Data used once, don't pollute cache
+        NON_TEMPORAL           // Data used once, don\'t pollute cache
     };
 
     void prefetch_data(const void* addr, PrefetchHint hint) {
@@ -1671,7 +1672,11 @@ namespace AdvancedMemoryMapping {
     state.language === 'en' ? 'Implement effective memory prefetching' : 'Implementar prefetching efectivo de memoria',
     state.language === 'en' ? 'Optimize for hardware memory hierarchies' : 'Optimizar para jerarquías de memoria de hardware',
     state.language === 'en' ? 'Apply NUMA-aware memory strategies' : 'Aplicar estrategias de memoria conscientes de NUMA'
-  ];
+  ].map((objective, index) => ({
+    id: `objective-${index}`,
+    objective,
+    completed: false
+  }));
 
   return (
     <LessonLayout
@@ -1679,6 +1684,10 @@ namespace AdvancedMemoryMapping {
       subtitle={state.language === 'en' 
         ? "Master hardware-level memory optimizations for maximum performance" 
         : "Domina optimizaciones de memoria a nivel de hardware para máximo rendimiento"}
+      lessonNumber={69}
+      difficulty="Expert"
+      topic="memory"
+      estimatedTime={35}
     >
       <LearningObjectives objectives={learningObjectives} />
 

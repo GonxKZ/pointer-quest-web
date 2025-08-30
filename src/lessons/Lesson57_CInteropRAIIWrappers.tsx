@@ -201,7 +201,7 @@ function CInteropVisualization({ wrapperType }: CInteropVisualizationProps) {
   );
 }
 
-export default function Lesson57_CInteropRAIIWrappers({ onComplete, isCompleted }: Lesson57Props) {
+export default function Lesson57_CInteropRAIIWrappers({ onComplete, isCompleted: _isCompleted }: Lesson57Props) {
   const [currentWrapper, setCurrentWrapper] = useState<'basic' | 'raii' | 'exception_safe'>('basic');
   const [quizAnswers, setQuizAnswers] = useState<number[]>([]);
   const [showResults, setShowResults] = useState(false);
@@ -213,23 +213,23 @@ export default function Lesson57_CInteropRAIIWrappers({ onComplete, isCompleted 
       question: "What is the main challenge when integrating C libraries with C++?",
       options: [
         "Performance differences",
-        "C libraries don't support RAII and can throw exceptions across boundaries",
+        "C libraries don\'t support RAII and can throw exceptions across boundaries",
         "Syntax incompatibility",
         "Memory alignment issues"
       ],
       correct: 1,
-      explanation: "C libraries don't follow RAII principles and may not handle C++ exceptions properly, requiring careful wrapper design."
+      explanation: "C libraries don\'t follow RAII principles and may not handle C++ exceptions properly, requiring careful wrapper design."
     },
     {
       question: "Why should C++ exceptions not cross C library boundaries?",
       options: [
         "C libraries are slower with exceptions",
-        "C doesn't understand C++ exception handling mechanisms",
+        "C doesn\'t understand C++ exception handling mechanisms",
         "It's a style preference",
-        "Exceptions don't work in C libraries"
+        "Exceptions don\'t work in C libraries"
       ],
       correct: 1,
-      explanation: "C libraries don't understand C++ exception unwinding, which can lead to resource leaks and undefined behavior."
+      explanation: "C libraries don\'t understand C++ exception unwinding, which can lead to resource leaks and undefined behavior."
     },
     {
       question: "What makes a good RAII wrapper for C resources?",
@@ -274,7 +274,8 @@ export default function Lesson57_CInteropRAIIWrappers({ onComplete, isCompleted 
     if (newAnswers.length === quizQuestions.length && newAnswers.every(a => a !== undefined)) {
       setShowResults(true);
       const score = newAnswers.reduce((acc, answer, index) => {
-        return acc + (answer === quizQuestions[index].correct ? 20 : 0);
+        const question = quizQuestions[index];
+        return acc + (question && answer === question.correct ? 20 : 0);
       }, 0);
       onComplete(score);
     }
@@ -296,7 +297,7 @@ export default function Lesson57_CInteropRAIIWrappers({ onComplete, isCompleted 
         <h4>Key Challenges:</h4>
         <ul>
           <li><strong>Resource management:</strong> C uses manual malloc/free, C++ uses RAII</li>
-          <li><strong>Exception safety:</strong> C doesn't understand C++ exceptions</li>
+          <li><strong>Exception safety:</strong> C doesn\'t understand C++ exceptions</li>
           <li><strong>Error handling:</strong> C uses return codes, C++ uses exceptions</li>
           <li><strong>ABI compatibility:</strong> Ensuring stable interfaces across boundaries</li>
         </ul>
@@ -563,7 +564,7 @@ public:
       <h3>Thread-Safe C Library Integration</h3>
       <CodeBlock>
         <code>
-{`// Thread-safe wrappers for C libraries that aren't thread-safe
+{`// Thread-safe wrappers for C libraries that aren\'t thread-safe
 class ThreadSafeCWrapper {
 private:
     mutable std::mutex mutex_;
@@ -697,7 +698,7 @@ void demonstrateCallbackIntegration() {
     };
     
     // Register callback with C library
-    // The wrapper ensures exceptions don't cross C boundary
+    // The wrapper ensures exceptions don\'t cross C boundary
     register_c_callback(cpp_callback_wrapper, &cpp_callback);
 }`}
         </code>
@@ -729,7 +730,8 @@ void demonstrateCallbackIntegration() {
         {showResults && (
           <ScoreDisplay>
             Your Score: {quizAnswers.reduce((acc, answer, index) => {
-              return acc + (answer === quizQuestions[index].correct ? 20 : 0);
+              const question = quizQuestions[index];
+              return acc + (question && answer === question.correct ? 20 : 0);
             }, 0)}/100
           </ScoreDisplay>
         )}

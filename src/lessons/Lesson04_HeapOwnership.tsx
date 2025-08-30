@@ -553,7 +553,7 @@ std::unique_ptr<int> smart_ptr = std::make_unique<int>(42);
           </OwnershipBadge>
           
           <InteractiveSection>
-            <ButtonGroup orientation="horizontal" spacing="3">
+            <ButtonGroup orientation="horizontal" spacing={3}>
             <Button 
               onClick={allocateHeap} 
               variant="danger"

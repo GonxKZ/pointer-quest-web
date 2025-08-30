@@ -756,7 +756,7 @@ public:
     // Factory returns guaranteed non-null
     gsl::not_null<std::unique_ptr<Resource>> create_resource() {
         auto res = std::make_unique<Resource>();
-        // Compiler/analyzer knows this can't be null
+        // Compiler/analyzer knows this can\'t be null
         return gsl::not_null{std::move(res)};
     }
 };

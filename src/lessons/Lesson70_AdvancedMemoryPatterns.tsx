@@ -3,7 +3,7 @@ import { useApp } from '../context/AppContext';
 import { 
   LessonLayout, Section, SectionTitle, InteractiveSection,
   LearningObjectives, Button, CodeBlock, PerformanceMonitor,
-  AccessibilityAnnouncer, theme, type LessonProgress 
+  AccessibilityAnnouncer, theme
 } from '../design-system';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Text, Box, Line } from '@react-three/drei';
@@ -405,7 +405,8 @@ const Lesson70_AdvancedMemoryPatterns: React.FC = () => {
     optimizationLevel: 0
   });
 
-  const [progress, setProgress] = useState<LessonProgress>({
+  type ProgressState = { currentStep: number; totalSteps: number; completedSteps: number[]; score: number };
+  const [progress, setProgress] = useState<ProgressState>({
     currentStep: 0,
     totalSteps: 10,
     completedSteps: [],
@@ -1558,7 +1559,11 @@ void run_memory_analysis() {
     state.language === 'en' ? 'Apply memory compression techniques' : 'Aplicar técnicas de compresión de memoria',
     state.language === 'en' ? 'Build comprehensive profiling systems' : 'Construir sistemas completos de profiling',
     state.language === 'en' ? 'Create production-ready memory management' : 'Crear gestión de memoria lista para producción'
-  ];
+  ].map((objective, index) => ({
+    id: `objective-${index}`,
+    objective,
+    completed: false
+  }));
 
   return (
     <LessonLayout
@@ -1566,6 +1571,10 @@ void run_memory_analysis() {
       subtitle={state.language === 'en' 
         ? "Master production-ready memory management patterns for high-performance C++ applications" 
         : "Domina patrones de gestión de memoria listos para producción en aplicaciones C++ de alto rendimiento"}
+      lessonNumber={70}
+      difficulty="Expert"
+      topic="memory"
+      estimatedTime={35}
     >
       <LearningObjectives objectives={learningObjectives} />
 

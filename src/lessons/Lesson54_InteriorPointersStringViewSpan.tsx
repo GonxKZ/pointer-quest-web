@@ -263,7 +263,7 @@ function ViewVisualization({ viewType }: ViewVisualizationProps) {
   );
 }
 
-export default function Lesson54_InteriorPointersStringViewSpan({ onComplete, isCompleted }: Lesson54Props) {
+export default function Lesson54_InteriorPointersStringViewSpan({ onComplete, isCompleted: _isCompleted }: Lesson54Props) {
   const [currentViewType, setCurrentViewType] = useState<'string_view' | 'span' | 'dangling'>('string_view');
   const [quizAnswers, setQuizAnswers] = useState<number[]>([]);
   const [showResults, setShowResults] = useState(false);
@@ -302,7 +302,7 @@ export default function Lesson54_InteriorPointersStringViewSpan({ onComplete, is
         "span becomes read-only"
       ],
       correct: 2,
-      explanation: "span doesn't track ownership, so if the underlying container reallocates, the span becomes dangling."
+      explanation: "span doesn\'t track ownership, so if the underlying container reallocates, the span becomes dangling."
     },
     {
       question: "Which is the safest way to pass a substring to a function?",
@@ -319,12 +319,12 @@ export default function Lesson54_InteriorPointersStringViewSpan({ onComplete, is
       question: "What's the key difference between interior pointers and owning pointers?",
       options: [
         "Interior pointers are faster",
-        "Interior pointers don't manage lifetime, only provide access",
+        "Interior pointers don\'t manage lifetime, only provide access",
         "Interior pointers can only point to stack objects",
         "There is no difference"
       ],
       correct: 1,
-      explanation: "Interior pointers (views) provide access to data but don't manage its lifetime - the original owner must ensure validity."
+      explanation: "Interior pointers (views) provide access to data but don\'t manage its lifetime - the original owner must ensure validity."
     }
   ];
 
@@ -336,7 +336,8 @@ export default function Lesson54_InteriorPointersStringViewSpan({ onComplete, is
     if (newAnswers.length === quizQuestions.length && newAnswers.every(a => a !== undefined)) {
       setShowResults(true);
       const score = newAnswers.reduce((acc, answer, index) => {
-        return acc + (answer === quizQuestions[index].correct ? 20 : 0);
+        const question = quizQuestions[index];
+        return acc + (question && answer === question.correct ? 20 : 0);
       }, 0);
       onComplete(score);
     }
@@ -561,7 +562,7 @@ public:
     static void demonstrateConstSpan() {
         std::vector<int> vec = {1, 2, 3, 4, 5};
         
-        // const span of non-const data - still can't modify through span
+        // const span of non-const data - still can\'t modify through span
         std::span<const int> const_span = vec;
         // const_span[0] = 10;  // Compilation error - good!
         
@@ -987,7 +988,8 @@ public:
         {showResults && (
           <ScoreDisplay>
             Your Score: {quizAnswers.reduce((acc, answer, index) => {
-              return acc + (answer === quizQuestions[index].correct ? 20 : 0);
+              const question = quizQuestions[index];
+              return acc + (question && answer === question.correct ? 20 : 0);
             }, 0)}/100
           </ScoreDisplay>
         )}

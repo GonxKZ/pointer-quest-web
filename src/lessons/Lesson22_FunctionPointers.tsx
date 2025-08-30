@@ -14,6 +14,9 @@ import {
   InteractiveSection,
   StatusDisplay,
   ButtonGroup,
+  Button,
+  SignatureDisplay,
+  PerformancePanel,
   theme
 } from '../design-system';
 import { useApp } from '../context/AppContext';
@@ -112,7 +115,7 @@ const Input = ({ type, min, max, value, onChange, ...props }: {
 
 
 
-const Button = styled.button<{ variant?: 'primary' | 'secondary' | 'danger' | 'success' | 'warning' }>`
+const FunctionPtrButton = styled.button<{ variant?: 'primary' | 'secondary' | 'danger' | 'success' | 'warning' }>`
   background: ${props => 
     props.variant === 'danger' ? 'linear-gradient(45deg, #ff4444, #cc0000)' :
     props.variant === 'success' ? 'linear-gradient(45deg, #44ff44, #00cc00)' :
@@ -742,50 +745,50 @@ auto lambda = [](int a, int b) { return a * a + b * b; };
           <SectionTitle>🎮 Crear Functions</SectionTitle>
                 
                 <ButtonGroup>
-            <Button onClick={createBasicFunctions} variant="primary">
+            <FunctionPtrButton onClick={createBasicFunctions} variant="primary">
                   1. Crear free functions
-                </Button>
+                </FunctionPtrButton>
                 
-                <Button 
+                <FunctionPtrButton 
                   onClick={createRawFunctionPointer}
                   disabled={state.currentStep < 1}
                   variant="secondary"
                 >
                   2. Raw function pointer
-                </Button>
+                </FunctionPtrButton>
                 
-                <Button 
+                <FunctionPtrButton 
                   onClick={createStdFunction}
                   disabled={state.currentStep < 2}
                   variant="success"
                 >
                   3. std::function
-                </Button>
+                </FunctionPtrButton>
                 
-                <Button 
+                <FunctionPtrButton 
                   onClick={createLambda}
                   disabled={state.currentStep < 3}
                   variant="warning"
                 >
                   4. Lambda auto
-                </Button>
+                </FunctionPtrButton>
           </ButtonGroup>
         </InteractiveSection>
 
               <InteractiveSection>
           <SectionTitle>📞 Llamar Functions</SectionTitle>
 <ButtonGroup>
-            <Button onClick={() => demonstrateCall('raw_fptr')}>
+            <FunctionPtrButton onClick={() => demonstrateCall('raw_fptr')}>
                   Call raw_fptr
-                </Button>
+                </FunctionPtrButton>
                 
-                <Button onClick={() => demonstrateCall('std_func')}>
+                <FunctionPtrButton onClick={() => demonstrateCall('std_func')}>
                   Call std::function
-                </Button>
+                </FunctionPtrButton>
                 
-                <Button onClick={() => demonstrateCall('auto_lambda')}>
+                <FunctionPtrButton onClick={() => demonstrateCall('auto_lambda')}>
                   Call lambda
-                </Button>
+                </FunctionPtrButton>
           </ButtonGroup>
           </InteractiveSection>
 
@@ -836,9 +839,9 @@ std::function<int(int)> bound_method =
               <InteractiveSection>
           <SectionTitle>📞 Member Function Calls</SectionTitle>
                 
-                <Button onClick={() => demonstrateCall('member_fptr')}>
+                <FunctionPtrButton onClick={() => demonstrateCall('member_fptr')}>
                   Call member function
-                </Button>
+                </FunctionPtrButton>
           </InteractiveSection>
 
               <Section>
@@ -946,9 +949,9 @@ int (Widget::*method)(int) = &Widget::process;
 // ❌ Limitations: Complex syntax, inheritance issues`}</CodeBlock>
           </Section>
 
-          <Button onClick={resetDemo} variant="secondary">
+          <FunctionPtrButton onClick={resetDemo} variant="secondary">
             🔄 Reiniciar Demostración
-          </Button>
+          </FunctionPtrButton>
               </TheoryPanel>
     </LessonLayout>
   );

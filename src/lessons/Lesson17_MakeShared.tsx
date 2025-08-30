@@ -14,6 +14,9 @@ import {
   InteractiveSection,
   StatusDisplay,
   ButtonGroup,
+  Button,
+  PerformancePanel,
+  TimingComparison,
   theme
 } from '../design-system';
 import { useApp } from '../context/AppContext';
@@ -90,7 +93,7 @@ const Input = ({ type, min, max, value, onChange, ...props }: {
 
 
 
-const Button = styled.button<{ variant?: 'primary' | 'secondary' | 'danger' | 'success' | 'warning' }>`
+const MakeSharedButton = styled.button<{ variant?: 'primary' | 'secondary' | 'danger' | 'success' | 'warning' }>`
   background: ${props => 
     props.variant === 'danger' ? 'linear-gradient(45deg, #ff4444, #cc0000)' :
     props.variant === 'success' ? 'linear-gradient(45deg, #44ff44, #00cc00)' :
@@ -524,46 +527,46 @@ auto ptr2 = std::shared_ptr<Widget>(new Widget(args...));
           <SectionTitle>🎮 Comparación de Métodos</SectionTitle>
             
             <ButtonGroup>
-            <Button onClick={demonstrateMakeShared} variant="success">
+            <MakeSharedButton onClick={demonstrateMakeShared} variant="success">
               ✅ make_shared
-            </Button>
+            </MakeSharedButton>
             
-            <Button onClick={demonstrateSharedPtrNew} variant="warning">
+            <MakeSharedButton onClick={demonstrateSharedPtrNew} variant="warning">
               ⚠️ shared_ptr(new T)
-            </Button>
+            </MakeSharedButton>
           </ButtonGroup>
           </InteractiveSection>
 
           <InteractiveSection>
           <SectionTitle>🧪 Análisis de Seguridad</SectionTitle>
-            <Button onClick={simulateExceptionBetweenAllocations} variant="danger">
+            <MakeSharedButton onClick={simulateExceptionBetweenAllocations} variant="danger">
               💥 Simular Exception
-            </Button>
+            </MakeSharedButton>
           </InteractiveSection>
 
           <InteractiveSection>
           <SectionTitle>⚡ Performance Testing</SectionTitle>
 <ButtonGroup>
-            <Button onClick={measurePerformance}>
+            <MakeSharedButton onClick={measurePerformance}>
               📊 Medir Timing
-            </Button>
+            </MakeSharedButton>
             
-            <Button onClick={demonstrateCacheLocality}>
+            <MakeSharedButton onClick={demonstrateCacheLocality}>
               🧠 Cache Locality
-            </Button>
+            </MakeSharedButton>
           </ButtonGroup>
           </InteractiveSection>
 
           <InteractiveSection>
           <SectionTitle>🔬 Consideraciones Avanzadas</SectionTitle>
 <ButtonGroup>
-            <Button onClick={showWeakPtrConsequence}>
+            <MakeSharedButton onClick={showWeakPtrConsequence}>
               weak_ptr Lifetime
-            </Button>
+            </MakeSharedButton>
             
-            <Button onClick={compareAllocatorSupport}>
+            <MakeSharedButton onClick={compareAllocatorSupport}>
               Custom Allocators
-            </Button>
+            </MakeSharedButton>
           </ButtonGroup>
           </InteractiveSection>
 
@@ -649,9 +652,9 @@ shared_ptr(new Widget()):  ~165ns (2 allocs + construct)
 // que acceden frecuentemente a use_count`}</CodeBlock>
           </Section>
 
-          <Button onClick={resetDemo} variant="secondary">
+          <MakeSharedButton onClick={resetDemo} variant="secondary">
             🔄 Reiniciar Comparación
-          </Button>
+          </MakeSharedButton>
               </TheoryPanel>
     </LessonLayout>
   );

@@ -355,7 +355,7 @@ export const educationalA11y = {
   }
 };
 
-export default {
+const A11yUtils = {
   calculateContrast,
   isContrastCompliant,
   screenReaderOnly,
@@ -367,3 +367,5 @@ export default {
   validateAccessibility,
   educationalA11y
 };
+
+export default A11yUtils;

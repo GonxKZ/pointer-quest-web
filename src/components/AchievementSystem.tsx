@@ -237,6 +237,7 @@ export function AchievementNotification({ achievement, onDismiss }: AchievementN
       return () => clearTimeout(timer);
     } else {
       setShow(false);
+      return; // Explicit return for else branch
     }
   }, [achievement, onDismiss]);
 
@@ -549,4 +550,5 @@ export function AchievementGallery({ className }: AchievementGalleryProps) {
   );
 }
 
-export default { AchievementNotification, AchievementGallery };
+const AchievementSystemExports = { AchievementNotification, AchievementGallery };
+export default AchievementSystemExports;

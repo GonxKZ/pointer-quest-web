@@ -16,7 +16,7 @@ export type ThemeTypography = typeof theme.typography;
 export type ThemeBreakpoints = keyof typeof theme.breakpoints;
 
 // Educational system types
-export type LessonTopic = 'basic' | 'smart' | 'memory' | 'advanced' | 'atomic' | 'performance';
+export type LessonTopic = 'basic' | 'intermediate' | 'smart' | 'memory' | 'advanced' | 'atomic' | 'performance';
 export type LessonDifficulty = 'Beginner' | 'Intermediate' | 'Advanced' | 'Expert';
 export type LessonType = 'theory' | 'practical' | 'interactive' | 'visualization' | 'assessment';
 export type ConceptComplexity = 'fundamental' | 'intermediate' | 'advanced' | 'expert' | 'research';
@@ -306,6 +306,7 @@ export interface ButtonProps extends BaseComponentProps, AriaAttributes {
   fullWidth?: boolean;
   leftIcon?: ReactNode;
   rightIcon?: ReactNode;
+  annotation?: string; // Educational annotation/tooltip text
   onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
   type?: 'button' | 'submit' | 'reset';
 }

@@ -16,7 +16,8 @@ import {
   ButtonGroup,
   CodeBlock,
   PerformanceMonitor,
-  AccessibilityAnnouncer
+  AccessibilityAnnouncer,
+  AccessibilityAnnouncerClass
 } from '../design-system';
 
 interface SpanState {
@@ -104,7 +105,7 @@ const Lesson73_Span: React.FC = () => {
     cacheEfficiency: 0
   });
 
-  const announcer = AccessibilityAnnouncer();
+  const announcer = AccessibilityAnnouncerClass.getInstance();
 
   const updateMetrics = useCallback((metrics: any) => {
     setState(prev => ({ ...prev, ...metrics }));
@@ -426,7 +427,11 @@ void transpose_matrix(span_2d<const T> input, span_2d<T> output) {
   return (
     <LessonLayout
       title={state.language === 'en' ? "Lesson 73: Advanced std::span" : "Lección 73: std::span Avanzado"}
+      lessonNumber={73}
       lessonId="lesson-73"
+      difficulty="Intermediate"
+      topic="memory"
+      estimatedTime={20}
     >
       <Section>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>

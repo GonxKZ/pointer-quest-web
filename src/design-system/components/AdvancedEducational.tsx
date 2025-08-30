@@ -28,6 +28,17 @@ const warningFlash = keyframes`
   50% { background-color: rgba(255, 202, 40, 0.3); }
 `;
 
+const criticalErrorPulse = keyframes`
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(204, 0, 0, 0.8);
+    border-color: #CC0000;
+  }
+  50% {
+    box-shadow: 0 0 0 15px rgba(204, 0, 0, 0);
+    border-color: #FF0000;
+  }
+`;
+
 // Undefined Behavior Warning Component
 interface UndefinedBehaviorWarningProps {
   severity?: 'low' | 'medium' | 'high' | 'extreme';
@@ -735,6 +746,70 @@ export const AtomicOperationDemo: React.FC<AtomicOperationDemoProps> = ({
         ))}
       </OperationGrid>
     </AtomicContainer>
+  );
+};
+
+// Critical Error Component for Undefined Behavior
+interface CriticalErrorProps {
+  children: ReactNode;
+}
+
+const CriticalErrorContainer = styled.div`
+  background: rgba(204, 0, 0, 0.15);
+  border: 3px solid #CC0000;
+  border-radius: ${theme.borderRadius.lg};
+  padding: ${theme.spacing[6]};
+  margin: ${theme.spacing[4]} 0;
+  animation: ${criticalErrorPulse} 2s infinite;
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    background: linear-gradient(45deg, #CC0000, transparent, #FF0000);
+    border-radius: ${theme.borderRadius.lg};
+    z-index: -1;
+    opacity: 0.7;
+  }
+  
+  &::after {
+    content: '🚨 CRITICAL UNDEFINED BEHAVIOR 🚨';
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #CC0000;
+    color: white;
+    padding: ${theme.spacing[1]} ${theme.spacing[3]};
+    border-radius: ${theme.borderRadius.full};
+    font-size: ${theme.typography.fontSize.xs};
+    font-weight: ${theme.typography.fontWeight.bold};
+    text-transform: uppercase;
+    letter-spacing: ${theme.typography.letterSpacing.wide};
+  }
+`;
+
+const CriticalErrorContent = styled.div`
+  color: ${theme.colors.text.primary};
+  font-size: ${theme.typography.fontSize.base};
+  line-height: ${theme.typography.lineHeight.relaxed};
+  text-align: center;
+  
+  strong {
+    color: #FF4444;
+    font-weight: ${theme.typography.fontWeight.bold};
+  }
+`;
+
+export const CriticalError: React.FC<CriticalErrorProps> = ({ children }) => {
+  return (
+    <CriticalErrorContainer>
+      <CriticalErrorContent>{children}</CriticalErrorContent>
+    </CriticalErrorContainer>
   );
 };
 

@@ -318,7 +318,7 @@ function LifetimeVisualization({ analysis }: LifetimeVisualizationProps) {
   );
 }
 
-export default function Lesson52_InteractiveSignatureAnalyzer({ onComplete, isCompleted }: Lesson52Props) {
+export default function Lesson52_InteractiveSignatureAnalyzer({ onComplete, isCompleted: _isCompleted }: Lesson52Props) {
   const [signatureInput, setSignatureInput] = useState('');
   const [analysis, setAnalysis] = useState<SignatureAnalysis | null>(null);
   const [quizAnswers, setQuizAnswers] = useState<number[]>([]);
@@ -376,7 +376,7 @@ export default function Lesson52_InteractiveSignatureAnalyzer({ onComplete, isCo
     };
   }, []);
 
-  const determineLifetimeCategory = (type: string, name: string): 'input' | 'output' | 'inout' | 'unknown' => {
+  const determineLifetimeCategory = (type: string, _name: string): 'input' | 'output' | 'inout' | 'unknown' => {
     if (type.includes('const') && !type.includes('*') && type.includes('&')) return 'input';
     if (type.includes('*') && !type.includes('const')) return 'output';
     if (type.includes('&') && !type.includes('const')) return 'inout';
@@ -471,18 +471,18 @@ export default function Lesson52_InteractiveSignatureAnalyzer({ onComplete, isCo
         "No lifetime concerns"
       ],
       correct: 2,
-      explanation: "strcpy doesn't check bounds, so the destination buffer might be too small, leading to buffer overflow."
+      explanation: "strcpy doesn\'t check bounds, so the destination buffer might be too small, leading to buffer overflow."
     },
     {
       question: "Why is 'const std::string& param' generally safer than 'std::string* param'?",
       options: [
-        "References can't be null",
+        "References can\'t be null",
         "const prevents modification",
         "References have automatic lifetime tracking",
         "All of the above"
       ],
       correct: 3,
-      explanation: "References can't be null, const prevents unintended modification, and references provide clearer lifetime semantics."
+      explanation: "References can\'t be null, const prevents unintended modification, and references provide clearer lifetime semantics."
     },
     {
       question: "What's the primary risk with 'std::string_view getName()' as a return type?",
@@ -515,7 +515,7 @@ export default function Lesson52_InteractiveSignatureAnalyzer({ onComplete, isCo
         "Pointer could be null"
       ],
       correct: 1,
-      explanation: "Returning a pointer (even const) doesn't clarify who owns the object or how long it remains valid."
+      explanation: "Returning a pointer (even const) doesn\'t clarify who owns the object or how long it remains valid."
     }
   ];
 
@@ -527,7 +527,8 @@ export default function Lesson52_InteractiveSignatureAnalyzer({ onComplete, isCo
     if (newAnswers.length === quizQuestions.length && newAnswers.every(a => a !== undefined)) {
       setShowResults(true);
       const score = newAnswers.reduce((acc, answer, index) => {
-        return acc + (answer === quizQuestions[index].correct ? 20 : 0);
+        const question = quizQuestions[index];
+        return acc + (question && answer === question.correct ? 20 : 0);
       }, 0);
       onComplete(score);
     }
@@ -749,7 +750,7 @@ void betterString(std::string_view str);
 
 // 4. Unclear output parameters
 bool parseNumber(const std::string& input, int* result);  // OK
-void parseNumber(const std::string& input, int& result);  // Better - can't be null
+void parseNumber(const std::string& input, int& result);  // Better - can\'t be null
 
 // 5. Returning references to temporaries (compilation error)
 const std::string& getString() {
@@ -801,7 +802,8 @@ void processArray(std::span<const int> data);</span>`}
         {showResults && (
           <ScoreDisplay>
             Your Score: {quizAnswers.reduce((acc, answer, index) => {
-              return acc + (answer === quizQuestions[index].correct ? 20 : 0);
+              const question = quizQuestions[index];
+              return acc + (question && answer === question.correct ? 20 : 0);
             }, 0)}/100
           </ScoreDisplay>
         )}

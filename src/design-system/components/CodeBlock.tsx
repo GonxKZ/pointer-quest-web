@@ -317,6 +317,7 @@ export const CodeBlockComponent: React.FC<CodeBlockProps> = ({
       setShowCopyNotification(true);
       setTimeout(() => setShowCopyNotification(false), 2000);
     } catch (err) {
+      /* eslint-disable no-console */
       console.error('Failed to copy code:', err);
     }
   };

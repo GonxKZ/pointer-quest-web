@@ -16,7 +16,8 @@ import {
   ButtonGroup,
   CodeBlock,
   PerformanceMonitor,
-  AccessibilityAnnouncer,
+  AccessibilityAnnouncer as AccessibilityAnnouncerComponent,
+  AccessibilityAnnouncerClass,
   UndefinedBehaviorWarning,
   PerformanceComparison
 } from '../design-system';
@@ -216,7 +217,7 @@ const Lesson92_PointerCompression: React.FC = () => {
     throughput: 0
   });
 
-  const announcer = AccessibilityAnnouncer();
+  const announcer = AccessibilityAnnouncerClass.getInstance();
 
   const updateMetrics = useCallback((metrics: any) => {
     setState(prev => ({ ...prev, ...metrics }));
@@ -467,7 +468,7 @@ public:
         return &segments_[segment_id][offset];
     }
     
-    // Create compressed pointer from raw pointer (if it's in a managed segment)
+    // Create compressed pointer from raw pointer (if it\'s in a managed segment)
     static SegmentedCompressedPointer from_raw_pointer(T* raw_ptr) {
         if (!raw_ptr) return SegmentedCompressedPointer();
         
@@ -1769,7 +1770,11 @@ void demonstrate_performance_analysis() {
   return (
     <LessonLayout
       title={state.language === 'en' ? "Lesson 92: Pointer Compression - Advanced Memory Space Optimization" : "Lección 92: Compresión de Punteros - Optimización Avanzada de Espacio de Memoria"}
+      lessonNumber={92}
       lessonId="lesson-92"
+      difficulty="Expert"
+      topic="advanced"
+      estimatedTime={38}
     >
       <Section>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
@@ -1935,9 +1940,12 @@ void demonstrate_performance_analysis() {
         
         <PerformanceComparison
           title={state.language === 'en' ? 'Compression Strategy Comparison' : 'Comparación de Estrategias de Compresión'}
-          scenarios={[
+          approaches={[
             {
               name: state.language === 'en' ? 'Base+Offset' : 'Base+Offset',
+              code: '',
+              performance: 'fast',
+              description: state.language === 'en' ? 'Base pointer with offset encoding' : 'Puntero base con codificación de offset',
               metrics: {
                 [state.language === 'en' ? 'Memory Reduction' : 'Reducción Memoria']: 50,
                 [state.language === 'en' ? 'Performance' : 'Rendimiento']: 85,
@@ -1946,6 +1954,9 @@ void demonstrate_performance_analysis() {
             },
             {
               name: state.language === 'en' ? 'Segmented' : 'Segmentado',
+              code: '',
+              performance: 'medium',
+              description: state.language === 'en' ? 'Segment-based compression' : 'Compresión basada en segmentos',
               metrics: {
                 [state.language === 'en' ? 'Memory Reduction' : 'Reducción Memoria']: 65,
                 [state.language === 'en' ? 'Performance' : 'Rendimiento']: 75,
@@ -1954,6 +1965,9 @@ void demonstrate_performance_analysis() {
             },
             {
               name: state.language === 'en' ? 'Alignment-Based' : 'Basado en Alineación',
+              code: '',
+              performance: 'optimal',
+              description: state.language === 'en' ? 'Uses alignment to drop low bits' : 'Usa alineación para eliminar bits bajos',
               metrics: {
                 [state.language === 'en' ? 'Memory Reduction' : 'Reducción Memoria']: 75,
                 [state.language === 'en' ? 'Performance' : 'Rendimiento']: 95,
@@ -1962,6 +1976,9 @@ void demonstrate_performance_analysis() {
             },
             {
               name: state.language === 'en' ? 'Custom Algorithm' : 'Algoritmo Personalizado',
+              code: '',
+              performance: 'slow',
+              description: state.language === 'en' ? 'Highly compressed custom scheme' : 'Esquema personalizado altamente comprimido',
               metrics: {
                 [state.language === 'en' ? 'Memory Reduction' : 'Reducción Memoria']: 85,
                 [state.language === 'en' ? 'Performance' : 'Rendimiento']: 70,

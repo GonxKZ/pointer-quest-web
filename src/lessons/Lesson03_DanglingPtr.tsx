@@ -572,7 +572,7 @@ std::unique_ptr<int> modern_function() {
           </ScopeBox>
           
           <InteractiveSection>
-            <ButtonGroup orientation="horizontal" spacing="2">
+            <ButtonGroup orientation="horizontal" spacing={2}>
               <Button 
                 onClick={enterInnerScope} 
                 variant="success"

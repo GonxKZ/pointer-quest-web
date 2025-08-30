@@ -228,11 +228,12 @@ const Lesson87_ExceptionSafeRAII: React.FC = () => {
     <LessonLayout
       title={state.language === 'en' ? "Exception-Safe RAII" : "RAII Seguro ante Excepciones"}
       lessonNumber={87}
-      description={state.language === 'en' 
-        ? "Master exception safety guarantees and RAII patterns for robust, exception-safe resource management"
-        : "Domina las garantías de seguridad ante excepciones y patrones RAII para gestión robusta de recursos segura ante excepciones"
-      }
     >
+      <p>
+        {state.language === 'en'
+          ? 'Master exception safety guarantees and RAII patterns for robust, exception-safe resource management'
+          : 'Domina las garantías de seguridad ante excepciones y patrones RAII para gestión robusta de recursos segura ante excepciones'}
+      </p>
       <AccessibilityAnnouncer 
         message={state.language === 'en' 
           ? `Exception-Safe RAII lesson loaded. Current scenario: ${state.scenario}`
@@ -332,15 +333,15 @@ const Lesson87_ExceptionSafeRAII: React.FC = () => {
         </div>
 
         <PerformanceMonitor
-          metrics={{
-            'Exceptions Suppressed': state.exceptionsSuppressed,
-            'Stack Unwindings': state.stackUnwindings,
-            'Resources Protected': state.resourcesProtected,
-            'Guarantee Level (%)': state.guaranteeLevel,
-            'Exception Overhead (%)': state.performanceMetrics.exceptionOverhead.toFixed(1),
-            'Safety Compliance (%)': state.performanceMetrics.safetyCompliance.toFixed(0),
-            'Optimization Level (%)': state.performanceMetrics.optimizationLevel.toFixed(0)
-          }}
+          metrics={[
+            { label: 'Exceptions Suppressed', value: state.exceptionsSuppressed },
+            { label: 'Stack Unwindings', value: state.stackUnwindings },
+            { label: 'Resources Protected', value: state.resourcesProtected },
+            { label: 'Guarantee Level (%)', value: state.guaranteeLevel },
+            { label: 'Exception Overhead (%)', value: state.performanceMetrics.exceptionOverhead.toFixed(1) },
+            { label: 'Safety Compliance (%)', value: state.performanceMetrics.safetyCompliance.toFixed(0) },
+            { label: 'Optimization Level (%)', value: state.performanceMetrics.optimizationLevel.toFixed(0) }
+          ]}
         />
       </Section>
 
@@ -367,7 +368,7 @@ namespace ExceptionSafety {
     public:
         UnsafeResource(size_t size) : size_(size) {
             data_ = new int[size];  // May throw
-            // If constructor throws, destructor won't be called
+            // If constructor throws, destructor won\'t be called
             if (size > 1000) {
                 delete[] data_; // Manual cleanup - ERROR PRONE!
                 throw std::runtime_error("${state.language === 'en' ? 'Size too large' : 'Tamaño demasiado grande'}");
@@ -815,10 +816,10 @@ void demonstrate_two_phase_construction() {
         />
         
         <UndefinedBehaviorWarning
-          warning={state.language === 'en' 
+          title={state.language === 'en' ? 'Two-Phase Construction' : 'Construcción en Dos Fases'}
+          description={state.language === 'en' 
             ? 'Two-phase construction separates object allocation from initialization to provide strong exception safety. Always ensure objects are in a valid state even if initialization fails.'
-            : 'La construcción en dos fases separa la asignación de objetos de la inicialización para proporcionar seguridad fuerte ante excepciones. Siempre asegúrate de que los objetos estén en un estado válido incluso si la inicialización falla.'
-          }
+            : 'La construcción en dos fases separa la asignación de objetos de la inicialización para proporcionar seguridad fuerte ante excepciones. Siempre asegúrate de que los objetos estén en un estado válido incluso si la inicialización falla.'}
         />
       </Section>
 
@@ -985,7 +986,7 @@ namespace ExceptionSafeAssignment {
         ExceptionSafeContainer& operator=(const ExceptionSafeContainer& other) {
             if (this != &other) {
                 ExceptionSafeContainer temp;
-                temp.copy_from(other);  // May throw, but doesn't affect *this
+                temp.copy_from(other);  // May throw, but doesn\'t affect *this
                 
                 swap(temp);  // noexcept swap
             }
@@ -1168,7 +1169,7 @@ namespace ExceptionNeutrality {
     void for_each_if(Container& container, Predicate pred) 
         noexcept(noexcept(pred(*container.begin()))) {
         for (auto& element : container) {
-            if (pred(element)) {  // May throw - but we don't handle it
+            if (pred(element)) {  // May throw - but we don\'t handle it
                 // Just let exception propagate
                 std::cout << "${state.language === 'en' ? 'Processing element' : 'Procesando elemento'}" << std::endl;
             }
@@ -1184,7 +1185,7 @@ namespace ExceptionNeutrality {
         static_assert(std::is_nothrow_destructible_v<F>, 
             "Function object must have noexcept destructor");
         
-        // Simply forward the call - don't catch exceptions
+        // Simply forward the call - don\'t catch exceptions
         return std::forward<F>(func)(std::forward<Args>(args)...);
     }
     
@@ -1822,43 +1823,44 @@ void demonstrate_template_safety() {
         </SectionTitle>
         
         <PerformanceComparison
-          scenarios={[
+          title={state.language === 'en' ? 'Comparison of Exception Guarantees' : 'Comparación de Garantías de Excepción'}
+          approaches={[
             {
               name: state.language === 'en' ? 'No Exception Safety' : 'Sin Seguridad ante Excepciones',
-              complexity: 'O(1)',
-              performance: 100,
+              code: '',
+              performance: 'fast',
               description: state.language === 'en' 
                 ? 'Fastest but unsafe - resource leaks and undefined behavior on exceptions'
                 : 'Más rápido pero inseguro - fugas de recursos y comportamiento indefinido ante excepciones'
             },
             {
               name: state.language === 'en' ? 'Basic Exception Safety' : 'Seguridad Básica ante Excepciones',
-              complexity: 'O(1)',
-              performance: 90,
+              code: '',
+              performance: 'fast',
               description: state.language === 'en' 
                 ? 'Prevents resource leaks but may leave objects in undefined state'
                 : 'Previene fugas de recursos pero puede dejar objetos en estado indefinido'
             },
             {
               name: state.language === 'en' ? 'Strong Exception Safety' : 'Seguridad Fuerte ante Excepciones',
-              complexity: 'O(n)',
-              performance: 75,
+              code: '',
+              performance: 'medium',
               description: state.language === 'en' 
                 ? 'Commit-or-rollback semantics with temporary storage overhead'
                 : 'Semántica commit-or-rollback con sobrecarga de almacenamiento temporal'
             },
             {
               name: state.language === 'en' ? 'No-Throw Guarantee' : 'Garantía de No Lanzamiento',
-              complexity: 'O(1)',
-              performance: 95,
+              code: '',
+              performance: 'optimal',
               description: state.language === 'en' 
                 ? 'Fastest safe option - enables compiler optimizations'
                 : 'Opción segura más rápida - habilita optimizaciones del compilador'
             },
             {
               name: state.language === 'en' ? 'Template Safety' : 'Seguridad Template',
-              complexity: 'O(1) to O(n)',
-              performance: 85,
+              code: '',
+              performance: 'fast',
               description: state.language === 'en' 
                 ? 'Adaptive safety level based on type properties'
                 : 'Nivel de seguridad adaptativo basado en propiedades del tipo'

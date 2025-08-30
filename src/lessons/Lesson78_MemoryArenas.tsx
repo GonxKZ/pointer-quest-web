@@ -16,7 +16,8 @@ import {
   ButtonGroup,
   CodeBlock,
   PerformanceMonitor,
-  AccessibilityAnnouncer
+  AccessibilityAnnouncer as AccessibilityAnnouncerComponent,
+  AccessibilityAnnouncerClass
 } from '../design-system';
 
 interface MemoryArenaState {
@@ -173,7 +174,7 @@ const Lesson78_MemoryArenas: React.FC = () => {
     throughput: 0
   });
 
-  const announcer = AccessibilityAnnouncer();
+  const announcer = AccessibilityAnnouncerClass.getInstance();
 
   const updateMetrics = useCallback((metrics: any) => {
     setState(prev => ({ ...prev, ...metrics }));
@@ -1451,7 +1452,11 @@ void benchmark_ring_buffer() {
   return (
     <LessonLayout
       title={state.language === 'en' ? "Lesson 78: Memory Arenas" : "Lección 78: Memory Arenas"}
+      lessonNumber={78}
       lessonId="lesson-78"
+      difficulty="Advanced"
+      topic="memory"
+      estimatedTime={30}
     >
       <Section>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>

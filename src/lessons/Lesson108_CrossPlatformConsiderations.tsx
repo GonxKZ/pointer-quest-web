@@ -17,8 +17,17 @@ import {
 
 
 
+interface PlatformMetrics {
+  ptrSize: number;
+  alignment: number;
+  endianness: 'big' | 'little';
+  performance: number;
+}
+
+type PlatformName = 'x86_64' | 'x86_32' | 'arm64' | 'arm32' | 'mips' | 'embedded';
+
 function CrossPlatformVisualization() {
-  const [platformMetrics, setPlatformMetrics] = useState({
+  const [platformMetrics, setPlatformMetrics] = useState<Record<PlatformName, PlatformMetrics>>({
     x86_64: { ptrSize: 8, alignment: 8, endianness: 'little', performance: 95 },
     x86_32: { ptrSize: 4, alignment: 4, endianness: 'little', performance: 78 },
     arm64: { ptrSize: 8, alignment: 8, endianness: 'little', performance: 92 },
@@ -27,13 +36,13 @@ function CrossPlatformVisualization() {
     embedded: { ptrSize: 2, alignment: 2, endianness: 'little', performance: 65 }
   });
   
-  const [activePlatform, setActivePlatform] = useState('x86_64');
+  const [activePlatform, setActivePlatform] = useState<PlatformName>('x86_64');
   
   useEffect(() => {
     const interval = setInterval(() => {
       setPlatformMetrics(prev => {
         const newMetrics = { ...prev };
-        Object.keys(newMetrics).forEach(platform => {
+        (Object.keys(newMetrics) as PlatformName[]).forEach(platform => {
           newMetrics[platform].performance = Math.max(50, 
             newMetrics[platform].performance + (Math.random() - 0.5) * 4);
         });
@@ -44,7 +53,7 @@ function CrossPlatformVisualization() {
     return () => clearInterval(interval);
   }, []);
 
-  const platforms = [
+  const platforms: Array<{ name: PlatformName; pos: [number, number, number]; color: string }> = [
     { name: 'x86_64', pos: [-4, 2, 0], color: '#00ff88' },
     { name: 'x86_32', pos: [-2, 2, 0], color: '#00d4ff' },
     { name: 'arm64', pos: [0, 2, 0], color: '#ff6b6b' },
@@ -1126,7 +1135,7 @@ public:
         return std::filesystem::exists(path_, ec);
     }
     
-    // Check if it's a directory
+    // Check if it\'s a directory
     bool is_directory() const {
         std::error_code ec;
         return std::filesystem::is_directory(path_, ec);
@@ -1326,7 +1335,7 @@ private:
             }
         }
         
-        // No BOM found or doesn't match expected encoding
+        // No BOM found or doesn\'t match expected encoding
         file_.seekg(initial_pos);
     }
     
@@ -1544,7 +1553,7 @@ public:
     // Hint the OS about access patterns
     void advise_sequential() {
 #ifdef _WIN32
-        // Windows doesn't have direct equivalent, but can use prefetch
+        // Windows doesn\'t have direct equivalent, but can use prefetch
 #else
         if (mapped_data_ != MAP_FAILED) {
             madvise(mapped_data_, file_size_, MADV_SEQUENTIAL);
@@ -1554,7 +1563,7 @@ public:
     
     void advise_random() {
 #ifdef _WIN32
-        // Windows doesn't have direct equivalent
+        // Windows doesn\'t have direct equivalent
 #else
         if (mapped_data_ != MAP_FAILED) {
             madvise(mapped_data_, file_size_, MADV_RANDOM);

@@ -515,9 +515,10 @@ std::unique_ptr<Widget> factory() {
   return (
     <LessonLayout
       title="Tarea 10: std::unique_ptr - Introducción a Smart Pointers"
-      difficulty="Básico"
+      difficulty="Beginner"
       topic="basic"
       estimatedTime={25}
+      lessonNumber={10}
     >
       <TheoryPanel>
         <Section>

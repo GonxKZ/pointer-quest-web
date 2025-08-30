@@ -31,7 +31,7 @@ interface VersionVisualizationProps {
 }
 
 const VersioningVisualization: React.FC<VersionVisualizationProps> = ({ 
-  metrics, 
+  metrics: _metrics, 
   activeVersion, 
   onVersionSelect 
 }) => {
@@ -56,7 +56,7 @@ const VersioningVisualization: React.FC<VersionVisualizationProps> = ({
       {versions.map((version, index) => (
         <group key={version.name}>
           <Box
-            position={version.position}
+            position={version.position as [number, number, number]}
             args={[0.8, 0.8, 0.8]}
             onClick={() => onVersionSelect(version.name)}
           >
@@ -68,7 +68,7 @@ const VersioningVisualization: React.FC<VersionVisualizationProps> = ({
           </Box>
           
           <Text
-            position={[version.position[0], version.position[1] - 1, version.position[2]]}
+            position={[version.position[0]!, version.position[1]! - 1, version.position[2]!]}
             fontSize={0.3}
             color="#333"
             anchorX="center"
@@ -79,7 +79,7 @@ const VersioningVisualization: React.FC<VersionVisualizationProps> = ({
           
           {/* Compatibility indicator */}
           <Sphere
-            position={[version.position[0], version.position[1] + 1.2, version.position[2]]}
+            position={[version.position[0]!, version.position[1]! + 1.2, version.position[2]!]}
             args={[0.1 + (version.compatibility * 0.3)]}
           >
             <meshPhongMaterial 
@@ -93,11 +93,11 @@ const VersioningVisualization: React.FC<VersionVisualizationProps> = ({
           {index < versions.length - 1 && (
             <Cylinder
               args={[0.02, 0.02, 2.2]}
-              position={[(version.position[0] + versions[index + 1].position[0]) / 2, 
-                        (version.position[1] + versions[index + 1].position[1]) / 2, 0]}
+              position={[(version.position[0]! + versions[index + 1]!.position[0]!) / 2, 
+                        (version.position[1]! + versions[index + 1]!.position[1]!) / 2, 0]}
               rotation={[0, 0, Math.atan2(
-                versions[index + 1].position[1] - version.position[1],
-                versions[index + 1].position[0] - version.position[0]
+                versions[index + 1]!.position[1]! - version.position[1]!,
+                versions[index + 1]!.position[0]! - version.position[0]!
               )]}
             >
               <meshPhongMaterial color="#95a5a6" transparent opacity={0.5} />
@@ -1207,8 +1207,9 @@ private:
       'v5.0': { compatibility: 0.45, stability: 0.88, performance: 0.98, migration: 0.90 }
     };
     
-    if (versionMetrics[version]) {
-      setMetrics(versionMetrics[version]);
+    const selectedMetrics = versionMetrics[version];
+    if (selectedMetrics) {
+      setMetrics(selectedMetrics);
     }
   };
 
@@ -1331,198 +1332,6 @@ private:
         </div>
       </div>
 
-      <style jsx>{`
-        .lesson-container {
-          max-width: 1200px;
-          margin: 0 auto;
-          padding: 20px;
-        }
-
-        .lesson-header {
-          text-align: center;
-          margin-bottom: 30px;
-        }
-
-        .lesson-header h1 {
-          color: #2c3e50;
-          font-size: 2.5em;
-          margin-bottom: 10px;
-        }
-
-        .lesson-description {
-          font-size: 1.1em;
-          color: #7f8c8d;
-          max-width: 800px;
-          margin: 0 auto;
-          line-height: 1.6;
-        }
-
-        .visualization-section {
-          margin-bottom: 30px;
-          padding: 20px;
-          background: white;
-          border-radius: 10px;
-          box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        .visualization-section h3 {
-          color: #2c3e50;
-          margin-bottom: 20px;
-        }
-
-        .version-info {
-          margin-top: 20px;
-        }
-
-        .version-info h4 {
-          margin-bottom: 15px;
-          color: #34495e;
-        }
-
-        .metrics-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-          gap: 15px;
-        }
-
-        .metric {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          padding: 10px;
-          background: #f8f9fa;
-          border-radius: 5px;
-          border-left: 4px solid #e74c3c;
-        }
-
-        .metric-label {
-          font-weight: 500;
-          color: #2c3e50;
-        }
-
-        .metric-value {
-          font-weight: bold;
-          color: #27ae60;
-          font-size: 1.1em;
-        }
-
-        .examples-section {
-          margin-bottom: 30px;
-          padding: 20px;
-          background: white;
-          border-radius: 10px;
-          box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        .examples-section h3 {
-          color: #2c3e50;
-          margin-bottom: 20px;
-        }
-
-        .example-tabs {
-          display: flex;
-          gap: 5px;
-          margin-bottom: 20px;
-          flex-wrap: wrap;
-        }
-
-        .tab-button {
-          padding: 10px 15px;
-          border: none;
-          background: #ecf0f1;
-          color: #2c3e50;
-          border-radius: 5px 5px 0 0;
-          cursor: pointer;
-          transition: all 0.3s ease;
-          white-space: nowrap;
-        }
-
-        .tab-button:hover {
-          background: #d5dbdb;
-        }
-
-        .tab-button.active {
-          background: #e74c3c;
-          color: white;
-        }
-
-        .example-content {
-          border: 1px solid #bdc3c7;
-          border-radius: 0 5px 5px 5px;
-          overflow: hidden;
-        }
-
-        .code-block {
-          background: #2c3e50;
-        }
-
-        .code-block h4 {
-          background: #34495e;
-          color: white;
-          padding: 15px;
-          margin: 0;
-          border-bottom: 1px solid #4a6741;
-        }
-
-        .code-block pre {
-          margin: 0;
-          padding: 20px;
-          background: #2c3e50;
-          color: #ecf0f1;
-          overflow-x: auto;
-          font-size: 14px;
-          line-height: 1.5;
-        }
-
-        .key-concepts-section {
-          padding: 20px;
-          background: white;
-          border-radius: 10px;
-          box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        .key-concepts-section h3 {
-          color: #2c3e50;
-          margin-bottom: 20px;
-        }
-
-        .concepts-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-          gap: 20px;
-        }
-
-        .concept-card {
-          padding: 20px;
-          background: #f8f9fa;
-          border-radius: 8px;
-          border-left: 4px solid #e74c3c;
-        }
-
-        .concept-card h4 {
-          color: #2c3e50;
-          margin-bottom: 15px;
-        }
-
-        .concept-card ul {
-          list-style: none;
-          padding: 0;
-        }
-
-        .concept-card li {
-          padding: 5px 0;
-          position: relative;
-          padding-left: 20px;
-        }
-
-        .concept-card li:before {
-          content: "✓";
-          position: absolute;
-          left: 0;
-          color: #27ae60;
-          font-weight: bold;
-        }
-      `}</style>
     </div>
   );
 };

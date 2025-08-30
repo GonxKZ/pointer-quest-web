@@ -457,7 +457,6 @@ export const LessonLayout: React.FC<LessonLayoutProps> = ({
   title,
   subtitle,
   lessonNumber,
-  lessonId,
   topic,
   difficulty = 'Beginner',
   progress = 0,
@@ -601,6 +600,594 @@ export const Container = styled.div<{
       default: return `max-width: ${theme.layout.maxWidth};`;
     }
   }}
+`;
+
+// Additional common components that are used across lessons
+export const Title = styled.h1<{ topic?: LessonTopic }>`
+  font-size: ${theme.typography.fontSize['3xl']};
+  font-weight: ${theme.typography.fontWeight.bold};
+  color: ${props => props.topic ? theme.colors.topics[props.topic]?.primary : theme.colors.primary[500]};
+  margin: 0 0 ${theme.spacing[4]} 0;
+  text-align: center;
+`;
+
+export const Subtitle = styled.h2`
+  font-size: ${theme.typography.fontSize.xl};
+  font-weight: ${theme.typography.fontWeight.semibold};
+  color: ${theme.colors.text.secondary};
+  margin: 0 0 ${theme.spacing[6]} 0;
+  text-align: center;
+`;
+
+export const Header = styled.header`
+  text-align: center;
+  margin-bottom: ${theme.spacing[8]};
+  padding: ${theme.spacing[4]} 0;
+`;
+
+export const MainContent = styled.main`
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: ${theme.spacing[4]};
+`;
+
+export const LeftPanel = styled.div<{ topic?: LessonTopic }>`
+  ${PanelBase}
+  padding: ${theme.spacing[6]};
+  
+  ${mediaQuery.down('lg')} {
+    margin-bottom: ${theme.spacing[4]};
+  }
+`;
+
+export const RightPanel = styled.div<{ topic?: LessonTopic }>`
+  ${PanelBase}
+  padding: ${theme.spacing[6]};
+`;
+
+export const CenterPanel = styled.div<{ topic?: LessonTopic }>`
+  ${PanelBase}
+  padding: ${theme.spacing[6]};
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+`;
+
+// System controls styling
+export const SystemControls = styled.div`
+  margin-bottom: ${theme.spacing[5]};
+  
+  h4 {
+    margin-bottom: ${theme.spacing[3]};
+    color: ${theme.colors.text.primary};
+    font-weight: ${theme.typography.fontWeight.semibold};
+  }
+`;
+
+export const SystemButtons = styled.div`
+  display: flex;
+  gap: ${theme.spacing[3]};
+  flex-wrap: wrap;
+`;
+
+export const SystemButton = styled.button<{ active?: boolean }>`
+  padding: ${theme.spacing[2]} ${theme.spacing[4]};
+  border: 2px solid ${theme.colors.primary[500]};
+  background: ${props => props.active ? theme.colors.primary[500] : 'transparent'};
+  color: ${props => props.active ? theme.colors.text.primary : theme.colors.primary[500]};
+  border-radius: ${theme.borderRadius.md};
+  cursor: pointer;
+  transition: all ${theme.animation.duration.fast} ${theme.animation.easing.easeInOut};
+  font-weight: ${theme.typography.fontWeight.medium};
+  
+  &:hover {
+    background: ${theme.colors.primary[500]};
+    color: ${theme.colors.text.primary};
+  }
+  
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+`;
+
+// Metrics display components
+export const MetricsDisplay = styled.div`
+  margin-top: ${theme.spacing[5]};
+  
+  h4 {
+    margin-bottom: ${theme.spacing[4]};
+    color: ${theme.colors.text.primary};
+    font-weight: ${theme.typography.fontWeight.semibold};
+  }
+`;
+
+export const MetricsGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: ${theme.spacing[4]};
+`;
+
+export const MetricItem = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: ${theme.spacing[3]};
+  background: ${theme.colors.background.tertiary};
+  border-radius: ${theme.borderRadius.md};
+  border-left: 4px solid ${theme.colors.primary[500]};
+`;
+
+export const MetricLabel = styled.span`
+  font-weight: ${theme.typography.fontWeight.medium};
+  color: ${theme.colors.text.primary};
+`;
+
+export const MetricValue = styled.span`
+  font-weight: ${theme.typography.fontWeight.bold};
+  color: ${theme.colors.success};
+  font-size: ${theme.typography.fontSize.lg};
+`;
+
+// Tab navigation components
+export const TabContainer = styled.div`
+  display: flex;
+  gap: ${theme.spacing[1]};
+  margin-bottom: ${theme.spacing[5]};
+  flex-wrap: wrap;
+`;
+
+export const TabButton = styled.button<{ active?: boolean }>`
+  padding: ${theme.spacing[3]} ${theme.spacing[4]};
+  border: none;
+  background: ${props => props.active ? theme.colors.primary[500] : theme.colors.background.tertiary};
+  color: ${props => props.active ? theme.colors.text.primary : theme.colors.text.secondary};
+  border-radius: ${theme.borderRadius.md} ${theme.borderRadius.md} 0 0;
+  cursor: pointer;
+  transition: all ${theme.animation.duration.fast} ${theme.animation.easing.easeInOut};
+  white-space: nowrap;
+  font-weight: ${theme.typography.fontWeight.medium};
+  
+  &:hover {
+    background: ${props => props.active ? theme.colors.primary[500] : theme.colors.background.secondary};
+  }
+`;
+
+export const TabContent = styled.div`
+  border: 1px solid ${theme.colors.border.primary};
+  border-radius: 0 ${theme.borderRadius.md} ${theme.borderRadius.md} ${theme.borderRadius.md};
+  overflow: hidden;
+`;
+
+// Visualization section components
+export const VisualizationSection = styled.div`
+  margin-bottom: ${theme.spacing[8]};
+  padding: ${theme.spacing[5]};
+  background: ${theme.colors.background.secondary};
+  border-radius: ${theme.borderRadius.xl};
+  box-shadow: ${theme.shadows.lg};
+  
+  h3 {
+    color: ${theme.colors.text.primary};
+    margin-bottom: ${theme.spacing[5]};
+    font-size: ${theme.typography.fontSize.xl};
+    font-weight: ${theme.typography.fontWeight.semibold};
+  }
+`;
+
+export const ExamplesSection = styled.div`
+  margin-bottom: ${theme.spacing[8]};
+  padding: ${theme.spacing[5]};
+  background: ${theme.colors.background.secondary};
+  border-radius: ${theme.borderRadius.xl};
+  box-shadow: ${theme.shadows.lg};
+  
+  h3 {
+    color: ${theme.colors.text.primary};
+    margin-bottom: ${theme.spacing[5]};
+    font-size: ${theme.typography.fontSize.xl};
+    font-weight: ${theme.typography.fontWeight.semibold};
+  }
+`;
+
+// Practice and insights components
+export const PracticesGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: ${theme.spacing[5]};
+`;
+
+export const PracticeCard = styled.div<{ borderColor?: string }>`
+  padding: ${theme.spacing[5]};
+  background: ${theme.colors.background.tertiary};
+  border-radius: ${theme.borderRadius.lg};
+  border-left: 4px solid ${props => props.borderColor || theme.colors.error};
+  
+  h4 {
+    color: ${theme.colors.text.primary};
+    margin-bottom: ${theme.spacing[4]};
+    font-weight: ${theme.typography.fontWeight.semibold};
+  }
+  
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  li {
+    padding: ${theme.spacing[1]} 0;
+    position: relative;
+    padding-left: ${theme.spacing[5]};
+    color: ${theme.colors.text.secondary};
+    
+    &:before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: ${theme.colors.success};
+      font-weight: ${theme.typography.fontWeight.bold};
+    }
+  }
+`;
+
+export const InsightsContent = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: ${theme.spacing[5]};
+`;
+
+export const InsightItem = styled.div`
+  padding: ${theme.spacing[5]};
+  background: ${theme.colors.background.tertiary};
+  border-radius: ${theme.borderRadius.lg};
+  border-left: 4px solid ${theme.colors.secondary[500]};
+  
+  h4 {
+    color: ${theme.colors.text.primary};
+    margin-bottom: ${theme.spacing[3]};
+    font-weight: ${theme.typography.fontWeight.semibold};
+  }
+  
+  p {
+    color: ${theme.colors.text.secondary};
+    line-height: ${theme.typography.lineHeight.relaxed};
+    margin: 0;
+  }
+`;
+
+// Description component - commonly used in lessons for explanatory content
+export const Description = styled.div`
+  margin-bottom: ${theme.spacing[6]};
+  padding: ${theme.spacing[4]};
+  background: ${theme.colors.background.secondary};
+  border-radius: ${theme.borderRadius.md};
+  border-left: 4px solid ${theme.colors.primary[500]};
+  
+  h2, h3, h4 {
+    color: ${theme.colors.text.primary};
+    margin-bottom: ${theme.spacing[3]};
+    font-weight: ${theme.typography.fontWeight.semibold};
+  }
+  
+  p {
+    color: ${theme.colors.text.secondary};
+    line-height: ${theme.typography.lineHeight.relaxed};
+    margin-bottom: ${theme.spacing[3]};
+  }
+  
+  ul, ol {
+    color: ${theme.colors.text.secondary};
+    margin: ${theme.spacing[3]} 0;
+    padding-left: ${theme.spacing[5]};
+    
+    li {
+      margin-bottom: ${theme.spacing[2]};
+    }
+  }
+  
+  strong {
+    color: ${theme.colors.text.primary};
+    font-weight: ${theme.typography.fontWeight.semibold};
+  }
+`;
+
+// VisualizationArea - for interactive visualizations
+export const VisualizationArea = styled.div`
+  background: ${theme.colors.background.tertiary};
+  border: 1px solid ${theme.colors.border.primary};
+  border-radius: ${theme.borderRadius.lg};
+  padding: ${theme.spacing[4]};
+  margin: ${theme.spacing[4]} 0;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+`;
+
+// ControlsArea - for interactive controls
+export const ControlsArea = styled.div`
+  background: ${theme.colors.background.secondary};
+  border: 1px solid ${theme.colors.border.secondary};
+  border-radius: ${theme.borderRadius.md};
+  padding: ${theme.spacing[4]};
+  margin: ${theme.spacing[4]} 0;
+  
+  display: flex;
+  flex-direction: column;
+  gap: ${theme.spacing[3]};
+`;
+
+// Input component - basic styled input
+export const Input = styled.input`
+  width: 100%;
+  padding: ${theme.spacing[3]};
+  border: 1px solid ${theme.colors.border.primary};
+  border-radius: ${theme.borderRadius.sm};
+  background: ${theme.colors.background.primary};
+  color: ${theme.colors.text.primary};
+  font-size: ${theme.typography.fontSize.base};
+  
+  &:focus {
+    outline: none;
+    border-color: ${theme.colors.primary[500]};
+    box-shadow: 0 0 0 3px ${theme.colors.primary[100]};
+  }
+  
+  &::placeholder {
+    color: ${theme.colors.text.tertiary};
+  }
+`;
+
+// Canvas container for Three.js scenes
+export const CanvasContainer = styled.div`
+  background: ${theme.colors.background.tertiary};
+  border: 1px solid ${theme.colors.border.primary};
+  border-radius: ${theme.borderRadius.lg};
+  padding: ${theme.spacing[2]};
+  margin: ${theme.spacing[4]} 0;
+  min-height: 400px;
+  position: relative;
+  overflow: hidden;
+`;
+
+// Quiz container for interactive quizzes
+export const QuizContainer = styled.div`
+  background: ${theme.colors.background.secondary};
+  border: 1px solid ${theme.colors.border.secondary};
+  border-radius: ${theme.borderRadius.md};
+  padding: ${theme.spacing[6]};
+  margin: ${theme.spacing[4]} 0;
+  
+  h3 {
+    color: ${theme.colors.text.primary};
+    margin-bottom: ${theme.spacing[4]};
+    font-weight: ${theme.typography.fontWeight.semibold};
+  }
+  
+  .quiz-question {
+    margin-bottom: ${theme.spacing[4]};
+    color: ${theme.colors.text.secondary};
+  }
+  
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: ${theme.spacing[2]};
+    margin: ${theme.spacing[4]} 0;
+  }
+`;
+
+// Score display for showing scores and performance metrics
+export const ScoreDisplay = styled.div`
+  background: ${theme.colors.background.tertiary};
+  border: 2px solid ${theme.colors.success};
+  border-radius: ${theme.borderRadius.md};
+  padding: ${theme.spacing[4]};
+  text-align: center;
+  
+  .score-value {
+    font-size: ${theme.typography.fontSize['2xl']};
+    font-weight: ${theme.typography.fontWeight.bold};
+    color: ${theme.colors.success};
+    display: block;
+    margin-bottom: ${theme.spacing[2]};
+  }
+  
+  .score-label {
+    color: ${theme.colors.text.secondary};
+    font-size: ${theme.typography.fontSize.sm};
+  }
+`;
+
+// Simulation controls for interactive simulations
+export const SimulationControls = styled.div`
+  background: ${theme.colors.background.secondary};
+  border: 1px solid ${theme.colors.border.primary};
+  border-radius: ${theme.borderRadius.md};
+  padding: ${theme.spacing[4]};
+  display: flex;
+  gap: ${theme.spacing[3]};
+  align-items: center;
+  flex-wrap: wrap;
+  
+  .control-group {
+    display: flex;
+    flex-direction: column;
+    gap: ${theme.spacing[1]};
+    
+    label {
+      font-size: ${theme.typography.fontSize.sm};
+      color: ${theme.colors.text.secondary};
+      font-weight: ${theme.typography.fontWeight.medium};
+    }
+  }
+`;
+
+// Performance chart container
+export const PerformanceChart = styled.div`
+  background: ${theme.colors.background.tertiary};
+  border: 1px solid ${theme.colors.border.primary};
+  border-radius: ${theme.borderRadius.md};
+  padding: ${theme.spacing[4]};
+  margin: ${theme.spacing[4]} 0;
+  
+  .chart-title {
+    color: ${theme.colors.text.primary};
+    font-weight: ${theme.typography.fontWeight.semibold};
+    margin-bottom: ${theme.spacing[3]};
+    text-align: center;
+  }
+  
+  .chart-container {
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+`;
+
+// Warning box for important warnings
+export const WarningBox = styled.div`
+  background: ${theme.colors.background.secondary};
+  border: 2px solid ${theme.colors.warning};
+  border-radius: ${theme.borderRadius.md};
+  padding: ${theme.spacing[4]};
+  margin: ${theme.spacing[4]} 0;
+  border-left: 4px solid ${theme.colors.warning};
+  
+  .warning-icon {
+    color: ${theme.colors.warning};
+    font-size: ${theme.typography.fontSize.xl};
+    margin-right: ${theme.spacing[2]};
+  }
+  
+  .warning-title {
+    color: ${theme.colors.warning};
+    font-weight: ${theme.typography.fontWeight.semibold};
+    margin-bottom: ${theme.spacing[2]};
+  }
+  
+  .warning-content {
+    color: ${theme.colors.text.secondary};
+  }
+`;
+
+// Benefits list for showing advantages
+export const BenefitsList = styled.ul`
+  list-style: none;
+  padding: 0;
+  margin: ${theme.spacing[4]} 0;
+  
+  li {
+    padding: ${theme.spacing[2]} 0;
+    position: relative;
+    padding-left: ${theme.spacing[6]};
+    color: ${theme.colors.text.secondary};
+    
+    &:before {
+      content: "✅";
+      position: absolute;
+      left: 0;
+      color: ${theme.colors.success};
+      font-weight: ${theme.typography.fontWeight.bold};
+    }
+  }
+`;
+
+// Comparison selector for comparing different approaches
+export const ComparisonSelector = styled.div`
+  background: ${theme.colors.background.secondary};
+  border: 1px solid ${theme.colors.border.primary};
+  border-radius: ${theme.borderRadius.md};
+  padding: ${theme.spacing[4]};
+  margin: ${theme.spacing[4]} 0;
+  
+  .selector-title {
+    color: ${theme.colors.text.primary};
+    font-weight: ${theme.typography.fontWeight.semibold};
+    margin-bottom: ${theme.spacing[3]};
+  }
+  
+  .selector-options {
+    display: flex;
+    gap: ${theme.spacing[2]};
+    flex-wrap: wrap;
+  }
+  
+  .selector-option {
+    padding: ${theme.spacing[2]} ${theme.spacing[3]};
+    border: 1px solid ${theme.colors.border.primary};
+    border-radius: ${theme.borderRadius.sm};
+    background: ${theme.colors.background.tertiary};
+    color: ${theme.colors.text.secondary};
+    cursor: pointer;
+    transition: all 0.2s;
+    
+    &:hover {
+      border-color: ${theme.colors.primary[500]};
+      color: ${theme.colors.primary[500]};
+    }
+    
+    &.active {
+      background: ${theme.colors.primary[500]};
+      color: ${theme.colors.text.inverse};
+      border-color: ${theme.colors.primary[500]};
+    }
+  }
+`;
+
+// Pattern selector for selecting different patterns
+export const PatternSelector = styled.div`
+  background: ${theme.colors.background.secondary};
+  border: 1px solid ${theme.colors.border.primary};
+  border-radius: ${theme.borderRadius.md};
+  padding: ${theme.spacing[4]};
+  margin: ${theme.spacing[4]} 0;
+  
+  .pattern-title {
+    color: ${theme.colors.text.primary};
+    font-weight: ${theme.typography.fontWeight.semibold};
+    margin-bottom: ${theme.spacing[3]};
+  }
+  
+  .pattern-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: ${theme.spacing[3]};
+  }
+  
+  .pattern-card {
+    padding: ${theme.spacing[3]};
+    border: 1px solid ${theme.colors.border.secondary};
+    border-radius: ${theme.borderRadius.sm};
+    background: ${theme.colors.background.tertiary};
+    cursor: pointer;
+    transition: all 0.2s;
+    
+    &:hover {
+      border-color: ${theme.colors.primary[500]};
+      transform: translateY(-2px);
+    }
+    
+    &.selected {
+      border-color: ${theme.colors.primary[500]};
+      background: ${theme.colors.primary[100]};
+    }
+    
+    .pattern-name {
+      color: ${theme.colors.text.primary};
+      font-weight: ${theme.typography.fontWeight.medium};
+      margin-bottom: ${theme.spacing[1]};
+    }
+    
+    .pattern-description {
+      color: ${theme.colors.text.secondary};
+      font-size: ${theme.typography.fontSize.sm};
+    }
+  }
 `;
 
 export default LessonLayout;

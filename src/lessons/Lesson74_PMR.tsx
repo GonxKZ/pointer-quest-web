@@ -16,7 +16,8 @@ import {
   ButtonGroup,
   CodeBlock,
   PerformanceMonitor,
-  AccessibilityAnnouncer
+  AccessibilityAnnouncer,
+  AccessibilityAnnouncerClass
 } from '../design-system';
 
 interface PMRState {
@@ -155,7 +156,7 @@ const Lesson74_PMR: React.FC = () => {
     poolHits: 0
   });
 
-  const announcer = AccessibilityAnnouncer();
+  const announcer = AccessibilityAnnouncerClass.getInstance();
 
   const updateMetrics = useCallback((metrics: any) => {
     setState(prev => ({ ...prev, ...metrics }));
@@ -1028,7 +1029,11 @@ int main() {
   return (
     <LessonLayout
       title={state.language === 'en' ? "Lesson 74: Polymorphic Memory Resources (PMR)" : "Lección 74: Recursos de Memoria Polimórficos (PMR)"}
+      lessonNumber={74}
       lessonId="lesson-74"
+      difficulty="Advanced"
+      topic="memory"
+      estimatedTime={28}
     >
       <Section>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
