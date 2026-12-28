@@ -1,3 +1,5 @@
+> **Outdated document:** it does not describe the current state of the project, and nothing in the repository backs the compliance it certifies. See the [README](README.md).
+
 # WCAG 2.1 AA Compliance Certification Report
 ## Pointer Quest Web Application
 

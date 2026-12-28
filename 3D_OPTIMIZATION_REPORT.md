@@ -1,3 +1,5 @@
+> **Outdated document:** it does not describe the current state of the project. See the [README](README.md).
+
 # 3D Visualization Components - Comprehensive Optimization Report
 
 ## Executive Summary

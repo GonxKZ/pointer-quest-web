@@ -1,3 +1,5 @@
+> **Outdated document:** it does not describe the current state of the project. See the [main README](../../../README.md).
+
 # Pointer Quest Design System
 
 A comprehensive, unified UI/UX design system for the Pointer Quest C++ educational web application. This system supports all 120 lessons with consistent visual design, educational patterns, and accessibility standards.

@@ -1,3 +1,5 @@
+> **Documento antiguo:** no describe el estado actual del proyecto. Consulta el [README](README.md).
+
 # 🚀 Migración Completa al Design System - Reporte Final
 
 ## 📊 Resumen Ejecutivo

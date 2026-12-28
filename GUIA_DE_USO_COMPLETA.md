@@ -1,3 +1,5 @@
+> **Documento antiguo:** no describe el estado actual del proyecto. Consulta el [README](README.md).
+
 # 📚 Pointer Quest Web - Guía de Uso Completa
 
 ## 🌟 Introducción

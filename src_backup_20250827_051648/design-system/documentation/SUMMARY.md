@@ -1,3 +1,5 @@
+> **Outdated document:** it does not describe the current state of the project. See the [main README](../../../README.md).
+
 # Pointer Quest Design System - Implementation Summary
 
 ## 🎯 Project Overview

@@ -1,3 +1,5 @@
+> **Documento antiguo:** no describe el estado actual del proyecto. Consulta el [README](README.md).
+
 # 🎉 MIGRACIÓN COMPLETADA - Pointer Quest Web
 
 ## ✅ **RESUMEN FINAL - TODOS LOS OBJETIVOS ALCANZADOS**
