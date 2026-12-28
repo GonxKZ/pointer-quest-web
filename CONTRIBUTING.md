@@ -4,7 +4,7 @@ Si vas a hacer un cambio grande, cuéntalo antes en una [incidencia](https://git
 
 ## Preparar el proyecto
 
-Hace falta Node 24. Rust no: la web se compila sin el motor de `pointer-quest-wasm`.
+Usa Node 24, la versión de [.nvmrc](.nvmrc). Rust no hace falta: la web se compila sin el motor de `pointer-quest-wasm`.
 
 ```bash
 git clone https://github.com/GonxKZ/pointer-quest-web.git
