@@ -8,8 +8,11 @@ What changes in each version, for whoever uses or develops the project. The form
 
 - `npm run e2e` opens the pages in a browser. It fails if one of them logs an error, asks for a file that does not exist, shows text outside the application or keeps repainting while nobody touches it.
 - GitHub checks types, lint, format, tests, the build and its size in every pull request.
+- GitHub also looks for secrets, unsafe code, and new dependencies with known vulnerabilities or unexpected licenses.
 - `npm run format` and `npm run format:check`, with Prettier, for the new folders only.
-- The license and the version of Node in `package.json`, and `.nvmrc`.
+- MIT license, for the web application and for the Rust module. `package.json` names it too.
+- Security policy, guide for contributors and `.editorconfig`.
+- The version of Node in `package.json` and `.nvmrc`.
 
 ### Changed
 
@@ -19,6 +22,7 @@ What changes in each version, for whoever uses or develops the project. The form
 - The type-check covers the tests.
 - The first JavaScript file that a page downloads goes from 268 to 96 kB with gzip. three.js and the performance panel are loaded apart.
 - The README says what works today and what does not.
+- Eighteen old documents now warn that they do not describe the current state. Sixteen of them also warn that nothing in the repository backs the accessibility or the performance that they claim.
 - `.gitignore` covers what Cargo, wasm-pack, Vite, Playwright and the TypeScript compiler write.
 
 ### Fixed
