@@ -22,6 +22,8 @@ describe('useWebAssembly hook', () => {
       result.current.animate(0.016);
       // render is async
     });
+    expect(result.current.getPointerCount()).toBe(1);
+    expect(result.current.getMemoryBlockCount()).toBe(1);
 
     await result.current.render('canvas-id');
 

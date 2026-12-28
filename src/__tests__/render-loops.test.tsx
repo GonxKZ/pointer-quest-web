@@ -51,7 +51,7 @@ test('the lesson timer settles, counts the seconds and starts again in the next 
   await waitFor(() => expect(result.current.timeSpent).toBeGreaterThan(0), { timeout: 10_000 });
   rerender({ lesson: 2 });
   expect(result.current.timeSpent).toBe(0);
-}, 20_000);
+});
 
 test('a lesson can record its progress from an effect', () => {
   // Lessons 11 to 22 do this

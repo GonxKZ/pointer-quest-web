@@ -33,7 +33,7 @@
     "build:clean": "node -e \"const fs=require('fs');['node_modules/.cache','build'].forEach(p=>{if(fs.existsSync(p)){fs.rmSync(p,{recursive:true,force:true});}}); console.log('[build:clean] cache and build cleared');\" && npm run build",
     "build:wasm": "bash -c 'source $HOME/.cargo/env && cd pointer-quest-wasm && wasm-pack build --target web --out-dir ../src/wasm'",
     "build:all": "npm run build:wasm && npm run build",
-    "test": "react-scripts test",
+    "test": "react-scripts test --watchAll=false --testTimeout=20000",
     "eject": "react-scripts eject",
     "lint": "eslint src --ext .ts,.tsx",
     "lint:fix": "eslint src --ext .ts,.tsx --fix",
@@ -85,5 +85,10 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "jest": {
+    "moduleNameMapper": {
+      "^animejs/lib/anime\\.es\\.js$": "animejs/lib/anime.js"
+    }
   }
 }

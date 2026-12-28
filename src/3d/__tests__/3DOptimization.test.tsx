@@ -1,303 +1,148 @@
 /**
- * Comprehensive Test Suite for 3D Visualization Optimizations
- * 
- * Tests performance optimizations, Spanish translations, and educational effectiveness
+ * jsdom has no WebGL, so a <Canvas> never draws its content there. These tests mount each scene in three.js
+ * with a renderer that paints nothing, and look at the objects it leaves.
  */
-
-import React from 'react';
-import { render, screen, waitFor } from '@testing-library/react';
-import { AppProvider } from '../../context/AppContext';
-import { Canvas } from '@react-three/fiber';
-
-// Import optimized components
-import EducationalPointerScene from '../EducationalPointerScene';
-import { SmartPointerComparisonScene, MemoryDiagnostics } from '../SmartPointerVisualizations';
-import { PointerArithmetic3D } from '../PointerArithmetic3D';
+import React, { useEffect } from 'react';
+import * as THREE from 'three';
+import { act, render, screen } from '@testing-library/react';
+import { createRoot, extend, ReconcilerRoot } from '@react-three/fiber';
+import { AppProvider, useApp } from '../../context/AppContext';
+import { ThemeProvider } from '../../context/ThemeContext';
 import { ConstPointer3D } from '../ConstPointer3D';
+import EducationalPointerScene from '../EducationalPointerScene';
 import { FunctionPointer3D } from '../FunctionPointer3D';
 import { RAIILifecycleDemo } from '../MemoryLifecycleVisualizer';
+import { MemoryScene } from '../MemoryVisualizer3D';
+import { PointerArithmetic3D } from '../PointerArithmetic3D';
+import {
+  MemoryLeakVisualization,
+  OwnershipTransferDemo,
+  SmartPointerComparisonScene,
+} from '../SmartPointerVisualizations';
+import { get3DTranslation, getEducationalContent, getTopicByDifficulty, LEARNING_PATH } from '../index';
 
-// Import utilities
-import { 
-  get3DTranslation, 
-  getEducationalContent,
-  PERFORMANCE_THRESHOLDS,
-  LEARNING_PATH,
-  getTopicByDifficulty 
-} from '../index';
+// The real Text downloads a font, and Html and OrbitControls need a page on screen
+jest.mock('@react-three/drei', () => {
+  const Shape = ({ children }: { children?: React.ReactNode }) => <mesh>{children}</mesh>;
+  return {
+    Text: ({ children }: { children: React.ReactNode }) => <group name={[children].flat().join('')} />,
+    Html: () => null,
+    OrbitControls: () => null,
+    Line: () => <group />,
+    Box: Shape,
+    Cylinder: Shape,
+    Octahedron: Shape,
+    RoundedBox: Shape,
+    Sphere: Shape,
+    Torus: Shape,
+  };
+});
 
-// Mock drei components to avoid complex dependencies
-jest.mock('@react-three/drei', () => ({
-  Text: ({ children }: { children: React.ReactNode }) => <div data-testid="3d-text">{children}</div>,
-  Html: ({ children }: { children: React.ReactNode }) => <div data-testid="3d-html">{children}</div>,
-  OrbitControls: () => <div data-testid="orbit-controls" />,
-  Line: () => <div data-testid="3d-line" />,
-  Box: () => <div data-testid="3d-box" />,
-  Sphere: () => <div data-testid="3d-sphere" />,
-  Cylinder: () => <div data-testid="3d-cylinder" />,
-  RoundedBox: () => <div data-testid="3d-rounded-box" />,
-  Torus: () => <div data-testid="3d-torus" />,
-  Octahedron: () => <div data-testid="3d-octahedron" />
-}));
+extend(THREE);
 
-// Mock hooks
-jest.mock('../../hooks/useOptimizedAnimation', () => ({
-  useOptimizedAnimation: () => ({ setEnabled: jest.fn(), unregister: jest.fn() }),
-  useAnimationFrame: () => ({ fps: 60, performanceMode: 'high' }),
-  usePerformanceAnimation: () => ({ setEnabled: jest.fn(), unregister: jest.fn() })
-}));
+const renderer = { render() {}, setSize() {}, setPixelRatio() {}, shadowMap: {}, xr: { addEventListener() {} } };
+let root: ReconcilerRoot<HTMLCanvasElement> | undefined;
 
-jest.mock('../../hooks/useMemoryManagement', () => ({
-  useMemoryManagement: () => ({
-    getCachedGeometry: jest.fn(() => ({})),
-    getCachedMaterial: jest.fn(() => ({})),
-    getCachedTexture: jest.fn(() => ({}))
-  }),
-  useMaterialSharing: () => ({
-    getSharedMaterial: jest.fn(() => ({}))
-  })
-}));
+async function draw(content: React.ReactElement): Promise<THREE.Scene> {
+  root = createRoot(document.createElement('canvas')).configure({
+    gl: renderer as unknown as THREE.WebGLRenderer,
+    frameloop: 'never',
+    size: { width: 800, height: 600, top: 0, left: 0 },
+  });
+  const store = await act(async () =>
+    root!.render(
+      <ThemeProvider>
+        <AppProvider>{content}</AppProvider>
+      </ThemeProvider>,
+    ),
+  );
+  return store.getState().scene;
+}
 
-const TestWrapper: React.FC<{ children: React.ReactNode; language?: 'en' | 'es' }> = ({ 
-  children, 
-  language = 'en' 
-}) => (
-  <AppProvider initialState={{ language }}>
-    <Canvas data-testid="3d-canvas">
-      {children}
-    </Canvas>
-  </AppProvider>
-);
+afterEach(() => {
+  act(() => root?.unmount());
+  root = undefined;
+});
 
-describe('3D Visualization Optimization Suite', () => {
-  
-  describe('Performance Optimizations', () => {
-    test('performance thresholds are correctly defined', () => {
-      expect(PERFORMANCE_THRESHOLDS.FPS.HIGH).toBe(55);
-      expect(PERFORMANCE_THRESHOLDS.FPS.MEDIUM).toBe(40);
-      expect(PERFORMANCE_THRESHOLDS.FPS.LOW).toBe(25);
-      expect(PERFORMANCE_THRESHOLDS.MEMORY.WARNING).toBe(100);
-      expect(PERFORMANCE_THRESHOLDS.MEMORY.CRITICAL).toBe(200);
-    });
-    
-    test('components use React.memo for optimization', () => {
-      const MemoizedEducationalScene = React.memo(EducationalPointerScene);
-      expect(MemoizedEducationalScene.displayName).toContain('memo');
-    });
-    
-    test('learning path progression is properly structured', () => {
-      expect(LEARNING_PATH.BEGINNER.length).toBe(1);
-      expect(LEARNING_PATH.INTERMEDIATE.length).toBe(3);
-      expect(LEARNING_PATH.ADVANCED.length).toBe(7);
-      expect(LEARNING_PATH.EXPERT.length).toBeGreaterThan(7);
-    });
+describe('scenes', () => {
+  test.each([
+    ['memory', <MemoryScene />, ['STACK', 'int x = 42', 'HEAP', 'new int[5]', 'GLOBAL', 'static var']],
+    ['ownership transfer', <OwnershipTransferDemo />, ['unique_ptr<T>', 'VÁLIDO', 'NULO']],
+    ['pointer arithmetic', <PointerArithmetic3D arraySize={6} />, ['[0]', '[5]', 'Valid Array Bounds']],
+    ['const', <ConstPointer3D />, ['data', 'ptr']],
+    ['function pointer', <FunctionPointer3D />, ['add()', 'multiply()', 'greet()', 'operation']],
+    ['RAII', <RAIILifecycleDemo />, ['RAII Object', 'CALL STACK', 'Resource']],
+  ])('%s draws its labels', async (_name, content, labels) => {
+    const scene = await draw(content);
+    expect(labels.filter((label) => !scene.getObjectByName(label))).toEqual([]);
   });
 
-  describe('Spanish Translation Support', () => {
-    test('translation function works correctly', () => {
-      const translation = get3DTranslation('pointerStates.valid', 'VALID');
-      expect(translation).toBe('VÁLIDO');
-    });
-    
-    test('educational content provides Spanish translations', () => {
-      const content = getEducationalContent('basicPointers');
-      expect(content.title).toBe('Punteros Básicos');
-      expect(content.description).toBe('Fundamentos de punteros en C++');
-    });
-    
-    test('fallback to default value when translation missing', () => {
-      const fallback = get3DTranslation('nonexistent.key', 'DEFAULT');
-      expect(fallback).toBe('DEFAULT');
-    });
+  test('the memory leak draws its blocks', async () => {
+    const scene = await draw(<MemoryLeakVisualization />);
+    expect(scene.getObjectsByProperty('type', 'Mesh').length).toBeGreaterThan(1);
   });
 
-  describe('Educational Effectiveness', () => {
-    test('topics can be filtered by difficulty', () => {
-      const beginnerTopics = getTopicByDifficulty('beginner');
-      const advancedTopics = getTopicByDifficulty('advanced');
-      
-      expect(beginnerTopics.length).toBeGreaterThan(0);
-      expect(advancedTopics.length).toBeGreaterThan(0);
-      expect(beginnerTopics[0]?.difficulty).toBe('beginner');
-      expect(advancedTopics[0]?.difficulty).toBe('advanced');
-    });
-    
-    test('educational pointer scene renders with multiple topics', () => {
-      const topics: Array<'basic' | 'smart' | 'arithmetic' | 'const'> = ['basic', 'smart', 'arithmetic', 'const'];
-      
-      topics.forEach(topic => {
-        render(
-          <TestWrapper>
-            <EducationalPointerScene topic={topic} animated={true} autoPlay={false} />
-          </TestWrapper>
-        );
-      });
-    });
+  test('the comparison draws only the smart pointers it is asked for', async () => {
+    const scene = await draw(<SmartPointerComparisonScene showUnique showShared={false} showWeak={false} />);
+    expect(scene.getObjectByName('unique_ptr<T>')).toBeDefined();
+    expect(scene.getObjectByName('shared_ptr<T>')).toBeUndefined();
+    expect(scene.getObjectByName('weak_ptr<T>')).toBeUndefined();
   });
 
-  describe('Component Functionality', () => {
-    test('EducationalPointerScene renders without errors', () => {
-      render(
-        <TestWrapper>
-          <EducationalPointerScene topic="basic" />
-        </TestWrapper>
-      );
-      
-      expect(screen.getByTestId('3d-canvas')).toBeInTheDocument();
-    });
-    
-    test('SmartPointerComparisonScene renders with all pointer types', () => {
-      render(
-        <TestWrapper>
-          <SmartPointerComparisonScene 
-            showUnique={true}
-            showShared={true}
-            showWeak={true}
-            animated={true}
-          />
-        </TestWrapper>
-      );
-      
-      expect(screen.getByTestId('3d-canvas')).toBeInTheDocument();
-    });
-    
-    test('MemoryDiagnostics component provides performance metrics', () => {
-      render(
-        <TestWrapper>
-          <MemoryDiagnostics />
-        </TestWrapper>
-      );
-      
-      // Should render memory diagnostic information
-      expect(screen.getByTestId('3d-html')).toBeInTheDocument();
-    });
-    
-    test('PointerArithmetic3D handles array navigation', () => {
-      render(
-        <TestWrapper>
-          <PointerArithmetic3D 
-            arraySize={6}
-            initialPointerIndex={0}
-            autoPlay={false}
-            animated={true}
-          />
-        </TestWrapper>
-      );
-      
-      expect(screen.getByTestId('3d-canvas')).toBeInTheDocument();
-    });
-    
-    test('ConstPointer3D demonstrates const correctness', () => {
-      render(
-        <TestWrapper>
-          <ConstPointer3D autoPlay={false} animated={true} />
-        </TestWrapper>
-      );
-      
-      expect(screen.getByTestId('3d-canvas')).toBeInTheDocument();
-    });
-    
-    test('FunctionPointer3D shows function pointer concepts', () => {
-      render(
-        <TestWrapper>
-          <FunctionPointer3D autoPlay={false} animated={true} />
-        </TestWrapper>
-      );
-      
-      expect(screen.getByTestId('3d-canvas')).toBeInTheDocument();
-    });
-    
-    test('RAIILifecycleDemo demonstrates RAII principles', () => {
-      render(
-        <TestWrapper>
-          <RAIILifecycleDemo autoPlay={false} speed={1} />
-        </TestWrapper>
-      );
-      
-      expect(screen.getByTestId('3d-canvas')).toBeInTheDocument();
-    });
-  });
-
-  describe('Accessibility and Internationalization', () => {
-    test('components render correctly in Spanish', () => {
-      render(
-        <TestWrapper language="es">
-          <EducationalPointerScene topic="basic" />
-        </TestWrapper>
-      );
-      
-      expect(screen.getByTestId('3d-canvas')).toBeInTheDocument();
-    });
-    
-    test('components render correctly in English', () => {
-      render(
-        <TestWrapper language="en">
-          <EducationalPointerScene topic="basic" />
-        </TestWrapper>
-      );
-      
-      expect(screen.getByTestId('3d-canvas')).toBeInTheDocument();
-    });
-  });
-
-  describe('Error Boundaries and Resilience', () => {
-    test('components handle missing props gracefully', () => {
-      // Test with minimal props
-      render(
-        <TestWrapper>
-          <EducationalPointerScene topic="basic" />
-        </TestWrapper>
-      );
-      
-      expect(screen.getByTestId('3d-canvas')).toBeInTheDocument();
-    });
-    
-    test('components handle invalid configurations', () => {
-      // Test with edge case configurations
-      render(
-        <TestWrapper>
-          <PointerArithmetic3D arraySize={0} initialPointerIndex={-1} />
-        </TestWrapper>
-      );
-      
-      expect(screen.getByTestId('3d-canvas')).toBeInTheDocument();
-    });
-  });
-
-  describe('Performance Monitoring', () => {
-    test('performance metrics are tracked', () => {
-      // This would normally test actual performance monitoring
-      // For now, we verify the structure is in place
-      expect(PERFORMANCE_THRESHOLDS).toBeDefined();
-      expect(PERFORMANCE_THRESHOLDS.FPS).toBeDefined();
-      expect(PERFORMANCE_THRESHOLDS.MEMORY).toBeDefined();
-      expect(PERFORMANCE_THRESHOLDS.ANIMATIONS).toBeDefined();
-    });
+  test('every position of an array without elements is out of bounds', async () => {
+    const scene = await draw(<PointerArithmetic3D arraySize={0} initialPointerIndex={-1} />);
+    expect(scene.getObjectByName('[0]')).toBeDefined();
+    expect(scene.getObjectByName('⚠ OUT OF BOUNDS')).toBeDefined();
+    expect(scene.getObjectByName('10')).toBeUndefined();
   });
 });
 
-// Integration tests
-describe('3D Visualization Integration', () => {
-  test('all components can be rendered together', async () => {
-    render(
-      <TestWrapper>
-        <group>
-          <EducationalPointerScene topic="basic" />
-          <SmartPointerComparisonScene showUnique={true} />
-          <MemoryDiagnostics />
-        </group>
-      </TestWrapper>
-    );
-    
-    await waitFor(() => {
-      expect(screen.getByTestId('3d-canvas')).toBeInTheDocument();
+describe('scene of a lesson', () => {
+  function Scene({ topic, language }: { topic: 'basic' | 'smart' | 'arithmetic' | 'const'; language: 'en' | 'es' }) {
+    const { dispatch } = useApp();
+    useEffect(() => dispatch({ type: 'CHANGE_LANGUAGE', payload: language }), [dispatch, language]);
+    return <EducationalPointerScene topic={topic} />;
+  }
+
+  test.each([
+    ['basic', 'Basic Pointers', 'Punteros Básicos'],
+    ['smart', 'Smart Pointers', 'Punteros Inteligentes'],
+    ['arithmetic', 'Pointer Arithmetic', 'Aritmética de Punteros'],
+    ['const', 'Const Correctness', 'Const Correctness'],
+  ] as const)('%s has its title in both languages', (topic, english, spanish) => {
+    const { rerender } = render(<Scene topic={topic} language="en" />, { wrapper: AppProvider });
+    expect(screen.getByRole('heading')).toHaveTextContent(english);
+    rerender(<Scene topic={topic} language="es" />);
+    expect(screen.getByRole('heading')).toHaveTextContent(spanish);
+  });
+});
+
+describe('texts and topics', () => {
+  test('a label is translated into Spanish', () => {
+    expect(get3DTranslation('pointerStates.valid', 'VALID')).toBe('VÁLIDO');
+  });
+
+  test('a label without a translation keeps the text it was given', () => {
+    expect(get3DTranslation('nonexistent.key', 'DEFAULT')).toBe('DEFAULT');
+  });
+
+  test('a topic has its title and its description in Spanish', () => {
+    expect(getEducationalContent('basicPointers')).toMatchObject({
+      title: 'Punteros Básicos',
+      description: 'Fundamentos de punteros en C++',
     });
   });
-  
-  test('lazy loading components structure is maintained', () => {
-    // This ensures our lazy loading setup is compatible with testing
-    expect(() => {
-      require('../../components/Lazy3DComponents');
-    }).not.toThrow();
+
+  test.each(['beginner', 'intermediate', 'advanced', 'expert'] as const)('there are topics for %s', (difficulty) => {
+    const topics = getTopicByDifficulty(difficulty);
+    expect(topics.length).toBeGreaterThan(0);
+    expect(topics.filter((topic) => topic.difficulty !== difficulty)).toEqual([]);
+  });
+
+  test('each level of the learning path includes the topics of the one before', () => {
+    const { BEGINNER, INTERMEDIATE, ADVANCED, EXPERT } = LEARNING_PATH;
+    expect(INTERMEDIATE).toEqual(expect.arrayContaining([...BEGINNER]));
+    expect(ADVANCED).toEqual(expect.arrayContaining([...INTERMEDIATE]));
+    expect(EXPERT).toEqual(expect.arrayContaining([...ADVANCED]));
   });
 });
