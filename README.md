@@ -86,9 +86,11 @@ src/
 ├── components/      las demás páginas, el menú y los paneles
 ├── design-system/   temas, botones, cuadros de código y otras piezas comunes
 ├── context/         lo que comparten las páginas: idioma, tema y progreso
+├── accessibility/   el foco, los atajos de teclado y los avisos al lector de pantalla
 ├── hooks/, utils/   cálculo del progreso, animaciones y otras funciones de apoyo
-├── translations/    textos en los dos idiomas
-└── __tests__/       pruebas con Jest; cada carpeta tiene además las suyas
+├── translations/    textos en español de algunas escenas y lecciones
+├── types/           tipos que usan varias carpetas
+└── __tests__/       pruebas con Jest; 3d, components y context tienen además las suyas
 e2e/                 pruebas que abren la web en un navegador, con Playwright
 public/              index.html y los archivos que se publican tal cual
 pointer-quest-wasm/  el motor de Rust
