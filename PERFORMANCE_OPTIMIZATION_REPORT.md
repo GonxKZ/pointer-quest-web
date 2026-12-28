@@ -1,4 +1,4 @@
-> **Outdated document:** it does not describe the current state of the project. See the [README](README.md).
+> **Outdated document:** it does not describe the current state of the project, and nothing in the repository backs the improvements it claims. See the [README](README.md).
 
 # Performance Optimization Report - Pointer Quest Web
 
