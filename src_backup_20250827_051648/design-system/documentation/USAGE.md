@@ -1,3 +1,5 @@
+> **Outdated document:** it does not describe the current state of the project, and nothing in the repository backs the compliance it claims. See the [main README](../../../README.md).
+
 # Design System Usage Guide
 
 This guide provides practical examples for implementing the Pointer Quest Design System across all lesson types, from basic pointer concepts (1-20) to advanced performance optimization (101-120).

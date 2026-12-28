@@ -1,3 +1,5 @@
+> **Documento antiguo:** no describe el estado actual del proyecto. Consulta el [README](README.md).
+
 # 🚀 Despliegue de Pointer Quest Web
 
 ## 📋 Requisitos Previos
