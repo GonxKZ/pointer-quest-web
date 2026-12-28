@@ -43,9 +43,13 @@ for (const path of [...pages, '/lessons/12', '/lessons/60']) {
   });
 }
 
-test('the chosen theme is still there after a reload', async ({ page }) => {
-  await page.emulateMedia({ colorScheme: 'dark' });
+test('the theme follows the system until somebody chooses one, which stays after a reload', async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
+  await expect(page.locator('body')).toHaveClass(/pq-theme-light/);
+  await page.emulateMedia({ colorScheme: 'dark' });
   await expect(page.locator('body')).toHaveClass(/pq-theme-dark/);
 
   await page.getByRole('button', { name: /^Current theme/ }).click();

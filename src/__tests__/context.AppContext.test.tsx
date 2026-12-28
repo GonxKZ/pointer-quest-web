@@ -27,11 +27,13 @@ test('AppContext reducer toggles 3D mode', () => {
   expect(screen.getByTestId('is3d').textContent).toBe('true');
 });
 
-test('two lessons completed at once are both kept', () => {
+test('lessons completed at once are all kept, once each, and the rest do not count', () => {
   const { result } = renderHook(() => useApp(), { wrapper: AppProvider });
   act(() => {
     result.current.updateProgress(5, { completed: true });
     result.current.updateProgress(3, { completed: true });
+    result.current.updateProgress(5, { completed: true });
+    result.current.updateProgress(8, { completed: false });
   });
   expect(result.current.state.userProgress).toMatchObject({ currentLesson: 5, completedLessons: [3, 5] });
 });
