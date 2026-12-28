@@ -8,6 +8,9 @@ import {
 } from '../utils/studentProgress';
 
 interface StudentProgressContextType {
+  // Changes whenever something is recorded
+  version: number;
+
   // Profile management
   profile: StudentProfile | null;
   initializeProfile: (name: string, email?: string) => Promise<StudentProfile>;
@@ -93,7 +96,29 @@ export type {
   ExerciseProgress
 } from '../utils/studentProgress';
 
+// Out of the provider so that they are always the same functions: effects depend on them
+const getLessonProgress = (lessonId: number): LessonProgress | null => {
+  return studentProgress.getLessonProgress(lessonId);
+};
+
+const getAllProgress = (): LessonProgress[] => {
+  return studentProgress.getAllProgress();
+};
+
+const getProgressStats = () => {
+  return studentProgress.getProgressStats();
+};
+
+const getTopicProgress = () => {
+  return studentProgress.getTopicProgress();
+};
+
+const getRecentActivity = (days: number = 7) => {
+  return studentProgress.getRecentActivity(days);
+};
+
 export function StudentProgressProvider({ children }: StudentProgressProviderProps) {
+  const [version, increaseVersion] = React.useReducer((current: number) => current + 1, 0);
   const [profile, setProfile] = React.useState<StudentProfile | null>(null);
   const [currentSession, setCurrentSession] = React.useState<StudySession | null>(null);
   const [achievements, setAchievements] = React.useState<Achievement[]>([]);
@@ -127,20 +152,23 @@ export function StudentProgressProvider({ children }: StudentProgressProviderPro
     };
   }, []);
 
+  // The manager changes its own objects, and React only repaints when it gets new ones
+  const refresh = () => {
+    const stored = studentProgress.getProfile();
+    setProfile(stored && { ...stored });
+    setAchievements(stored ? [...stored.achievements] : []);
+    increaseVersion();
+  };
+
   const initializeProfile = async (name: string, email?: string): Promise<StudentProfile> => {
     const newProfile = await studentProgress.initializeProfile(name, email);
-    setProfile(newProfile);
-    setAchievements(newProfile.achievements);
+    refresh();
     return newProfile;
   };
 
   const updateProfile = async (updates: Partial<StudentProfile>): Promise<void> => {
     await studentProgress.updateProfile(updates);
-    const updatedProfile = studentProgress.getProfile();
-    if (updatedProfile) {
-      setProfile(updatedProfile);
-      setAchievements(updatedProfile.achievements);
-    }
+    refresh();
   };
 
   const startSession = (): StudySession => {
@@ -152,13 +180,7 @@ export function StudentProgressProvider({ children }: StudentProgressProviderPro
   const endSession = async (notes?: string): Promise<StudySession | null> => {
     const session = await studentProgress.endSession(notes);
     setCurrentSession(null);
-    
-    // Update profile state
-    const updatedProfile = studentProgress.getProfile();
-    if (updatedProfile) {
-      setProfile(updatedProfile);
-    }
-    
+    refresh();
     return session;
   };
 
@@ -170,44 +192,7 @@ export function StudentProgressProvider({ children }: StudentProgressProviderPro
     notes?: string
   ): Promise<void> => {
     await studentProgress.recordLessonProgress(lessonId, score, timeSpent, exercises, notes);
-    
-    // Update profile state to reflect new achievements
-    const updatedProfile = studentProgress.getProfile();
-    if (updatedProfile) {
-      setProfile(updatedProfile);
-      
-      // Check for new achievements
-      const newAchievements = updatedProfile.achievements.filter(
-        newAchievement => !achievements.some(existing => existing.id === newAchievement.id)
-      );
-      
-      setAchievements(updatedProfile.achievements);
-      
-      // Add new achievements to unlocked list
-      if (newAchievements.length > 0) {
-        setUnlockedAchievements(prev => [...prev, ...newAchievements]);
-      }
-    }
-  };
-
-  const getLessonProgress = (lessonId: number): LessonProgress | null => {
-    return studentProgress.getLessonProgress(lessonId);
-  };
-
-  const getAllProgress = (): LessonProgress[] => {
-    return studentProgress.getAllProgress();
-  };
-
-  const getProgressStats = () => {
-    return studentProgress.getProgressStats();
-  };
-
-  const getTopicProgress = () => {
-    return studentProgress.getTopicProgress();
-  };
-
-  const getRecentActivity = (days: number = 7) => {
-    return studentProgress.getRecentActivity(days);
+    refresh();
   };
 
   const exportProgress = () => {
@@ -216,21 +201,14 @@ export function StudentProgressProvider({ children }: StudentProgressProviderPro
 
   const importProgress = async (data: ReturnType<typeof studentProgress.exportProgress>): Promise<void> => {
     await studentProgress.importProgress(data);
-    
-    // Refresh state
-    const updatedProfile = studentProgress.getProfile();
-    if (updatedProfile) {
-      setProfile(updatedProfile);
-      setAchievements(updatedProfile.achievements);
-    }
+    refresh();
   };
 
   const clearAllProgress = async (): Promise<void> => {
     await studentProgress.clearAllProgress();
     
     // Reset state
-    setProfile(studentProgress.getProfile());
-    setAchievements([]);
+    refresh();
     setUnlockedAchievements([]);
     setCurrentSession(null);
     setShowAchievementNotification(null);
@@ -241,6 +219,8 @@ export function StudentProgressProvider({ children }: StudentProgressProviderPro
   };
 
   const value: StudentProgressContextType = {
+    version,
+
     // Profile management
     profile,
     initializeProfile,

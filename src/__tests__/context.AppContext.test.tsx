@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, act } from '@testing-library/react';
+import { render, renderHook, screen, act } from '@testing-library/react';
 import { AppProvider, useApp } from '../context/AppContext';
 
 function TestComponent() {
@@ -25,4 +25,13 @@ test('AppContext reducer toggles 3D mode', () => {
     screen.getByText('toggle').click();
   });
   expect(screen.getByTestId('is3d').textContent).toBe('true');
+});
+
+test('two lessons completed at once are both kept', () => {
+  const { result } = renderHook(() => useApp(), { wrapper: AppProvider });
+  act(() => {
+    result.current.updateProgress(5, { completed: true });
+    result.current.updateProgress(3, { completed: true });
+  });
+  expect(result.current.state.userProgress).toMatchObject({ currentLesson: 5, completedLessons: [3, 5] });
 });

@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useReducer, ReactNode } from 'react';
+import React, { createContext, useCallback, useContext, useReducer, ReactNode } from 'react';
 import { UserProgress, MemoryVisualization, LessonProgress } from '../types';
 
 interface AppState {
@@ -73,11 +73,19 @@ function appReducer(state: AppState, action: AppAction): AppState {
         hintsUsed: 0,
         errors: 0
       };
+      // A completed lesson also counts in the overall progress
+      const overallProgress = progress.completed && {
+        currentLesson: Math.max(state.userProgress.currentLesson, lessonNumber),
+        completedLessons: Array.from(
+          new Set([...state.userProgress.completedLessons, lessonNumber])
+        ).sort((a, b) => a - b)
+      };
       
       return {
         ...state,
         userProgress: {
           ...state.userProgress,
+          ...overallProgress,
           lessonProgress: {
             ...state.userProgress.lessonProgress,
             [lessonNumber]: { ...currentLessonProgress, ...progress }
@@ -147,32 +155,20 @@ interface AppProviderProps {
 export function AppProvider({ children }: AppProviderProps) {
   const [state, dispatch] = useReducer(appReducer, initialState);
 
-  const updateProgress = (lessonNumber: number, progress: Partial<LessonProgress>) => {
+  // Both keep their identity: lessons call updateProgress from an effect that depends on it
+  const updateProgress = useCallback((lessonNumber: number, progress: Partial<LessonProgress>) => {
     dispatch({
       type: 'UPDATE_LESSON_PROGRESS',
       payload: { lessonNumber, progress }
     });
-    
-    // If lesson is completed, update overall progress
-    if (progress.completed) {
-      dispatch({
-        type: 'UPDATE_PROGRESS',
-        payload: {
-          currentLesson: Math.max(state.userProgress.currentLesson, lessonNumber),
-          completedLessons: Array.from(
-            new Set([...state.userProgress.completedLessons, lessonNumber])
-          ).sort((a, b) => a - b)
-        }
-      });
-    }
-  };
+  }, []);
 
-  const updateUserProgress = (progress: Partial<UserProgress>) => {
+  const updateUserProgress = useCallback((progress: Partial<UserProgress>) => {
     dispatch({
       type: 'UPDATE_PROGRESS',
       payload: progress
     });
-  };
+  }, []);
 
   return (
     <AppContext.Provider value={{ state, dispatch, updateProgress, updateUserProgress }}>
