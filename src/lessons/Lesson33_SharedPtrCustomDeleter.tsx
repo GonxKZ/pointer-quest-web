@@ -1005,7 +1005,7 @@ shared_ptr<T>(new T(), deleter);     // Object + larger control block`}</CodeBlo
               • <Highlight $color="#2ed573">Control block</Highlight> stores deleter object<br/>
               • <Highlight $color="#ffa500">Function pointers</Highlight> have zero overhead<br/>
               • <Highlight $color="#00d4ff">Lambdas with capture</Highlight> increase memory usage<br/>
-              • <Highlight $color="#ff6b7a">make_shared</Highlight> can\'t use custom deleters<br/>
+              • <Highlight $color="#ff6b7a">make_shared</Highlight> can't use custom deleters<br/>
               • <Highlight>Type erasure</Highlight> allows different deleters in same type
             </StatusDisplay>
           </ControlsArea>
