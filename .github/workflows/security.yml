@@ -36,7 +36,9 @@ jobs:
           HISTORY: --all --diff-merges=first-parent
         # If git fails, gitleaks reads nothing and ends with 0. After a warning from git it may leave a part unread.
         # So git goes first through the same history on its own, and anything that it says stops the step.
-        # Without --verbose gitleaks only says how many secrets there are. With --redact it does not print them
+        # Without --verbose gitleaks only says how many secrets there are. With --redact it does not print them.
+        # To ignore a false alarm, write its fingerprint in .gitleaksignore without the commit: it also shows up
+        # in the merge that GitHub makes to test the pull request, and that commit is new every time
         run: |
           docker run --rm --volume "$PWD:/repo:ro" --entrypoint sh "$GITLEAKS" \
             -c "! git -C /repo log -p $HISTORY 2>&1 >/dev/null | grep ."
@@ -81,7 +83,8 @@ jobs:
         with:
           category: /language:${{ matrix.language }}
           post-processed-sarif-path: ${{ runner.temp }}/findings
-      # Publishing the results does not stop anything. In a pull request they are only the ones of the lines that change
+      # Publishing the results does not stop anything. In a pull request they are only the ones of the lines that change.
+      # Dismissing a false alarm on GitHub does not change them: the way out is a query filter in the config of init
       - name: Fail if the pull request adds a problem
         if: github.event_name == 'pull_request'
         env:
