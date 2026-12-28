@@ -7,9 +7,13 @@
 
 # testing
 /coverage
+/test-results/
+/playwright-report/
+/blob-report/
 
 # production
 /build
+/dist/
 
 # Rust: Cargo and wasm-pack output
 /pointer-quest-wasm/target/
