@@ -7,13 +7,15 @@ import { StudentProgressProvider } from './context/StudentProgressContext';
 import AccessibilityProvider from './accessibility/AccessibilityManager';
 import LoadingSpinner from './components/LoadingSpinner';
 import ErrorBoundary from './components/ErrorBoundary';
-import PerformanceMonitor from './components/PerformanceMonitor';
 import PWAManager from './components/PWAComponents';
 import ThemeToggle from './components/ThemeToggle';
 import AccessibilityPanel from './components/AccessibilityPanel';
 import { useContrastValidation } from './utils/contrastChecker';
 import KeyboardShortcutsGuide from './components/KeyboardShortcutsGuide';
 // Heavy dev tools are lazy-loaded only in development
+const PerformanceMonitor = process.env.NODE_ENV === 'development'
+  ? lazy(() => import(/* webpackChunkName: "performance-monitor" */ './components/PerformanceMonitor'))
+  : ((): any => null) as any;
 const AccessibilityAuditor = process.env.NODE_ENV === 'development'
   ? lazy(() => import(/* webpackChunkName: "accessibility-auditor" */ './components/AccessibilityAuditor'))
   : ((): any => null) as any;
@@ -24,7 +26,7 @@ const AxeDevTools = process.env.NODE_ENV === 'development'
 
 // Optimized lazy loading with better chunk splitting
 const MemoryVisualizer3D = lazy(() => 
-  import(/* webpackChunkName: "3d-visualizer", webpackPrefetch: true */ './3d/MemoryVisualizer3D')
+  import(/* webpackChunkName: "3d-visualizer" */ './3d/MemoryVisualizer3D')
 );
 const LessonRouter = lazy(() => 
   import(/* webpackChunkName: "lesson-router", webpackPrefetch: true */ './components/LessonRouter')
@@ -549,7 +551,11 @@ function AppContent() {
       <AccessibilityPanel />
       
       {/* Performance monitoring - only in development */}
-      <PerformanceMonitor visible={process.env.NODE_ENV === 'development'} />
+      {process.env.NODE_ENV === 'development' && (
+        <Suspense fallback={null}>
+          <PerformanceMonitor visible />
+        </Suspense>
+      )}
       
       {/* Contrast Report - only in development */}
       {process.env.NODE_ENV === 'development' && (

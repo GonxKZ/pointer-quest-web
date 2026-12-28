@@ -42,6 +42,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: The entry file weighs less than 120 kB with gzip
+        run: |
+          size=$(gzip --stdout build/static/js/main.*.js | wc --bytes)
+          echo "$size bytes"
+          test "$size" -lt 120000
       - name: The build leaves nothing behind
         run: git status --porcelain && test -z "$(git status --porcelain)"
 
