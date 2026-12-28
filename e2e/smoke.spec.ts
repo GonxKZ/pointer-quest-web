@@ -23,10 +23,11 @@ for (const path of [...pages, '/lessons/12', '/lessons/60']) {
   test(`${path} opens without errors`, async ({ page }) => {
     const problems = watch(page);
     await page.goto(path);
+    // The text of a 3D scene keeps a request open, so with one the network never goes quiet
+    await Promise.race([page.waitForLoadState('networkidle'), page.waitForTimeout(10_000)]);
+    // Not before: a lesson shows up and hides again while its scene loads
     if (path !== '/3d')
       await expect(page.getByRole('main').getByRole('heading').first()).toBeVisible();
-    // In /3d the text of the scene keeps a request open, so there the network never goes quiet
-    await Promise.race([page.waitForLoadState('networkidle'), page.waitForTimeout(10_000)]);
 
     const textOutsideTheApp = await page.evaluate(() =>
       [...document.body.childNodes]

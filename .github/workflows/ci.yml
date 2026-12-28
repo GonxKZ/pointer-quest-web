@@ -29,9 +29,18 @@ jobs:
       - run: npm run type-check
       - run: npm run lint
       - run: npm run format:check
+      - name: The checks leave nothing behind
+        run: git status --porcelain && test -z "$(git status --porcelain)"
+      - name: No tracked file matches .gitignore
+        run: git ls-files -ci --exclude-standard && test -z "$(git ls-files -ci --exclude-standard)"
 
   test:
-    name: Tests
+    name: Tests (Node ${{ matrix.node }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest version that package.json accepts, and the one in .nvmrc
+        node: ['22.12', '24']
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -40,12 +49,17 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version-file: .nvmrc
+          node-version: ${{ matrix.node }}
           cache: npm
       - run: npm ci
       - run: npm test
       - name: The tests leave nothing behind
         run: git status --porcelain && test -z "$(git status --porcelain)"
+      - name: npm start serves the application
+        run: |
+          BROWSER=none npm start &
+          curl --retry 60 --retry-delay 1 --retry-connrefused --max-time 180 --fail --silent \
+            --output /dev/null http://localhost:3000/static/js/bundle.js
 
   build:
     name: Build
