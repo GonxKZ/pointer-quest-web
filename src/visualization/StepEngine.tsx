@@ -1,22 +1,7 @@
 import React from 'react';
 // @ts-ignore - animejs doesn't ship TS types in this path
 import anime from 'animejs/lib/anime.es.js';
-
-type Block = { label: string; color: string };
-type Pointer = { from: 'stack' | 'heap'; fromIndex: number; to: 'stack' | 'heap'; toIndex: number; color?: string; type?: 'raw' | 'unique' | 'shared' | 'weak' };
-
-export type Scene = {
-  stackBlocks?: Block[];
-  heapBlocks?: Block[];
-  pointers?: Pointer[];
-};
-
-export type Step = {
-  id: string;
-  title: string;
-  description: string;
-  scene: Scene;
-};
+import type { Step, StepScene } from './types';
 
 export interface StepEngineProps {
   step: Step;
@@ -26,7 +11,7 @@ export interface StepEngineProps {
 }
 
 // Small helper to position blocks on two columns (stack left, heap right)
-function layout(scene: Scene, width: number) {
+function layout(scene: StepScene, width: number) {
   const leftX = width * 0.2;
   const rightX = width * 0.75;
   const vGap = 48;
