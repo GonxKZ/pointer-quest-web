@@ -1,4 +1,4 @@
-> **Documento antiguo:** no describe el estado actual del proyecto. Consulta el [README](README.md).
+> **Documento antiguo:** no describe el estado actual del proyecto, y nada en el repositorio respalda el cumplimiento ni las puntuaciones que da por verificados. Consulta el [README](README.md).
 
 # 📋 Reporte Final de Verificación y Deployment
 ## Pointer Quest Web - Production Ready Status

@@ -1,4 +1,4 @@
-> **Outdated document:** it does not describe the current state of the project. See the [main README](../../../README.md).
+> **Outdated document:** it does not describe the current state of the project, and nothing in the repository backs the compliance it claims. See the [main README](../../../README.md).
 
 # Pointer Quest Design System
 

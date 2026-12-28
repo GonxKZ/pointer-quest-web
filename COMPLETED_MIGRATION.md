@@ -1,4 +1,4 @@
-> **Documento antiguo:** no describe el estado actual del proyecto. Consulta el [README](README.md).
+> **Documento antiguo:** no describe el estado actual del proyecto, y nada en el repositorio respalda la accesibilidad que da por hecha. Consulta el [README](README.md).
 
 # 🎉 MIGRACIÓN COMPLETADA - Pointer Quest Web
 
