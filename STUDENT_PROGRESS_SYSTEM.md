@@ -1,3 +1,5 @@
+> **Documento antiguo:** no describe el estado actual del proyecto, y nada en el repositorio respalda la accesibilidad que da por hecha. Consulta el [README](README.md).
+
 # Sistema de Progreso del Estudiante - Implementación Completada
 
 ## 🎯 Resumen del Sistema

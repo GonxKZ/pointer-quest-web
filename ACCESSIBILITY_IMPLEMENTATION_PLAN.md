@@ -1,3 +1,5 @@
+> **Outdated document:** it does not describe the current state of the project. See the [README](README.md).
+
 # WCAG 2.1 AA Accessibility Implementation Plan
 ## Pointer Quest Web Application
 
