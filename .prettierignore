@@ -1,0 +1,14 @@
+# Only the folders below are formatted. The older code keeps its style, so that a fix can be read in its diff
+/*
+!/e2e/
+!/playwright.config.ts
+!/tools/
+!/src/
+/src/*
+!/src/catalog/
+!/src/progress/
+!/src/styles/
+!/src/components/
+/src/components/*
+!/src/components/lesson/
+!/src/components/scene/

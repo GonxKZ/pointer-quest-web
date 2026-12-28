@@ -1,6 +1,8 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { useStudentProgress as useStudentProgressContext } from '../context/StudentProgressContext';
 import { LessonProgress } from '../utils/studentProgress';
+
+const secondsSince = (time: number) => Math.floor((Date.now() - time) / 1000);
 
 /**
  * Hook for lesson-specific progress management
@@ -22,53 +24,41 @@ export function useLessonProgress(lessonId: number) {
     progress?.score || 0
   );
   const [timeSpent, setTimeSpent] = useState(0);
-  const [sessionStartTime, setSessionStartTime] = useState<Date | null>(null);
+  const startTime = useRef(Date.now());
 
   // Update progress when lessonId changes
-  /* eslint-disable react-hooks/exhaustive-deps */
   useEffect(() => {
     const lessonProgress = getLessonProgress(lessonId);
     setProgress(lessonProgress);
     setIsCompleted(lessonProgress?.completed || false);
     setCurrentScore(lessonProgress?.score || 0);
-  }, [lessonId]);
+  }, [lessonId, getLessonProgress]);
 
-  // Start timing when component mounts
-  /* eslint-disable react-hooks/exhaustive-deps */
+  const resetLesson = useCallback(() => {
+    startTime.current = Date.now();
+    setTimeSpent(0);
+  }, []);
+
+  // Each lesson has its own time
   useEffect(() => {
-    setSessionStartTime(new Date());
-    
-    const interval = setInterval(() => {
-      if (sessionStartTime) {
-        const elapsed = Math.floor((Date.now() - sessionStartTime.getTime()) / 1000);
-        setTimeSpent(elapsed);
-      }
-    }, 1000);
+    resetLesson();
+    const interval = setInterval(() => setTimeSpent(secondsSince(startTime.current)), 1000);
 
     return () => clearInterval(interval);
-  }, [sessionStartTime]);
+  }, [lessonId, resetLesson]);
 
   const completeLesson = useCallback(async (
     score: number, 
     exercises: any[] = [],
     notes?: string
   ) => {
-    if (!sessionStartTime) return;
-
-    const finalTimeSpent = Math.floor((Date.now() - sessionStartTime.getTime()) / 1000);
-    
-    await recordLessonProgress(lessonId, score, finalTimeSpent, exercises, notes);
+    await recordLessonProgress(lessonId, score, secondsSince(startTime.current), exercises, notes);
     
     const updatedProgress = getLessonProgress(lessonId);
     setProgress(updatedProgress);
     setIsCompleted(updatedProgress?.completed || false);
     setCurrentScore(updatedProgress?.score || score);
-  }, [lessonId, recordLessonProgress, getLessonProgress, sessionStartTime]);
-
-  const resetLesson = useCallback(() => {
-    setSessionStartTime(new Date());
-    setTimeSpent(0);
-  }, []);
+  }, [lessonId, recordLessonProgress, getLessonProgress]);
 
   return {
     progress,
@@ -102,8 +92,7 @@ export function useStudySession() {
     
     if (currentSession) {
       interval = setInterval(() => {
-        const elapsed = Math.floor((Date.now() - currentSession.startTime.getTime()) / 1000);
-        setSessionDuration(elapsed);
+        setSessionDuration(secondsSince(currentSession.startTime.getTime()));
       }, 1000);
     }
 
@@ -197,23 +186,16 @@ export function useProgressStats() {
     getTopicProgress, 
     getRecentActivity,
     getAllProgress,
+    version,
     profile 
   } = useStudentProgressContext();
 
-  const [stats, setStats] = useState(() => getProgressStats());
-  const [topicProgress, setTopicProgress] = useState(() => getTopicProgress());
-  const [recentActivity, setRecentActivity] = useState(() => getRecentActivity(7));
-
-  // Refresh stats when progress changes
-  const refreshStats = useCallback(() => {
-    setStats(getProgressStats());
-    setTopicProgress(getTopicProgress());
-    setRecentActivity(getRecentActivity(7));
-  }, [getProgressStats, getTopicProgress, getRecentActivity]);
-
-  useEffect(() => {
-    refreshStats();
-  }, [refreshStats, getAllProgress()]);
+  const [stats, topicProgress, recentActivity] = useMemo(
+    () => [getProgressStats(), getTopicProgress(), getRecentActivity(7)] as const,
+    // The functions are always the same ones. What they read changes with the version
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [version]
+  );
 
   const getNextLessonRecommendation = useCallback((): number => {
     const allProgress = getAllProgress();
@@ -271,7 +253,6 @@ export function useProgressStats() {
     stats,
     topicProgress,
     recentActivity,
-    refreshStats,
     getNextLessonRecommendation,
     getWeeklyGoalProgress,
     getStudyConsistency

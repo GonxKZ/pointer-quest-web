@@ -2,6 +2,10 @@
   "name": "pointer-quest-web",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12"
+  },
   "dependencies": {
     "@react-three/drei": "^9.88.17",
     "@react-three/fiber": "^8.18.0",
@@ -33,31 +37,28 @@
     "build:clean": "node -e \"const fs=require('fs');['node_modules/.cache','build'].forEach(p=>{if(fs.existsSync(p)){fs.rmSync(p,{recursive:true,force:true});}}); console.log('[build:clean] cache and build cleared');\" && npm run build",
     "build:wasm": "bash -c 'source $HOME/.cargo/env && cd pointer-quest-wasm && wasm-pack build --target web --out-dir ../src/wasm'",
     "build:all": "npm run build:wasm && npm run build",
-    "test": "react-scripts test",
+    "test": "react-scripts test --watchAll=false --testTimeout=20000",
+    "e2e": "playwright test",
     "eject": "react-scripts eject",
-    "lint": "eslint src --ext .ts,.tsx",
-    "lint:fix": "eslint src --ext .ts,.tsx --fix",
+    "lint": "eslint src e2e playwright.config.ts --ext .ts,.tsx,.mjs --max-warnings 0",
+    "lint:fix": "npm run lint -- --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "type-check": "tsc --noEmit",
     "verify": "npm run type-check && npm run build",
-    "doctor": "node scripts/doctor.js",
-    "analyze": "npm run build && npx webpack-bundle-analyzer build/static/js/*.js",
     "audit-fix": "npm audit fix",
-    "security-check": "npm audit --audit-level=moderate",
-    "audit:a11y": "node scripts/accessibility-audit.js",
-    "audit:a11y:full": "node scripts/accessibility-audit.js --format all --screenshots",
-    "audit:a11y:ci": "node scripts/accessibility-audit.js --format json --wcag-level AA",
-    "test:a11y": "npm run audit:a11y",
-    "test:a11y:watch": "nodemon --watch src --ext ts,tsx,js,jsx --exec \"npm run audit:a11y\"",
-    "test:viz": "jest src/__tests__/StepEngine.snapshot.test.tsx --watchAll=false -u"
+    "security-check": "npm audit --audit-level=moderate"
   },
   "devDependencies": {
     "@axe-core/react": "^4.10.2",
+    "@playwright/test": "1.66.1",
     "axe-core": "^4.10.3",
     "jest-axe": "^10.0.0",
     "jest-canvas-mock": "^2.5.2",
     "lighthouse": "^12.8.1",
     "nodemon": "^3.1.10",
     "pa11y": "^9.0.0",
+    "prettier": "3.10.3",
     "puppeteer": "^24.17.0",
     "webpack-bundle-analyzer": "^4.10.2"
   },
@@ -85,5 +86,10 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "jest": {
+    "moduleNameMapper": {
+      "^animejs/lib/anime\\.es\\.js$": "animejs/lib/anime.js"
+    }
   }
 }

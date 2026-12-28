@@ -1,8 +1,9 @@
 import React from 'react';
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import StepEngine from '../visualization/StepEngine';
+import type { Step } from '../visualization/types';
 
-const sampleStep = {
+const step: Step = {
   id: 'snap-1',
   title: 'Snapshot',
   description: 'Testing',
@@ -13,11 +14,7 @@ const sampleStep = {
   }
 };
 
-describe('StepEngine SVG snapshot', () => {
-  it('renders consistent SVG', () => {
-    const { container } = render(<StepEngine step={sampleStep as any} width={600} height={300} />);
-    // basic deterministic snapshot of SVG markup
-    expect(container.querySelector('svg')!.outerHTML).toMatchSnapshot();
-  });
+test('the diagram of a step does not change by accident', () => {
+  render(<StepEngine step={step} width={600} height={300} />);
+  expect(screen.getByRole('img', { name: 'Snapshot' })).toMatchSnapshot();
 });
-

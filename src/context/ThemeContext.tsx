@@ -43,6 +43,52 @@ const STORAGE_KEYS = {
   THEME_PREFERENCES: 'pq-theme-preferences'
 } as const;
 
+const availableThemes = Object.keys(themes) as ThemeName[];
+
+/**
+ * Detect system theme preference
+ */
+function detectSystemTheme(): ThemeName {
+  // Check for high contrast first (accessibility priority)
+  if (window.matchMedia(mediaQueries.prefersHighContrast).matches) {
+    return 'high-contrast';
+  }
+  
+  // Check for dark/light mode preference
+  if (window.matchMedia(mediaQueries.prefersDarkMode).matches) {
+    return 'dark';
+  }
+  
+  if (window.matchMedia(mediaQueries.prefersLightMode).matches) {
+    return 'light';
+  }
+  
+  // Default fallback
+  return 'dark';
+}
+
+/**
+ * Load what a previous visit stored. Whatever is missing or broken keeps its default
+ */
+function loadTheme(storageKey: string, defaultMode: ThemeName) {
+  let savedMode: string | null = null;
+  let themePreferences = defaultPreferences;
+  try {
+    savedMode = localStorage.getItem(storageKey);
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.THEME_PREFERENCES) ?? '{}') ?? {};
+    themePreferences = Object.fromEntries(
+      Object.entries(defaultPreferences).map(([key, value]) => [key, typeof saved[key] === typeof value ? saved[key] : value])
+    ) as ThemePreferences;
+  } catch (error) {
+    // eslint-disable-next-line no-console
+    console.warn('[Theme] Failed to load theme from storage:', error);
+  }
+
+  const isSystemTheme = savedMode === 'auto' || themePreferences.respectSystemPreferences;
+  const savedTheme = availableThemes.find(name => name === savedMode) ?? defaultMode;
+  return { themePreferences, isSystemTheme, themeName: isSystemTheme ? detectSystemTheme() : savedTheme };
+}
+
 // Create context
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
@@ -62,37 +108,13 @@ export function ThemeProvider({
   defaultMode = 'dark',
   storageKey = STORAGE_KEYS.THEME_MODE
 }: ThemeProviderProps) {
-  const [themeName, setThemeName] = useState<ThemeName>(defaultMode);
-  const [isSystemTheme, setIsSystemTheme] = useState(false);
-  const [themePreferences, setThemePreferences] = useState<ThemePreferences>(defaultPreferences);
+  const [loaded] = useState(() => loadTheme(storageKey, defaultMode));
+  const [themeName, setThemeName] = useState(loaded.themeName);
+  const [isSystemTheme, setIsSystemTheme] = useState(loaded.isSystemTheme);
+  const [themePreferences, setThemePreferences] = useState(loaded.themePreferences);
 
   // Get current theme object
   const theme = themes[themeName];
-
-  // Available theme options
-  const availableThemes: ThemeName[] = Object.keys(themes) as ThemeName[];
-
-  /**
-   * Detect system theme preference
-   */
-  const detectSystemTheme = useCallback((): ThemeName => {
-    // Check for high contrast first (accessibility priority)
-    if (window.matchMedia(mediaQueries.prefersHighContrast).matches) {
-      return 'high-contrast';
-    }
-    
-    // Check for dark/light mode preference
-    if (window.matchMedia(mediaQueries.prefersDarkMode).matches) {
-      return 'dark';
-    }
-    
-    if (window.matchMedia(mediaQueries.prefersLightMode).matches) {
-      return 'light';
-    }
-    
-    // Default fallback
-    return 'dark';
-  }, []);
 
   /**
    * Update system accessibility preferences
@@ -106,34 +128,6 @@ export function ThemeProvider({
     
     setThemePreferences(prev => ({ ...prev, ...newPreferences }));
   }, []);
-
-  /**
-   * Load theme from storage
-   */
-  const loadThemeFromStorage = useCallback(() => {
-    try {
-      // Load theme mode
-      const savedMode = localStorage.getItem(storageKey) as ThemeName | 'auto';
-      
-      // Load theme preferences
-      const savedPreferences = localStorage.getItem(STORAGE_KEYS.THEME_PREFERENCES);
-      const preferences = savedPreferences ? JSON.parse(savedPreferences) : defaultPreferences;
-      
-      setThemePreferences(preferences);
-      
-      if (savedMode === 'auto' || preferences.respectSystemPreferences) {
-        const systemTheme = detectSystemTheme();
-        setThemeName(systemTheme);
-        setIsSystemTheme(true);
-      } else if (savedMode && availableThemes.includes(savedMode)) {
-        setThemeName(savedMode);
-        setIsSystemTheme(false);
-      }
-    } catch (error) {
-      /* eslint-disable no-console */
-      console.warn('[Theme] Failed to load theme from storage:', error);
-    }
-  }, [storageKey, detectSystemTheme, availableThemes]);
 
   /**
    * Save theme to storage
@@ -155,7 +149,7 @@ export function ThemeProvider({
     setThemeName(newTheme);
     setIsSystemTheme(false);
     
-    const newPreferences = { ...themePreferences, mode: newTheme as ThemeName };
+    const newPreferences = { ...themePreferences, mode: newTheme, respectSystemPreferences: false };
     setThemePreferences(newPreferences);
     saveThemeToStorage(newTheme, newPreferences);
   }, [themePreferences, saveThemeToStorage]);
@@ -186,7 +180,7 @@ export function ThemeProvider({
       setThemePreferences(newPreferences);
       saveThemeToStorage(themeName, newPreferences);
     }
-  }, [detectSystemTheme, themePreferences, themeName, saveThemeToStorage]);
+  }, [themePreferences, themeName, saveThemeToStorage]);
 
   /**
    * Update individual theme preference
@@ -238,14 +232,7 @@ export function ThemeProvider({
         mq.removeEventListener('change', handleSystemThemeChange);
       });
     };
-  }, [isSystemTheme, themePreferences.respectSystemPreferences, detectSystemTheme, updateSystemPreferences]);
-
-  /**
-   * Load theme on mount
-   */
-  useEffect(() => {
-    loadThemeFromStorage();
-  }, [loadThemeFromStorage]);
+  }, [isSystemTheme, themePreferences.respectSystemPreferences, updateSystemPreferences]);
 
   /**
    * Apply CSS custom properties when theme changes
@@ -260,7 +247,7 @@ export function ThemeProvider({
 
     // Apply theme class to body for additional styling
     document.body.className = document.body.className
-      .replace(/pq-theme-\w+/g, '')
+      .replace(/pq-theme-[\w-]+/g, '')
       .concat(` pq-theme-${themeName}`)
       .trim();
 

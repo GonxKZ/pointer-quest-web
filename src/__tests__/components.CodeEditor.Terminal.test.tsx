@@ -36,7 +36,6 @@ describe('Terminal', () => {
       jest.advanceTimersByTime(2000);
       await Promise.resolve();
     });
-    // Should show either output or running indicator
-    expect(screen.getByText(/terminal - cpp/i)).toBeInTheDocument();
+    expect(screen.getByText(/g\+\+ punteros_basicos\.cpp/)).toHaveTextContent('Ejecutando...');
   });
 });

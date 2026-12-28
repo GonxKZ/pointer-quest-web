@@ -1,8 +1,6 @@
-// Polyfills y stubs para entorno de test (JSDOM)
-// Canvas API básica para componentes que revisan su existencia
-import 'jest-canvas-mock';
+// What the components expect from a browser and jsdom does not have
+import { setupJestCanvasMock } from 'jest-canvas-mock';
 
-// Web Speech API stub (para VirtualNarrator)
 Object.defineProperty(window, 'speechSynthesis', {
   value: {
     speak: () => {},
@@ -12,3 +10,24 @@ Object.defineProperty(window, 'speechSynthesis', {
   writable: true,
 });
 
+window.matchMedia = (query) => ({
+  matches: false,
+  media: query,
+  onchange: null,
+  addEventListener() {},
+  removeEventListener() {},
+  addListener() {},
+  removeListener() {},
+  dispatchEvent: () => false,
+});
+
+window.ResizeObserver = class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+};
+
+Element.prototype.scrollIntoView = () => {};
+
+// Jest empties every mock before each test, and this canvas is made of them
+beforeEach(() => setupJestCanvasMock());
