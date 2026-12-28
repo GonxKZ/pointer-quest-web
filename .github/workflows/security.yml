@@ -1,8 +1,11 @@
 name: security
 
 on:
-  # ci.yml calls it in every pull request and in every push to master
   workflow_call:
+  # It runs on its own until ci.yml calls it
+  pull_request:
+  push:
+    branches: [master]
   # A new CodeQL query can find a problem in code that has not changed
   schedule:
     - cron: "37 4 * * 3"
