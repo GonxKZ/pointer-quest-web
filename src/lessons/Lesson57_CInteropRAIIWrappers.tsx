@@ -297,7 +297,7 @@ export default function Lesson57_CInteropRAIIWrappers({ onComplete, isCompleted:
         <h4>Key Challenges:</h4>
         <ul>
           <li><strong>Resource management:</strong> C uses manual malloc/free, C++ uses RAII</li>
-          <li><strong>Exception safety:</strong> C doesn\'t understand C++ exceptions</li>
+          <li><strong>Exception safety:</strong> C doesn't understand C++ exceptions</li>
           <li><strong>Error handling:</strong> C uses return codes, C++ uses exceptions</li>
           <li><strong>ABI compatibility:</strong> Ensuring stable interfaces across boundaries</li>
         </ul>
