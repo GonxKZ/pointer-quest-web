@@ -10,4 +10,4 @@ indent_size = 2
 indent_size = 4
 
 # There is no trim_trailing_whitespace or insert_final_newline on purpose. Most files in src
-# still have trailing spaces, and saving one would hide a small fix among hundreds of lines.
+# still have trailing spaces, and removing them all on save would hide a small fix.
