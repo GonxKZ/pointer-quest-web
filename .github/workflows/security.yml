@@ -34,8 +34,12 @@ jobs:
           GITLEAKS: ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
           # All the branches and tags. Each merge is compared with its first parent, because git skips what merges add
           HISTORY: --all --diff-merges=first-parent
-        # Without --verbose it only says how many there are. With --redact it does not print them
+        # If git fails, gitleaks reads nothing and ends with 0. After a warning from git it may leave a part unread.
+        # So git goes first through the same history on its own, and anything that it says stops the step.
+        # Without --verbose gitleaks only says how many secrets there are. With --redact it does not print them
         run: |
+          docker run --rm --volume "$PWD:/repo:ro" --entrypoint sh "$GITLEAKS" \
+            -c "! git -C /repo log -p $HISTORY 2>&1 >/dev/null | grep ."
           docker run --rm --volume "$PWD:/repo:ro" "$GITLEAKS" git --no-banner --redact --verbose \
             --log-opts="$HISTORY" /repo
 
