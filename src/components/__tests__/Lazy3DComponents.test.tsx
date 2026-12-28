@@ -8,5 +8,5 @@ jest.mock('@react-three/drei', () => ({ Text: () => null, Html: () => null, Orbi
 test('a scene says what it is loading until it arrives', async () => {
   render(<EducationalPointerSceneWithLoading topic="basic" />, { wrapper: AppProvider });
   expect(screen.getByText('Cargando escena educativa de punteros...')).toBeInTheDocument();
-  expect(await screen.findByRole('heading', { name: 'Basic Pointers' }, { timeout: 15_000 })).toBeInTheDocument();
+  expect(await screen.findByRole('heading', { name: 'Basic Pointers' })).toBeInTheDocument();
 });

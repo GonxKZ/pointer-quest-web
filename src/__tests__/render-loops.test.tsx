@@ -48,7 +48,7 @@ test('the lesson timer settles, counts the seconds and starts again in the next 
   });
   expect(renders).toBeLessThan(10);
 
-  await waitFor(() => expect(result.current.timeSpent).toBeGreaterThan(0), { timeout: 10_000 });
+  await waitFor(() => expect(result.current.timeSpent).toBeGreaterThan(0));
   rerender({ lesson: 2 });
   expect(result.current.timeSpent).toBe(0);
 });
