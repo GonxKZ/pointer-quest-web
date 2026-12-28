@@ -1,0 +1,67 @@
+import { expect, test, type Page } from '@playwright/test';
+import { pages } from './support/pages';
+
+/** Problems older than these tests. Each one goes away with the branch that fixes it. */
+const known: { page: string; text: RegExp; branch: string }[] = [
+  { page: '/3d', text: /\/fonts\/FiraCode-Regular\.woff/, branch: 'fix/shared-lesson-canvas' },
+];
+
+/** Collects everything the browser complains about from now on. */
+function watch(page: Page): string[] {
+  const problems: string[] = [];
+  page.on('pageerror', (error) => problems.push(error.message));
+  page.on('console', (message) => {
+    if (message.type() === 'error') problems.push(`${message.text()} ${message.location().url}`);
+  });
+  page.on('response', (response) => {
+    if (response.status() >= 400) problems.push(`${response.status()} ${response.url()}`);
+  });
+  return problems;
+}
+
+for (const path of [...pages, '/lessons/12', '/lessons/60']) {
+  test(`${path} opens without errors`, async ({ page }) => {
+    const problems = watch(page);
+    await page.goto(path);
+    if (path !== '/3d')
+      await expect(page.getByRole('main').getByRole('heading').first()).toBeVisible();
+    // In /3d the text of the scene keeps a request open, so there the network never goes quiet
+    await Promise.race([page.waitForLoadState('networkidle'), page.waitForTimeout(10_000)]);
+
+    const textOutsideTheApp = await page.evaluate(() =>
+      [...document.body.childNodes]
+        .filter((node) => node.nodeType === Node.TEXT_NODE)
+        .map((node) => node.textContent?.trim())
+        .filter(Boolean),
+    );
+    expect.soft(textOutsideTheApp).toEqual([]);
+
+    const isKnown = (problem: string) =>
+      known.some((entry) => entry.page === path && entry.text.test(problem));
+    expect(problems.filter((problem) => !isKnown(problem))).toEqual([]);
+  });
+}
+
+test('the chosen theme is still there after a reload', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/');
+  await expect(page.locator('body')).toHaveClass(/pq-theme-dark/);
+
+  await page.getByRole('button', { name: /^Current theme/ }).click();
+  await expect(page.locator('body')).toHaveClass(/pq-theme-light/);
+
+  await page.reload();
+  await expect(page.getByRole('main').getByRole('heading').first()).toBeVisible();
+  await expect(page.locator('body')).toHaveClass(/pq-theme-light/);
+});
+
+for (const stored of ['null', '{}', 'light']) {
+  test(`the application opens when the stored theme preference is ${stored}`, async ({ page }) => {
+    await page.addInitScript(
+      (value) => localStorage.setItem('pq-theme-preferences', value),
+      stored,
+    );
+    await page.goto('/');
+    await expect(page.getByRole('main').getByRole('heading').first()).toBeVisible();
+  });
+}

@@ -3,7 +3,6 @@
 exports[`the diagram of a step does not change by accident 1`] = `
 <svg
   aria-label="Snapshot"
-  height="auto"
   role="img"
   viewBox="0 0 600 300"
   width="100%"

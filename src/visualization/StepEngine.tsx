@@ -85,7 +85,7 @@ export const StepEngine: React.FC<StepEngineProps> = ({ step, width = 900, heigh
   }, [step.id, reducedMotion]);
 
   return (
-    <svg ref={containerRef} viewBox={`0 0 ${width} ${height}`} width="100%" height="auto" role="img" aria-label={step.title}>
+    <svg ref={containerRef} viewBox={`0 0 ${width} ${height}`} width="100%" role="img" aria-label={step.title}>
       <defs>
         <linearGradient id="blockGlow" x1="0" x2="1">
           <stop offset="0%" stopColor="#ffffff20" />
