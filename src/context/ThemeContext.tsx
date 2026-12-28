@@ -78,7 +78,7 @@ function loadTheme(storageKey: string, defaultMode: ThemeName) {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.THEME_PREFERENCES) ?? '{}') ?? {};
     themePreferences = Object.fromEntries(
       Object.entries(defaultPreferences).map(([key, value]) => [key, typeof saved[key] === typeof value ? saved[key] : value])
-    );
+    ) as ThemePreferences;
   } catch (error) {
     // eslint-disable-next-line no-console
     console.warn('[Theme] Failed to load theme from storage:', error);
