@@ -76,6 +76,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - name: The entry file weighs less than 120 kB with gzip
+        shell: bash # It sets pipefail. Without it, a missing file weighs 0 bytes and passes
         run: |
           size=$(gzip --stdout build/static/js/main.*.js | wc --bytes)
           echo "$size bytes"
