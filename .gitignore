@@ -11,6 +11,11 @@
 # production
 /build
 
+# Rust: Cargo and wasm-pack output
+/pointer-quest-wasm/target/
+/pointer-quest-wasm/pkg/
+/public/wasm/
+
 # misc
 .DS_Store
 .env.local
