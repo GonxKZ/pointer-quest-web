@@ -13,8 +13,9 @@ What changes in each version, for whoever uses or develops the project. The form
 
 ### Changed
 
-- `npm run build` stops at a type error instead of hiding it, no longer rewrites the lessons and works on Windows.
+- `npm run build` stops at a type error instead of hiding it, no longer rewrites the lessons and does not need a Unix shell.
 - `npm test` runs every test once and ends.
+- `npm run lint` stops at a warning too, and covers the browser tests.
 - The type-check covers the tests.
 - The first JavaScript file that a page downloads goes from 268 to 96 kB with gzip. three.js and the performance panel are loaded apart.
 - The README says what works today and what does not.
