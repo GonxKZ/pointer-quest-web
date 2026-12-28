@@ -1,6 +1,6 @@
 # Cómo contribuir
 
-Antes de un cambio grande, cuéntalo en una [incidencia](https://github.com/GonxKZ/pointer-quest-web/issues). Las vulnerabilidades no van ahí: [SECURITY.md](SECURITY.md) explica cómo avisar.
+Si vas a hacer un cambio grande, cuéntalo antes en una [incidencia](https://github.com/GonxKZ/pointer-quest-web/issues). Las vulnerabilidades no van ahí: [SECURITY.md](SECURITY.md) explica cómo avisar.
 
 ## Preparar el proyecto
 
@@ -15,16 +15,16 @@ npm start
 
 ## Comprobar un cambio
 
-GitHub revisa cada pull request con dos archivos:
+En cada pull request, GitHub pasa las comprobaciones de dos archivos:
 
 - [ci.yml](.github/workflows/ci.yml) comprueba el código. Puedes repetir en tu equipo cada una de sus órdenes de `npm`, como `npm run type-check` para los tipos o `npm run build` para compilar.
-- [security.yml](.github/workflows/security.yml) busca secretos en todo el historial, fallos de seguridad en el código, y dependencias nuevas que tengan un aviso publicado o una licencia que nadie ha revisado.
+- [security.yml](.github/workflows/security.yml) busca contraseñas y claves en todo el historial, fallos de seguridad en el código, y dependencias nuevas que tengan una vulnerabilidad publicada o una licencia que nadie ha revisado.
 
 Si arreglas un fallo, añade una prueba que falle sin el arreglo.
 
 ## Formato
 
-Prettier, que da formato al código, solo se usa en las carpetas nuevas. No lo pases por lo que ya había, tampoco al guardar: cambiaría casi todos los archivos, con más de 65.000 líneas entre añadidas y quitadas, y ningún arreglo se vería entre ellas.
+Prettier, que da formato al código, solo se usa en las carpetas nuevas. No lo pases por el código que ya había, ni siquiera al guardar un archivo: cambiaría casi todos los archivos, con más de 65.000 líneas entre añadidas y quitadas, y ningún arreglo se vería entre ellas.
 
 ## Ramas, commits y pull requests
 

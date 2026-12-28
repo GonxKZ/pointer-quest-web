@@ -56,7 +56,7 @@ jobs:
       matrix:
         language: [actions, javascript-typescript]
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 10
     permissions:
       contents: read
       security-events: write # to publish what it finds
