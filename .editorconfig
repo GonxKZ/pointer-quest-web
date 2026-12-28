@@ -1,0 +1,13 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+
+[*.rs]
+indent_size = 4
+
+# There is no trim_trailing_whitespace or insert_final_newline on purpose. Most files in src
+# still have trailing spaces, and saving one would hide a small fix among hundreds of lines.
