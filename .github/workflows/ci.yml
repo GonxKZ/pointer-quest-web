@@ -140,11 +140,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: docker run --rm --env GH_TOKEN --volume "$PWD:/repo:ro" --workdir /repo "$ZIZMOR" .github
 
+  security:
+    name: Security
+    permissions:
+      contents: read
+      security-events: write # for CodeQL to publish what it finds
+    # GitHub prefers $/ to ./ since July 2026, but actionlint 1.7.12 rejects it
+    uses: ./.github/workflows/security.yml # zizmor: ignore[self-repository]
+
   # The only check that the master branch asks for
   required:
     name: required
     if: always()
-    needs: [static, test, build, browser, workflows]
+    needs: [static, test, build, browser, workflows, security]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions: {}
