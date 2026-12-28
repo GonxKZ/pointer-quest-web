@@ -1,0 +1,36 @@
+# Changelog
+
+What changes in each version, for whoever uses or develops the project. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## Unreleased
+
+### Added
+
+- `npm run e2e` opens the pages in a browser. It fails if one of them logs an error, asks for a file that does not exist, shows text outside the application or keeps repainting while nobody touches it.
+- GitHub checks types, lint, format, tests, the build and its size in every pull request.
+- `npm run format` and `npm run format:check`, with Prettier, for the new folders only.
+- The license and the version of Node in `package.json`, and `.nvmrc`.
+
+### Changed
+
+- `npm run build` stops at a type error instead of hiding it, no longer rewrites the lessons and works on Windows.
+- `npm test` runs every test once and ends.
+- The type-check covers the tests.
+- The first JavaScript file that a page downloads goes from 268 to 96 kB with gzip. three.js and the performance panel are loaded apart.
+- The README says what works today and what does not.
+- `.gitignore` covers what Cargo, wasm-pack, Vite, Playwright and the TypeScript compiler write.
+
+### Fixed
+
+- A clean clone compiles without the Rust module.
+- Pages no longer show a piece of source code.
+- The theme button changes the theme, and the choice is still there after a reload. The application opens even if the stored preference is damaged.
+- `/progress`, `/analytics` and lessons 11 to 22 no longer repaint without end.
+- The progress panels notice what is recorded while they are open, and the time of a lesson starts from zero in the next one.
+- Lessons 33, 39 and 57 no longer show a backslash in front of some quotes.
+- Two fonts that no page used are no longer requested, and the step diagram no longer logs an error.
+
+### Removed
+
+- npm scripts that never failed or never started: `doctor`, `analyze`, `audit:a11y`, `audit:a11y:full`, `audit:a11y:ci`, `test:a11y`, `test:a11y:watch` and `test:viz`.
+- 674 generated files that were in Git by mistake: the Rust build folder, old logs and the TypeScript cache.
