@@ -1182,7 +1182,7 @@ class AmbiguousBase {
               • <Highlight $color="#ff4757">Always</Highlight> use virtual destructors in polymorphic bases<br/>
               • <Highlight $color="#2ed573">Use override</Highlight> keyword in derived classes<br/>
               • <Highlight $color="#00d4ff">Consider pure virtual</Highlight> for abstract bases<br/>
-              • <Highlight $color="#ffa500">Smart pointers</Highlight> help but don\'t replace virtual destructors<br/>
+              • <Highlight $color="#ffa500">Smart pointers</Highlight> help but don't replace virtual destructors<br/>
               • <Highlight>Cost</Highlight>: +8 bytes per object, 1 indirection per call
             </StatusDisplay>
           </ControlsArea>

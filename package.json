@@ -28,7 +28,7 @@
   },
   "scripts": {
     "start": "react-scripts start",
-    "build": "TSC_COMPILE_ON_ERROR=true node scripts/fix-apostrophes.js && react-scripts build",
+    "build": "react-scripts build",
     "dev:clean": "node -e \"const fs=require('fs');const p='node_modules/.cache';if(fs.existsSync(p)){fs.rmSync(p,{recursive:true,force:true});} console.log('[dev:clean] node_modules/.cache cleared');\" && npm start",
     "build:clean": "node -e \"const fs=require('fs');['node_modules/.cache','build'].forEach(p=>{if(fs.existsSync(p)){fs.rmSync(p,{recursive:true,force:true});}}); console.log('[build:clean] cache and build cleared');\" && npm run build",
     "build:wasm": "bash -c 'source $HOME/.cargo/env && cd pointer-quest-wasm && wasm-pack build --target web --out-dir ../src/wasm'",

@@ -1,14 +1,4 @@
-export type Step = {
-  id: string;
-  title: string;
-  description: string;
-  // Minimal description of scene; the engine will draw simple shapes
-  scene: {
-    stackBlocks?: Array<{ label: string; color: string }>;
-    heapBlocks?: Array<{ label: string; color: string }>;
-    pointers?: Array<{ from: 'stack' | 'heap'; fromIndex: number; to: 'stack' | 'heap'; toIndex: number; color?: string; type?: 'raw' | 'unique' | 'shared' | 'weak' }>; 
-  };
-};
+import type { Step } from './types';
 
 export function generateDefaultSteps(lessonId: number): Step[] {
   // Principiante (1–10): 6 pasos mínimos
