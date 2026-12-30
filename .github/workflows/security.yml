@@ -1,12 +1,9 @@
 name: security
 
 on:
+  # ci.yml calls it in every pull request and in every push to master
   workflow_call:
-  # It runs on its own until ci.yml calls it
-  pull_request:
-  push:
-    branches: [master]
-  # A new CodeQL query can find a problem in code that has not changed
+  # A new CodeQL query or a new advisory can find a problem in code that has not changed
   schedule:
     - cron: "37 4 * * 3"
   workflow_dispatch:
@@ -59,6 +56,20 @@ jobs:
           allow-licenses: >-
             0BSD, Apache-2.0, BlueOak-1.0.0, BSD-2-Clause, BSD-3-Clause, CC-BY-4.0, CC0-1.0,
             ISC, MIT, MPL-2.0, Python-2.0, Unicode-3.0, Zlib
+
+  audit:
+    name: Published dependencies
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - name: Look for known vulnerabilities in what reaches the browser
+        run: npm audit --omit=dev
 
   codeql:
     name: CodeQL (${{ matrix.language }})

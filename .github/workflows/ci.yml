@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   static:
-    name: Types, lint and format
+    name: Types, lint, unused code and format
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -28,7 +28,16 @@ jobs:
       - run: npm ci
       - run: npm run type-check
       - run: npm run lint
+      - run: npm run unused
       - run: npm run format:check
+      - name: The guides only name scripts that exist
+        run: |
+          node -e '
+            const { scripts } = require("./package.json");
+            const guides = ["README.md", "CONTRIBUTING.md", "DEVELOPMENT_GUIDE.md"].map((file) => fs.readFileSync(file, "utf8"));
+            const named = guides.join().matchAll(/npm run ([\w:-]+)/g).map(([, name]) => name);
+            const missing = [...new Set(named)].filter((name) => !scripts[name]);
+            if (missing.length) throw new Error("package.json does not have: " + missing);'
       - name: The checks leave nothing behind
         run: git status --porcelain && test -z "$(git status --porcelain)"
       - name: No tracked file matches .gitignore
@@ -40,7 +49,7 @@ jobs:
       fail-fast: false
       matrix:
         # The oldest version that package.json accepts, and the one in .nvmrc
-        node: ['22.12', '24']
+        node: ['22.22.2', '24']
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -57,9 +66,9 @@ jobs:
         run: git status --porcelain && test -z "$(git status --porcelain)"
       - name: npm start serves the application
         run: |
-          BROWSER=none npm start &
+          npm start &
           curl --retry 60 --retry-delay 1 --retry-connrefused --max-time 180 --fail --silent \
-            --output /dev/null http://localhost:3000/static/js/bundle.js
+            --output /dev/null http://localhost:3000/src/index.tsx
 
   build:
     name: Build
@@ -78,9 +87,13 @@ jobs:
       - name: The entry file weighs less than 120 kB with gzip
         shell: bash # It sets pipefail. Without it, a missing file weighs 0 bytes and passes
         run: |
-          size=$(gzip --stdout build/static/js/main.*.js | wc --bytes)
+          # With the files that it always needs, if there are any: the page names those too
+          size=$(grep --only-matching --perl-regexp '(?<=")/assets/[^"]+\.js' build/index.html |
+            sed 's|^|build|' | xargs gzip --stdout | wc --bytes)
           echo "$size bytes"
           test "$size" -lt 120000
+      - name: The source maps are not published
+        run: test -z "$(find build -name '*.map' -print -quit)"
       - name: The build leaves nothing behind
         run: git status --porcelain && test -z "$(git status --porcelain)"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
