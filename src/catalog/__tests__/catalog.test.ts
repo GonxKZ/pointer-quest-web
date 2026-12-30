@@ -34,7 +34,8 @@ test.each(languages)(
   },
 );
 
-test('titles and descriptions are translated, not copied', () => {
+test('every description is translated, not copied', () => {
+  // A title can be the same in both languages: std::make_shared
   const copied = lessons.filter(({ description }) => description.es === description.en);
   expect(copied.map((lesson) => lesson.id)).toEqual([]);
 });
