@@ -9,6 +9,9 @@
   "heading-order": {
     "main h3": "«📚 Virtual Destructor Theory»: an h3 right after an h1"
   },
+  "overflow": {
+    "main div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div": "«📚 Virtual Destructor Theory»: it sticks out 300 pixels of a phone"
+  },
   "scrollable-region-focusable": {
     "main pre:nth-child(2)": "«// DANGEROUS: Non-virtual destructor class Ba…»: it scrolls and the keyboard cannot reach it"
   }

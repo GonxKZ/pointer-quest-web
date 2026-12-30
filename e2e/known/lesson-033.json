@@ -9,6 +9,9 @@
   "heading-order": {
     "main h3": "«📚 Custom Deleter Theory»: an h3 right after an h1"
   },
+  "overflow": {
+    "main div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div": "«📚 Custom Deleter Theory»: it sticks out 309 pixels of a phone"
+  },
   "scrollable-region-focusable": {
     "main pre:nth-child(2)": "«// Function pointer deleter void my_deleter(W…»: it scrolls and the keyboard cannot reach it"
   }

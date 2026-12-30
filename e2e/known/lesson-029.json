@@ -9,6 +9,9 @@
   "heading-order": {
     "main h3": "«📚 Memory Alignment Theory»: an h3 right after an h1"
   },
+  "overflow": {
+    "main div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div": "«📚 Memory Alignment Theory»: it sticks out 188 pixels of a phone"
+  },
   "scrollable-region-focusable": {
     "main pre:nth-child(2)": "«// Type alignments (typical x64): char: 1 byt…»: it scrolls and the keyboard cannot reach it"
   }

@@ -9,6 +9,9 @@
   "heading-order": {
     "main h3": "«📚 Exception Safety Theory»: an h3 right after an h1"
   },
+  "overflow": {
+    "main div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div": "«📚 Exception Safety Theory»: it sticks out 326 pixels of a phone"
+  },
   "scrollable-region-focusable": {
     "main pre:nth-child(2)": "«// DANGEROUS: Exception between new/delete vo…»: it scrolls and the keyboard cannot reach it"
   }

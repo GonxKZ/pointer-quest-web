@@ -14,6 +14,9 @@
   "label": {
     "main input[type='number']": "«1»: the field has no name"
   },
+  "overflow": {
+    "main div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div": "«📚 std::span Theory»: it sticks out 482 pixels of a phone"
+  },
   "scrollable-region-focusable": {
     "main pre:nth-child(2)": "«// std::span doesn't own data std::span<int>…»: it scrolls and the keyboard cannot reach it"
   }

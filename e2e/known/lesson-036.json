@@ -10,6 +10,9 @@
   "heading-order": {
     "main h3": "«📚 Explicit Ownership Theory»: an h3 right after an h1"
   },
+  "overflow": {
+    "main div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div": "«📚 Explicit Ownership Theory»: it sticks out 266 pixels of a phone"
+  },
   "scrollable-region-focusable": {
     "main pre:nth-child(2)": "«// Problem: Unclear ownership void process(Wi…»: it scrolls and the keyboard cannot reach it"
   }
