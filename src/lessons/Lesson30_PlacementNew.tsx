@@ -441,7 +441,7 @@ function PlacementNewVisualization({ state }: { state: PlacementNewState }) {
           color="#ff4757"
           anchorX="center"
         >
-          ⚠️ Must manually call destructor!
+          ⚠ Must manually call destructor!
         </Text>
         <Text
           position={[0, -0.3, 0]}

@@ -297,7 +297,7 @@ function OwnershipVisualization({ state }: { state: OwnershipState }) {
             color="#ffa500"
             anchorX="center"
           >
-            💡 owner&lt;T*&gt; clearly indicates ownership responsibility
+            owner&lt;T*&gt; clearly indicates ownership responsibility
           </Text>
         </group>
       )}
@@ -431,7 +431,7 @@ function OwnershipVisualization({ state }: { state: OwnershipState }) {
           color="white"
           anchorX="center"
         >
-          ✅ Clearer contracts  ✅ Fewer bugs  ✅ Better tooling support
+          ✓ Clearer contracts  ✓ Fewer bugs  ✓ Better tooling support
         </Text>
       </group>
     </group>
@@ -505,7 +505,7 @@ function OwnershipVisualization({ state }: { state: OwnershipState }) {
           color="white"
           anchorX="center"
         >
-          🔧 GSL Checker  🔍 Clang-Tidy  📊 Static Analyzers
+          GSL Checker • Clang-Tidy • Static Analyzers
         </Text>
       </group>
     </group>

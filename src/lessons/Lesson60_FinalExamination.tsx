@@ -242,7 +242,7 @@ function ExaminationVisualization({ state }: { state: ExaminationState }) {
         color="#ff4757"
         anchorX="center"
       >
-        🔍 {currentScenarioData?.name}
+        {currentScenarioData?.name}
       </Text>
       
       {/* Memory blocks */}

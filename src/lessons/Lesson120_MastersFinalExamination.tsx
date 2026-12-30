@@ -161,7 +161,6 @@ const MasterVisualization: React.FC<MasterVisualizationProps> = ({
           color="#ffffff"
           anchorX="center"
           anchorY="middle"
-          font="/fonts/inter-bold.woff"
         >
           MASTER
         </Text>

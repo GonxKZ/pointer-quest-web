@@ -250,7 +250,7 @@ function SharedPtrArrayVisualization({ state }: { state: SharedPtrArrayState }) 
             color="white"
             anchorX="center"
           >
-            ✅ operator[]
+            ✓ operator[]
           </Text>
           <Text
             position={[0, 0.1, 0]}
@@ -258,7 +258,7 @@ function SharedPtrArrayVisualization({ state }: { state: SharedPtrArrayState }) 
             color="white"
             anchorX="center"
           >
-            ✅ delete[] deleter
+            ✓ delete[] deleter
           </Text>
           <Text
             position={[0, -0.1, 0]}
@@ -266,7 +266,7 @@ function SharedPtrArrayVisualization({ state }: { state: SharedPtrArrayState }) 
             color="white"
             anchorX="center"
           >
-            ❌ operator*
+            ✗ operator*
           </Text>
           <Text
             position={[0, -0.3, 0]}
@@ -274,7 +274,7 @@ function SharedPtrArrayVisualization({ state }: { state: SharedPtrArrayState }) 
             color="white"
             anchorX="center"
           >
-            ❌ operator-&gt;
+            ✗ operator-&gt;
           </Text>
         </group>
         
@@ -299,7 +299,7 @@ function SharedPtrArrayVisualization({ state }: { state: SharedPtrArrayState }) 
             color="white"
             anchorX="center"
           >
-            ✅ operator*
+            ✓ operator*
           </Text>
           <Text
             position={[0, 0.1, 0]}
@@ -307,7 +307,7 @@ function SharedPtrArrayVisualization({ state }: { state: SharedPtrArrayState }) 
             color="white"
             anchorX="center"
           >
-            ✅ operator-&gt;
+            ✓ operator-&gt;
           </Text>
           <Text
             position={[0, -0.1, 0]}
@@ -315,7 +315,7 @@ function SharedPtrArrayVisualization({ state }: { state: SharedPtrArrayState }) 
             color="white"
             anchorX="center"
           >
-            ❌ operator[]
+            ✗ operator[]
           </Text>
           <Text
             position={[0, -0.3, 0]}
@@ -323,7 +323,7 @@ function SharedPtrArrayVisualization({ state }: { state: SharedPtrArrayState }) 
             color="white"
             anchorX="center"
           >
-            ⚠️ delete deleter
+            ⚠ delete deleter
           </Text>
         </group>
       </group>
@@ -522,7 +522,7 @@ function SharedPtrArrayVisualization({ state }: { state: SharedPtrArrayState }) 
           color="#2ed573"
           anchorX="center"
         >
-          ✅ Prefer std::vector{'<T>'} for most use cases
+          ✓ Prefer std::vector{'<T>'} for most use cases
         </Text>
         <Text
           position={[0, -0.3, 0]}

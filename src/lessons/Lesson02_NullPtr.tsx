@@ -89,7 +89,7 @@ function NullPointerGraphic({ start, color = "#ff6b6b", blinking = false }: {
   return (
     <group position={start} visible={visible}>
       <Text position={[0, 0, 0]} fontSize={0.6} color={color} anchorX="center" anchorY="middle">
-        🚫
+        ∅
       </Text>
     </group>
   );

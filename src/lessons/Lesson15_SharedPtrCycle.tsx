@@ -198,7 +198,7 @@ const MemoryVisualization: React.FC<{
             anchorX="center"
             anchorY="middle"
           >
-            ⚠️ LEAKED
+            ⚠ LEAKED
           </Text>
         )}
       </group>
@@ -285,7 +285,7 @@ const MemoryVisualization: React.FC<{
           anchorX="center"
           anchorY="middle"
         >
-          {state.hasLeak ? '💥 MEMORY LEAK CYCLE' : '✅ CYCLE BROKEN'}
+          {state.hasLeak ? '✗ MEMORY LEAK CYCLE' : '✓ CYCLE BROKEN'}
         </Text>
       </group>
     );
@@ -423,7 +423,7 @@ const Lesson15_SharedPtrCycle: React.FC = () => {
     setState(prev => ({
       ...prev,
       operation: 'create_cycle',
-      message: '💥 child->parent = parent - CYCLE CREATED! Memory leak detected',
+      message: '✗ child->parent = parent - CYCLE CREATED! Memory leak detected',
       currentStep: 3,
       hasCycle: true,
       hasLeak: true,
@@ -445,7 +445,7 @@ const Lesson15_SharedPtrCycle: React.FC = () => {
     setState(prev => ({
       ...prev,
       operation: 'break_cycle',
-      message: '✅ child->parent = weak_ptr(parent) - cycle broken, leak fixed!',
+      message: '✓ child->parent = weak_ptr(parent) - cycle broken, leak fixed!',
       currentStep: 4,
       hasLeak: false,
       nodes: prev.nodes.map(node => {

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import styled from 'styled-components';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Text, Box } from '@react-three/drei';
+import { drawable } from '../components/scene/sceneFont';
 import { THREE } from '../utils/three';
 
 interface CastState {
@@ -232,7 +233,7 @@ function CastVisualization({ state }: { state: CastState }) {
           color="white"
           anchorX="center"
         >
-          {sourceValue}
+          {drawable(sourceValue)}
         </Text>
         <Text
           position={[0, -0.3, 0.2]}
@@ -314,7 +315,7 @@ function CastVisualization({ state }: { state: CastState }) {
             color="#ff4757"
             anchorX="center"
           >
-            ❌ COMPILATION ERROR
+            ✗ COMPILATION ERROR
           </Text>
         )}
         
@@ -325,7 +326,7 @@ function CastVisualization({ state }: { state: CastState }) {
             color="#ffa500"
             anchorX="center"
           >
-            ⚠️ POTENTIALLY UNSAFE
+            ⚠ POTENTIALLY UNSAFE
           </Text>
         )}
         
@@ -336,7 +337,7 @@ function CastVisualization({ state }: { state: CastState }) {
             color="#2ed573"
             anchorX="center"
           >
-            ✅ SAFE CAST
+            ✓ SAFE CAST
           </Text>
         )}
         
@@ -347,7 +348,7 @@ function CastVisualization({ state }: { state: CastState }) {
             color="#ff4757"
             anchorX="center"
           >
-            💥 RUNTIME ERROR
+            ✗ RUNTIME ERROR
           </Text>
         )}
       </group>

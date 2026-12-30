@@ -389,7 +389,7 @@ function VectorVisualization({ state }: { state: VectorInvalidationState }) {
             color="#ff4757"
             anchorX="center"
           >
-            ⚠️ REALLOCATION DETECTED!
+            ⚠ REALLOCATION DETECTED!
           </Text>
           <Text
             position={[0, -0.4, 0]}

@@ -401,7 +401,7 @@ function NotNullVisualization({ state }: { state: NotNullState }) {
           color="#2ed573"
           anchorX="center"
         >
-          ✅ Self-documenting code
+          ✓ Self-documenting code
         </Text>
         <Text
           position={[0, -0.2, 0]}
@@ -409,7 +409,7 @@ function NotNullVisualization({ state }: { state: NotNullState }) {
           color="#2ed573"
           anchorX="center"
         >
-          ✅ Eliminates unnecessary null checks
+          ✓ Eliminates unnecessary null checks
         </Text>
         <Text
           position={[0, -0.4, 0]}
@@ -417,7 +417,7 @@ function NotNullVisualization({ state }: { state: NotNullState }) {
           color="#2ed573"
           anchorX="center"
         >
-          ✅ Compiler/analyzer support
+          ✓ Compiler/analyzer support
         </Text>
       </group>
     </group>
@@ -479,7 +479,7 @@ function NotNullVisualization({ state }: { state: NotNullState }) {
             color="#ff4757"
             anchorX="center"
           >
-            🚨 {currentError}
+            ⚠ {currentError}
           </Text>
         </group>
       )}
@@ -580,7 +580,7 @@ function NotNullVisualization({ state }: { state: NotNullState }) {
             color="#2ed573"
             anchorX="center"
           >
-            ✅ {tool}
+            ✓ {tool}
           </Text>
         ))}
       </group>

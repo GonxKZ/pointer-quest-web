@@ -210,7 +210,7 @@ const MemoryVisualization: React.FC<{
             anchorX="center"
             anchorY="middle"
           >
-            ✨ Single Allocation
+            ✓ Single Allocation
           </Text>
         )}
       </group>
@@ -251,7 +251,7 @@ const MemoryVisualization: React.FC<{
     if (state.exceptionSafety === 'not_tested') return null;
 
     const color = state.exceptionSafety === 'safe' ? '#00ff88' : '#ff4444';
-    const icon = state.exceptionSafety === 'safe' ? '🛡️' : '⚠️';
+    const icon = state.exceptionSafety === 'safe' ? '✓' : '⚠';
 
     return (
       <group position={[0, 3, 0]}>
@@ -375,7 +375,7 @@ const Lesson17_MakeShared: React.FC = () => {
   const simulateExceptionBetweenAllocations = () => {
     setState(prev => ({
       ...prev,
-      message: '💥 Excepción entre new int(42) y construcción de shared_ptr = MEMORY LEAK',
+      message: '✗ Excepción entre new int(42) y construcción de shared_ptr = MEMORY LEAK',
       exceptionSafety: 'unsafe',
       allocations: prev.allocations.map(alloc => 
         alloc.type === 'object' ? { ...alloc, color: '#ff4444' } : alloc
@@ -436,7 +436,7 @@ const Lesson17_MakeShared: React.FC = () => {
   const showWeakPtrConsequence = () => {
     setState(prev => ({
       ...prev,
-      message: '⚠️ make_shared mantiene objeto vivo hasta que weak_ptr expiren',
+      message: '⚠ make_shared mantiene objeto vivo hasta que weak_ptr expiren',
       currentStep: Math.max(prev.currentStep, 4)
     }));
 

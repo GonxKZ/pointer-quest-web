@@ -228,7 +228,7 @@ function PointerArrow({ start, end, color = "#00d4ff", broken = false }: {
           anchorX="center"
           anchorY="middle"
         >
-          ⚡💥⚡
+          ✗
         </Text>
       </group>
     );

@@ -152,7 +152,6 @@ const DanglingPointerWarning = memo(({ position, isActive }: {
         color="#FFFFFF"
         anchorX="center"
         anchorY="middle"
-        font="/fonts/FiraCode-Regular.woff"
       >
         ⚠
       </Text>
@@ -312,7 +311,6 @@ const MemoryRegion = memo(({ type, position, blocks, showBoundaries = true }: {
             color={colors.primary}
             anchorX="center"
             anchorY="middle"
-            font="/fonts/FiraCode-Regular.woff"
           >
             ↓ GROWS DOWN
           </Text>
@@ -328,9 +326,8 @@ const MemoryRegion = memo(({ type, position, blocks, showBoundaries = true }: {
             color={colors.primary}
             anchorX="center"
             anchorY="middle"
-            font="/fonts/FiraCode-Regular.woff"
           >
-            🔄 DYNAMIC
+            ↻ DYNAMIC
           </Text>
         </group>
       )}
@@ -455,7 +452,6 @@ const Pointer3DComponent = memo(({ pointer }: { pointer: Pointer3D }) => {
         color={pointer.color}
         anchorX="center"
         anchorY="middle"
-        font="/fonts/FiraCode-Regular.woff"
       >
         {pointer.type.toUpperCase()}
       </Text>

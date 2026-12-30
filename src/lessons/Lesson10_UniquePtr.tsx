@@ -311,7 +311,7 @@ export default function Lesson10_UniquePtr() {
     if (!state.hasObject) {
       setState(prev => ({
         ...prev,
-        message: '⚠️ unique_ptr está vacío, no hay nada que resetear'
+        message: '⚠ unique_ptr está vacío, no hay nada que resetear'
       }));
       return;
     }
@@ -353,7 +353,7 @@ export default function Lesson10_UniquePtr() {
     if (!state.hasObject) {
       setState(prev => ({
         ...prev,
-        message: '⚠️ unique_ptr está vacío, no se puede liberar ownership'
+        message: '⚠ unique_ptr está vacío, no se puede liberar ownership'
       }));
       return;
     }
@@ -363,7 +363,7 @@ export default function Lesson10_UniquePtr() {
       operation: 'release',
       hasObject: false,
       rawPtr: { visible: true, value: prev.value },
-      message: '⚠️ int* raw = ptr.release() - transfiere ownership a puntero crudo'
+      message: '⚠ int* raw = ptr.release() - transfiere ownership a puntero crudo'
     }));
 
     setMemoryBlocks(prev => prev.map(block => 

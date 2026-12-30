@@ -536,7 +536,7 @@ const Lesson12_UniquePtrMovable: React.FC = () => {
     setState(prev => ({
       ...prev,
       operation: 'copy_attempt',
-      message: '❌ auto ptr2 = ptr1 - ERROR: copy constructor está eliminado',
+      message: '✗ auto ptr2 = ptr1 - ERROR: copy constructor está eliminado',
       error: 'error: call to deleted constructor of std::unique_ptr<int>',
       currentStep: 4
     }));
@@ -579,7 +579,7 @@ const Lesson12_UniquePtrMovable: React.FC = () => {
 
     setState(prev => ({
       ...prev,
-      message: '⚠️ ptr1.get() == nullptr - estado moved-from válido pero vacío',
+      message: '⚠ ptr1.get() == nullptr - estado moved-from válido pero vacío',
       error: null
     }));
   };

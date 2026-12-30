@@ -213,7 +213,7 @@ const BitCastVisualization: React.FC<{ state: BitCastState }> = ({ state }) => {
           color={state.isLegalConversion ? '#2ed573' : '#ff4757'}
           anchorX="center"
         >
-          {state.isLegalConversion ? '✅ Safe Conversion' : '⚠️ Potentially Unsafe'}
+          {state.isLegalConversion ? '✓ Safe Conversion' : '⚠ Potentially Unsafe'}
         </Text>
         
         {!state.isLegalConversion && (

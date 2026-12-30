@@ -97,7 +97,7 @@ const AdvancedPlacementVisualization: React.FC<{ state: AdvancedPlacementState }
           {/* Exception indicator */}
           {state.exceptionTest.failed_at === index && (
             <Text position={[0, 0.6, 0]} fontSize={0.07} color="#ff4757" anchorX="center">
-              💥 Exception
+              ✗ Exception
             </Text>
           )}
         </group>

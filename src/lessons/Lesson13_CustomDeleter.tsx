@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { OrbitControls, Text } from '@react-three/drei';
 import { Mesh, Group } from 'three';
+import { drawable } from '../components/scene/sceneFont';
 import { THREE } from '../utils/three';
 import { useApp } from '../context/AppContext';
 import {
@@ -282,7 +283,7 @@ const MemoryVisualization: React.FC<{
           anchorX="center"
           anchorY="middle"
         >
-          📄
+          FILE
         </Text>
         
         <Text
@@ -292,7 +293,7 @@ const MemoryVisualization: React.FC<{
           anchorX="center"
           anchorY="middle"
         >
-          {file.filename}
+          {drawable(file.filename)}
         </Text>
 
         <Text
@@ -339,7 +340,7 @@ const MemoryVisualization: React.FC<{
           anchorX="center"
           anchorY="middle"
         >
-          ✨ Empty Base Optimization Activa
+          ✓ Empty Base Optimization Activa
         </Text>
       </group>
     );

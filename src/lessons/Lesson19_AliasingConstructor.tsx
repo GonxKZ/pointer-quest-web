@@ -244,7 +244,7 @@ const MemoryVisualization: React.FC<{
             anchorX="center"
             anchorY="middle"
           >
-            ⚠️ REALLOCATING
+            ⚠ REALLOCATING
           </Text>
         )}
       </group>
@@ -587,7 +587,7 @@ const Lesson19_AliasingConstructor: React.FC = () => {
     setState(prev => ({
       ...prev,
       operation: 'reallocate',
-      message: '💥 vec_ptr->push_back() triggers reallocation - elem_ptr invalidated!',
+      message: '✗ vec_ptr->push_back() triggers reallocation - elem_ptr invalidated!',
       currentStep: 3,
       reallocationRisk: { 
         level: 'critical', 
@@ -633,7 +633,7 @@ const Lesson19_AliasingConstructor: React.FC = () => {
     setState(prev => ({
       ...prev,
       operation: 'access_after_realloc',
-      message: '⚠️ *elem_ptr - UNDEFINED BEHAVIOR: accessing invalidated pointer',
+      message: '⚠ *elem_ptr - UNDEFINED BEHAVIOR: accessing invalidated pointer',
       currentStep: 4
     }));
 
@@ -648,7 +648,7 @@ const Lesson19_AliasingConstructor: React.FC = () => {
   const demonstrateSafePractice = () => {
     setState(prev => ({
       ...prev,
-      message: '✅ Solución: usar indices o iteradores, no punteros a elementos',
+      message: '✓ Solución: usar indices o iteradores, no punteros a elementos',
       currentStep: 5
     }));
   };

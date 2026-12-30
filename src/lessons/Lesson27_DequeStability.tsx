@@ -463,7 +463,7 @@ function DequeVisualization({ state }: { state: DequeStabilityState }) {
             color="#00d4ff"
             anchorX="center"
           >
-            ✅ Iterators remain valid during push_front/push_back
+            ✓ Iterators remain valid during push_front/push_back
           </Text>
           <Text
             position={[0, -0.3, 0]}
@@ -480,11 +480,11 @@ function DequeVisualization({ state }: { state: DequeStabilityState }) {
 
   const renderStabilityTest = () => {
     const operations = [
-      { name: 'push_front', deque: '✅ Stable', vector: '❌ No push_front' },
-      { name: 'push_back', deque: '✅ Stable', vector: '❌ May invalidate' },
-      { name: 'pop_front', deque: '✅ Stable', vector: '❌ No pop_front' },
-      { name: 'pop_back', deque: '✅ Stable', vector: '✅ Stable' },
-      { name: 'insert(middle)', deque: '❌ Invalidates', vector: '❌ Invalidates' },
+      { name: 'push_front', deque: '✓ Stable', vector: '✗ No push_front' },
+      { name: 'push_back', deque: '✓ Stable', vector: '✗ May invalidate' },
+      { name: 'pop_front', deque: '✓ Stable', vector: '✗ No pop_front' },
+      { name: 'pop_back', deque: '✓ Stable', vector: '✓ Stable' },
+      { name: 'insert(middle)', deque: '✗ Invalidates', vector: '✗ Invalidates' },
     ];
     return (
     <group>
@@ -530,7 +530,7 @@ function DequeVisualization({ state }: { state: DequeStabilityState }) {
             color="#ff4757"
             anchorX="center"
           >
-            ⚠️ VECTOR REALLOCATION
+            ⚠ VECTOR REALLOCATION
           </Text>
           <Text
             position={[0, -0.3, 0]}

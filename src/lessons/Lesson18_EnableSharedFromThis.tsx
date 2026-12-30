@@ -243,7 +243,7 @@ const MemoryVisualization: React.FC<{
             anchorX="center"
             anchorY="middle"
           >
-            ⚠️ ERROR
+            ⚠ ERROR
           </Text>
         )}
       </group>
@@ -540,7 +540,7 @@ const Lesson18_EnableSharedFromThis: React.FC = () => {
           errorType: 'bad_weak_ptr',
           errorMessage: 'std::bad_weak_ptr thrown - weak_ptr interno no inicializado'
         },
-        message: '💥 raw->shared_from_this() - ERROR: objeto no controlado por shared_ptr'
+        message: '✗ raw->shared_from_this() - ERROR: objeto no controlado por shared_ptr'
       }));
 
       setWidget(prev => ({ ...prev, isGlowing: true }));
@@ -596,7 +596,7 @@ const Lesson18_EnableSharedFromThis: React.FC = () => {
         errorType: 'bad_weak_ptr',
         errorMessage: 'shared_from_this() llamado en constructor o antes de shared_ptr'
       },
-      message: '❌ Widget() constructor: shared_from_this() - weak_ptr aún no inicializado'
+      message: '✗ Widget() constructor: shared_from_this() - weak_ptr aún no inicializado'
     }));
   };
 
@@ -622,7 +622,7 @@ const Lesson18_EnableSharedFromThis: React.FC = () => {
   const demonstrateMultipleInheritance = () => {
     setState(prev => ({
       ...prev,
-      message: '⚠️ Multiple inheritance: solo una base enable_shared_from_this permitida',
+      message: '⚠ Multiple inheritance: solo una base enable_shared_from_this permitida',
       currentStep: Math.max(prev.currentStep, 5)
     }));
   };

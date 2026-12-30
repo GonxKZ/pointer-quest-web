@@ -284,7 +284,7 @@ function ExceptionLeakVisualization({ state }: { state: ExceptionLeakState }) {
             color="#ff4757"
             anchorX="center"
           >
-            🚨 {state.totalLeaked} bytes leaked!
+            ⚠ {state.totalLeaked} bytes leaked!
           </Text>
         </group>
       )}
@@ -375,7 +375,7 @@ function ExceptionLeakVisualization({ state }: { state: ExceptionLeakState }) {
           color="#2ed573"
           anchorX="center"
         >
-          ✅ No memory leaks - RAII cleanup guaranteed
+          ✓ No memory leaks - RAII cleanup guaranteed
         </Text>
       </group>
     </group>

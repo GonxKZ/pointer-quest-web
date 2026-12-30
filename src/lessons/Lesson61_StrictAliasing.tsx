@@ -158,7 +158,7 @@ const StrictAliasingVisualization: React.FC<{ state: AliasingState }> = ({ state
                 color="#ff4757"
                 anchorX="center"
               >
-                ⚠️ {(mem as any).violation} violation
+                ⚠ {(mem as any).violation} violation
               </Text>
             )}
           </group>

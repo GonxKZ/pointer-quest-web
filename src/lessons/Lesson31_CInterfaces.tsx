@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import styled from 'styled-components';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Text, Box } from '@react-three/drei';
+import { drawable } from '../components/scene/sceneFont';
 import { THREE } from '../utils/three';
 
 interface CInterfaceState {
@@ -319,7 +320,7 @@ function CInterfaceVisualization({ state }: { state: CInterfaceState }) {
                 color="white"
                 anchorX="center"
               >
-                "{_arg}"
+                "{drawable(_arg)}"
               </Text>
             )}
             

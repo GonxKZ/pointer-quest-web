@@ -212,7 +212,7 @@ function VirtualDestructorVisualization({ state }: { state: VirtualDestructorSta
         color="#ff4757"
         anchorX="center"
       >
-        🚨 Non-Virtual Destructor Problem
+        ⚠ Non-Virtual Destructor Problem
       </Text>
       
       {/* Class hierarchy */}
@@ -334,7 +334,7 @@ function VirtualDestructorVisualization({ state }: { state: VirtualDestructorSta
             color={destructionInProgress ? '#ff4757' : '#888'}
             anchorX="center"
           >
-            {destructionInProgress ? '💥 Only ~Base() called - Memory leaked!' : 'Click "Simulate Destruction" to see the problem'}
+            {destructionInProgress ? '✗ Only ~Base() called - Memory leaked!' : 'Click "Simulate Destruction" to see the problem'}
           </Text>
         </group>
       </group>
@@ -348,7 +348,7 @@ function VirtualDestructorVisualization({ state }: { state: VirtualDestructorSta
             color="#ff4757"
             anchorX="center"
           >
-            🔴 MEMORY LEAK DETECTED
+            ✗ MEMORY LEAK DETECTED
           </Text>
         </group>
       )}
@@ -363,7 +363,7 @@ function VirtualDestructorVisualization({ state }: { state: VirtualDestructorSta
         color="#2ed573"
         anchorX="center"
       >
-        ✅ Virtual Destructor Solution
+        ✓ Virtual Destructor Solution
       </Text>
       
       {/* Correct hierarchy */}
@@ -404,7 +404,7 @@ function VirtualDestructorVisualization({ state }: { state: VirtualDestructorSta
             color="#4ade80"
             anchorX="center"
           >
-            ✅ POLYMORPHIC BASE
+            ✓ POLYMORPHIC BASE
           </Text>
           <Text
             position={[0, -0.3, 0.2]}
@@ -449,7 +449,7 @@ function VirtualDestructorVisualization({ state }: { state: VirtualDestructorSta
             color="#4ade80"
             anchorX="center"
           >
-            ✅ PROPER CLEANUP
+            ✓ PROPER CLEANUP
           </Text>
           <Text
             position={[0, -0.3, 0.2]}
@@ -501,7 +501,7 @@ function VirtualDestructorVisualization({ state }: { state: VirtualDestructorSta
         color="#ffa500"
         anchorX="center"
       >
-        📊 Memory Layout Analysis
+        Memory Layout Analysis
       </Text>
       
       {/* Memory comparison */}
@@ -644,7 +644,7 @@ function VirtualDestructorVisualization({ state }: { state: VirtualDestructorSta
         color="#00d4ff"
         anchorX="center"
       >
-        🏆 Best Practices
+        Best Practices
       </Text>
       
       {/* Guidelines */}

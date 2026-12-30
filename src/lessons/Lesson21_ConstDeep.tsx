@@ -623,8 +623,8 @@ const Lesson21_ConstDeep: React.FC = () => {
       ...prev,
       operation: 'attempt_modify',
       message: canModify ? 
-        `✅ Modificación permitida en ${ptrId}` :
-        `❌ ${errorMessage}`,
+        `✓ Modificación permitida en ${ptrId}` :
+        `✗ ${errorMessage}`,
       constAnalysis: {
         ...prev.constAnalysis,
         violationAttempted: !canModify,

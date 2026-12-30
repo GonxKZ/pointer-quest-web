@@ -203,7 +203,7 @@ function DebtVisualizer({ position, amount }: {
         anchorX="center"
         anchorY="middle"
       >
-        💳 DEBT: {amount}
+        DEBT: {amount}
       </Text>
       <Text
         position={[0, -0.5, 0]}

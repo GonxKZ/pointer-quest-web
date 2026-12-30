@@ -236,7 +236,7 @@ function ArrayVisualization({ state }: { state: PointerArithmeticState }) {
             color="#ff4757"
             anchorX="center"
           >
-            ⚠️ UNDEFINED BEHAVIOR
+            ⚠ UNDEFINED BEHAVIOR
           </Text>
         </group>
       )}

@@ -139,7 +139,7 @@ function ConstVisualBlock({ position, size, color, label, value, isConst, isPoin
           anchorX="center"
           anchorY="middle"
         >
-          🔒 CONST
+          CONST
         </Text>
       )}
       

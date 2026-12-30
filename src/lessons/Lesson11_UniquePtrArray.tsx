@@ -455,7 +455,7 @@ const Lesson11_UniquePtrArray: React.FC = () => {
   const demonstrateOutOfBounds = () => {
     setState(prev => ({
       ...prev,
-      message: '⚠️ arr[999] - acceso fuera de rango! Comportamiento indefinido'
+      message: '⚠ arr[999] - acceso fuera de rango! Comportamiento indefinido'
     }));
   };
 
