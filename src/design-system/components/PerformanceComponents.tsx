@@ -6,7 +6,13 @@
 
 import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
+import { useApp } from '../../context/AppContext';
 import { PerformanceMonitor as PerformanceMonitorClass } from '../utils/performance';
+
+const texts = {
+  en: { monitor: 'Performance Monitor', panel: 'Performance Analysis' },
+  es: { monitor: 'Monitor de rendimiento', panel: 'Análisis de rendimiento' },
+};
 
 // Types for component props
 interface PerformanceMetric {
@@ -94,49 +100,23 @@ const PanelTitle = styled.h3`
   }
 `;
 
-// Main PerformanceMonitor component
-export const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({ 
-  metrics = [], 
+/**
+ * The figures that a lesson gives it. Without figures it paints nothing: the browser has none about
+ * the C++ of the lesson.
+ */
+export const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
+  metrics = [],
   className,
-  visible = true 
+  visible = true
 }) => {
-  const [realTimeMetrics, setRealTimeMetrics] = useState<PerformanceMetric[]>([]);
-  
-  useEffect(() => {
-    if (!visible) return;
-    
-    const monitor = PerformanceMonitorClass.getInstance();
-    
-    // If no metrics provided, show default system metrics
-    if (metrics.length === 0) {
-      const updateMetrics = () => {
-        const memoryUsage = monitor.getMemoryUsage();
-        const defaultMetrics: PerformanceMetric[] = [
-          { name: 'Memory Usage', value: `${memoryUsage.toFixed(1)} MB` },
-          { name: 'Performance Score', value: `${monitor.calculatePerformanceScore(16).toFixed(0)}/100` }
-        ];
-        setRealTimeMetrics(defaultMetrics);
-      };
-      
-      updateMetrics();
-      const interval = setInterval(updateMetrics, 1000);
-      
-      return () => clearInterval(interval);
-    } else {
-      setRealTimeMetrics(metrics);
-      return; // Explicit return for the else branch
-    }
-  }, [metrics, visible]);
-  
-  if (!visible) return null;
-  
-  const displayMetrics = metrics.length > 0 ? metrics : realTimeMetrics;
-  
+  const { language } = useApp().state;
+  if (!visible || metrics.length === 0) return null;
+
   return (
     <MonitorContainer className={className}>
-      <MonitorTitle>Performance Monitor</MonitorTitle>
-      {displayMetrics.map((metric, index) => {
-        const label = metric.name || metric.label || 'Unknown';
+      <MonitorTitle>{texts[language].monitor}</MonitorTitle>
+      {metrics.map((metric, index) => {
+        const label = metric.name || metric.label;
         return (
           <MetricRow key={`${label}-${index}`}>
             <MetricLabel>{label}:</MetricLabel>
@@ -150,13 +130,14 @@ export const PerformanceMonitor: React.FC<PerformanceMonitorProps> = ({
 
 // Performance panel for more complex layouts
 export const PerformancePanel: React.FC<PerformancePanelProps> = ({
-  title = "Performance Analysis",
+  title,
   children,
   className
 }) => {
+  const { language } = useApp().state;
   return (
     <PanelContainer className={className}>
-      <PanelTitle>{title}</PanelTitle>
+      <PanelTitle>{title ?? texts[language].panel}</PanelTitle>
       {children}
     </PanelContainer>
   );

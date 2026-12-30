@@ -12,7 +12,6 @@ import { PerformanceMetrics, BenchmarkResult } from '../types/designSystem';
 export class PerformanceMonitor {
   private static instance: PerformanceMonitor;
   private metrics: Map<string, PerformanceMetrics[]> = new Map();
-  private observers: PerformanceObserver[] = [];
   private startTimes: Map<string, number> = new Map();
   
   static getInstance(): PerformanceMonitor {
@@ -20,53 +19,6 @@ export class PerformanceMonitor {
       PerformanceMonitor.instance = new PerformanceMonitor();
     }
     return PerformanceMonitor.instance;
-  }
-  
-  private constructor() {
-    this.initializeObservers();
-  }
-  
-  private initializeObservers(): void {
-    if (typeof window === 'undefined' || !window.PerformanceObserver) {
-      return;
-    }
-    
-    // Monitor Long Tasks (>50ms)
-    try {
-      const longTaskObserver = new PerformanceObserver((list) => {
-        list.getEntries().forEach((entry) => {
-          /* eslint-disable no-console */
-          console.warn(`Long task detected: ${entry.duration}ms`);
-          this.recordMetric('long-tasks', {
-            time: entry.duration,
-            memory: 0,
-            score: Math.max(0, 100 - (entry.duration - 50)),
-          });
-        });
-      });
-      longTaskObserver.observe({ entryTypes: ['longtask'] });
-      this.observers.push(longTaskObserver);
-    } catch (e) {
-      /* eslint-disable no-console */
-      console.warn('Long task monitoring not available');
-    }
-    
-    // Monitor Layout Shifts
-    try {
-      const layoutShiftObserver = new PerformanceObserver((list) => {
-        list.getEntries().forEach((entry: any) => {
-          if (entry.value > 0.1) {
-            /* eslint-disable no-console */
-            console.warn(`Layout shift detected: ${entry.value}`);
-          }
-        });
-      });
-      layoutShiftObserver.observe({ entryTypes: ['layout-shift'] });
-      this.observers.push(layoutShiftObserver);
-    } catch (e) {
-      /* eslint-disable no-console */
-      console.warn('Layout shift monitoring not available');
-    }
   }
   
   startTiming(name: string): void {
@@ -170,8 +122,6 @@ export class PerformanceMonitor {
   }
   
   cleanup(): void {
-    this.observers.forEach(observer => observer.disconnect());
-    this.observers = [];
     this.metrics.clear();
     this.startTimes.clear();
   }
