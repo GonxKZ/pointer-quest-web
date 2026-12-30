@@ -242,7 +242,7 @@ test('ten lessons opened twice leave no nodes behind', async ({ page }) => {
     await expect.poll(() => drawnFrames(page)).toBeGreaterThan(before + 2);
   };
   const nodesAfterTheRound = async () => {
-    for (const lesson of [1, 2, 25, 38, 52, 61, 75, 96, 105, 117]) {
+    for (const lesson of [1, 2, 14, 25, 38, 52, 75, 96, 105, 117]) {
       await visit(`/lessons/${lesson}`);
       await waitForFrames();
       if (lesson === 2) {
@@ -253,7 +253,7 @@ test('ten lessons opened twice leave no nodes behind', async ({ page }) => {
         await waitForFrames();
       }
       await visit('/lessons');
-      await expect(canvas).toHaveCount(0);
+      await expect(canvas, `Lesson ${lesson} gives way to the list`).toHaveCount(0);
     }
     // Fiber lets go of a canvas half a second after it leaves the page
     await page.waitForTimeout(1_000);
