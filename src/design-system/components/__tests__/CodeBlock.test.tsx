@@ -95,9 +95,9 @@ describe('CodeBlock name and keyboard', () => {
     expect(screen.getByRole('group', { name: 'Código C++' })).toBeInTheDocument();
   });
 
-  it('is a stop of the keyboard only when there is something to scroll', () => {
+  it('is a stop of the keyboard only when there is something to scroll', async () => {
     const { ResizeObserver: original } = window;
-    let width = 900;
+    let width = 600;
     // There is no layout here, so the sizes and the call after the first layout are given by hand
     const sizes = {
       scrollWidth: { configurable: true, get: () => width },
@@ -118,13 +118,17 @@ describe('CodeBlock name and keyboard', () => {
       unobserve() {}
       disconnect() {}
     };
+    function Editable() {
+      const [code, setCode] = useState('int x;');
+      return <CodeBlock title="Swap" code={code} editable onEdit={setCode} />;
+    }
     try {
-      const { unmount } = show(<CodeBlock code="int wide;" />);
-      expect(screen.getByRole('group')).toHaveAttribute('tabindex', '0');
-      unmount();
-      width = 600;
-      show(<CodeBlock code="int x;" />);
+      show(<Editable />);
       expect(screen.getByRole('group')).not.toHaveAttribute('tabindex');
+      await userEvent.click(screen.getByRole('button', { name: 'Edit: Swap' }));
+      width = 900;
+      await userEvent.click(screen.getByRole('button', { name: 'Save: Swap' }));
+      expect(screen.getByRole('group')).toHaveAttribute('tabindex', '0');
     } finally {
       Object.defineProperties(Element.prototype, before);
       window.ResizeObserver = original;

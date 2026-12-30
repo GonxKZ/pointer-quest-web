@@ -406,20 +406,42 @@ const Source = memo(function Source({ code, isCpp }: { code: string; isCpp: bool
   );
 });
 
-/** Whether the content of an element does not fit in it, also after either of them changes its size. */
-function useScrolls(ref: React.RefObject<HTMLElement>, content: React.RefObject<HTMLElement>) {
+/** Shows its content whole or, if it does not fit, lets it be moved with the keyboard too. */
+function Scroller({
+  name,
+  maxHeight,
+  children,
+}: {
+  name: string;
+  maxHeight?: string;
+  children: ReactNode;
+}) {
+  const area = useRef<HTMLDivElement>(null);
+  const sheet = useRef<HTMLDivElement>(null);
   const [scrolls, setScrolls] = useState(false);
+
   useEffect(() => {
-    if (!ref.current || !content.current) return undefined;
-    const area = ref.current;
+    if (!area.current || !sheet.current) return undefined;
+    const box = area.current;
     const observer = new ResizeObserver(() =>
-      setScrolls(area.scrollWidth > area.clientWidth || area.scrollHeight > area.clientHeight),
+      setScrolls(box.scrollWidth > box.clientWidth || box.scrollHeight > box.clientHeight),
     );
-    observer.observe(area);
-    observer.observe(content.current);
+    observer.observe(box);
+    observer.observe(sheet.current);
     return () => observer.disconnect();
-  }, [ref, content]);
-  return scrolls;
+  }, []);
+
+  return (
+    <ScrollArea
+      ref={area}
+      role="group"
+      aria-label={name}
+      tabIndex={scrolls ? 0 : undefined}
+      style={{ maxHeight }}
+    >
+      <Sheet ref={sheet}>{children}</Sheet>
+    </ScrollArea>
+  );
 }
 
 export const CodeBlockComponent: React.FC<CodeBlockProps> = ({
@@ -440,9 +462,6 @@ export const CodeBlockComponent: React.FC<CodeBlockProps> = ({
   const text = texts[useApp().state.language];
   const [copy, setCopy] = useState<'copied' | 'notCopied'>();
   const [draft, setDraft] = useState<string>();
-  const area = useRef<HTMLDivElement>(null);
-  const sheet = useRef<HTMLDivElement>(null);
-  const scrolls = useScrolls(area, sheet);
 
   useEffect(() => {
     if (!copy) return undefined;
@@ -502,33 +521,25 @@ export const CodeBlockComponent: React.FC<CodeBlockProps> = ({
         </Header>
       )}
       {draft === undefined ? (
-        <ScrollArea
-          ref={area}
-          role="group"
-          aria-label={name}
-          tabIndex={scrolls ? 0 : undefined}
-          style={{ maxHeight }}
-        >
-          <Sheet ref={sheet}>
-            {[...marks]
-              .filter(([line]) => line >= 1 && line <= lineCount)
-              .map(([line, kind]) => (
-                <Band
-                  key={line}
-                  $kind={kind}
-                  data-line={line}
-                  aria-hidden="true"
-                  style={{ top: `calc(${tokens.spacing[4]} + ${line - 1} * ${lineHeight}em)` }}
-                />
-              ))}
-            {showLineNumbers && (
-              <Numbers aria-hidden="true">
-                {Array.from({ length: lineCount }, (_, index) => index + 1).join('\n')}
-              </Numbers>
-            )}
-            <Source code={source} isCpp={language === 'cpp' || language === 'c'} />
-          </Sheet>
-        </ScrollArea>
+        <Scroller name={name} maxHeight={maxHeight}>
+          {[...marks]
+            .filter(([line]) => line >= 1 && line <= lineCount)
+            .map(([line, kind]) => (
+              <Band
+                key={line}
+                $kind={kind}
+                data-line={line}
+                aria-hidden="true"
+                style={{ top: `calc(${tokens.spacing[4]} + ${line - 1} * ${lineHeight}em)` }}
+              />
+            ))}
+          {showLineNumbers && (
+            <Numbers aria-hidden="true">
+              {Array.from({ length: lineCount }, (_, index) => index + 1).join('\n')}
+            </Numbers>
+          )}
+          <Source code={source} isCpp={language === 'cpp' || language === 'c'} />
+        </Scroller>
       ) : (
         <Editor
           aria-label={name}
