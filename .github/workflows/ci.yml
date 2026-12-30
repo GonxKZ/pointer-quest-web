@@ -93,7 +93,10 @@ jobs:
           echo "$size bytes"
           test "$size" -lt 120000
       - name: The source maps are not published
-        run: test -z "$(find build -name '*.map' -print -quit)"
+        run: |
+          maps=$(find build -name '*.map')
+          echo "$maps"
+          test -z "$maps"
       - name: The build leaves nothing behind
         run: git status --porcelain && test -z "$(git status --porcelain)"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
