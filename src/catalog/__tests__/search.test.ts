@@ -9,6 +9,9 @@ const textOf = ({ title, description }: LessonEntry) =>
 test('without words it finds every lesson', () => {
   expect(searchLessons('')).toEqual(lessons);
   expect(searchLessons('   ')).toEqual(lessons);
+  // Neither does this say which one: all of them are lessons
+  expect(searchLessons('Lecciones')).toEqual(lessons);
+  expect(searchLessons('lessons')).toEqual(lessons);
 });
 
 test('"weak" finds every lesson whose title or description names weak_ptr', () => {
@@ -49,6 +52,31 @@ test('a number also finds the lessons that name it', () => {
   for (const lesson of about) {
     for (const number of numbersIn(lesson)) expect(idsOf(number)).toContain(lesson.id);
   }
+});
+
+test('a number with thousands of digits finds nothing, and does not break the page', () => {
+  expect(searchLessons('9'.repeat(60_000))).toEqual([]);
+});
+
+// What people write around a number or a word, and is not part of what they look for
+test.each([
+  ['lección 5', '5'],
+  ['Lesson 5', '5'],
+  ['#5', '5'],
+  ['"weak"', 'weak'],
+  ["'weak'", 'weak'],
+  ['`weak`', 'weak'],
+  ['“weak”', 'weak'],
+  ['‘weak’', 'weak'],
+  ['«weak»', 'weak'],
+])('%s finds the same as %s', (written, wanted) => {
+  expect(idsOf(written)).toEqual(idsOf(wanted));
+});
+
+test('the signs of C++ are part of what they look for', () => {
+  const found = searchLessons('T*');
+  expect(found).not.toHaveLength(0);
+  expect(found.filter((lesson) => !textOf(lesson).includes('*'))).toEqual([]);
 });
 
 test('text that nobody wrote finds nothing', () => {
