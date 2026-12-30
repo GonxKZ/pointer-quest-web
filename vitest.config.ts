@@ -1,3 +1,4 @@
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, mergeConfig } from 'vitest/config';
 import viteConfig from './vite.config.ts';
@@ -13,7 +14,11 @@ export default mergeConfig(
       include: ['src/**/*.test.{ts,tsx}'],
       setupFiles: 'src/setupTests.ts',
       testTimeout: 20_000,
-      alias: { '../wasm/pointer_quest_wasm': fileURLToPath(wasmStub) },
+      alias: [
+        { find: '../wasm/pointer_quest_wasm', replacement: fileURLToPath(wasmStub) },
+        // The 3D libraries get this copy of three.js from Node. With another one, instanceof fails
+        { find: /^three$/, replacement: createRequire(import.meta.url).resolve('three') },
+      ],
     },
   }),
 );
