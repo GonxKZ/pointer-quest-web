@@ -1,38 +1,22 @@
-import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
-import { useStudentProgress as useStudentProgressContext } from '../context/StudentProgressContext';
-import { LessonProgress } from '../utils/studentProgress';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useStudentProgress } from '../context/StudentProgressContext';
+import { TOTAL_LESSONS } from '../progress/course';
+import { sum } from '../progress/statistics';
+import type { ExerciseProgress } from '../utils/studentProgress';
 
-const secondsSince = (time: number) => Math.floor((Date.now() - time) / 1000);
+export { useStudentProgress };
+
+const secondsSince = (time: number) => Math.max(0, Math.floor((Date.now() - time) / 1000));
 
 /**
  * Hook for lesson-specific progress management
  */
 export function useLessonProgress(lessonId: number) {
-  const { 
-    recordLessonProgress, 
-    getLessonProgress, 
-    currentSession 
-  } = useStudentProgressContext();
+  const { recordLessonProgress, getLessonProgress, currentSession } = useStudentProgress();
+  const progress = getLessonProgress(lessonId);
 
-  const [progress, setProgress] = useState<LessonProgress | null>(() => 
-    getLessonProgress(lessonId)
-  );
-  const [isCompleted, setIsCompleted] = useState(() => 
-    progress?.completed || false
-  );
-  const [currentScore, setCurrentScore] = useState(() => 
-    progress?.score || 0
-  );
   const [timeSpent, setTimeSpent] = useState(0);
   const startTime = useRef(Date.now());
-
-  // Update progress when lessonId changes
-  useEffect(() => {
-    const lessonProgress = getLessonProgress(lessonId);
-    setProgress(lessonProgress);
-    setIsCompleted(lessonProgress?.completed || false);
-    setCurrentScore(lessonProgress?.score || 0);
-  }, [lessonId, getLessonProgress]);
 
   const resetLesson = useCallback(() => {
     startTime.current = Date.now();
@@ -47,328 +31,117 @@ export function useLessonProgress(lessonId: number) {
     return () => clearInterval(interval);
   }, [lessonId, resetLesson]);
 
-  const completeLesson = useCallback(async (
-    score: number, 
-    exercises: any[] = [],
-    notes?: string
-  ) => {
-    await recordLessonProgress(lessonId, score, secondsSince(startTime.current), exercises, notes);
-    
-    const updatedProgress = getLessonProgress(lessonId);
-    setProgress(updatedProgress);
-    setIsCompleted(updatedProgress?.completed || false);
-    setCurrentScore(updatedProgress?.score || score);
-  }, [lessonId, recordLessonProgress, getLessonProgress]);
+  const completeLesson = useCallback(
+    async (score: number | null, exercises: ExerciseProgress[] = [], notes?: string) => {
+      const seconds = secondsSince(startTime.current);
+      // Another attempt starts here, and this time must not count in both
+      resetLesson();
+      await recordLessonProgress(lessonId, score, seconds, exercises, notes);
+    },
+    [lessonId, recordLessonProgress, resetLesson],
+  );
 
   return {
     progress,
-    isCompleted,
-    currentScore,
+    isCompleted: progress?.completed ?? false,
+    currentScore: progress?.score ?? 0,
     timeSpent,
     completeLesson,
     resetLesson,
-    hasSession: !!currentSession
+    hasSession: !!currentSession,
   };
 }
+
+const formatDuration = (seconds: number): string => {
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+  const secs = seconds % 60;
+
+  if (hours > 0) {
+    return `${hours}h ${minutes}m ${secs}s`;
+  } else if (minutes > 0) {
+    return `${minutes}m ${secs}s`;
+  } else {
+    return `${secs}s`;
+  }
+};
 
 /**
  * Hook for study session management
  */
 export function useStudySession() {
-  const { 
-    currentSession, 
-    startSession, 
-    endSession,
-    profile 
-  } = useStudentProgressContext();
-
-  const [isActive, setIsActive] = useState(!!currentSession);
+  const { currentSession, startSession, endSession, profile } = useStudentProgress();
   const [sessionDuration, setSessionDuration] = useState(0);
 
   useEffect(() => {
-    setIsActive(!!currentSession);
-    
-    let interval: NodeJS.Timeout;
-    
-    if (currentSession) {
-      interval = setInterval(() => {
-        setSessionDuration(secondsSince(currentSession.startTime.getTime()));
-      }, 1000);
+    if (!currentSession) {
+      setSessionDuration(0);
+      return undefined;
     }
 
-    return () => {
-      if (interval) clearInterval(interval);
-    };
+    const count = () => setSessionDuration(secondsSince(currentSession.startTime.getTime()));
+    count();
+    const interval = setInterval(count, 1000);
+    return () => clearInterval(interval);
   }, [currentSession]);
 
   const start = useCallback(() => {
-    if (!currentSession) {
-      startSession();
-      setIsActive(true);
-    }
+    if (!currentSession) startSession();
   }, [currentSession, startSession]);
 
-  const end = useCallback(async (notes?: string) => {
-    if (currentSession) {
+  const end = useCallback(
+    async (notes?: string) => {
       await endSession(notes);
-      setIsActive(false);
-      setSessionDuration(0);
-    }
-  }, [currentSession, endSession]);
-
-  const formatDuration = useCallback((seconds: number): string => {
-    const hours = Math.floor(seconds / 3600);
-    const minutes = Math.floor((seconds % 3600) / 60);
-    const secs = seconds % 60;
-
-    if (hours > 0) {
-      return `${hours}h ${minutes}m ${secs}s`;
-    } else if (minutes > 0) {
-      return `${minutes}m ${secs}s`;
-    } else {
-      return `${secs}s`;
-    }
-  }, []);
+    },
+    [endSession],
+  );
 
   return {
-    isActive,
+    isActive: !!currentSession,
     currentSession,
     sessionDuration,
     formatDuration: (seconds: number = sessionDuration) => formatDuration(seconds),
     start,
     end,
-    profile
+    profile,
   };
 }
 
 /**
- * Hook for achievement notifications
+ * Hook for the achievements and the notice that announces them
  */
 export function useAchievements() {
-  const { 
-    achievements, 
+  const {
+    achievements,
     unlockedAchievements,
     showAchievementNotification,
-    dismissAchievementNotification 
-  } = useStudentProgressContext();
-
-  const [recentAchievements, setRecentAchievements] = useState(unlockedAchievements);
-
-  useEffect(() => {
-    setRecentAchievements(unlockedAchievements);
-  }, [unlockedAchievements]);
-
-  const markAsViewed = useCallback((achievementId: string) => {
-    setRecentAchievements(prev => 
-      prev.filter(achievement => achievement.id !== achievementId)
-    );
-  }, []);
-
-  const hasUnviewedAchievements = recentAchievements.length > 0;
+    dismissAchievementNotification,
+  } = useStudentProgress();
 
   return {
     achievements,
     unlockedAchievements,
-    recentAchievements,
     showAchievementNotification,
     dismissAchievementNotification,
-    markAsViewed,
-    hasUnviewedAchievements
   };
 }
 
 /**
- * Hook for progress statistics and analytics
+ * Hook for the statistics of the progress page
  */
 export function useProgressStats() {
-  const { 
-    getProgressStats, 
-    getTopicProgress, 
-    getRecentActivity,
-    getAllProgress,
-    version,
-    profile 
-  } = useStudentProgressContext();
-
-  const [stats, topicProgress, recentActivity] = useMemo(
-    () => [getProgressStats(), getTopicProgress(), getRecentActivity(7)] as const,
-    // The functions are always the same ones. What they read changes with the version
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [version]
-  );
-
-  const getNextLessonRecommendation = useCallback((): number => {
-    const allProgress = getAllProgress();
-    const completedLessonIds = allProgress
-      .filter(p => p.completed)
-      .map(p => p.lessonId)
-      .sort((a, b) => a - b);
-
-    // Find the first uncompleted lesson
-    for (let i = 1; i <= 120; i++) {
-      if (!completedLessonIds.includes(i)) {
-        return i;
-      }
-    }
-
-    // All lessons completed
-    return 1;
-  }, [getAllProgress]);
-
-  const getWeeklyGoalProgress = useCallback((weeklyGoal: number = 5): {
-    completed: number;
-    remaining: number;
-    percentage: number;
-  } => {
-    const thisWeekActivity = getRecentActivity(7);
-    const completedThisWeek = thisWeekActivity.reduce(
-      (sum, day) => sum + day.lessonsCompleted, 
-      0
-    );
-
-    return {
-      completed: completedThisWeek,
-      remaining: Math.max(0, weeklyGoal - completedThisWeek),
-      percentage: Math.min(100, (completedThisWeek / weeklyGoal) * 100)
-    };
-  }, [getRecentActivity]);
-
-  const getStudyConsistency = useCallback((): {
-    streak: number;
-    consistency: number;
-    averageLessonsPerDay: number;
-  } => {
-    const activity = getRecentActivity(30);
-    const daysWithActivity = activity.filter(day => day.lessonsCompleted > 0).length;
-    const totalLessons = activity.reduce((sum, day) => sum + day.lessonsCompleted, 0);
-
-    return {
-      streak: profile?.currentStreak || 0,
-      consistency: (daysWithActivity / 30) * 100,
-      averageLessonsPerDay: totalLessons / 30
-    };
-  }, [getRecentActivity, profile]);
+  const { getProgressStats, getTopicProgress, getActivity, getLessonProgress } =
+    useStudentProgress();
+  const lastWeek = getActivity(7);
+  const lessons = Array.from({ length: TOTAL_LESSONS }, (_, i) => i + 1);
 
   return {
-    stats,
-    topicProgress,
-    recentActivity,
-    getNextLessonRecommendation,
-    getWeeklyGoalProgress,
-    getStudyConsistency
+    stats: getProgressStats(),
+    topicProgress: getTopicProgress(),
+    /** The last seven days, today included, from the oldest. */
+    lastWeek,
+    completedThisWeek: sum(lastWeek.map(({ lessonsCompleted }) => lessonsCompleted)),
+    /** The first one that is not completed, or null at the end of the course. */
+    nextLesson: lessons.find((id) => !getLessonProgress(id)?.completed) ?? null,
   };
 }
-
-/**
- * Hook for data management (import/export/backup)
- */
-export function useDataManagement() {
-  const { 
-    exportProgress, 
-    importProgress, 
-    clearAllProgress 
-  } = useStudentProgressContext();
-
-  const exportToFile = useCallback(() => {
-    const data = exportProgress();
-    const blob = new Blob([JSON.stringify(data, null, 2)], {
-      type: 'application/json'
-    });
-    
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `pointer-quest-progress-${new Date().toISOString().split('T')[0]}.json`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  }, [exportProgress]);
-
-  const importFromFile = useCallback((file: File): Promise<void> => {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      
-      reader.onload = async (e) => {
-        try {
-          const data = JSON.parse(e.target?.result as string);
-          await importProgress(data);
-          resolve();
-        } catch (error) {
-          reject(new Error('Invalid progress file format'));
-        }
-      };
-      
-      reader.onerror = () => reject(new Error('Failed to read file'));
-      reader.readAsText(file);
-    });
-  }, [importProgress]);
-
-  const createBackup = useCallback(() => {
-    const data = exportProgress();
-    const backupKey = `pq-backup-${Date.now()}`;
-    
-    try {
-      localStorage.setItem(backupKey, JSON.stringify(data));
-      return backupKey;
-    } catch (error) {
-      /* eslint-disable no-console */
-      console.error('Failed to create backup:', error);
-      throw new Error('Storage quota exceeded');
-    }
-  }, [exportProgress]);
-
-  const restoreFromBackup = useCallback(async (backupKey: string) => {
-    try {
-      const backupData = localStorage.getItem(backupKey);
-      if (!backupData) {
-        throw new Error('Backup not found');
-      }
-      
-      const data = JSON.parse(backupData);
-      await importProgress(data);
-    } catch (error) {
-      throw new Error('Failed to restore backup');
-    }
-  }, [importProgress]);
-
-  const listBackups = useCallback((): Array<{
-    key: string;
-    date: Date;
-    profile: string | null;
-  }> => {
-    const backups: Array<{ key: string; date: Date; profile: string | null }> = [];
-    
-    for (let i = 0; i < localStorage.length; i++) {
-      const key = localStorage.key(i);
-      if (key && key.startsWith('pq-backup-')) {
-        try {
-          const data = JSON.parse(localStorage.getItem(key) || '');
-          const timestamp = parseInt(key.replace('pq-backup-', ''));
-          
-          backups.push({
-            key,
-            date: new Date(timestamp),
-            profile: data.profile?.name || null
-          });
-        } catch (error) {
-          // Invalid backup, skip
-        }
-      }
-    }
-    
-    return backups.sort((a, b) => b.date.getTime() - a.date.getTime());
-  }, []);
-
-  return {
-    exportToFile,
-    importFromFile,
-    createBackup,
-    restoreFromBackup,
-    listBackups,
-    clearAllProgress
-  };
-}
-
-// Re-export the main hook for backward compatibility
-export { useStudentProgressContext as useStudentProgress };
