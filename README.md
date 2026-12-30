@@ -10,7 +10,7 @@ Todavía tiene fallos, y algunos estorban bastante. Están en [Estado actual](#e
 
 ## Probarla
 
-Hace falta [Node.js](https://nodejs.org/) 22.12 o posterior.
+Hace falta [Node.js](https://nodejs.org/) 24, desde la 24.15. También sirven la 22, desde la 22.22.2, y la 26.
 
 ```bash
 git clone https://github.com/GonxKZ/pointer-quest-web.git
@@ -49,14 +49,14 @@ Funciona:
 No funciona, o funciona a medias:
 
 - **Lecciones.** 93 piden la letra de sus escenas a un servidor ajeno, `cdn.jsdelivr.net`, y no pasan de «Cargando» si no responde. La lección 120 y la página `/3d` piden una letra que no existe, así que no llegan a abrirse nunca.
-- **Código C++.** En 69 lecciones los ejemplos salen mezclados con restos de HTML, como `&span style`. Aparte de eso, hay ejemplos que no compilan, como el primero de la lección 61, y otros que fallan al ejecutarlos, como el primero de la 10.
+- **Código C++.** En 69 lecciones los ejemplos salen mezclados con restos de HTML, como `&span style`. Aparte de eso, hay ejemplos que no compilan, como el primero de la lección 61, y otros que fallan al ejecutarlos, como el primero de la 10, al que además le falta una cabecera.
 - **Medidas de rendimiento.** Muchas lecciones enseñan como medidas números al azar o escritos a mano.
 - **Cuestionarios y exámenes.** La nota no se guarda. El examen de la lección 60 da el certificado a quien pulsa todos sus botones, sin leer nada.
 - **Progreso.** Ninguna lección se da por terminada, y el panel marca siempre 0 de 120. Las gráficas de `/analytics` enseñan datos inventados.
 - **Menú.** El título de la web tapa el enlace a las lecciones, y en un móvil casi ningún enlace queda a la vista. Desde la portada sí se llega a ellas.
 - **Idioma.** Al recargar, la interfaz vuelve al inglés, y hay páginas que solo están en español.
-- **Sin conexión.** La web se guarda en el navegador para abrirse sin internet, pero entonces sale en blanco.
-- **Consumo.** Las lecciones 61 a 72, 93, 94 y 107 repintan la página sin parar y tienen ocupado el procesador.
+- **Sin conexión.** La web se guarda en el navegador para abrirse sin internet, pero tras una sola visita sale en blanco, y la mayoría de las lecciones no llegan a guardarse.
+- **Consumo.** Las lecciones 50, 53, 54, 58, 61 a 72, 93, 94 y 107 repintan la página sin parar y tienen ocupado el procesador.
 - **Motor de Rust.** En `pointer-quest-wasm/` hay un motor de dibujo escrito en Rust. La web no lo carga.
 
 ## Comprobar un cambio
@@ -64,6 +64,7 @@ No funciona, o funciona a medias:
 ```bash
 npm run type-check
 npm run lint
+npm run unused
 npm run format:check
 npm test
 npm run build
@@ -71,7 +72,7 @@ npx playwright install --only-shell chromium
 npm run e2e
 ```
 
-Los tres primeros miran los tipos, los errores frecuentes y el formato, que solo se exige en las carpetas nuevas. `npm test` prueba los componentes sin navegador, y `npm run build` deja la web compilada en `build/`. La orden de Playwright descarga el navegador que usan las pruebas y solo hace falta la primera vez. `npm run e2e` abre en él la web compilada y comprueba que las páginas no dan errores ni repintan solas.
+Los cuatro primeros miran los tipos, los errores frecuentes, los archivos y las dependencias que nadie usa, y el formato, que solo se exige en las carpetas nuevas. `npm test` prueba los componentes sin navegador, y `npm run build` deja la web compilada en `build/`. La orden de Playwright descarga el navegador que usan las pruebas y solo hace falta la primera vez. `npm run e2e` abre en él la web compilada y comprueba que las páginas no dan errores ni repintan solas.
 
 GitHub pasa lo mismo en cada pull request, y rechaza el cambio si el primer archivo de JavaScript que descarga la web llega a 120 kB comprimido con gzip. [CONTRIBUTING.md](CONTRIBUTING.md) explica cómo proponer un cambio.
 
@@ -90,9 +91,10 @@ src/
 ├── hooks/, utils/   cálculo del progreso, animaciones y otras funciones de apoyo
 ├── translations/    textos en español de algunas escenas y lecciones
 ├── types/           tipos que usan varias carpetas
-└── __tests__/       pruebas con Jest; 3d, components y context tienen además las suyas
+└── __tests__/       pruebas con Vitest; 3d, components y context tienen además las suyas
+index.html           la página que carga la aplicación
 e2e/                 pruebas que abren la web en un navegador, con Playwright
-public/              index.html y los archivos que se publican tal cual
+public/              los archivos que se publican tal cual
 pointer-quest-wasm/  el motor de Rust
 ```
 
