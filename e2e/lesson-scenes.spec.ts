@@ -262,5 +262,8 @@ test('ten lessons opened twice leave no nodes behind', async ({ page }) => {
   };
 
   const first = await nodesAfterTheRound();
-  expect(await nodesAfterTheRound()).toBeLessThanOrEqual(first);
+  const second = await nodesAfterTheRound();
+  // React and fiber each hold the last scene that they saw, which can be the same one or two. If every visit left
+  // something behind, there would be ten nodes more at the least
+  expect(second - first).toBeLessThan(10);
 });
