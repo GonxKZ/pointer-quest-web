@@ -88,6 +88,11 @@ const noFile: Array<[string, string, RegExp]> = [
   ['a file that is not JSON', 'hello', /not a JSON file/],
   ['a file of something else', '{"name":"react","version":"18.3.1"}', /version .*18\.3\.1/],
   ['a list', '[1, 2]', /not imported: there should be an object\. Nothing/],
+  [
+    'a file with lists inside lists, too many to go through them',
+    `{"version":2,"profile":null,"progress":[],"sessions":[],"x":${'['.repeat(1e5)}${']'.repeat(1e5)}}`,
+    /the browser could not read it/,
+  ],
   ['a file without lessons', '{"profile":null}', /there should be a list in “progress”/],
   [
     'an impossible score',

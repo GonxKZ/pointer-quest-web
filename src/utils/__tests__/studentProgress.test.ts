@@ -76,7 +76,8 @@ describe('damaged data', () => {
       }),
     );
 
-    await open().initializeProfile('Ana');
+    // It only gives a name to who has none
+    await open().initializeProfile('Somebody else');
 
     const profile = open().getProfile();
     expect(profile).toMatchObject({ name: 'Ana', lessonsCompleted: 9 });

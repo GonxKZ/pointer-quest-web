@@ -116,6 +116,17 @@ test('the reason also says what was expected, in both languages', () => {
   });
 });
 
+test('what the application does not know stays out, also if it tries to change every object', () => {
+  const text = JSON.stringify(old()).replace(
+    '"name":"Ada"',
+    '"name":"Ada","isAdmin":true,"__proto__":{"isAdmin":true}',
+  );
+  const { profile: read } = readExport(readJson(text));
+  expect(read).toEqual({ name: 'Ada', createdAt: new Date('2026-01-01T00:00:00.000Z') });
+  expect(read).not.toHaveProperty('isAdmin');
+  expect({}).not.toHaveProperty('isAdmin');
+});
+
 test('a text that is not JSON has its own reason', () => {
   expect(() => readJson('{"profile":')).toThrow(DataError);
 });
