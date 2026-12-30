@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 declare global {
   interface Window {
-    /** Frames that the scenes have drawn, and times that the page has said that the lesson is loading. */
+    /** Frames that the scenes have drawn, and times that a lesson has given way to «Cargando». */
     counts: { frames: number; waits: number };
   }
 }
@@ -11,12 +11,13 @@ declare global {
 // The scenes never stop, and recording each frame would take longer than the test
 test.use({ trace: 'off' });
 
-let foreign: string[];
-let errors: string[];
+/** What the page asks other servers, and its errors. */
+const foreign: string[] = [];
+const errors: string[] = [];
 
 test.beforeEach(async ({ page, baseURL }) => {
-  foreign = [];
-  errors = [];
+  foreign.length = 0;
+  errors.length = 0;
   page.on('pageerror', (error) => errors.push(error.message));
   await page.route(
     (url) => url.protocol.startsWith('http') && url.origin !== baseURL,
@@ -36,7 +37,9 @@ test.beforeEach(async ({ page, baseURL }) => {
     new MutationObserver((changes) => {
       for (const { addedNodes } of changes)
         for (const node of addedNodes)
-          if (node.textContent?.includes('Cargando Lección')) window.counts.waits += 1;
+          // The lesson has a canvas once its code has arrived
+          if (node.textContent?.includes('Cargando') && document.querySelector('main canvas'))
+            window.counts.waits += 1;
     }).observe(document, { childList: true, subtree: true });
   });
 });
@@ -46,7 +49,7 @@ const titleOf = (page: Page) =>
   page.locator('main :is(h1, h2, h3):not([aria-label="Visualización paso a paso"] *)').first();
 
 const drawnFrames = (page: Page) => page.evaluate(() => window.counts.frames);
-const scrolled = (page: Page) => page.evaluate(() => scrollY);
+const scrolled = (page: Page) => page.evaluate(() => window.scrollY);
 
 /** Waits until the scene has drawn something and stops for longer than the timers that change some scenes. */
 async function expectRest(page: Page) {
@@ -77,33 +80,35 @@ async function findProblems(page: Page, known: Known) {
   return page.evaluate(async (known) => {
     const { axe } = window as unknown as { axe: typeof import('axe-core') };
     const { violations } = await axe.run({ elementRef: true, resultTypes: ['violations'] });
-    const problems: { rule: string; element: Element }[] = violations.flatMap(({ id, nodes }) =>
-      nodes.map(({ element }) => ({ rule: id, element: element! })),
+    const problems = violations.flatMap(({ id, nodes }) =>
+      nodes.map(({ element, any, all, none }) => ({
+        rule: id,
+        element: element as Element,
+        why: [...any, ...all, ...none].map(({ message }) => message).join('. '),
+      })),
     );
 
-    const edge = document.documentElement.clientWidth + 1;
     const range = document.createRange();
     const rightOf = (node: Node) => {
+      // The box of a range with an element would also take in the text that scrolls inside it
+      if (node instanceof Element) return node.getBoundingClientRect().right;
       range.selectNode(node);
       return range.getBoundingClientRect().right;
     };
-    const canBeReached = (element: Element | null): boolean =>
-      element !== null &&
-      (/auto|scroll/.test(getComputedStyle(element).overflowX) ||
-        canBeReached(element.parentElement));
-    const nodes = document.createTreeWalker(
-      document.body,
-      NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT,
-    );
-    while (nodes.nextNode()) {
-      const node = nodes.currentNode;
-      const parent = node.parentElement!;
-      // Only the first one that goes out, not everything that it takes along
-      if (rightOf(node) <= edge || rightOf(parent) > edge) continue;
-      const element = node instanceof Element ? node : parent;
-      if (getComputedStyle(element).visibility === 'visible' && !canBeReached(parent))
-        problems.push({ rule: 'overflow', element });
-    }
+    const findOverflow = (parent: Element) => {
+      if (/auto|scroll/.test(getComputedStyle(parent).overflowX)) return;
+      for (const node of parent.childNodes) {
+        const element = node instanceof Element ? node : parent;
+        const excess = Math.round(rightOf(node) - document.documentElement.clientWidth);
+        if (excess <= 1) {
+          if (node instanceof Element) findOverflow(node);
+        } else if (getComputedStyle(element).visibility === 'visible') {
+          // Only the first one that goes out, not everything that it takes along
+          problems.push({ rule: 'overflow', element, why: `${excess} pixels out of the screen` });
+        }
+      }
+    };
+    findOverflow(document.body);
 
     // Without the classes of styled-components, which change in each build
     const pathTo = (element: Element): string => {
@@ -111,8 +116,9 @@ async function findProblems(page: Page, known: Known) {
       if (id || !parent) return id ? `#${id}` : localName;
       return `${pathTo(parent)} > ${localName}:nth-child(${[...parent.children].indexOf(element) + 1})`;
     };
-    return problems.map(({ rule, element }) => ({
+    return problems.map(({ rule, element, why }) => ({
       rule,
+      why,
       path: pathTo(element),
       html: element.outerHTML.slice(0, 300),
       selectors: Object.keys(known[rule] ?? {}).filter((selector) => element.matches(selector)),
@@ -139,17 +145,17 @@ for (let lesson = 1; lesson <= 120; lesson++) {
 
       // Lesson 37 is the only one without a scene
       if (lesson !== 37) {
+        // Some lessons are too short for their scene to go out of sight
+        await page.addStyleTag({ content: 'body { padding-bottom: 3000px }' });
         const canvas = page.locator('main canvas');
         await expect(canvas).toHaveAccessibleName(/\S/);
         await expect(canvas).toHaveAccessibleDescription(/\S/);
         await canvas.scrollIntoViewIfNeeded();
+        await expect.poll(() => drawnFrames(page)).toBeGreaterThan(0);
         const box = (await canvas.boundingBox())!;
         expect(box.height).toBeGreaterThanOrEqual(300);
 
         if (reducedMotion === 'no-preference') {
-          await expect.poll(() => drawnFrames(page)).toBeGreaterThan(0);
-          // Some lessons are too short for their scene to go out of sight
-          await page.evaluate(() => (document.body.style.paddingBottom = '3000px'));
           await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
           await page.mouse.wheel(0, 3_000);
           await expect(canvas).not.toBeInViewport();
@@ -163,8 +169,7 @@ for (let lesson = 1; lesson <= 120; lesson++) {
       );
       expect.soft(problems.filter(({ selectors }) => !selectors.length)).toEqual([]);
 
-      // Once for its own code. Another one would mean that the scene has hidden the text
-      expect(await page.evaluate(() => window.counts.waits)).toBe(1);
+      expect(await page.evaluate(() => window.counts.waits)).toBe(0);
       await expect(titleOf(page)).toBeVisible();
       expect(foreign).toEqual([]);
       expect(errors).toEqual([]);
@@ -173,7 +178,9 @@ for (let lesson = 1; lesson <= 120; lesson++) {
     for (const rule in own)
       for (const selector in own[rule])
         if (!used.has(`${rule}: ${selector}`))
-          console.warn(`::warning file=${file}::Nothing breaks this now: ${rule}, ${selector}`);
+          process.stdout.write(
+            `::warning file=${file}::Nothing breaks this now: ${rule}, ${selector}\n`,
+          );
   });
 }
 
@@ -197,12 +204,13 @@ test('a finger over a scene moves the page', async ({ page }) => {
   const box = (await canvas.boundingBox())!;
   const before = await scrolled(page);
   const browser = await page.context().newCDPSession(page);
-  await browser.send('Input.synthesizeScrollGesture', {
-    x: box.x + box.width / 2,
-    y: box.y + box.height / 2,
-    yDistance: -150,
-    gestureSourceType: 'touch',
-  });
+  const finger = (type: 'touchStart' | 'touchMove', up: number) =>
+    browser.send('Input.dispatchTouchEvent', {
+      type,
+      touchPoints: [{ x: box.x + box.width / 2, y: box.y + box.height / 2 - up }],
+    });
+  await finger('touchStart', 0);
+  for (let up = 15; up <= 150; up += 15) await finger('touchMove', up);
   await expect.poll(() => scrolled(page)).toBeGreaterThan(before);
 });
 
@@ -218,21 +226,23 @@ test('without WebGL, a text takes the place of the scene', async ({ page }) => {
 test('ten lessons opened twice leave no nodes behind', async ({ page }) => {
   await page.goto('/lessons');
   const browser = await page.context().newCDPSession(page);
+  const canvas = page.locator('main canvas');
   const visit = (path: string) =>
     page.evaluate((to) => {
-      history.pushState({}, '', to);
-      dispatchEvent(new PopStateEvent('popstate'));
+      window.history.pushState({}, '', to);
+      window.dispatchEvent(new PopStateEvent('popstate'));
     }, path);
   const nodesAfterTheRound = async () => {
     for (const lesson of [1, 14, 25, 38, 52, 61, 75, 96, 105, 117]) {
       const before = await drawnFrames(page);
       await visit(`/lessons/${lesson}`);
-      await page.locator('main canvas').scrollIntoViewIfNeeded();
+      await canvas.scrollIntoViewIfNeeded();
       await expect.poll(() => drawnFrames(page)).toBeGreaterThan(before);
+      await visit('/lessons');
+      await expect(canvas).toHaveCount(0);
     }
-    await visit('/lessons');
     // Fiber lets go of a canvas half a second after it leaves the page
-    await page.waitForTimeout(2_000);
+    await page.waitForTimeout(1_000);
     await browser.send('HeapProfiler.collectGarbage');
     return (await browser.send('Memory.getDOMCounters')).nodes;
   };
