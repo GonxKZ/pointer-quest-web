@@ -1,7 +1,7 @@
 import React from 'react';
 import { configure, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter, useLocation } from 'react-router-dom';
+import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { getContentLoader, getLesson, introduction, lessons } from '../../catalog';
 import type { Language, LessonEntry } from '../../catalog';
 import { AppProvider, useApp } from '../../context/AppContext';
@@ -13,11 +13,12 @@ import LessonList from '../LessonList';
 // e2e/lesson-list.spec.ts looks at the list in a browser
 configure({ defaultHidden: true });
 
-/** What the rest of the application does: it changes the language and records the progress. */
+/** What the rest of the application does: it changes the language, the progress and the address. */
 function Application({ language }: { language: Language }) {
   const { dispatch } = useApp();
   const { recordLessonProgress } = useStudentProgress();
   const { search } = useLocation();
+  const navigate = useNavigate();
   React.useEffect(
     () => dispatch({ type: 'CHANGE_LANGUAGE', payload: language }),
     [dispatch, language],
@@ -25,21 +26,43 @@ function Application({ language }: { language: Language }) {
   return (
     <>
       <button onClick={() => recordLessonProgress(5, 100, 60)}>Finish lesson 5</button>
+      <button onClick={() => navigate('/lessons')}>Lessons, in the menu</button>
+      <button onClick={() => navigate(-1)}>Back</button>
       <span data-testid="address">{search}</span>
     </>
   );
 }
 
-function show(language: Language = 'es', address = '/lessons') {
+/** What it holds learns the new address when somebody presses the button, and not before. */
+function Late({ children }: React.PropsWithChildren) {
+  const address = useLocation();
+  const [known, setKnown] = React.useState(address);
+  return (
+    <>
+      <Routes location={known}>
+        <Route path="*" element={children} />
+      </Routes>
+      <button onClick={() => setKnown(address)}>Tell the new address</button>
+    </>
+  );
+}
+
+function show(
+  language: Language = 'es',
+  address = '/lessons',
+  Frame: React.FC<React.PropsWithChildren> = React.Fragment,
+) {
   render(
     <AppProvider>
       <ThemeProvider>
         <StudentProgressProvider>
           <MemoryRouter initialEntries={[address]}>
             <Application language={language} />
-            <main>
-              <LessonList />
-            </main>
+            <Frame>
+              <main>
+                <LessonList />
+              </main>
+            </Frame>
           </MemoryRouter>
         </StudentProgressProvider>
       </ThemeProvider>
@@ -168,6 +191,37 @@ test('the filters are in the address, so that they are still there when you come
   expect(screen.getByTestId('address')).toHaveTextContent(
     '?q=puntero&difficulty=expert&topic=patterns',
   );
+});
+
+test('the list follows the address when something else changes it', async () => {
+  const user = show('es', '/lessons?q=weak');
+  const box = screen.getByRole('searchbox');
+  await user.click(screen.getByRole('button', { name: 'Lessons, in the menu' }));
+  expect(box).toHaveValue('');
+  expect(cards()).toHaveLength(120);
+
+  // What is typed does not add steps for the Back button
+  await user.type(box, 'raii');
+  await user.click(screen.getByRole('button', { name: 'Back' }));
+  expect(box).toHaveValue('weak');
+});
+
+// React Router 7 changes the address in a transition, and keys can arrive before it ends
+test('what is typed and chosen does not wait for the address', async () => {
+  const user = show('es', '/lessons', Late);
+  const box = screen.getByRole('searchbox');
+  await user.type(box, 'puntero');
+  expect(box).toHaveValue('puntero');
+  const difficulty = screen.getByRole('combobox', { name: 'Dificultad' });
+  await user.selectOptions(difficulty, 'Experto');
+  expect(difficulty).toHaveDisplayValue('Experto');
+  expect(screen.getByTestId('address')).toHaveTextContent('?q=puntero&difficulty=expert');
+
+  // They ask for the whole list before the address of that search has arrived
+  await user.click(screen.getByRole('button', { name: 'Lessons, in the menu' }));
+  await user.click(screen.getByRole('button', { name: 'Tell the new address' }));
+  expect(box).toHaveValue('');
+  expect(cards()).toHaveLength(120);
 });
 
 test('the lessons that have theory show it under their description', async () => {

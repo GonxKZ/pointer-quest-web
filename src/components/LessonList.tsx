@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import styled from 'styled-components';
 import { difficulties, getContentLoader, introduction, lessons, topics } from '../catalog';
 import type { Language, LessonEntry, Localized } from '../catalog';
@@ -317,11 +317,35 @@ function LessonCard({ lesson, language, completed }: LessonCardProps) {
   );
 }
 
+/**
+ * The filters and the function that replaces them. The address keeps them, so that coming back from
+ * a lesson finds the list as it was.
+ *
+ * They are kept here too because React Router 7 changes the address in a transition, which can end
+ * after the next key: a box that only showed the address would lose letters.
+ */
+function useFilters(): [URLSearchParams, (filters: URLSearchParams) => void] {
+  const { key } = useLocation();
+  const [inAddress, setInAddress] = useSearchParams();
+  const [filters, setFilters] = useState(inAddress);
+  const [followed, setFollowed] = useState(key);
+  // It also changes with the Back button and with the link to the list in the menu
+  if (key !== followed) {
+    setFollowed(key);
+    setFilters(inAddress);
+  }
+
+  const replaceFilters = (next: URLSearchParams) => {
+    setFilters(next);
+    setInAddress(next, { replace: true });
+  };
+  return [filters, replaceFilters];
+}
+
 export default function LessonList() {
   const { language } = useApp().state;
   const { getLessonProgress } = useStudentProgress();
-  // The filters are kept in the address, so that coming back from a lesson finds the list as it was
-  const [filters, setFilters] = useSearchParams();
+  const [filters, setFilters] = useFilters();
   const searchBox = useRef<HTMLInputElement>(null);
   const text = texts[language];
 
@@ -345,10 +369,10 @@ export default function LessonList() {
     const next = new URLSearchParams(filters);
     if (value) next.set(name, value);
     else next.delete(name);
-    setFilters(next, { replace: true });
+    setFilters(next);
   };
   const clear = () => {
-    setFilters({}, { replace: true });
+    setFilters(new URLSearchParams());
     // The button goes away, and the focus would go with it
     searchBox.current?.focus();
   };

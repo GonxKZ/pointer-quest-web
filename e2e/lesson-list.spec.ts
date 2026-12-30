@@ -30,6 +30,16 @@ test('lesson 5 is reached and opened with the keyboard alone', async ({ page }) 
   await expect(main(page).getByRole('heading').first()).toBeVisible();
 });
 
+test('the search box keeps what is typed, also in the middle of a word', async ({ page }) => {
+  await page.goto('/lessons');
+  const box = page.getByRole('searchbox');
+  await box.pressSequentially('punto');
+  await page.keyboard.press('ArrowLeft');
+  await page.keyboard.type('er');
+  await expect(box).toHaveValue('puntero');
+  await expect(page).toHaveURL(/\?q=puntero$/);
+});
+
 test('the search is still there when you come back from a lesson', async ({ page }) => {
   await page.goto('/lessons');
   await page.getByRole('searchbox').fill('weak');
