@@ -1,0 +1,326 @@
+name: tmp-review
+
+on:
+  push:
+    branches: [tmp/review-shared-canvas]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  BEFORE: e5496d0
+  AFTER: 97a6e18
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Every text of the lessons that changes
+        run: node tmp-review/literals.mjs "$BEFORE" "$AFTER"
+      - run: npm run build && mv build build-after
+      - run: python3 -I tmp-review/mutable.py && npx tsc --noEmit && DISABLE_ESLINT_PLUGIN=true npm run build && mv build build-mutable && git checkout -- src
+      - run: git checkout "$BEFORE" -- src public && npm run build && mv build build-before
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: builds
+          path: |
+            build-after
+            build-mutable
+            build-before
+          if-no-files-found: error
+          retention-days: 1
+
+  unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: ./tmp-review/unit.sh
+
+  mutants:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        mutants:
+          - none suspense view
+          - still wheel finger
+          - height letters arrows
+          - clock unfinished wake-change
+          - wake-touch drawable no-styles
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      MUTANTS: ${{ matrix.mutants }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --only-shell chromium
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: builds
+      - run: ./tmp-review/mutants.sh
+
+  known:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PART: ${{ matrix.part }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --only-shell chromium
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: builds
+      - run: |
+          set +e
+          mv build-after build
+          python3 -I tmp-review/known.py
+          npx playwright test lesson-scenes --reporter=list --grep 'shows its text' --shard="$PART/3" >out.txt 2>&1
+          grep -E '^ +[0-9]+ (passed|failed|flaky)' out.txt
+          grep -oE 'NEEDED .*' out.txt | sort -u
+
+  probes:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - only: PLACE|DELTA|PANEL|ZOOM
+            build: build-after
+            mutant: ''
+            name: place
+          - only: DRAG|TYPED|RESIZE|AWAY|LATE|NOFONT|HURRY|ACTIONS
+            build: build-after
+            mutant: ''
+            name: actions
+          - only: SIMULATION
+            build: build-after
+            mutant: ''
+            name: simulations
+          - only: PLACE (38|75|113)|DELTA
+            build: build-mutable
+            mutant: fix-clock
+            name: fix-clock
+          - only: DRAG|TYPED
+            build: build-mutable
+            mutant: fix-drag
+            name: fix-drag
+          - only: TYPED
+            build: build-mutable
+            mutant: drawable
+            name: drawable
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      ONLY: ${{ matrix.only }}
+      BUILD: ${{ matrix.build }}
+      MUTANT: ${{ matrix.mutant }}
+      WORKERS: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --only-shell chromium
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: builds
+      - run: npx playwright test -c tmp-review/playwright.config.ts probes --grep "$ONLY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: pictures-${{ matrix.name }}
+          path: tmp-review/pictures
+          retention-days: 2
+
+  wake:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --only-shell chromium
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: builds
+      - run: |
+          set +e
+          for mutant in none wake-change wake-touch clock fix-clock fix-drag; do
+            BUILD=build-mutable MUTANT=$mutant npx playwright test -c tmp-review/playwright.config.ts wake >out.txt 2>&1
+            echo "WAKE $mutant: exit $?"
+            grep -E '^ +(✓|✘|[0-9]+ (passed|failed))' out.txt
+          done
+          true
+
+  sheets:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - which: before
+            build: build-before
+          - which: moving
+            build: build-after
+          - which: still
+            build: build-after
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      WHICH: ${{ matrix.which }}
+      BUILD: ${{ matrix.build }}
+      WORKERS: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --only-shell chromium
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: builds
+      - run: npx playwright test -c tmp-review/playwright.config.ts sheets
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: sheets-${{ matrix.which }}
+          path: tmp-review/pictures
+          retention-days: 2
+
+  browsers:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      BROWSER_NAME: ${{ matrix.browser }}
+      BUILD: build-after
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps "$BROWSER_NAME"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: builds
+      - run: npx playwright test -c tmp-review/playwright.config.ts other-browsers
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: pictures-${{ matrix.browser }}
+          path: tmp-review/pictures
+          retention-days: 2
+
+  widths:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      BUILD: build-after
+      WORKERS: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --only-shell chromium
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: builds
+      - run: npx playwright test -c tmp-review/playwright.config.ts widths
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: pictures-widths
+          path: tmp-review/pictures
+          retention-days: 2
+
+  dev:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DEV: 1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --only-shell chromium
+      - run: npx playwright test -c tmp-review/playwright.config.ts dev
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: pictures-dev
+          path: tmp-review/pictures
+          retention-days: 2
