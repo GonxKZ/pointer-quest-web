@@ -28,10 +28,11 @@ export async function listLessons(root) {
 /**
  * Reads a lesson: its examples, what `expected.json` says of them and the programs next to it.
  *
- * `sources` are the files whose C++ is checked. `uncovered` are the ones that have C++ of the lesson
- * and are not among them: `--update` adds them.
+ * `sources` are the files whose C++ is checked. `missing` are the ones that are gone, and `uncovered`
+ * other files that have C++ of the lesson. With `update`, `sources` leaves out the first and already
+ * has the second.
  */
-export async function readLesson(root, number) {
+export async function readLesson(root, number, { update = false } = {}) {
   const folder = folderOf(number);
   const record = JSON.parse((await read(root, `${folder}/expected.json`)) ?? 'null');
   const own = (await readdir(path.join(root, 'src/lessons')))
@@ -39,14 +40,22 @@ export async function readLesson(root, number) {
     .map((file) => `src/lessons/${file}`);
   const content = `src/catalog/content/${path.basename(folder)}.ts`;
 
-  const sources = record?.sources ?? own;
-  const others = [...own, content].filter((file) => !sources.includes(file));
+  const recorded = record?.sources ?? own;
+  const others = [...own, content].filter((file) => !recorded.includes(file));
+  const missing = await filter(recorded, async (file) => (await read(root, file)) === undefined);
+  const uncovered = await filter(
+    others,
+    async (file) => (await fragmentsOf(root, [file])).length > 0,
+  );
+  const sources = update
+    ? [...recorded.filter((file) => !missing.includes(file)), ...uncovered]
+    : recorded;
   return {
     number,
     folder,
     sources,
-    missing: await filter(sources, async (file) => (await read(root, file)) === undefined),
-    uncovered: await filter(others, async (file) => (await fragmentsOf(root, [file])).length > 0),
+    missing: update ? [] : missing,
+    uncovered: update ? [] : uncovered,
     entries: record?.examples ?? [],
     fragments: await fragmentsOf(root, sources),
     programs: await programsOf(root, folder),
@@ -73,15 +82,11 @@ async function programsOf(root, folder) {
   );
 }
 
-export async function writeRecord(root, { folder, sources, missing, uncovered }, examples) {
+export async function writeRecord(root, { folder, sources }, examples) {
   const file = path.join(root, folder, 'expected.json');
-  const record = {
-    sources: [...sources.filter((source) => !missing.includes(source)), ...uncovered],
-    examples,
-  };
   const style = await prettier.resolveConfig(file);
   await mkdir(path.dirname(file), { recursive: true });
-  const text = JSON.stringify(record, null, 2);
+  const text = JSON.stringify({ sources, examples }, null, 2);
   await writeFile(file, await prettier.format(text, { ...style, parser: 'json' }));
 }
 

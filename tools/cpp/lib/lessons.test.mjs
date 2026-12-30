@@ -68,26 +68,38 @@ describe('lessons', () => {
     assert.deepEqual(lesson.uncovered, []);
   });
 
-  it('notices the C++ of a lesson that is in a file nobody checks', async () => {
+  it('notices the C++ of a lesson that is in a file nobody checks, and takes it to record it', async () => {
+    const own = 'src/lessons/Lesson01_RawPtr.tsx';
+    const content = 'src/catalog/content/001.ts';
     const lesson = await readLesson(root, 1);
+    assert.deepEqual(lesson.sources, [own]);
+    assert.deepEqual(lesson.uncovered, [content]);
 
-    assert.deepEqual(lesson.sources, ['src/lessons/Lesson01_RawPtr.tsx']);
-    assert.deepEqual(lesson.uncovered, ['src/catalog/content/001.ts']);
+    const recorded = await readLesson(root, 1, { update: true });
+    assert.deepEqual(recorded.sources, [own, content]);
+    assert.deepEqual(
+      recorded.fragments.map(({ file }) => file),
+      [own, content],
+    );
+    assert.deepEqual(recorded.uncovered, []);
   });
 
-  it('forgets the files that are gone', async () => {
+  it('notices the files that are gone, and forgets them to record it', async () => {
     const own = 'src/lessons/Lesson120_Exam.tsx';
-    const sources = [own, 'src/examples/gone.ts'];
-    await write('tools/cpp/lessons/120/expected.json', JSON.stringify({ sources, examples: [] }));
-    const lesson = await readLesson(root, 120);
-    assert.deepEqual(lesson.missing, ['src/examples/gone.ts']);
+    const gone = 'src/examples/gone.ts';
+    await write(
+      'tools/cpp/lessons/120/expected.json',
+      JSON.stringify({ sources: [own, gone], examples: [] }),
+    );
+    assert.deepEqual((await readLesson(root, 120)).missing, [gone]);
 
-    await writeRecord(root, lesson, []);
-    assert.deepEqual((await readLesson(root, 120)).sources, [own]);
+    const recorded = await readLesson(root, 120, { update: true });
+    assert.deepEqual(recorded.sources, [own]);
+    assert.deepEqual(recorded.missing, []);
   });
 
   it('writes the record the way Prettier leaves it', async () => {
-    const lesson = await readLesson(root, 1);
+    const lesson = await readLesson(root, 1, { update: true });
     const examples = [{ name: 'example', hash: '0', uses: ['template struct A<int>;'] }];
     await writeRecord(root, lesson, examples);
 

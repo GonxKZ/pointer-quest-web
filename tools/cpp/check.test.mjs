@@ -186,8 +186,12 @@ describe('check', () => {
     );
   });
 
-  it('fails when a file with C++ of the lesson is gone', async () => {
+  it('records the C++ of a new file, and fails when the file is gone', async () => {
     assert.equal((await check('--update', '1')).code, 0);
+    const added = await check('1');
+    assert.equal(added.code, 0);
+    assert.match(added.output, /^1 lesson and 2 examples: 2 compile/m);
+
     await rm(file('src/catalog/content/001.ts'));
     const { code, output } = await check('1');
 

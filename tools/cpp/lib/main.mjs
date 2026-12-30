@@ -38,8 +38,9 @@ export async function main(args, { root, write, annotate = false }) {
     return 0;
   }
 
-  const lessons = await Promise.all(options.numbers.map((number) => readLesson(root, number)));
-  await check(lessons, options.update && ((...record) => writeRecord(root, ...record)));
+  const { numbers, update } = options;
+  const lessons = await Promise.all(numbers.map((number) => readLesson(root, number, { update })));
+  await check(lessons, update && ((...record) => writeRecord(root, ...record)));
   return report(lessons, { write, annotate });
 }
 
@@ -94,8 +95,6 @@ async function check(lessons, save) {
       const examples = recordOf(lesson.pairs, answerTo);
       await save(lesson, examples);
       lesson.pairs = pair(lesson.fragments, examples);
-      lesson.missing = [];
-      lesson.uncovered = [];
     }
   }
 
