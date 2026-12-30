@@ -1,0 +1,32 @@
+{
+  "sources": ["src/lessons/Lesson56_ABISimulatorFunctionPointers.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "1c485daa933c854a",
+      "kind": "complete",
+      "uses": [
+        "auto wrapped = ABISafeWrapper::createSafeWrapper(+[](int number) { return number; });",
+        "int result = wrapped(1);",
+        "template struct Use<&ABISafeWrapper::unsafeConvert<int, int>>;",
+        "template struct Use<&ABISafeWrapper::createCdeclAdapter<int (*)(int, int, int)>>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-2",
+      "hash": "a814aec339f8676d",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-3",
+      "hash": "8f6a8a9840ede8fc",
+      "kind": "complete",
+      "gcc": "65: no matching function for call to 'CrossPlatformABI::SafeLibraryLoader::getFunctionPointer<const char*()>(void*&, const char [16])' (3 errors)",
+      "clang": "65: no matching function for call to 'getFunctionPointer' (3 errors)"
+    }
+  ]
+}

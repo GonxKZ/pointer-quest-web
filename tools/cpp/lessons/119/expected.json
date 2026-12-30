@@ -1,0 +1,37 @@
+{
+  "sources": ["src/lessons/Lesson119_TestingValidationStrategies.tsx"],
+  "examples": [
+    {
+      "name": "unit-testing",
+      "hash": "d0503123672e4045",
+      "kind": "snippet",
+      "gcc": "9: 'Resource' was not declared in this scope (63 errors)",
+      "clang": "9: use of undeclared identifier 'Resource' (20 errors)"
+    },
+    {
+      "name": "mock-objects",
+      "hash": "547f073aa36670a5",
+      "kind": "snippet",
+      "gcc": "10: 'Result' was not declared in this scope (62 errors)",
+      "clang": "10: use of undeclared identifier 'Result' (27 errors)"
+    },
+    {
+      "name": "memory-validation",
+      "hash": "c84410074fde4b4f",
+      "kind": "complete",
+      "note": "The macros of Valgrind that it defines only call themselves",
+      "context": ["#include <gtest/gtest.h>", "#define USE_VALGRIND"],
+      "uses": ["template struct TrackedUniquePtr<int>;"],
+      "gcc": "24: 'VALGRIND_MAKE_MEM_DEFINED' was not declared in this scope",
+      "clang": "199: use of undeclared identifier 'VALGRIND_MAKE_MEM_DEFINED'"
+    },
+    {
+      "name": "performance-testing",
+      "hash": "a6535ad4ae637e60",
+      "kind": "snippet",
+      "context": ["#include <gtest/gtest.h>"],
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

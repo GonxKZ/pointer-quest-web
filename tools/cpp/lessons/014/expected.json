@@ -1,0 +1,26 @@
+{
+  "sources": ["src/lessons/Lesson14_SharedPtr.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "5e071b0896121f4f",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-2",
+      "hash": "d4394df88e728557",
+      "kind": "snippet",
+      "gcc": "4: 'T' does not name a type (3 errors)",
+      "clang": "4: unknown type name 'T' (3 errors)"
+    },
+    {
+      "name": "example-3",
+      "hash": "29294619f76d4cff",
+      "kind": "snippet",
+      "gcc": "5: conflicting declaration 'auto ptr'",
+      "clang": "5: redefinition of 'ptr'"
+    }
+  ]
+}

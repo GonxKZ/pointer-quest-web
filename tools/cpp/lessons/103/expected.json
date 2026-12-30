@@ -1,0 +1,40 @@
+{
+  "sources": ["src/lessons/Lesson103_UndefinedBehaviorMuseum.tsx"],
+  "examples": [
+    {
+      "name": "exhibits",
+      "hash": "2a4f0ba8caa510d2",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "exhibits-2",
+      "hash": "f06e22a2ee2092cf",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "exhibits-3",
+      "hash": "2740f077a99c57cd",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "exhibits-4",
+      "hash": "d0a94bd88642e4ee",
+      "kind": "complete",
+      "gcc": "37: 'constexpr' needed for in-class initialization of static data member 'std::atomic<int> DataRaceExamples::safe_atomic_counter' of non-integral type [-fpermissive] (5 errors)",
+      "clang": "37: non-const static data member must be initialized out of line (5 errors)"
+    },
+    {
+      "name": "exhibits-5",
+      "hash": "43163f90485a0298",
+      "kind": "complete",
+      "gcc": "179: concept 'HasToString' not in namespace scope (8 errors)",
+      "clang": "179: concept declarations may only appear in global or namespace scope (6 errors)"
+    }
+  ]
+}

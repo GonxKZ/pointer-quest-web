@@ -1,0 +1,51 @@
+{
+  "sources": ["src/lessons/Lesson53_LambdaCapturesSmartPointers.tsx"],
+  "examples": [
+    {
+      "name": "move",
+      "hash": "063771503ec9d224",
+      "kind": "other-language"
+    },
+    {
+      "name": "weak",
+      "hash": "c2f8e1158dea1379",
+      "kind": "other-language"
+    },
+    {
+      "name": "example",
+      "hash": "722666a9bb81d076",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-2",
+      "hash": "662298819e61f289",
+      "kind": "snippet",
+      "gcc": "4: 'Resource' was not declared in this scope (22 errors)",
+      "clang": "4: use of undeclared identifier 'Resource' (9 errors)"
+    },
+    {
+      "name": "example-3",
+      "hash": "595cf24846cc60f3",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-4",
+      "hash": "1c4a0863bb088dbc",
+      "kind": "snippet",
+      "gcc": "5: 'Resource' was not declared in this scope (22 errors)",
+      "clang": "5: use of undeclared identifier 'Resource' (14 errors)"
+    },
+    {
+      "name": "example-5",
+      "hash": "2883089dc06d972d",
+      "kind": "complete",
+      "note": "The page shows its HTML tags as if they were part of the code",
+      "gcc": "13: expected unqualified-id before '<' token (35 errors)",
+      "clang": "13: expected member name or ';' after declaration specifiers (31 errors)"
+    }
+  ]
+}

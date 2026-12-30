@@ -1,0 +1,26 @@
+{
+  "sources": ["src/lessons/Lesson15_SharedPtrCycle.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "33271e6c2b7f4ec0",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-2",
+      "hash": "3bbcb98cf4fa8fc9",
+      "kind": "complete",
+      "gcc": "14: missing terminating \" character (4 errors)",
+      "clang": "9: use of undeclared identifier 'parent'; did you mean 'Node::parent'? (3 errors)"
+    },
+    {
+      "name": "example-3",
+      "hash": "c958229729926d5d",
+      "kind": "complete",
+      "gcc": "7: missing terminating \" character (5 errors)",
+      "clang": "7: expected expression (2 errors)"
+    }
+  ]
+}

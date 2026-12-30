@@ -1,0 +1,69 @@
+{
+  "sources": ["src/lessons/Lesson32_ExceptionLeaks.tsx"],
+  "examples": [
+    {
+      "name": "getCurrentExample",
+      "hash": "32709d4f7601ba1a",
+      "kind": "snippet",
+      "gcc": "3: 'Widget' was not declared in this scope (5 errors)",
+      "clang": "3: unknown type name 'Widget' (3 errors)"
+    },
+    {
+      "name": "getCurrentExample-2",
+      "hash": "9d76ce257a08c4b8",
+      "kind": "snippet",
+      "gcc": "3: 'Widget' was not declared in this scope; did you mean 'widget'? (5 errors)",
+      "clang": "3: use of undeclared identifier 'Widget'; did you mean 'widget'? (3 errors)"
+    },
+    {
+      "name": "getCurrentExample-3",
+      "hash": "86d9dd462c682c9a",
+      "kind": "snippet",
+      "gcc": "18: 'process_file' was not declared in this scope; did you mean 'process_madvise'?",
+      "clang": "18: use of undeclared identifier 'process_file'"
+    },
+    {
+      "name": "getCurrentExample-4",
+      "hash": "6ff9003a4414bb96",
+      "kind": "snippet",
+      "gcc": "6: 'risky_operation' was not declared in this scope (4 errors)",
+      "clang": "6: use of undeclared identifier 'risky_operation' (4 errors)"
+    },
+    {
+      "name": "example",
+      "hash": "3557e2fc2dbd394d",
+      "kind": "snippet",
+      "gcc": "3: 'Widget' was not declared in this scope (5 errors)",
+      "clang": "3: unknown type name 'Widget' (3 errors)"
+    },
+    {
+      "name": "example-2",
+      "hash": "c2c18ce2b7c07621",
+      "kind": "snippet",
+      "gcc": "3: 'Widget' was not declared in this scope (5 errors)",
+      "clang": "3: use of undeclared identifier 'Widget' (2 errors)"
+    },
+    {
+      "name": "example-3",
+      "hash": "604eab06706fe5bb",
+      "kind": "complete",
+      "uses": ["template struct ScopeGuard<void (*)()>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-4",
+      "hash": "6a95fde4173c3fd7",
+      "kind": "snippet",
+      "gcc": "4: 'Widget' was not declared in this scope (4 errors)",
+      "clang": "4: use of undeclared identifier 'Widget'"
+    },
+    {
+      "name": "example-5",
+      "hash": "23ceebf2f2efe1b8",
+      "kind": "snippet",
+      "gcc": "5: 'Widget' was not declared in this scope (13 errors)",
+      "clang": "5: use of undeclared identifier 'Widget' (10 errors)"
+    }
+  ]
+}

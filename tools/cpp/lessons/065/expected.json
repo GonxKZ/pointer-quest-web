@@ -1,0 +1,48 @@
+{
+  "sources": ["src/lessons/Lesson65_AdvancedPlacementNew.tsx"],
+  "examples": [
+    {
+      "name": "exception_safety",
+      "hash": "1a1e98b50ea1a1d8",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "73: an attribute list cannot appear here"
+    },
+    {
+      "name": "custom_allocator",
+      "hash": "3eeace2e195e2d0b",
+      "kind": "complete",
+      "gcc": "38: cannot bind non-const lvalue reference of type 'std::size_t&' {aka 'long unsigned int&'} to a value of type 'long int' [-Wtemplate-body] (3 errors)",
+      "clang": "38: non-const lvalue reference to type 'size_t' (aka 'unsigned long') cannot bind to a temporary of type 'long' (3 errors)"
+    },
+    {
+      "name": "performance_optimization",
+      "hash": "99b2cbdfac810b36",
+      "kind": "complete",
+      "gcc": "136: expected primary-expression before ',' token (2 errors)",
+      "clang": "37: expected expression (3 errors)"
+    },
+    {
+      "name": "array_management",
+      "hash": "854c9ccdd46677af",
+      "kind": "complete",
+      "gcc": "190: expected class-name before '::' token",
+      "clang": "68: an attribute list cannot appear here (4 errors)"
+    },
+    {
+      "name": "example",
+      "hash": "1ae5b808305eed49",
+      "kind": "complete",
+      "uses": ["template struct Use<&allocate_prefetch_friendly<int>>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-2",
+      "hash": "fa3f1755b97c6936",
+      "kind": "snippet",
+      "gcc": "18: there are no arguments to 'allocate_new_chunk' that depend on a template parameter, so a declaration of 'allocate_new_chunk' must be available [-Wtemplate-body]",
+      "clang": "18: use of undeclared identifier 'allocate_new_chunk'"
+    }
+  ]
+}

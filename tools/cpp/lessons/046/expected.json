@@ -1,0 +1,55 @@
+{
+  "sources": ["src/lessons/Lesson46_PimplIdiom.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "36a36b3919baba4b",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-2",
+      "hash": "c508de4ca113d305",
+      "kind": "snippet",
+      "note": "It needs Boost, Qt, nlohmann/json and a header that does not exist",
+      "gcc": "2: MyClass.h: No such file or directory",
+      "clang": "2: 'MyClass.h' file not found"
+    },
+    {
+      "name": "example-3",
+      "hash": "170e320dfb02adae",
+      "kind": "snippet",
+      "gcc": "9: redefinition of 'class MyClass' (2 errors)",
+      "clang": "9: redefinition of 'MyClass' (2 errors)"
+    },
+    {
+      "name": "example-4",
+      "hash": "9c94c2ecf1294f39",
+      "kind": "snippet",
+      "gcc": "2: 'MyClass' does not name a type; did you mean 'class'? (2 errors)",
+      "clang": "2: use of undeclared identifier 'MyClass' (5 errors)"
+    },
+    {
+      "name": "example-5",
+      "hash": "f02a5cfac18b017a",
+      "kind": "snippet",
+      "gcc": "2: 'MyClass' does not name a type; did you mean 'class'? (2 errors)",
+      "clang": "2: use of undeclared identifier 'MyClass' (5 errors)"
+    },
+    {
+      "name": "example-6",
+      "hash": "4d8f18dc8dfede11",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-7",
+      "hash": "6a91fbf8fffcbb5a",
+      "kind": "snippet",
+      "gcc": "2: 'MyClass' was not declared in this scope; did you mean 'class'? (5 errors)",
+      "clang": "2: use of undeclared identifier 'MyClass' (3 errors)"
+    }
+  ]
+}

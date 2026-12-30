@@ -1,0 +1,68 @@
+{
+  "sources": ["src/lessons/Lesson33_SharedPtrCustomDeleter.tsx"],
+  "examples": [
+    {
+      "name": "getCurrentExample",
+      "hash": "d9d9295abceca192",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "getCurrentExample-2",
+      "hash": "28ec656b122d0d0e",
+      "kind": "snippet",
+      "gcc": "9: 'Widget' was not declared in this scope (7 errors)",
+      "clang": "9: use of undeclared identifier 'Widget' (3 errors)"
+    },
+    {
+      "name": "getCurrentExample-3",
+      "hash": "9d4a8b7cf8ca68c2",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "14: 'context' cannot be captured because it does not have automatic storage duration"
+    },
+    {
+      "name": "getCurrentExample-4",
+      "hash": "8b9dd96593fb779c",
+      "kind": "snippet",
+      "gcc": "4: 'Widget' was not declared in this scope (6 errors)",
+      "clang": "4: use of undeclared identifier 'Widget' (3 errors)"
+    },
+    {
+      "name": "example",
+      "hash": "c1dc32717900bf30",
+      "kind": "snippet",
+      "gcc": "2: variable or field 'my_deleter' declared void (9 errors)",
+      "clang": "2: unknown type name 'Widget' (6 errors)"
+    },
+    {
+      "name": "example-2",
+      "hash": "b46b91a2432e928d",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-3",
+      "hash": "4512a64d9d309b10",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-4",
+      "hash": "d0c26ebad10e9628",
+      "kind": "complete",
+      "gcc": "18: no match for call to '(<lambda(Handle*)>) (Handle&)' (3 errors)",
+      "clang": "18: no matching function for call to object of type '(lambda at lesson:9:21)'"
+    },
+    {
+      "name": "example-5",
+      "hash": "a1ac1f9b9d30c77d",
+      "kind": "snippet",
+      "gcc": "10: 'DeleterType' does not name a type (12 errors)",
+      "clang": "10: unknown type name 'DeleterType' (11 errors)"
+    }
+  ]
+}

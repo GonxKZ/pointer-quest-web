@@ -1,0 +1,33 @@
+{
+  "sources": ["src/lessons/Lesson67_MemoryAliasing.tsx"],
+  "examples": [
+    {
+      "name": "compiler_analysis",
+      "hash": "240d4b0ea6ff36dd",
+      "kind": "complete",
+      "gcc": "51: expected ',' or '...' before 'arr1' (4 errors)",
+      "clang": "51: expected ')' (4 errors)"
+    },
+    {
+      "name": "restrict_keyword",
+      "hash": "d02b0d20a0a1af4a",
+      "kind": "complete",
+      "gcc": "18: expected ',' or '...' before 'dest' (23 errors)",
+      "clang": "18: expected ')' (30 errors)"
+    },
+    {
+      "name": "disambiguation",
+      "hash": "e3645af4ef160677",
+      "kind": "complete",
+      "gcc": "37: no matching function for call to 'AliasAnalysis<T, U>::might_alias<int, float>()' [-Wtemplate-body] (11 errors)",
+      "clang": "37: 'might_alias' does not refer to a template (25 errors)"
+    },
+    {
+      "name": "optimization_impact",
+      "hash": "a4dafd3a41d83a50",
+      "kind": "complete",
+      "gcc": "19: expected ',' or '...' before 'result' (33 errors)",
+      "clang": "19: expected ')' (49 errors)"
+    }
+  ]
+}

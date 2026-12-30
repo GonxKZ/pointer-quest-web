@@ -1,0 +1,69 @@
+{
+  "sources": ["src/lessons/Lesson23_MemberDataPointers.tsx"],
+  "examples": [
+    {
+      "name": "PlayerStats",
+      "hash": "81b8d228d69ab1a5",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "Coordinates",
+      "hash": "41acddb4dcbb5fd2",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "Database",
+      "hash": "bba7f6d2ae87e0bd",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "getCurrentExample",
+      "hash": "e87e2a8cd1df4758",
+      "kind": "snippet",
+      "note": "The page fills in what goes between ${ and }",
+      "gcc": "2: 'selectedClass' was not declared in this scope (12 errors)",
+      "clang": "2: use of undeclared identifier 'selectedClass' (14 errors)"
+    },
+    {
+      "name": "example",
+      "hash": "b4014b4cf020c9ef",
+      "kind": "snippet",
+      "gcc": "2: 'PlayerStats' has not been declared (5 errors)",
+      "clang": "2: use of undeclared identifier 'PlayerStats' (5 errors)"
+    },
+    {
+      "name": "example-2",
+      "hash": "e76f9aa7822dbb0a",
+      "kind": "snippet",
+      "gcc": "1: 'PlayerStats' was not declared in this scope (6 errors)",
+      "clang": "1: unknown type name 'PlayerStats' (4 errors)"
+    },
+    {
+      "name": "example-3",
+      "hash": "36a183e7bf6fe5f7",
+      "kind": "snippet",
+      "gcc": "3: 'PlayerStats' does not name a type (3 errors)",
+      "clang": "3: unknown type name 'PlayerStats' (2 errors)"
+    },
+    {
+      "name": "example-4",
+      "hash": "0273b97a7e7c0766",
+      "kind": "snippet",
+      "gcc": "1: 'PlayerStats' has not been declared (4 errors)",
+      "clang": "1: use of undeclared identifier 'PlayerStats' (5 errors)"
+    },
+    {
+      "name": "example-5",
+      "hash": "ec93c0e9802da401",
+      "kind": "snippet",
+      "gcc": "8: 'PlayerStats' does not name a type (9 errors)",
+      "clang": "8: unknown type name 'PlayerStats' (10 errors)"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "sources": ["src/lessons/Lesson28_CastLaboratory.tsx"],
+  "examples": [
+    {
+      "name": "static_cast",
+      "hash": "dde72fa677ed4bb4",
+      "kind": "snippet",
+      "note": "The page fills in what goes between ${ and }",
+      "gcc": "1: '$' does not name a type (5 errors)",
+      "clang": "1: a type specifier is required for all declarations (7 errors)"
+    },
+    {
+      "name": "reinterpret_cast",
+      "hash": "c8ccb2e04e2aa156",
+      "kind": "snippet",
+      "note": "The page fills in what goes between ${ and }",
+      "gcc": "1: '$' does not name a type (5 errors)",
+      "clang": "1: a type specifier is required for all declarations (7 errors)"
+    },
+    {
+      "name": "const_cast",
+      "hash": "b5a1a079ed6e7521",
+      "kind": "snippet",
+      "note": "The page fills in what goes between ${ and }",
+      "gcc": "1: '$' does not name a type (5 errors)",
+      "clang": "1: a type specifier is required for all declarations (7 errors)"
+    },
+    {
+      "name": "dynamic_cast",
+      "hash": "d09976683b2b3646",
+      "kind": "snippet",
+      "note": "The page fills in what goes between ${ and }",
+      "gcc": "1: '$' does not name a type (5 errors)",
+      "clang": "1: a type specifier is required for all declarations (7 errors)"
+    },
+    {
+      "name": "example",
+      "hash": "264de06668867df2",
+      "kind": "snippet",
+      "note": "Separate cases that use the same names, and the last one does not compile on purpose",
+      "gcc": "6: 'Derived' does not name a type (5 errors)",
+      "clang": "6: unknown type name 'Derived' (9 errors)"
+    },
+    {
+      "name": "example-2",
+      "hash": "7665a664b65b9acd",
+      "kind": "complete",
+      "note": "The destructor of `Base` is private, so nobody can make a `Derived`",
+      "gcc": "3: deleted function 'virtual lesson()::Derived::~Derived()' overriding non-deleted function (6 errors)",
+      "clang": "3: deleted function '~Derived' cannot override a non-deleted function (4 errors)"
+    },
+    {
+      "name": "example-3",
+      "hash": "c18f63ea8c73cb23",
+      "kind": "snippet",
+      "note": "Separate cases that use the same names, and one of them does not compile on purpose",
+      "gcc": "7: conflicting declaration 'int i' (4 errors)",
+      "clang": "7: redefinition of 'i' with a different type: 'int' vs 'int &' (4 errors)"
+    },
+    {
+      "name": "example-4",
+      "hash": "12fd4ab4fcd73f77",
+      "kind": "snippet",
+      "gcc": "9: 'some_function' was not declared in this scope (3 errors)",
+      "clang": "9: use of undeclared identifier 'some_function' (5 errors)"
+    },
+    {
+      "name": "example-5",
+      "hash": "b2d4e311416e3abb",
+      "kind": "other-language"
+    }
+  ]
+}

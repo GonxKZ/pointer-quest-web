@@ -1,0 +1,58 @@
+{
+  "sources": ["src/lessons/Lesson89_ResourceOwnership.tsx"],
+  "examples": [
+    {
+      "name": "unique_ownership",
+      "hash": "fd401164b7009622",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "shared_ownership",
+      "hash": "34f6ebdc148dcf84",
+      "kind": "complete",
+      "gcc": "153: 'shared_from_this' was not declared in this scope (3 errors)",
+      "clang": "153: use of undeclared identifier 'shared_from_this' (3 errors)"
+    },
+    {
+      "name": "weak_ownership",
+      "hash": "4e1de4c3202ddf56",
+      "kind": "complete",
+      "gcc": "52: invalid use of incomplete type 'using std::__shared_ptr_access<EventObserver, __gnu_cxx::_S_atomic, false, false>::element_type = class EventObserver' {aka 'class EventObserver'}",
+      "clang": "52: member access into incomplete type 'element_type' (aka 'EventObserver')"
+    },
+    {
+      "name": "transfer_patterns",
+      "hash": "33145558d5960016",
+      "kind": "complete",
+      "uses": [
+        "template struct OwnershipChain<int>;",
+        "template struct BatchTransferManager<TransferableResource>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "custom_ownership",
+      "hash": "c7aa6e6d4ac36b0a",
+      "kind": "complete",
+      "uses": [
+        "template struct RefCountedPtr<int>;",
+        "template struct CowPtr<int>;",
+        "template struct PooledPtr<int>;",
+        "template RefCountedPtr<int>::RefCountedPtr(int *, void (*)(int*));",
+        "template struct Use<&RefCountedPtr<int>::reset<>>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "thread_safe_ownership",
+      "hash": "928c7165a84e3700",
+      "kind": "complete",
+      "gcc": "222: passing 'const std::atomic<long unsigned int>' as 'this' argument discards qualifiers [-fpermissive] (3 errors)",
+      "clang": "222: cannot increment value of type 'const std::atomic<size_t>' (aka 'const atomic<unsigned long>') (3 errors)"
+    }
+  ]
+}

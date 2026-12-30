@@ -1,0 +1,43 @@
+{
+  "sources": ["src/lessons/Lesson99_LockFreeDataStructures.tsx"],
+  "examples": [
+    {
+      "name": "examples",
+      "hash": "d12de02b503333f3",
+      "kind": "complete",
+      "gcc": "117: 'next' was not declared in this scope [-Wtemplate-body]",
+      "clang": "117: use of undeclared identifier 'next'; did you mean 'std::next'?"
+    },
+    {
+      "name": "examples-2",
+      "hash": "87f415b73e08a18b",
+      "kind": "complete",
+      "uses": ["template struct LockFreeQueue<int>;", "template struct SPSCQueue<int>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "examples-3",
+      "hash": "670ef8639257dda0",
+      "kind": "complete",
+      "uses": ["template struct LockFreeHashMap<int, int>;", "template struct LockFreeSet<int>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "examples-4",
+      "hash": "49495db5987350c9",
+      "kind": "complete",
+      "uses": ["template struct EpochBasedBST<int>;", "template struct LockFreeBST<int>;"],
+      "gcc": "34: cannot bind non-const lvalue reference of type 'bool&' to an rvalue of type 'bool' (2 errors)",
+      "clang": "34: no matching member function for call to 'compare_exchange_strong' (2 errors)"
+    },
+    {
+      "name": "examples-5",
+      "hash": "f969ba60710bfcf3",
+      "kind": "complete",
+      "gcc": "166: 'LockFreeStack' was not declared in this scope (14 errors)",
+      "clang": "166: use of undeclared identifier 'stack'; did you mean 'std::stack'? (8 errors)"
+    }
+  ]
+}

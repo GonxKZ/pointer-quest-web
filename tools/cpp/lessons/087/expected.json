@@ -1,0 +1,124 @@
+{
+  "sources": ["src/lessons/Lesson87_ExceptionSafeRAII.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "fbb95d3c2c6180da",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-translated",
+      "hash": "0b43025b1c3cdbc0",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-2",
+      "hash": "5cb7858493d9e89b",
+      "kind": "complete",
+      "uses": ["template struct TwoPhaseConstruction::SafeVector<int>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-2-translated",
+      "hash": "1a3d99149158351f",
+      "kind": "complete",
+      "uses": ["template struct TwoPhaseConstruction::SafeVector<int>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-3",
+      "hash": "440a5a76d356d965",
+      "kind": "complete",
+      "uses": ["template struct ExceptionSafeAssignment::ExceptionSafeContainer<int>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-3-translated",
+      "hash": "8b531f2936cedee4",
+      "kind": "complete",
+      "uses": ["template struct ExceptionSafeAssignment::ExceptionSafeContainer<int>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-4",
+      "hash": "3fb4a758bd961982",
+      "kind": "complete",
+      "uses": [
+        "template struct ExceptionNeutrality::exception_neutral_vector<int>;",
+        "template struct ExceptionNeutrality::conditional_unique_ptr<int>;",
+        "template struct ExceptionNeutrality::resource_guard<int, void (*)(int)>;",
+        "template ExceptionNeutrality::exception_neutral_vector<int>::exception_neutral_vector(std::vector<int>::iterator, std::vector<int>::iterator);",
+        "template struct Use<&ExceptionNeutrality::transform_safe<int*, int*, int (*)(int)>>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-4-translated",
+      "hash": "c74a337f7033c244",
+      "kind": "complete",
+      "uses": [
+        "template struct ExceptionNeutrality::exception_neutral_vector<int>;",
+        "template struct ExceptionNeutrality::conditional_unique_ptr<int>;",
+        "template struct ExceptionNeutrality::resource_guard<int, void (*)(int)>;",
+        "template ExceptionNeutrality::exception_neutral_vector<int>::exception_neutral_vector(std::vector<int>::iterator, std::vector<int>::iterator);",
+        "template struct Use<&ExceptionNeutrality::transform_safe<int*, int*, int (*)(int)>>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-5",
+      "hash": "b8eeb48a56b1453e",
+      "kind": "complete",
+      "uses": [
+        "template struct TemplateSafety::has_nothrow_copy_constructor<int>;",
+        "template struct TemplateSafety::has_nothrow_move_constructor<int>;",
+        "template struct TemplateSafety::safe_container<int>;",
+        "template TemplateSafety::safe_container<int>::safe_container(size_t, int&&);",
+        "struct Copied { Copied() = default; Copied(const Copied&) {} };",
+        "template struct TemplateSafety::safe_container<Copied>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-5-translated",
+      "hash": "6f55c6d827a53ccd",
+      "kind": "complete",
+      "uses": [
+        "template struct TemplateSafety::has_nothrow_copy_constructor<int>;",
+        "template struct TemplateSafety::has_nothrow_move_constructor<int>;",
+        "template struct TemplateSafety::safe_container<int>;",
+        "template TemplateSafety::safe_container<int>::safe_container(size_t, int&&);",
+        "struct Copied { Copied() = default; Copied(const Copied&) {} };",
+        "template struct TemplateSafety::safe_container<Copied>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-6",
+      "hash": "2603181f9ffe89f0",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-7",
+      "hash": "d7627112bd96c4b4",
+      "kind": "complete",
+      "uses": ["template struct safe_dynamic_array<int>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

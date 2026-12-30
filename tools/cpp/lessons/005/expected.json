@@ -1,0 +1,24 @@
+{
+  "sources": ["src/lessons/Lesson05_DeleteUB.tsx"],
+  "examples": [
+    {
+      "name": "cppCode",
+      "hash": "b24486778d8c914e",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "preventionCode",
+      "hash": "ce3bfb6fb14928e0",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "ubConsequencesCode",
+      "hash": "4e599564988adf53",
+      "kind": "other-language"
+    }
+  ]
+}

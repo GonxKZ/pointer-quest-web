@@ -1,0 +1,19 @@
+{
+  "sources": ["src/lessons/Lesson02_NullPtr.tsx"],
+  "examples": [
+    {
+      "name": "nullProblemCode",
+      "hash": "40fa6a24932c7334",
+      "kind": "complete",
+      "gcc": "8: call of overloaded 'process(NULL)' is ambiguous",
+      "clang": "8: call to 'process' is ambiguous"
+    },
+    {
+      "name": "safePatternCode",
+      "hash": "81260a823b138732",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

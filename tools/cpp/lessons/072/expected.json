@@ -1,0 +1,34 @@
+{
+  "sources": ["src/lessons/Lesson72_StringView.tsx"],
+  "examples": [
+    {
+      "name": "basic_operations",
+      "hash": "19d5dd22baf4c88b",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "performance_comparison",
+      "hash": "f8687c691c9aad68",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "parser_implementation",
+      "hash": "ab7e0c0deb62662c",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "memory_layout",
+      "hash": "4cec309591a75f18",
+      "kind": "complete",
+      "uses": ["template struct SafeStringViewWrapper<std::string>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

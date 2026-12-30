@@ -1,0 +1,107 @@
+{
+  "sources": ["src/lessons/Lesson113_AdvancedTemplateMetaprogramming.tsx"],
+  "examples": [
+    {
+      "name": "sfinae-pointers",
+      "hash": "2d9c4ad7cb1e45f7",
+      "kind": "complete",
+      "uses": [
+        "template struct sfinae_pointers::is_smart_pointer<std::unique_ptr<int>>;",
+        "template struct sfinae_pointers::is_shared_ptr<std::shared_ptr<int>>;",
+        "template struct sfinae_pointers::is_unique_ptr<std::unique_ptr<int>>;",
+        "template struct sfinae_pointers::has_custom_deleter<std::unique_ptr<int>>;",
+        "template struct sfinae_pointers::supports_reset<std::unique_ptr<int>>;",
+        "template struct sfinae_pointers::supports_release<std::unique_ptr<int>>;",
+        "template struct Use<&sfinae_pointers::get_reference_count<std::shared_ptr<int>>>;",
+        "template struct Use<&sfinae_pointers::get_reference_count<std::unique_ptr<int>>>;",
+        "template struct Use<&sfinae_pointers::get_reference_count<int*>>;",
+        "template struct sfinae_pointers::ConditionalAccess<std::unique_ptr<int>>;",
+        "template struct Use<&sfinae_pointers::ConditionalAccess<std::unique_ptr<int>>::is_unique<>>;",
+        "template struct sfinae_pointers::ConditionalAccess<std::shared_ptr<int>>;",
+        "template struct Use<&sfinae_pointers::ConditionalAccess<std::shared_ptr<int>>::is_unique<>>;",
+        "template struct sfinae_pointers::SmartPointerFactory<int>;",
+        "template struct Use<&sfinae_pointers::SmartPointerFactory<int>::create_best<>>;",
+        "template struct Use<&sfinae_pointers::SmartPointerFactory<int>::create_unique<>>;",
+        "template struct Use<&sfinae_pointers::SmartPointerFactory<int>::create_raw<>>;",
+        "template struct sfinae_pointers::UniversalSmartPointerOps<std::unique_ptr<int>>;",
+        "template struct Use<&sfinae_pointers::UniversalSmartPointerOps<std::unique_ptr<int>>::safe_reset<>>;",
+        "template struct Use<&sfinae_pointers::UniversalSmartPointerOps<std::unique_ptr<int>>::safe_release<>>;",
+        "template struct Use<&sfinae_pointers::UniversalSmartPointerOps<std::shared_ptr<int>>::safe_release<>>;"
+      ],
+      "gcc": "92: 'class std::shared_ptr<int>' has no member named 'get_deleter'; did you mean '_M_get_deleter'?",
+      "clang": "92: no member named 'get_deleter' in 'std::shared_ptr<int>'"
+    },
+    {
+      "name": "concepts-constraints",
+      "hash": "f7b59c12042d7946",
+      "kind": "complete",
+      "uses": [
+        "template struct Use<&pointer_concepts::optimize_pointer<std::unique_ptr<int>>>;",
+        "template struct pointer_concepts::ConstrainedSmartPointer<std::unique_ptr<int>>;",
+        "template struct pointer_concepts::ConceptConstrainedFactory<int>;",
+        "template struct pointer_concepts::PolymorphicSmartPointer<std::unique_ptr<int>>;",
+        "template struct pointer_concepts::PointerTraits<std::unique_ptr<int>>;",
+        "template struct Use<&pointer_concepts::optimize_for_shared_ownership<std::shared_ptr<int>>>;",
+        "template struct Use<&pointer_concepts::share_same_object<std::shared_ptr<int>, std::shared_ptr<int>>>;",
+        "template struct Use<&pointer_concepts::transfer_ownership<std::unique_ptr<int>>>;",
+        "template struct pointer_concepts::ConstrainedSmartPointer<std::shared_ptr<int>>;",
+        "template struct Use<&pointer_concepts::ConstrainedSmartPointer<std::unique_ptr<int>>::reset<int>>;",
+        "template struct Use<&pointer_concepts::ConceptConstrainedFactory<int>::create_shared<>>;",
+        "template struct Use<&pointer_concepts::ConceptConstrainedFactory<int>::create_unique<>>;",
+        "template struct Use<&pointer_concepts::ConceptConstrainedFactory<int>::create_unique_with_deleter<void (*)(int*)>>;",
+        "template size_t pointer_concepts::PolymorphicSmartPointer<std::shared_ptr<int>>::use_count<>() const;",
+        "template bool pointer_concepts::PolymorphicSmartPointer<std::shared_ptr<int>>::unique<>() const;",
+        "template struct Use<&pointer_concepts::PolymorphicSmartPointer<std::unique_ptr<int>>::reset<int>>;",
+        "template struct Use<&pointer_concepts::PolymorphicSmartPointer<std::unique_ptr<int>>::release<>>;",
+        "template struct Use<&pointer_concepts::is_expired<std::weak_ptr<int>>>;",
+        "template struct Use<&pointer_concepts::try_lock<std::weak_ptr<int>>>;",
+        "static_assert(pointer_concepts::Pointer<int*>);",
+        "static_assert(!pointer_concepts::ObservablePointer<std::unique_ptr<int>>);"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "template-specialization",
+      "hash": "27d413295bf3373a",
+      "kind": "complete",
+      "uses": [
+        "template struct specialization_patterns::PointerOperations<int>;",
+        "template struct specialization_patterns::PointerOperations<int*>;",
+        "template struct specialization_patterns::PointerOperations<std::shared_ptr<int>>;",
+        "template struct specialization_patterns::PointerOperations<std::unique_ptr<int>>;",
+        "template struct specialization_patterns::PointerOperations<std::unique_ptr<int, void (*)(int*)>>;",
+        "template struct specialization_patterns::PointerOperations<std::weak_ptr<int>>;",
+        "template struct specialization_patterns::SharedPointerWrapper<int>;",
+        "template struct specialization_patterns::UniquePointerWrapper<int>;",
+        "template struct specialization_patterns::SpecializedPointerBase<specialization_patterns::UniquePointerWrapper<int>, std::unique_ptr<int>>;",
+        "template struct specialization_patterns::AllocatorAwareDeleter<int, std::allocator<int>>;",
+        "template struct Use<&specialization_patterns::SpecializationAwareFactory<int>::create<int, int>>;",
+        "template struct Use<&specialization_patterns::SpecializationAwareFactory<int>::create<int, std::string>>;",
+        "template struct Use<&specialization_patterns::SpecializationAwareFactory<int[]>::create<int[]>>;",
+        "template struct Use<&specialization_patterns::SpecializationAwareFactory<int>::create_with_allocator<std::allocator<int>>>;",
+        "template struct specialization_patterns::BestPointerType<int>;",
+        "template struct specialization_patterns::PointerAnalysis<std::unique_ptr<int>>;"
+      ],
+      "gcc": "ok",
+      "clang": "189: non-constant-expression cannot be narrowed from type 'long' to 'size_t' (aka 'unsigned long') in initializer list [-Wc++11-narrowing]"
+    },
+    {
+      "name": "compile-time-analysis",
+      "hash": "fe770c53366f6d83",
+      "kind": "complete",
+      "uses": [
+        "template struct compile_time_analysis::PointerCompatibility<void (*)(), std::unique_ptr<int>>;",
+        "template struct compile_time_analysis::PointerValidator<std::shared_ptr<int>>;",
+        "template struct compile_time_analysis::AlgorithmSelector<std::vector<int>>;",
+        "template struct compile_time_analysis::OptimizationTraits<std::unique_ptr<int>>;",
+        "template struct compile_time_analysis::MemoryLayoutAnalyzer<int>;",
+        "template struct compile_time_analysis::PointerOperationGenerator<std::unique_ptr<int>>;",
+        "template struct compile_time_analysis::PointerCategory<std::weak_ptr<int>>;",
+        "int* get(std::weak_ptr<int>& pointer) { return compile_time_analysis::PointerOperationGenerator<std::weak_ptr<int>>::generate_get()(pointer); }"
+      ],
+      "gcc": "146: 'const class std::weak_ptr<int>' has no member named 'get'",
+      "clang": "146: no member named 'get' in 'std::weak_ptr<int>'"
+    }
+  ]
+}

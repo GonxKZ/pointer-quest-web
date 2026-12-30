@@ -1,0 +1,52 @@
+{
+  "sources": ["src/lessons/Lesson69_LowLevelMemory.tsx"],
+  "examples": [
+    {
+      "name": "cache_optimization",
+      "hash": "18b806ba1f36f1d5",
+      "kind": "complete",
+      "uses": ["template struct Use<&CacheOptimization::matrix_multiply_cache_friendly<8>>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "simd_alignment",
+      "hash": "7222771f0d6ed59e",
+      "kind": "complete",
+      "uses": ["template struct SIMDAlignment::AlignedVector<int>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "prefetching",
+      "hash": "70abc702c180631c",
+      "kind": "complete",
+      "uses": ["template struct MemoryPrefetching::PrefetchLinkedList<int>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "memory_mapping",
+      "hash": "aa46249d84f0369e",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example",
+      "hash": "cae5743d4a079a06",
+      "kind": "snippet",
+      "context": ["#include <numa.h>", "void process_element(int& element);"],
+      "uses": [
+        "template struct CacheFriendlyContainer<int>;",
+        "template struct SIMDAlignedAllocator<int>;",
+        "template struct Use<&HardwareAwareMemoryManager::optimize_access_pattern<void (*)(void*, size_t)>>;",
+        "template struct Use<&MemoryPerformanceProfiler::profile_cache_behavior<void (*)()>>;",
+        "template struct Use<&process_data_optimized<int>>;",
+        "template struct Use<&process_data_optimized<std::array<int, 4>>>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

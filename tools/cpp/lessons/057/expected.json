@@ -1,0 +1,26 @@
+{
+  "sources": ["src/lessons/Lesson57_CInteropRAIIWrappers.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "905cc8ab5b47d367",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-2",
+      "hash": "9226fcfc985dd83b",
+      "kind": "snippet",
+      "gcc": "56: 'FileHandle' has not been declared; did you mean 'file_handle'? (9 errors)",
+      "clang": "56: unknown type name 'FileHandle'; did you mean 'file_handle'? (10 errors)"
+    },
+    {
+      "name": "example-3",
+      "hash": "8266fd02dbfdba3f",
+      "kind": "complete",
+      "gcc": "130: missing terminating \" character (20 errors)",
+      "clang": "5: unknown type name 'FileHandle'; did you mean 'file_handle'? (15 errors)"
+    }
+  ]
+}

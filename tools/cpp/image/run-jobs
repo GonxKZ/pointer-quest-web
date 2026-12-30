@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Runs the `command` of each folder of /work, as many at a time as the argument says. Each folder
+# keeps what its command wrote in `output` and how it ended in `status`. A command is cut when it
+# spends its `seconds` or writes a file of more than 64 MB.
+set -euo pipefail
+
+run() {
+  cd "$1"
+  ulimit -f 65536
+  local status=0
+  timeout --kill-after=2 "$(<seconds)" bash ./command </dev/null &>output || status=$?
+  echo "$status" >status
+}
+export -f run
+
+find /work -mindepth 1 -maxdepth 1 -type d -print0 |
+  xargs --null --max-args=1 --max-procs="$1" bash -c 'run "$1"' run

@@ -1,0 +1,24 @@
+{
+  "sources": ["src/lessons/Lesson07_ConstPointers.tsx"],
+  "examples": [
+    {
+      "name": "constExamplesCode",
+      "hash": "d4d324c20771486a",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "readingRulesCode",
+      "hash": "6c421e66d1cd7948",
+      "kind": "other-language"
+    },
+    {
+      "name": "practicalUseCases",
+      "hash": "57ed125304ccf2a4",
+      "kind": "snippet",
+      "gcc": "15: 'Connection' does not name a type (2 errors)",
+      "clang": "15: unknown type name 'Connection' (2 errors)"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "sources": ["src/lessons/Lesson110_EnterprisePatternsCapstone.tsx"],
+  "examples": [
+    {
+      "name": "memory-architecture",
+      "hash": "2c07fdee1137b217",
+      "kind": "complete",
+      "gcc": "81: use of deleted function 'EnterpriseMemoryManager::PoolStats::PoolStats(const EnterpriseMemoryManager::PoolStats&)' (5 errors)",
+      "clang": "81: call to implicitly-deleted copy constructor of 'PoolStats'"
+    },
+    {
+      "name": "raii-patterns",
+      "hash": "d9e154067031af59",
+      "kind": "complete",
+      "uses": [
+        "template struct Use<&TransactionManager::Transaction::add_action<void (*)(), void (*)()>>;",
+        "template struct EnterpriseResourceManager<int>;"
+      ],
+      "gcc": "24: no matching function for call to 'std::unique_ptr<int, std::function<void(int*)> >::unique_ptr(std::unique_ptr<int, std::default_delete<int> >, EnterpriseResourceManager<int>::acquire_resource()::<lambda(int*)>)'",
+      "clang": "24: no matching constructor for initialization of 'std::unique_ptr<int, ResourceDeleter>' (aka 'unique_ptr<int, function<void (int *)>>')"
+    },
+    {
+      "name": "performance-patterns",
+      "hash": "eacbd16a5c59ce8c",
+      "kind": "complete",
+      "uses": [
+        "template struct intrusive_ptr<intrusive_ref_counter>;",
+        "template struct LockFreeObjectPool<int>;",
+        "template struct Use<&LockFreeObjectPool<int>::acquire<int>>;"
+      ],
+      "gcc": "127: no matching function for call to 'std::unique_ptr<int, std::default_delete<int> >::unique_ptr(int*&, LockFreeObjectPool<int>::acquire<int>(int&&)::<lambda(int*)>)' (2 errors)",
+      "clang": "127: no matching constructor for initialization of 'std::unique_ptr<int>'"
+    },
+    {
+      "name": "error-handling",
+      "hash": "d9a13e71d93eb5aa",
+      "kind": "complete",
+      "gcc": "113: binding reference of type 'std::lock_guard<std::mutex>::mutex_type&' {aka 'std::mutex&'} to 'const std::mutex' discards qualifiers",
+      "clang": "113: no matching constructor for initialization of 'std::lock_guard<std::mutex>'"
+    },
+    {
+      "name": "scalable-resources",
+      "hash": "b7c578e18a977844",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "288: no matching constructor for initialization of 'std::shared_lock<std::shared_mutex>'"
+    },
+    {
+      "name": "monitoring-debugging",
+      "hash": "1c95d01ef57e3c9c",
+      "kind": "complete",
+      "uses": [
+        "template struct DebuggableSharedPtr<int>;",
+        "template DebuggableSharedPtr<int>::DebuggableSharedPtr(std::string, int &&);"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

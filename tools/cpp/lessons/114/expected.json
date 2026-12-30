@@ -1,0 +1,47 @@
+{
+  "sources": ["src/lessons/Lesson114_ConcurrencyPatternsAdvanced.tsx"],
+  "examples": [
+    {
+      "name": "advanced-synchronization",
+      "hash": "b0919d7a7cd5afe2",
+      "kind": "complete",
+      "uses": [
+        "template struct advanced_sync::LockFreeSharedPtr<int>;",
+        "template struct advanced_sync::RCUProtectedData<int>;",
+        "template struct advanced_sync::WaitFreeQueue<int>;",
+        "template struct Use<&advanced_sync::RCUProtectedData<int>::update<void (*)(int)>>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "wait-free-algorithms",
+      "hash": "420389f2ff42c64f",
+      "kind": "complete",
+      "gcc": "105: 'next' was not declared in this scope [-Wtemplate-body]",
+      "clang": "105: use of undeclared identifier 'next'; did you mean 'std::next'?"
+    },
+    {
+      "name": "memory-ordering",
+      "hash": "bee7b1560dc13dc2",
+      "kind": "complete",
+      "gcc": "24: no matching function for call to 'std::atomic<long unsigned int>::fetch_add(int, const std::memory_order&) const' [-Wtemplate-body]",
+      "clang": "24: no matching member function for call to 'fetch_add'"
+    },
+    {
+      "name": "concurrent-data-structures",
+      "hash": "b23cb6b4754d1f88",
+      "kind": "complete",
+      "uses": [
+        "template struct concurrent_structures::ConcurrentObjectPool<int>;",
+        "template struct concurrent_structures::ConcurrentHashTable<int, int, 8>;",
+        "template struct concurrent_structures::RWLockConcurrentMap<int, int>;",
+        "template struct concurrent_structures::ConcurrentQueue<int>;",
+        "template struct Use<&concurrent_structures::RWLockConcurrentMap<int, int>::bulk_insert<std::vector<std::pair<int, std::shared_ptr<int>>>>>;",
+        "template struct Use<&concurrent_structures::RWLockConcurrentMap<int, int>::erase_if<bool (*)(int, std::shared_ptr<int>)>>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

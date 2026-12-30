@@ -1,0 +1,68 @@
+{
+  "sources": ["src/lessons/Lesson34_SharedPtrArray.tsx"],
+  "examples": [
+    {
+      "name": "getCurrentExample",
+      "hash": "8e5295046045b716",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "getCurrentExample-2",
+      "hash": "8be556d5a9a3ca48",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "getCurrentExample-3",
+      "hash": "398e5e56d8be85bb",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "getCurrentExample-4",
+      "hash": "03a0d542c7a1036c",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example",
+      "hash": "fb9806077bd88ad1",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-2",
+      "hash": "c783ea9df2733aaa",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-3",
+      "hash": "09bd10cd002c6944",
+      "kind": "snippet",
+      "gcc": "11: conflicting declaration 'constexpr const auto size'",
+      "clang": "11: redefinition of 'size'"
+    },
+    {
+      "name": "example-4",
+      "hash": "fded59c24404d9bb",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-5",
+      "hash": "bf92009ad674aaa5",
+      "kind": "snippet",
+      "gcc": "21: 'i' was not declared in this scope",
+      "clang": "21: use of undeclared identifier 'i' (6 errors)"
+    }
+  ]
+}

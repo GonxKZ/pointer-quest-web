@@ -1,0 +1,42 @@
+{
+  "sources": ["src/lessons/Lesson21_ConstDeep.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "cadb585949a225c7",
+      "kind": "other-language",
+      "note": "The page shows a JavaScript list instead of the C++ in it"
+    },
+    {
+      "name": "example-2",
+      "hash": "1d207c2d710cbc83",
+      "kind": "other-language",
+      "note": "The page shows a JavaScript list instead of the C++ in it"
+    },
+    {
+      "name": "example-3",
+      "hash": "19d33540773f8492",
+      "kind": "other-language",
+      "note": "The page shows a JavaScript list instead of the C++ in it"
+    },
+    {
+      "name": "example-4",
+      "hash": "41d56566eac46229",
+      "kind": "other-language",
+      "note": "The page shows a JavaScript list instead of the C++ in it"
+    },
+    {
+      "name": "example-5",
+      "hash": "70718aa806d35e88",
+      "kind": "other-language",
+      "note": "The page shows a JavaScript list instead of the C++ in it"
+    },
+    {
+      "name": "example-6",
+      "hash": "d4c317791e08be2a",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

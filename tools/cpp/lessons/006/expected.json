@@ -1,0 +1,31 @@
+{
+  "sources": ["src/lessons/Lesson06_ArrayAllocation.tsx"],
+  "examples": [
+    {
+      "name": "cppCode",
+      "hash": "747fe9d6725f7293",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "contractCode",
+      "hash": "79816c2623dc131c",
+      "kind": "other-language"
+    },
+    {
+      "name": "raiiSolutionsCode",
+      "hash": "480dead59b153c98",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "whyItMattersCode",
+      "hash": "28a70bea09003413",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

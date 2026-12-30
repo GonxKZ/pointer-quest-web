@@ -1,0 +1,35 @@
+{
+  "sources": ["src/lessons/Lesson59_SharedOwnerWithViewAliasing.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "95f60d85780f6a74",
+      "kind": "complete",
+      "uses": ["template struct Use<&AliasingPatterns::getBaseView<int, int>>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-2",
+      "hash": "1694566cbd0e589e",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-3",
+      "hash": "81a2decff97bdb9c",
+      "kind": "complete",
+      "uses": [
+        "template struct AliasingUtilities<std::string>;",
+        "template struct Use<&ThreadSafeAliasing::thread_safe_member_access<std::string, int>>;",
+        "template struct Use<&AliasingUtilities<std::string>::safe_downcast<std::string>>;",
+        "template struct Use<&AliasingUtilities<std::string>::create_member_views<>>;",
+        "template struct Use<&AliasingUtilities<std::string>::conditional_member_access<int>>;",
+        "template struct Use<&AliasingUtilities<std::string>::create_array_slice<std::string>>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "sources": ["src/lessons/Lesson91_TaggedPointers.tsx"],
+  "examples": [
+    {
+      "name": "basic_tagging",
+      "hash": "bdc00b5fcd8be9f2",
+      "kind": "complete",
+      "gcc": "10: invalid application of '__alignof__' to incomplete type 'Node'",
+      "clang": "10: invalid application of 'alignof' to an incomplete type 'Node'"
+    },
+    {
+      "name": "union_tagging",
+      "hash": "79377681ed263964",
+      "kind": "complete",
+      "uses": ["template struct UnionTaggedPointer<>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "template_tagging",
+      "hash": "4fd73fbb07f6e085",
+      "kind": "complete",
+      "gcc": "23: invalid application of '__alignof__' to incomplete type 'TreeNode'",
+      "clang": "23: invalid application of 'alignof' to an incomplete type 'TreeNode'"
+    },
+    {
+      "name": "gc_tagging",
+      "hash": "1a3dc184bbe7c95d",
+      "kind": "complete",
+      "uses": ["template struct Use<&GCTaggedPointer::as<int>>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "platform_specific",
+      "hash": "775c9401a626d448",
+      "kind": "complete",
+      "uses": [
+        "template struct X86TaggedPointer<int>;",
+        "template struct GenericTaggedPointer<int>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "performance_analysis",
+      "hash": "c0bafe3316e0b0c3",
+      "kind": "complete",
+      "uses": ["template struct BenchmarkTaggedPointer<int>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

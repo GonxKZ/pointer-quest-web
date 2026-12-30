@@ -1,0 +1,81 @@
+{
+  "sources": ["src/lessons/Lesson94_OpaquePointers.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "1d64be7673a53527",
+      "kind": "complete",
+      "context": ["#include <sqlite3.h>"],
+      "gcc": "21: invalid application of 'sizeof' to incomplete type 'sqlite3'",
+      "clang": "21: invalid application of 'sizeof' to an incomplete type 'sqlite3'"
+    },
+    {
+      "name": "example-2",
+      "hash": "25c30c1c33a042b0",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-3",
+      "hash": "b5cb97ebc0d69c83",
+      "kind": "complete",
+      "uses": [
+        "template struct OpaqueHandle<DatabaseTag>;",
+        "template struct CApiWrapper<int, nullptr>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-4",
+      "hash": "ec476a87293dccc8",
+      "kind": "snippet",
+      "note": "It needs Vulkan and a header that does not exist",
+      "gcc": "55: graphics_api.h: No such file or directory",
+      "clang": "55: 'graphics_api.h' file not found"
+    },
+    {
+      "name": "example-5",
+      "hash": "661c0d1949f74fd0",
+      "kind": "complete",
+      "uses": [
+        "template struct OpaquePtr<int>;",
+        "template struct Use<&make_opaque<int, int>>;",
+        "template OpaquePtr<int, void (*)(int*)>::OpaquePtr(int*, void (*&&)(int*));",
+        "template struct OpaquePtr<int[]>;",
+        "template struct Use<&make_opaque_array<int>>;",
+        "struct Window { static void destroy(void*); };",
+        "template struct TypedOpaqueHandle<Window>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-6",
+      "hash": "518ac33b68f610ba",
+      "kind": "complete",
+      "uses": [
+        "template struct RefCountedOpaquePtr<int>;",
+        "struct Counted : IntrusiveRefCounted {};",
+        "template struct IntrusivePtr<Counted>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-7",
+      "hash": "b058b245a10cb798",
+      "kind": "complete",
+      "gcc": "43: 'ptr_' was not declared in this scope [-Wtemplate-body] (4 errors)",
+      "clang": "43: use of undeclared identifier 'ptr_' (4 errors)"
+    },
+    {
+      "name": "example-8",
+      "hash": "0b5e8494003e6e2d",
+      "kind": "snippet",
+      "gcc": "43: 'DeviceDesc' does not name a type; did you mean 'Device'? (7 errors)",
+      "clang": "43: unknown type name 'DeviceDesc' (5 errors)"
+    }
+  ]
+}

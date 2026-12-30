@@ -1,0 +1,48 @@
+{
+  "sources": ["src/lessons/Lesson30_PlacementNew.tsx"],
+  "examples": [
+    {
+      "name": "getCurrentExample",
+      "hash": "074558ee75a9f6a6",
+      "kind": "snippet",
+      "note": "The page fills in what goes between ${ and }",
+      "gcc": "2: '$' was not declared in this scope (13 errors)",
+      "clang": "2: use of undeclared identifier '$' (5 errors)"
+    },
+    {
+      "name": "example",
+      "hash": "d37e101a3ecd6cf2",
+      "kind": "snippet",
+      "gcc": "9: 'Widget' was not declared in this scope (4 errors)",
+      "clang": "9: unknown type name 'Widget' (2 errors)"
+    },
+    {
+      "name": "example-2",
+      "hash": "3babb2868ae87108",
+      "kind": "snippet",
+      "gcc": "8: expected unqualified-id before 'if' (2 errors)",
+      "clang": "8: expected unqualified-id (2 errors)"
+    },
+    {
+      "name": "example-3",
+      "hash": "c9b1d618a93585e6",
+      "kind": "snippet",
+      "gcc": "3: 'Widget' was not declared in this scope (8 errors)",
+      "clang": "3: unknown type name 'Widget' (7 errors)"
+    },
+    {
+      "name": "example-4",
+      "hash": "5488ae7830fbe29b",
+      "kind": "snippet",
+      "gcc": "24: 'Widget' was not declared in this scope (6 errors)",
+      "clang": "24: use of undeclared identifier 'Widget' (4 errors)"
+    },
+    {
+      "name": "example-5",
+      "hash": "e888582dd87a6972",
+      "kind": "snippet",
+      "gcc": "44: 'CriticalController' does not name a type (2 errors)",
+      "clang": "44: unknown type name 'CriticalController' (4 errors)"
+    }
+  ]
+}

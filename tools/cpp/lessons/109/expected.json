@@ -1,0 +1,47 @@
+{
+  "sources": ["src/lessons/Lesson109_ModernCppFeaturesIntegration.tsx"],
+  "examples": [
+    {
+      "name": "examples",
+      "hash": "222b90983d844025",
+      "kind": "complete",
+      "gcc": "245: template constraint failure for 'template<class Resource>  requires  RAIIResource<Resource> class ConstrainedResourcePointer' (3 errors)",
+      "clang": "245: constraints not satisfied for class template 'ConstrainedResourcePointer' [with Resource = MockResource] (2 errors)"
+    },
+    {
+      "name": "examples-2",
+      "hash": "373bfafa2e4f54b4",
+      "kind": "complete",
+      "gcc": "23: 'SmartPointerLike' was not declared in this scope (15 errors)",
+      "clang": "23: use of undeclared identifier 'SmartPointerLike' (7 errors)"
+    },
+    {
+      "name": "examples-3",
+      "hash": "79f8b533a22c2843",
+      "kind": "complete",
+      "gcc": "35: 'SmartPointerLike' has not been declared [-Wtemplate-body] (9 errors)",
+      "clang": "35: unknown type name 'SmartPointerLike' (5 errors)"
+    },
+    {
+      "name": "examples-4",
+      "hash": "ab7a0ea770be8b8e",
+      "kind": "complete",
+      "gcc": "4: 'module' does not name a type (108 errors)",
+      "clang": "6: header file <memory> (aka '/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/c++/15/memory') cannot be imported because it is not known to be a header unit (33 errors)"
+    },
+    {
+      "name": "examples-5",
+      "hash": "2972a1c8f5a9f702",
+      "kind": "complete",
+      "gcc": "387: no matching function for call to 'span_from_string_view(span_stringview_integration::smart_string_view&)'",
+      "clang": "387: no matching function for call to 'span_from_string_view'"
+    },
+    {
+      "name": "examples-6",
+      "hash": "29796c97b4d75cfa",
+      "kind": "complete",
+      "gcc": "504: template constraint failure for 'template<class ... PtrTypes>  requires (... && PointerLike<PtrTypes>) struct advanced_metaprogramming::pointer_pack_traits' (26 errors)",
+      "clang": "504: constraints not satisfied for class template 'pointer_pack_traits' [with PtrTypes = <std::unique_ptr<int>, std::shared_ptr<int>, std::weak_ptr<int>>] (9 errors)"
+    }
+  ]
+}

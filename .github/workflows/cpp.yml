@@ -1,0 +1,75 @@
+name: cpp
+
+# A pull request checks the lessons that it changes, or all of them if it changes the check itself.
+# Everywhere else it checks all of them
+on:
+  workflow_call:
+  # It runs on its own until ci.yml calls it
+  pull_request:
+    paths:
+      - src/lessons/**
+      - src/catalog/**
+      - tools/cpp/**
+      - .github/workflows/cpp.yml
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+# In a call, github.workflow is the name of the caller, which already holds the group without the prefix
+concurrency:
+  group: cpp-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  tool:
+    name: Tests of the C++ check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+
+      - name: Test the check
+        # Node ends with 0 when it finds nothing to run
+        run: |
+          node --test --test-concurrency=1 \
+            --test-reporter=spec --test-reporter-destination=stdout \
+            --test-reporter=tap --test-reporter-destination="$RUNNER_TEMP/tests.tap" \
+            "tools/cpp/**/*.test.mjs"
+          if ! grep --quiet '^# tests [1-9]' "$RUNNER_TEMP/tests.tap"; then
+            echo "::error::There are no tests in tools/cpp"
+            exit 1
+          fi
+
+  lessons:
+    name: C++ of the lessons, ${{ matrix.shard }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1/3, 2/3, 3/3]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # GitHub tests a pull request already merged, and its first parent is the branch it goes to
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+
+      - name: Compile the C++ of the lessons
+        run: >-
+          node tools/cpp/check.mjs --shard ${{ matrix.shard }}
+          ${{ github.event_name == 'pull_request' && '--since HEAD^1' || '' }}

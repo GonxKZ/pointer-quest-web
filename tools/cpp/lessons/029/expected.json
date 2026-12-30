@@ -1,0 +1,73 @@
+{
+  "sources": ["src/lessons/Lesson29_Alignment.tsx"],
+  "examples": [
+    {
+      "name": "packed",
+      "hash": "7fa30e3b6de3e833",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "default",
+      "hash": "c3badb2429cdf481",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "aligned_8",
+      "hash": "4f52bd06093599f6",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "aligned_16",
+      "hash": "f78a0c1c1937128b",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "aligned_64",
+      "hash": "d890a8a14bca9fb5",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example",
+      "hash": "47f9ead4a6aa6cc5",
+      "kind": "other-language"
+    },
+    {
+      "name": "example-2",
+      "hash": "a6e2777aa416376e",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-3",
+      "hash": "8a2a22ca4a782213",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-4",
+      "hash": "b35361781caa0803",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-5",
+      "hash": "f9d8c4c7f0483939",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

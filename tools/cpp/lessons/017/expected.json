@@ -1,0 +1,29 @@
+{
+  "sources": ["src/lessons/Lesson17_MakeShared.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "d178e4575cb916aa",
+      "kind": "snippet",
+      "gcc": "2: 'Widget' was not declared in this scope (3 errors)",
+      "clang": "2: use of undeclared identifier 'Widget' (4 errors)"
+    },
+    {
+      "name": "example-2",
+      "hash": "aa0cc8e85966844b",
+      "kind": "other-language"
+    },
+    {
+      "name": "example-3",
+      "hash": "9834dbcf8fa1516f",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-4",
+      "hash": "d3bce3dfa356d164",
+      "kind": "other-language"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "sources": ["src/lessons/Lesson60_FinalExamination.tsx"],
+  "examples": [
+    {
+      "name": "codeSnippet",
+      "hash": "beb1216175f92364",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "fix",
+      "hash": "8798e977bb462465",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "codeSnippet-2",
+      "hash": "e44b0a69ecae6d59",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "fix-2",
+      "hash": "61f1255b6c1e2375",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "codeSnippet-3",
+      "hash": "a078f82089f7a589",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "fix-3",
+      "hash": "1bbc4dbab10ec96d",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "codeSnippet-4",
+      "hash": "3fce236531f57bbb",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "fix-4",
+      "hash": "c2f7d92dcb8ffcf4",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "codeSnippet-5",
+      "hash": "f23f27117866c66b",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "fix-5",
+      "hash": "0780321303520ab4",
+      "kind": "snippet",
+      "gcc": "3: 'Widget' was not declared in this scope; did you mean 'widget'? (4 errors)",
+      "clang": "3: use of undeclared identifier 'Widget'; did you mean 'widget'? (2 errors)"
+    },
+    {
+      "name": "codeSnippet-6",
+      "hash": "5310466a5e684f70",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "fix-6",
+      "hash": "e99d99ebd6f5a780",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "codeSnippet-7",
+      "hash": "c6ab8109af3e29b9",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "fix-7",
+      "hash": "07e9dc3d1282ac39",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "codeSnippet-8",
+      "hash": "cbe8d7d71c004759",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "fix-8",
+      "hash": "a0f9cd1baa86548a",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "sources": ["src/lessons/Lesson77_StringOptimization.tsx"],
+  "examples": [
+    {
+      "name": "sso_analysis",
+      "hash": "7573897b984ed667",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "simd_operations",
+      "hash": "5bf3bb6a9e36a16e",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "string_interning",
+      "hash": "fc1f2a7b34c1d7ec",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "rope_structures",
+      "hash": "5d252eb4c5bdd1f4",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

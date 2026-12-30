@@ -1,0 +1,19 @@
+{
+  "sources": ["src/lessons/Lesson12_UniquePtrMovable.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "38db64a62a9d299e",
+      "kind": "deliberate-error",
+      "gcc": "9: use of deleted function 'std::unique_ptr<_Tp, _Dp>::unique_ptr(const std::unique_ptr<_Tp, _Dp>&) [with _Tp = int; _Dp = std::default_delete<int>]' (2 errors)",
+      "clang": "9: call to deleted constructor of '__detail::__unique_ptr_t<int>' (aka 'unique_ptr<int>') (2 errors)"
+    },
+    {
+      "name": "example-2",
+      "hash": "9144e0549c71a444",
+      "kind": "snippet",
+      "gcc": "2: 'ptr1' was not declared in this scope",
+      "clang": "2: use of undeclared identifier 'ptr1' (4 errors)"
+    }
+  ]
+}

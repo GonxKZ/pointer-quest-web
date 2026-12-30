@@ -1,0 +1,121 @@
+{
+  "sources": ["src/lessons/Lesson86_RAIIScopeGuards.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "0a628b7ac3489092",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-translated",
+      "hash": "8ce038494ce8657f",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-2",
+      "hash": "23f752fc2787fc01",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-2-translated",
+      "hash": "bb6a5adcca23b575",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-3",
+      "hash": "b6f5abfec81e5e64",
+      "kind": "complete",
+      "uses": [
+        "template struct ConditionalScopeGuard<void (*)()>;",
+        "template struct Use<&make_scope_exit<void (*)()>>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-3-translated",
+      "hash": "bd28c1f3ae1ae574",
+      "kind": "complete",
+      "uses": [
+        "template struct ConditionalScopeGuard<void (*)()>;",
+        "template struct Use<&make_scope_exit<void (*)()>>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-4",
+      "hash": "bf74865a5687be91",
+      "kind": "snippet",
+      "gcc": "9: 'ScopeGuard' was not declared in this scope (13 errors)",
+      "clang": "9: use of undeclared identifier 'ScopeGuard' (4 errors)"
+    },
+    {
+      "name": "example-4-translated",
+      "hash": "603c5391eeed9867",
+      "kind": "snippet",
+      "gcc": "9: 'ScopeGuard' was not declared in this scope (13 errors)",
+      "clang": "9: use of undeclared identifier 'ScopeGuard' (4 errors)"
+    },
+    {
+      "name": "example-5",
+      "hash": "eed4cf923ab6213f",
+      "kind": "complete",
+      "uses": [
+        "template struct LambdaScopeGuard<void (*)()>;",
+        "template struct SafeLambdaGuard<void (*)()>;",
+        "template SafeLambdaGuard<void (*)()>::SafeLambdaGuard(std::function<void()> &&);"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-5-translated",
+      "hash": "b21a8211dbbbdd15",
+      "kind": "complete",
+      "uses": [
+        "template struct LambdaScopeGuard<void (*)()>;",
+        "template struct SafeLambdaGuard<void (*)()>;",
+        "template SafeLambdaGuard<void (*)()>::SafeLambdaGuard(std::function<void()> &&);"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-6",
+      "hash": "59b6f3cfe2dcec99",
+      "kind": "complete",
+      "gcc": "234: no matching function for call to 'make_multi_resource_guard(std::string&, std::string&, int&, std::vector<std::function<void()> >)' (4 errors)",
+      "clang": "234: no matching function for call to 'make_multi_resource_guard' (4 errors)"
+    },
+    {
+      "name": "example-6-translated",
+      "hash": "0ba6bdfb40ee0ab7",
+      "kind": "complete",
+      "gcc": "234: no matching function for call to 'make_multi_resource_guard(std::string&, std::string&, int&, std::vector<std::function<void()> >)' (4 errors)",
+      "clang": "234: no matching function for call to 'make_multi_resource_guard' (4 errors)"
+    },
+    {
+      "name": "example-7",
+      "hash": "9d5fd597d2671db3",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-8",
+      "hash": "7045aadb1705113c",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

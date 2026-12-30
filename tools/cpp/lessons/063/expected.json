@@ -1,0 +1,89 @@
+{
+  "sources": ["src/lessons/Lesson63_Launder.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "1d8e5551b628a9d1",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-2",
+      "hash": "19866d87ccf7b0dd",
+      "kind": "snippet",
+      "gcc": "7: 'storage' was not declared in this scope",
+      "clang": "7: use of undeclared identifier 'storage' (2 errors)"
+    },
+    {
+      "name": "example-3",
+      "hash": "aa959c9d02383609",
+      "kind": "snippet",
+      "gcc": "5: 'storage' was not declared in this scope",
+      "clang": "5: use of undeclared identifier 'storage' (2 errors)"
+    },
+    {
+      "name": "example-4",
+      "hash": "a375de4b1e946c8c",
+      "kind": "snippet",
+      "gcc": "7: 'storage' was not declared in this scope",
+      "clang": "7: use of undeclared identifier 'storage' (2 errors)"
+    },
+    {
+      "name": "example-5",
+      "hash": "68468f1af5a25265",
+      "kind": "snippet",
+      "gcc": "7: 'storage' was not declared in this scope",
+      "clang": "7: use of undeclared identifier 'storage' (2 errors)"
+    },
+    {
+      "name": "example-6",
+      "hash": "d73b03047ddf8899",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-7",
+      "hash": "93011bd147300a46",
+      "kind": "complete",
+      "uses": [
+        "template struct LaunderPtr<int>;",
+        "template LaunderPtr<int>::LaunderPtr(void *, int &&);",
+        "template struct Use<&LaunderPtr<int>::replace<int>>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-8",
+      "hash": "e6a6e5926082b75a",
+      "kind": "complete",
+      "gcc": "18: 'Widget' was not declared in this scope (7 errors)",
+      "clang": "18: use of undeclared identifier 'Widget' (6 errors)"
+    },
+    {
+      "name": "example-9",
+      "hash": "0c677b8b5e0b8bdd",
+      "kind": "other-language"
+    },
+    {
+      "name": "example-10",
+      "hash": "e8b183d601fd9be2",
+      "kind": "complete",
+      "uses": [
+        "template struct Use<&LaunderingPool::construct<int>>;",
+        "template struct Use<&LaunderingPool::replace<int, int>>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-11",
+      "hash": "716c58bc32d54211",
+      "kind": "complete",
+      "gcc": "34: expected primary-expression before ';' token (9 errors)",
+      "clang": "34: expected expression (5 errors)"
+    }
+  ]
+}

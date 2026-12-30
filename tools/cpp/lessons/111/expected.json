@@ -1,0 +1,61 @@
+{
+  "sources": ["src/lessons/Lesson111_ReleaseManagementPatterns.tsx"],
+  "examples": [
+    {
+      "name": "versioning-strategies",
+      "hash": "68614fba9c219a36",
+      "kind": "complete",
+      "gcc": "156: no matching function for call to 'std::atomic<long unsigned int>::fetch_add(int) const' [-Wtemplate-body] (4 errors)",
+      "clang": "156: no matching member function for call to 'fetch_add' (6 errors)"
+    },
+    {
+      "name": "abi-compatibility",
+      "hash": "ab5be0d204515b9a",
+      "kind": "complete",
+      "uses": [
+        "template struct Use<&abi_stable::ABIStableFactory::create_v1_0<int>>;",
+        "template struct Use<&abi_stable::ABIStableFactory::create_v1_1<int>>;",
+        "template abi_stable::OpaqueHandle::OpaqueHandle(int *);",
+        "template struct Use<&abi_stable::OpaqueHandle::get<int>>;",
+        "template struct abi_stable::SharedPtrABI_V1_0<int>;",
+        "template struct abi_stable::SharedPtrABI_V1_1<int>;",
+        "template struct Use<&abi_stable::SharedPtrABI_V1_1<int>::thread_safe_apply<void (*)(int)>>;",
+        "template struct abi_stable::VersionedInterface<abi_stable::ABIVersion<1, 0>>;",
+        "template struct Use<&abi_stable::ABIStableFactory::create_compatible<int>>;",
+        "template struct abi_stable::ABIMigrationHelper<abi_stable::SharedPtrABI_V1_0<int>, abi_stable::SharedPtrABI_V1_1<int>>;"
+      ],
+      "gcc": "181: could not convert 'abi_stable::ABIStableFactory::create_v1_1<int>(ptr)' from 'unique_ptr<VersionedInterface<ABIVersion<[...],1>>>' to 'unique_ptr<VersionedInterface<ABIVersion<[...],0>>>' (2 errors)",
+      "clang": "201: no type named 'element_type' in 'abi_stable::SharedPtrABI_V1_1<int>' (2 errors)"
+    },
+    {
+      "name": "backward-compatibility",
+      "hash": "3c3567b60c0badd7",
+      "kind": "complete",
+      "uses": [
+        "template struct backward_compat::MultiVersionWrapper<int>;",
+        "template struct backward_compat::CompatibleSmartPtr<double>;",
+        "template struct backward_compat::LegacySmartPtr<int>;",
+        "template backward_compat::CompatibleSmartPtr<int>::CompatibleSmartPtr();",
+        "template struct Use<&backward_compat::CompatibleSmartPtr<int>::reset<int>>;",
+        "template struct Use<&backward_compat::MultiVersionWrapper<int>::is_compatible<8>>;",
+        "template struct Use<&backward_compat::MultiVersionWrapper<int>::create<1, int>>;",
+        "template struct Use<&backward_compat::MultiVersionWrapper<int>::migrate<2>>;",
+        "template struct Use<&backward_compat::MultiVersionWrapper<int>::apply_if_supported<bool (*)(backward_compat::CompatibleSmartPtr<int>&)>>;"
+      ],
+      "gcc": "127: use of deleted function 'backward_compat::MultiVersionWrapper<int>::MultiVersionWrapper()' (10 errors)",
+      "clang": "127: call to implicitly-deleted default constructor of 'MultiVersionWrapper<int>' (7 errors)"
+    },
+    {
+      "name": "migration-strategies",
+      "hash": "ba03efe510c09efd",
+      "kind": "complete",
+      "uses": [
+        "template struct migration::StrategyBasedMigrator<int, int>;",
+        "template struct migration::AutoMigrationOrchestrator<int, int>;",
+        "template struct migration::MigrationManager<int, int>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

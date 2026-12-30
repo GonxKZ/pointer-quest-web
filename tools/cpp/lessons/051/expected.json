@@ -1,0 +1,40 @@
+{
+  "sources": ["src/lessons/Lesson51_SharedPtrMultipleInheritance.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "68af66cc1441890f",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-2",
+      "hash": "8dec1c6fbe7ad6d0",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-3",
+      "hash": "f947855a04e23d8e",
+      "kind": "complete",
+      "gcc": "6: 'Bottom' was not declared in this scope (32 errors)",
+      "clang": "6: use of undeclared identifier 'Bottom' (13 errors)"
+    },
+    {
+      "name": "example-4",
+      "hash": "4dd291941bac1c9d",
+      "kind": "snippet",
+      "gcc": "5: 'Bottom' was not declared in this scope (20 errors)",
+      "clang": "5: use of undeclared identifier 'Bottom' (7 errors)"
+    },
+    {
+      "name": "example-5",
+      "hash": "658060228c2aee78",
+      "kind": "complete",
+      "gcc": "38: comparison between distinct pointer types 'std::__shared_ptr<lesson()::BestPractices::ProperBase1, __gnu_cxx::_S_atomic>::element_type*' {aka 'lesson()::BestPractices::ProperBase1*'} and 'std::__shared_ptr<lesson()::BestPractices::ProperBase2, __gnu_cxx::_S_atomic>::element_type*' {aka 'lesson()::BestPractices::ProperBase2*'} lacks a cast (2 errors)",
+      "clang": "38: comparison of distinct pointer types ('element_type *' (aka 'BestPractices::ProperBase1 *') and 'element_type *' (aka 'BestPractices::ProperBase2 *')) (2 errors)"
+    }
+  ]
+}

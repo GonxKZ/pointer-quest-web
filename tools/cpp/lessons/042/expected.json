@@ -1,0 +1,41 @@
+{
+  "sources": ["src/lessons/Lesson42_FactoryPatterns.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "1486476d115abb28",
+      "kind": "other-language",
+      "note": "The page shows a JavaScript list instead of the C++ in it"
+    },
+    {
+      "name": "example-2",
+      "hash": "042659c8bfdd85ff",
+      "kind": "other-language",
+      "note": "The page shows a JavaScript list instead of the C++ in it"
+    },
+    {
+      "name": "example-3",
+      "hash": "e0e0f962022d46db",
+      "kind": "other-language",
+      "note": "The page shows a JavaScript list instead of the C++ in it"
+    },
+    {
+      "name": "example-4",
+      "hash": "0e1890055ece66ba",
+      "kind": "other-language",
+      "note": "The page shows a JavaScript list instead of the C++ in it"
+    },
+    {
+      "name": "example-5",
+      "hash": "a6b28089cbc2f4a9",
+      "kind": "other-language",
+      "note": "The page shows a JavaScript list instead of the C++ in it"
+    },
+    {
+      "name": "example-6",
+      "hash": "75e26d3796f30919",
+      "kind": "other-language",
+      "note": "The page shows a JavaScript list instead of the C++ in it"
+    }
+  ]
+}

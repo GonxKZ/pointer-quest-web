@@ -1,0 +1,30 @@
+{
+  "sources": ["src/lessons/Lesson18_EnableSharedFromThis.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "83a10724e670083b",
+      "kind": "other-language",
+      "note": "The page shows a JavaScript list instead of the C++ in it"
+    },
+    {
+      "name": "example-2",
+      "hash": "bdf8c54968968a40",
+      "kind": "snippet",
+      "gcc": "2: 'Widget' does not name a type (2 errors)",
+      "clang": "2: unknown type name 'Widget'"
+    },
+    {
+      "name": "example-3",
+      "hash": "02bc6b833ceccf8d",
+      "kind": "other-language",
+      "note": "The page shows a JavaScript list instead of the C++ in it"
+    },
+    {
+      "name": "example-4",
+      "hash": "4706a550bd98baf8",
+      "kind": "other-language",
+      "note": "The page shows a JavaScript list instead of the C++ in it"
+    }
+  ]
+}

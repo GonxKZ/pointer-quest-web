@@ -1,0 +1,35 @@
+{
+  "sources": ["src/lessons/Lesson43_MakeSharedPerformance.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "a765950131d1f18d",
+      "kind": "other-language",
+      "note": "The page shows a JavaScript list instead of the C++ in it"
+    },
+    {
+      "name": "example-2",
+      "hash": "6d6162083b3c2638",
+      "kind": "other-language",
+      "note": "The page shows a JavaScript list instead of the C++ in it"
+    },
+    {
+      "name": "example-3",
+      "hash": "5767dbd96c43ae53",
+      "kind": "other-language",
+      "note": "The page shows a JavaScript list instead of the C++ in it"
+    },
+    {
+      "name": "example-4",
+      "hash": "69f1158b5c22721f",
+      "kind": "other-language",
+      "note": "The page shows a JavaScript list instead of the C++ in it"
+    },
+    {
+      "name": "example-5",
+      "hash": "823e5b9454362b85",
+      "kind": "other-language",
+      "note": "The page shows a JavaScript list instead of the C++ in it"
+    }
+  ]
+}

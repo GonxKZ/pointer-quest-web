@@ -1,0 +1,44 @@
+{
+  "sources": ["src/lessons/Lesson82_MakeShared.tsx"],
+  "examples": [
+    {
+      "name": "allocation_comparison",
+      "hash": "55cd5540d327c95b",
+      "kind": "complete",
+      "uses": [
+        "template struct TrackingAllocator<int>;",
+        "template TrackingAllocator<int>::TrackingAllocator(const TrackingAllocator<double> &);"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "exception_safety",
+      "hash": "4831023b41d45f36",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "performance_analysis",
+      "hash": "f7e6f708db886e1c",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "custom_implementation",
+      "hash": "6c3eeb82806fefc5",
+      "kind": "complete",
+      "uses": [
+        "template struct custom_shared_ptr<int>;",
+        "template struct CustomControlBlock<int>;",
+        "template struct Use<&ObjectFactory<int>::create_pooled<>>;",
+        "template struct ObjectFactory<int>;",
+        "template struct ThreadSafeCache<int, int>;"
+      ],
+      "gcc": "131: 'int* custom_shared_ptr<int>::ptr_' is private within this context (2 errors)",
+      "clang": "ok"
+    }
+  ]
+}

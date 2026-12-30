@@ -1,0 +1,40 @@
+{
+  "sources": ["src/lessons/Lesson112_StdFunctionPointerCallbacks.tsx"],
+  "examples": [
+    {
+      "name": "function-wrappers",
+      "hash": "41df5f74ffc8982d",
+      "kind": "complete",
+      "gcc": "146: use of deleted function 'function_callbacks::ManagedCallback<void(int)>& function_callbacks::ManagedCallback<void(int)>::operator=(function_callbacks::ManagedCallback<void(int)>&&)' (5 errors)",
+      "clang": "146: object of type 'function_callbacks::ManagedCallback<void (int)>' cannot be assigned because its copy assignment operator is implicitly deleted (4 errors)"
+    },
+    {
+      "name": "performance-considerations",
+      "hash": "4955ff2098feeb5d",
+      "kind": "complete",
+      "gcc": "140: binding reference of type 'std::lock_guard<std::mutex>::mutex_type&' {aka 'std::mutex&'} to 'const std::mutex' discards qualifiers",
+      "clang": "140: no matching constructor for initialization of 'std::lock_guard<std::mutex>'"
+    },
+    {
+      "name": "memory-management",
+      "hash": "20072590c653e141",
+      "kind": "complete",
+      "gcc": "107: binding reference of type 'std::lock_guard<std::mutex>::mutex_type&' {aka 'std::mutex&'} to 'const std::mutex' discards qualifiers (3 errors)",
+      "clang": "107: no matching constructor for initialization of 'std::lock_guard<std::mutex>' (5 errors)"
+    },
+    {
+      "name": "type-erasure",
+      "hash": "87559208fa2d3df2",
+      "kind": "complete",
+      "uses": [
+        "template struct type_erasure_callbacks::TypeErasedFunctionStorage<>;",
+        "template struct Use<&type_erasure_callbacks::TypeErasedCallbackRegistry::register_callback<int>>;",
+        "template struct Use<&type_erasure_callbacks::TypeErasedCallbackRegistry::fire_event<int>>;",
+        "template struct type_erasure_callbacks::PolymorphicCallback<void()>;",
+        "void keep(std::shared_ptr<int> context) { type_erasure_callbacks::PolymorphicCallback<void()> callback([] {}, context); }"
+      ],
+      "gcc": "335: binding reference of type 'std::lock_guard<std::mutex>::mutex_type&' {aka 'std::mutex&'} to 'const std::mutex' discards qualifiers (6 errors)",
+      "clang": "335: no matching constructor for initialization of 'std::lock_guard<std::mutex>' (8 errors)"
+    }
+  ]
+}

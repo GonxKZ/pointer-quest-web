@@ -1,0 +1,90 @@
+{
+  "sources": ["src/lessons/Lesson61_StrictAliasing.tsx"],
+  "examples": [
+    {
+      "name": "legal",
+      "hash": "6f78820a7b47ce52",
+      "kind": "complete",
+      "gcc": "13: lvalue required as left operand of assignment",
+      "clang": "13: assignment to cast is illegal, lvalue casts are not supported"
+    },
+    {
+      "name": "unions",
+      "hash": "bd2a4cd5e38d9fef",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "illegal",
+      "hash": "54bf722c808b8968",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "memcpy",
+      "hash": "4b50b4fe88dd1cad",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "optimization",
+      "hash": "e81da7190453f5f1",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "restrict_keyword",
+      "hash": "2ba45afe061dddf8",
+      "kind": "complete",
+      "gcc": "2: expected ',' or '...' before 'a' (3 errors)",
+      "clang": "2: expected ')' (3 errors)"
+    },
+    {
+      "name": "example",
+      "hash": "40f5307885343e96",
+      "kind": "complete",
+      "gcc": "2: expected ',' or '...' before 'a' (3 errors)",
+      "clang": "2: expected ')' (3 errors)"
+    },
+    {
+      "name": "example-2",
+      "hash": "7b842d4548776580",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-3",
+      "hash": "5121a026ff2218b8",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-4",
+      "hash": "b206225abcfc8bab",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-5",
+      "hash": "90405e935dd97e46",
+      "kind": "complete",
+      "uses": ["template struct Use<&safe_cast<int, int>>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-6",
+      "hash": "631d8fcc6db48a48",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

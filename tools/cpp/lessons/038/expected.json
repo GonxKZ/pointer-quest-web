@@ -1,0 +1,41 @@
+{
+  "sources": ["src/lessons/Lesson38_AtomicSharedPtr.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "6f5c0eca70c0fe37",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-2",
+      "hash": "aadac51bc8916ede",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-3",
+      "hash": "bab35dac4b3ba351",
+      "kind": "snippet",
+      "gcc": "2: 'Node' was not declared in this scope (4 errors)",
+      "clang": "2: use of undeclared identifier 'Node' (2 errors)"
+    },
+    {
+      "name": "example-4",
+      "hash": "edc053b03b56abcd",
+      "kind": "complete",
+      "uses": ["template struct LockFreeStack<int>;"],
+      "gcc": "29: operands to '?:' have different types 'int' and 'const std::nullopt_t'",
+      "clang": "29: incompatible operand types ('int' and 'const nullopt_t')"
+    },
+    {
+      "name": "example-5",
+      "hash": "d88e3765ea2f8ab3",
+      "kind": "snippet",
+      "gcc": "2: 'atomic_ptr' was not declared in this scope; did you mean 'atomic_store'? (2 errors)",
+      "clang": "2: use of undeclared identifier 'atomic_ptr' (3 errors)"
+    }
+  ]
+}

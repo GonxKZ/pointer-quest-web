@@ -1,0 +1,38 @@
+{
+  "sources": ["src/lessons/Lesson20_PointersVsReferences.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "e9fc178e1b159fde",
+      "kind": "snippet",
+      "gcc": "2: 'target' was not declared in this scope (3 errors)",
+      "clang": "2: use of undeclared identifier 'target' (4 errors)"
+    },
+    {
+      "name": "example-2",
+      "hash": "07fbd7a068d0ba5b",
+      "kind": "snippet",
+      "gcc": "4: 'target' was not declared in this scope (13 errors)",
+      "clang": "4: use of undeclared identifier 'target' (3 errors)"
+    },
+    {
+      "name": "example-3",
+      "hash": "0b7a7205d68adfe1",
+      "kind": "snippet",
+      "gcc": "2: variable or field 'process' declared void (7 errors)",
+      "clang": "2: unknown type name 'Widget' (10 errors)"
+    },
+    {
+      "name": "example-4",
+      "hash": "a733f704f936a4f2",
+      "kind": "other-language"
+    },
+    {
+      "name": "example-5",
+      "hash": "525d987255f485ff",
+      "kind": "deliberate-error",
+      "gcc": "4: cannot bind non-const lvalue reference of type 'int&' to an rvalue of type 'int' (8 errors)",
+      "clang": "4: non-const lvalue reference to type 'int' cannot bind to a temporary of type 'int' (7 errors)"
+    }
+  ]
+}

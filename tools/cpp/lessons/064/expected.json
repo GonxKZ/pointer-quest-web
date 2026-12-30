@@ -1,0 +1,76 @@
+{
+  "sources": ["src/lessons/Lesson64_PlacementNew.tsx"],
+  "examples": [
+    {
+      "name": "basic",
+      "hash": "b4fba289bb82571a",
+      "kind": "complete",
+      "gcc": "16: expected identifier before 'int'",
+      "clang": "16: expected a class name after '~' to name a destructor"
+    },
+    {
+      "name": "classes",
+      "hash": "945016fb340ad44b",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "alignment",
+      "hash": "96558c23e284e16f",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "arrays",
+      "hash": "09640d08c6f7f8e8",
+      "kind": "complete",
+      "gcc": "41: expected class-name before '::' token",
+      "clang": "41: '~' in destructor name should be after nested name specifier (2 errors)"
+    },
+    {
+      "name": "memory_pool",
+      "hash": "4014119ea0f44294",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "common_mistakes",
+      "hash": "3d76a4ed2a301621",
+      "kind": "complete",
+      "gcc": "15: 'MyClass' was not declared in this scope; did you mean 'class'? (12 errors)",
+      "clang": "15: unknown type name 'MyClass' (11 errors)"
+    },
+    {
+      "name": "example",
+      "hash": "5697c4b4f6c61b60",
+      "kind": "snippet",
+      "gcc": "2: 'MyClass' was not declared in this scope; did you mean 'class'? (3 errors)",
+      "clang": "2: use of undeclared identifier 'MyClass' (5 errors)"
+    },
+    {
+      "name": "example-2",
+      "hash": "9a580bc7ec09809b",
+      "kind": "snippet",
+      "gcc": "2: 'MyClass' was not declared in this scope; did you mean 'class'? (7 errors)",
+      "clang": "2: use of undeclared identifier 'MyClass' (8 errors)"
+    },
+    {
+      "name": "example-3",
+      "hash": "1f2a0c339aa8a726",
+      "kind": "complete",
+      "uses": [
+        "template struct PlacementWrapper<int>;",
+        "template struct StackPool<int, 8>;",
+        "template struct AlignedBuffer<int, 8>;",
+        "template PlacementWrapper<int>::PlacementWrapper();",
+        "template struct Use<&StackPool<int, 8>::acquire<>>;",
+        "template struct Use<&AlignedBuffer<int, 8>::construct<>>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "sources": ["src/lessons/Lesson16_WeakPtr.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "b54b13ab26722ad0",
+      "kind": "other-language",
+      "note": "The page shows a JavaScript list instead of the C++ in it"
+    },
+    {
+      "name": "example-2",
+      "hash": "ae9b8cd42a6e58a0",
+      "kind": "snippet",
+      "gcc": "2: expected unqualified-id before 'if' (2 errors)",
+      "clang": "2: expected unqualified-id (2 errors)"
+    },
+    {
+      "name": "example-3",
+      "hash": "37fc38ac932322c3",
+      "kind": "other-language",
+      "note": "The page shows a JavaScript list instead of the C++ in it"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "sources": ["src/lessons/Lesson93_PimplIdiom.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "cfae66f664a3c65b",
+      "kind": "complete",
+      "gcc": "17: 'impl_' was not declared in this scope [-Wtemplate-body] (4 errors)",
+      "clang": "17: use of undeclared identifier 'impl_' (2 errors)"
+    },
+    {
+      "name": "example-2",
+      "hash": "a58c7947d7672404",
+      "kind": "snippet",
+      "gcc": "24: 'ComplexConfig' does not name a type (11 errors)",
+      "clang": "24: unknown type name 'ComplexConfig' (8 errors)"
+    },
+    {
+      "name": "example-3",
+      "hash": "a95e9091219310ee",
+      "kind": "complete",
+      "gcc": "7: invalid use of incomplete type 'class ExceptionSafeWidget::Impl' (9 errors)",
+      "clang": "5: allocation of incomplete type 'ExceptionSafeWidget::Impl' (7 errors)"
+    },
+    {
+      "name": "example-4",
+      "hash": "3be707fe77744582",
+      "kind": "complete",
+      "gcc": "28: 'ConfigData' has not been declared (20 errors)",
+      "clang": "28: unknown type name 'ConfigData' (9 errors)"
+    },
+    {
+      "name": "example-5",
+      "hash": "69902c6b3818ff13",
+      "kind": "snippet",
+      "gcc": "2: expected class-name before '{' token (23 errors)",
+      "clang": "2: expected class name (21 errors)"
+    },
+    {
+      "name": "example-6",
+      "hash": "d1dbbc11b184b7ff",
+      "kind": "complete",
+      "gcc": "12: invalid use of incomplete type 'class PerformanceMeasuredPimpl::Impl'",
+      "clang": "12: member access into incomplete type 'PerformanceMeasuredPimpl::Impl'"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "sources": ["src/lessons/Lesson03_DanglingPtr.tsx"],
+  "examples": [
+    {
+      "name": "cppCode",
+      "hash": "6ead677701bde649",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "preventionCode",
+      "hash": "10a8a71889442862",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

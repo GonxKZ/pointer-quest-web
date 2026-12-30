@@ -1,0 +1,26 @@
+{
+  "sources": ["src/lessons/Lesson44_ObserverPattern.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "9b8f881033fbe7b0",
+      "kind": "snippet",
+      "gcc": "4: 'Observer' was not declared in this scope (13 errors)",
+      "clang": "4: use of undeclared identifier 'Observer' (3 errors)"
+    },
+    {
+      "name": "example-2",
+      "hash": "598605acadbb65ab",
+      "kind": "snippet",
+      "gcc": "33: 'LoggerObserver' was not declared in this scope (5 errors)",
+      "clang": "33: use of undeclared identifier 'LoggerObserver'"
+    },
+    {
+      "name": "example-3",
+      "hash": "898484b0e550e002",
+      "kind": "snippet",
+      "gcc": "7: 'value_' was not declared in this scope; did you mean 'value'? (9 errors)",
+      "clang": "7: use of undeclared identifier 'value_'; did you mean 'value'? (4 errors)"
+    }
+  ]
+}
