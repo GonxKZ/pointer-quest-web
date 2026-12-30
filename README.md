@@ -19,7 +19,7 @@ npm ci
 npm start
 ```
 
-La web se abre en <http://localhost:3000> y las lecciones están en <http://localhost:3000/lessons>.
+La web se abre en <http://localhost:3000> y las lecciones están en <http://localhost:3000/lessons>. Hace falta Chrome o Edge 111, Firefox 114, Safari 16.4 o una versión posterior, todas de 2023.
 
 ## Qué enseña
 
