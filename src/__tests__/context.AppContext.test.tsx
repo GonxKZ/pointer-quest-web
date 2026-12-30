@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, renderHook, screen, act } from '@testing-library/react';
+import { act, fireEvent, render, renderHook, screen } from '@testing-library/react';
 import { AppProvider, useApp } from '../context/AppContext';
 
 function TestComponent() {
@@ -21,9 +21,7 @@ test('AppContext reducer toggles 3D mode', () => {
   );
 
   expect(screen.getByTestId('is3d').textContent).toBe('false');
-  act(() => {
-    screen.getByText('toggle').click();
-  });
+  fireEvent.click(screen.getByText('toggle'));
   expect(screen.getByTestId('is3d').textContent).toBe('true');
 });
 

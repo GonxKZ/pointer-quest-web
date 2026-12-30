@@ -1,7 +1,11 @@
-# Only the folders below are formatted. The older code keeps its style, so that a fix can be read in its diff
+# Only what is below is formatted. The older code keeps its style, so that a fix can be read in its diff
 /*
+!/*.config.ts
+!/eslint.config.js
+!/knip.json
+!/tsconfig.json
+!/.prettierrc.json
 !/e2e/
-!/playwright.config.ts
 !/tools/
 !/src/
 /src/*

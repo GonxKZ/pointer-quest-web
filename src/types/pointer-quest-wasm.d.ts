@@ -12,8 +12,8 @@ declare module '*/wasm/pointer_quest_wasm' {
 
   export class AnimationEngine {
     free(): void;
-    add_pointer(pointer: any): void;
-    add_memory_block(block: any): void;
+    add_pointer(pointer: unknown): void;
+    add_memory_block(block: unknown): void;
     remove_pointer(id: string): void;
     remove_memory_block(id: string): void;
     update_pointer_position(id: string, end_x: number, end_y: number, end_z: number): void;

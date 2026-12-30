@@ -2,11 +2,11 @@ import React from 'react';
 import { render, screen, act } from '@testing-library/react';
 import VirtualNarrator from '../../components/VirtualNarrator';
 
-jest.useFakeTimers();
+vi.useFakeTimers();
 
 describe('VirtualNarrator', () => {
   test('reproduce mensajes automáticamente y llama onMessageComplete', () => {
-    const onComplete = jest.fn();
+    const onComplete = vi.fn();
 
     const messages = [
       { id: 'm1', text: 'Hola', type: 'info' as const, duration: 1 },
@@ -27,7 +27,7 @@ describe('VirtualNarrator', () => {
 
     // Avanza el tiempo para completar el primer mensaje
     act(() => {
-      jest.advanceTimersByTime(1000);
+      vi.advanceTimersByTime(1000);
     });
     // Asegura que m1 se haya completado al menos una vez
     const calls1 = onComplete.mock.calls.map((c) => c[0]);
@@ -35,7 +35,7 @@ describe('VirtualNarrator', () => {
 
     // Avanza otro poco y debería completar el segundo
     act(() => {
-      jest.advanceTimersByTime(1200);
+      vi.advanceTimersByTime(1200);
     });
     const calls2 = onComplete.mock.calls.map((c) => c[0]);
     expect(calls2.includes('m2')).toBe(true);
