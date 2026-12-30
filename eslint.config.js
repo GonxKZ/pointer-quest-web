@@ -12,7 +12,14 @@ import ts from 'typescript-eslint';
 // It only lets that through: anything new has to pass, also in those files
 export default defineConfig(
   includeIgnoreFile(fileURLToPath(new URL('.gitignore', import.meta.url))),
-  globalIgnores(['src_backup_20250827_051648/', 'scripts/', '*.js', '!eslint.config.js']),
+  // npm run build:wasm writes src/wasm
+  globalIgnores([
+    'src/wasm/',
+    'src_backup_20250827_051648/',
+    'scripts/',
+    '*.js',
+    '!eslint.config.js',
+  ]),
   {
     files: ['**/*.{js,mjs,ts,tsx}'],
     extends: [js.configs.recommended],

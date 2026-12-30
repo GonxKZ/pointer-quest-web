@@ -25,7 +25,7 @@ What changes in each version, for whoever uses or develops the project. The form
 - `npm test` runs every test once and ends.
 - `npm run lint` stops at a warning too, and covers the browser tests and the lessons. What was already wrong is counted in `eslint-suppressions.json`, and anything new fails.
 - The type-check covers the tests.
-- The first JavaScript file that a page downloads goes from 268 to 96 kB with gzip. three.js and the performance panel are loaded apart.
+- The first JavaScript file that a page downloads goes from 268 to 98 kB with gzip. three.js and the performance panel are loaded apart.
 - The README says what works today and what does not.
 - Eighteen old documents now warn that they do not describe the current state. Sixteen of them also warn that nothing in the repository backs the accessibility or the performance that they claim.
 - `.gitignore` covers what Cargo, wasm-pack, Vite, Playwright and the TypeScript compiler write.
