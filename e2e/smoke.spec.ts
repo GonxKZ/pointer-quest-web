@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { pages } from './support/pages';
 
@@ -55,6 +56,10 @@ test('the theme follows the system until somebody chooses one, which stays after
   await page.getByRole('button', { name: /^Current theme/ }).click();
   await expect(page.locator('body')).toHaveClass(/pq-theme-light/);
 
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect(page.locator('body')).toHaveClass(/pq-theme-light/);
+
   await page.reload();
   await expect(page.getByRole('main').getByRole('heading').first()).toBeVisible();
   await expect(page.locator('body')).toHaveClass(/pq-theme-light/);
@@ -68,5 +73,18 @@ for (const stored of ['null', '{}', 'light']) {
     );
     await page.goto('/');
     await expect(page.getByRole('main').getByRole('heading').first()).toBeVisible();
+  });
+}
+
+for (const [format, wholeFile] of [
+  ['PNG', /^\x89PNG.*IEND.{4}$/s],
+  ['PDF', /^%PDF-.*%%EOF\s*$/s],
+] as const) {
+  test(`the report of a step downloads as a ${format} file`, async ({ page }) => {
+    await page.goto('/lessons/1');
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: `Exportar ${format}` }).click();
+    const file = readFileSync(await (await download).path(), 'latin1');
+    expect(wholeFile.test(file), `${file.length} bytes`).toBe(true);
   });
 }
