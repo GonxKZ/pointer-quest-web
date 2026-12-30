@@ -12,8 +12,10 @@ async function leave() {
   await Promise.all(names.map((name) => caches.delete(name)));
   await self.registration.unregister();
 
-  // The open pages can come from those copies, and the files that they have not loaded yet are gone
+  // The open pages can come from those copies, and the files that they have not loaded yet are gone.
+  // Their address goes without the fragment (#main-content). With it, the standard asks for a jump
+  // inside the page that is already open, and only Chromium loads it again
   for (const page of await self.clients.matchAll({ type: 'window' })) {
-    page.navigate(page.url);
+    page.navigate(page.url.split('#')[0]);
   }
 }

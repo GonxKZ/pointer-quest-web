@@ -69,7 +69,7 @@ function countPages(tab: Page): () => number {
   return () => asked;
 }
 
-for (const path of ['/', '/lessons/1']) {
+for (const path of ['/', '/lessons/1', '/lessons/1#main-content']) {
   test(`${path} opens the new version in a browser that has the old one`, async ({
     context,
     page,
@@ -108,8 +108,9 @@ for (const path of ['/', '/lessons/1']) {
     await visit.waitForTimeout(3_000);
     expect(asked()).toBe(2);
 
-    // Each tab stays where it was
-    expect(visit.url()).toBe(address + path);
+    // Each tab stays where it was, without the fragment. With it, Firefox and WebKit would keep the old
+    // version. Chromium loads the page anyway, so in this test only the address can tell
+    expect(visit.url()).toBe(address + path.split('#')[0]);
     expect(page.url()).toBe(`${address}/lessons/1`);
   });
 }
