@@ -203,6 +203,11 @@ const Card = styled.li<{ $wide: boolean }>`
     overflow-wrap: anywhere;
   }
 
+  /* A long title would leave the number the width of one digit, and 59 would take two lines */
+  h3 a > span:first-child {
+    flex: none;
+  }
+
   h3 a:hover {
     text-decoration-thickness: 2px;
   }

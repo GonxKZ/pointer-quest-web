@@ -79,6 +79,20 @@ for (const width of [320, 375, 768, 1280]) {
     );
     expect(columns).toBeGreaterThan(width === 1280 ? 1 : 0);
 
+    // Beside a title of several lines, the number had the width of one digit
+    const broken = await cards(page)
+      .locator('h3 span:first-child')
+      .evaluateAll((numbers) =>
+        numbers
+          .filter((number) => {
+            const digits = document.createRange();
+            digits.selectNodeContents(number);
+            return digits.getClientRects().length !== 1;
+          })
+          .map((number) => number.textContent),
+      );
+    expect(broken).toEqual([]);
+
     await openTexts(page, 5);
     const sticksOut = await main(page).evaluate(
       (element) => element.scrollWidth - element.clientWidth,
