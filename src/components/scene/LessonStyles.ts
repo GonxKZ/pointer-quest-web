@@ -175,7 +175,7 @@ export default styled.div`
   pre {
     padding: ${inset};
     font: ${typography.fontSize.sm} / ${typography.lineHeight.normal} ${typography.fontFamily.code};
-    white-space: pre-wrap;
+    white-space: break-spaces;
     overflow-wrap: anywhere;
   }
 
