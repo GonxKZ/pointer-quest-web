@@ -15,6 +15,10 @@
     "main h4:has(+ div > div > div:first-child + h5 + p)": "PerformanceComparison writes an h4, whatever comes before",
     "main div + div > h4:has(+ div[style*='font-size'])": "UndefinedBehaviorWarning writes an h4, whatever comes before"
   },
+  "label-content-name-mismatch": {
+    "#3d-controls > button:nth-child(2)": "Frame: the button says «Vista 3D» and is called «Switch to 3D visualization mode»",
+    "main button[aria-label^='Exportar ']": "StepPanel: its two buttons say «Export» and are called «Exportar»"
+  },
   "landmark-main-is-top-level": {
     "#main-content": "Frame: #root says that it is an application, and the main content cannot be inside another region"
   },
