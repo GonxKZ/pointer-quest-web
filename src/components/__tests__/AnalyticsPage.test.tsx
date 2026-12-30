@@ -1,23 +1,13 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { renderPage, study } from '../../progress/testing';
+import { renderPage, rowsOf, study } from '../../progress/testing';
 import type { StudentProgressManager } from '../../utils/studentProgress';
 import AnalyticsPage from '../AnalyticsPage';
 
 const someWeeks = () =>
   study([2, 5, 80, 30], [9, 1, 90, 10], [13, 40, 50, 20], [14, 40, 80, 40], [14, 2, null, 5]);
 
-const cells = (table: HTMLElement) =>
-  within(table)
-    .getAllByRole('row')
-    .slice(1)
-    .map((row) =>
-      within(row)
-        .getAllByRole(/cell|rowheader/)
-        .map((cell) => cell.textContent),
-    );
-
-const inTable = () => cells(screen.getByRole('table', { name: 'The same numbers in a table' }));
+const inTable = () => rowsOf(screen.getByRole('table', { name: 'The same numbers in a table' }));
 
 const heights = (chart: string) =>
   within(screen.getByRole('img', { name: new RegExp(`^${chart}`) }))
@@ -48,7 +38,7 @@ test('each number is the one that comes from the lessons', async () => {
     ['Jan 14, 2026', '2', '45 min', '80'],
     ['Jan 15, 2026', '0', '0 s', '—'],
   ]);
-  expect(cells(screen.getByRole('table', { name: 'By topic, since you started' }))).toEqual([
+  expect(rowsOf(screen.getByRole('table', { name: 'By topic, since you started' }))).toEqual([
     ['Basic pointers', '3 of 10', '85', '3', '45 min'],
     ['Smart pointers', '1 of 30', '80', '2', '1 h 0 min'],
     ['Advanced', '0 of 40', '—', '0', '0 s'],
@@ -112,5 +102,5 @@ test('it is in Spanish too', async () => {
   expect(screen.getByRole('heading', { level: 1, name: 'Analítica' })).toBeInTheDocument();
   await userEvent.click(screen.getByRole('button', { name: '13 semanas' }));
   const table = screen.getByRole('table', { name: 'Los mismos números en una tabla' });
-  expect(cells(table).pop()).toEqual(['9 ene 2026', '3', '1 h 15 min', '73,3']);
+  expect(rowsOf(table).pop()).toEqual(['9 ene 2026', '3', '1 h 15 min', '73,3']);
 });

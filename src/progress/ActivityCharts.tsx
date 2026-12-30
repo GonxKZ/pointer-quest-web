@@ -35,6 +35,13 @@ const Charts = styled.div`
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   gap: 1.5rem;
 
+  /* The background of the page in the light theme gets too dark for the color of the bars */
+  > div {
+    padding: 1rem;
+    border-radius: ${({ theme }) => theme.borderRadius.md};
+    background: ${({ theme }) => theme.colors.background.surface};
+  }
+
   h3 {
     font-size: 1rem;
   }

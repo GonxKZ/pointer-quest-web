@@ -57,8 +57,9 @@ const Frame = styled.div`
     font-size: 1.25rem;
   }
 
-  ul {
-    list-style: none;
+  summary {
+    padding: 0.5rem 0;
+    cursor: pointer;
   }
 `;
 

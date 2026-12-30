@@ -2,8 +2,7 @@ import styled from 'styled-components';
 import { useApp } from '../context/AppContext';
 import { Progress } from '../design-system';
 import { useProgressStats, useStudentProgress } from '../hooks/useStudentProgress';
-import { ACHIEVEMENTS } from '../progress/achievements';
-import { TOPICS, TOTAL_LESSONS, topicName } from '../progress/course';
+import { TOTAL_LESSONS, topicName } from '../progress/course';
 import { Figures, MainLink, Muted, Page, Table, TextLink } from '../progress/Page';
 import { count, formatDate, formatNumber, formatTime } from '../progress/text';
 
@@ -111,6 +110,7 @@ const Week = styled.ol`
 const Achievements = styled.ul`
   display: grid;
   gap: 0.75rem;
+  list-style: none;
 
   li {
     display: flex;

@@ -109,6 +109,7 @@ const List = styled.ul`
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
   gap: 1.5rem 2rem;
+  list-style: none;
 
   li {
     display: flex;

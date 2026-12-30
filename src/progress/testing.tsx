@@ -1,6 +1,6 @@
 // What the tests share. The application does not import this file
 import { useEffect, type ReactElement } from 'react';
-import { render } from '@testing-library/react';
+import { render, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { AppProvider, useApp } from '../context/AppContext';
 import { StudentProgressProvider } from '../context/StudentProgressContext';
@@ -90,6 +90,14 @@ export const renderPage = (
     </AppProvider>,
   );
 
+/** What each row of a table says, without the one of the headings. */
+export const rowsOf = (table: HTMLElement): Array<Array<string | null>> =>
+  within(table)
+    .getAllByRole('row')
+    .slice(1)
+    .map((row) => [within(row).getByRole('rowheader'), ...within(row).getAllByRole('cell')])
+    .map((cells) => cells.map(({ textContent }) => textContent));
+
 /** The browser of the unit tests knows <dialog>, but not how to open it. */
 export function supportDialogs(): void {
   HTMLDialogElement.prototype.showModal = function showModal() {
@@ -98,7 +106,7 @@ export function supportDialogs(): void {
   HTMLDialogElement.prototype.close = function close() {
     if (!this.open) return;
     this.open = false;
-    this.dispatchEvent(new Event('close'));
+    setTimeout(() => this.dispatchEvent(new Event('close')));
   };
 }
 

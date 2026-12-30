@@ -1,18 +1,10 @@
 import { screen, within } from '@testing-library/react';
-import { renderPage, study } from '../../progress/testing';
+import { renderPage, rowsOf, study } from '../../progress/testing';
 import ProgressDashboard from '../ProgressDashboard';
 
 const main = () => document.body.textContent;
 const section = (name: string) => within(screen.getByRole('region', { name }));
-const rows = (name: string) =>
-  section(name)
-    .getAllByRole('row')
-    .slice(1)
-    .map((row) =>
-      within(row)
-        .getAllByRole(/cell|rowheader/)
-        .map((cell) => cell.textContent),
-    );
+const rows = (name: string) => rowsOf(section(name).getByRole('table'));
 
 beforeEach(() => localStorage.clear());
 

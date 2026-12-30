@@ -289,10 +289,19 @@ describe('export and import', () => {
       },
     ];
 
+    // Repeating a whole entry of an object changes the text, but not what it says
+    const saysTheSame = (text: string) => {
+      try {
+        return JSON.stringify(JSON.parse(text)) === file;
+      } catch {
+        return false;
+      }
+    };
+
     let altered = 0;
     while (altered < 1000) {
       const text = alterations[random(alterations.length)]();
-      if (text === file) continue;
+      if (saysTheSame(text)) continue;
       altered += 1;
       const error = await importFile(progress, text).then(
         () => `it got in: ${text}`,
@@ -412,8 +421,8 @@ describe('counts', () => {
   test('passing and failing the same lesson five times is not five lessons', async () => {
     const progress = open();
     for (let i = 0; i < 5; i++) {
-      await progress.recordLessonProgress(1, 90, 60);
-      await progress.recordLessonProgress(1, 10, 60);
+      await progress.recordLessonProgress(1, 90, 600);
+      await progress.recordLessonProgress(1, 10, 600);
     }
     expect(progress.getProfile()?.achievements.map(({ id }) => id)).toEqual(['first-lesson']);
   });

@@ -226,6 +226,8 @@ const FileZone = styled.label`
 `;
 
 const Backups = styled.ul`
+  list-style: none;
+
   li {
     display: flex;
     flex-wrap: wrap;
