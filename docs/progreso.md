@@ -27,7 +27,7 @@ Estas son las reglas, y están en `src/progress/`:
 - Se aprueba con 70 sobre 100. Una lección sin cuestionario se completa al terminarla, sin nota, y no cuenta en la media.
 - Aprobar es para siempre. Repetir la lección con peor nota suma un intento y tiempo, y no quita nada.
 - Un día cuenta para la racha si se termina en él al menos una lección, aprobada o no. La racha sigue viva hasta el final del día siguiente.
-- «Esta semana» son hoy y los seis días anteriores, con la hora del navegador.
+- La meta semanal son cinco lecciones completadas entre hoy y los seis días anteriores, con la hora del navegador.
 - Los temas van de la lección 1 a la 10, de la 11 a la 40, de la 41 a la 80 y de la 81 a la 120.
 
 ## Qué pasa si algo falla
@@ -80,6 +80,6 @@ Un logro nuevo es una entrada más en la lista de `achievements.ts`. Su función
 Las pruebas son estas:
 
 ```bash
-npm test -- --watchAll=false src/progress src/utils/__tests__/studentProgress.test.ts
+npm test -- src/progress src/utils/__tests__/studentProgress.test.ts
 npm run build && npx playwright test e2e/progress.spec.ts
 ```

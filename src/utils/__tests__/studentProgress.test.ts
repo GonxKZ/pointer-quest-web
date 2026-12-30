@@ -80,7 +80,7 @@ describe('damaged data', () => {
 
     const profile = open().getProfile();
     expect(profile).toMatchObject({ name: 'Ana', lessonsCompleted: 9 });
-    expect(profile?.createdAt).toEqual(new Date('2026-01-01'));
+    expect(profile.createdAt).toEqual(new Date('2026-01-01'));
   });
 
   test.each([
@@ -228,7 +228,7 @@ describe('export and import', () => {
       reason: { kind: 'value', path: 'profile.createdAt' },
     });
     expect(stored()).toEqual(before);
-    expect(progress.getProfile()?.name).toBe('Ada');
+    expect(progress.getProfile().name).toBe('Ada');
     expect(lessons(progress)).toEqual([1, 12, 50]);
   });
 
@@ -389,10 +389,10 @@ describe('counts', () => {
       score: 95,
       attempts: 2,
     });
-    expect(progress.getProfile()?.lessonsCompleted).toBe(1);
+    expect(progress.getProfile().lessonsCompleted).toBe(1);
 
     await progress.recordLessonProgress(1, 95, 10);
-    expect(progress.getProfile()?.lessonsCompleted).toBe(1);
+    expect(progress.getProfile().lessonsCompleted).toBe(1);
   });
 
   test('a worse attempt keeps the notes, the exercises and the day of the first pass', async () => {
@@ -424,7 +424,7 @@ describe('counts', () => {
       await progress.recordLessonProgress(1, 90, 600);
       await progress.recordLessonProgress(1, 10, 600);
     }
-    expect(progress.getProfile()?.achievements.map(({ id }) => id)).toEqual(['first-lesson']);
+    expect(progress.getProfile().achievements.map(({ id }) => id)).toEqual(['first-lesson']);
   });
 
   test('a lesson that the first version took away for repeating it comes back', () => {
@@ -513,6 +513,7 @@ describe('counts', () => {
     const progress = open();
     await expect(progress.recordLessonProgress(NaN, 90, 60)).rejects.toThrow('lessonId');
     await expect(progress.recordLessonProgress(1, 101, 60)).rejects.toThrow('score');
+    await expect(progress.updateProfile({ name: undefined })).rejects.toThrow('name');
     expect(stored()).toEqual({});
     // The clock of the computer went back in the middle of the lesson
     await progress.recordLessonProgress(1, 90, -30);
@@ -582,7 +583,7 @@ describe('deleting', () => {
       lessonsCompleted: 0,
       longestStreak: 0,
     });
-    expect(progress.getProfile()?.email).toBeUndefined();
+    expect(progress.getProfile().email).toBeUndefined();
   });
 });
 

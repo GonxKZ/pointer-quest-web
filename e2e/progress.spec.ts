@@ -199,10 +199,27 @@ test('nothing sticks out at 320 pixels', async ({ page }) => {
           .filter((element) => element.getBoundingClientRect().right > 320.5)
           .map((element) => element.outerHTML.slice(0, 120)),
       );
+  /** The words of the tables that go on in the next line. */
+  const cutWords = () =>
+    page.getByRole('main').evaluate((main) =>
+      [...main.querySelectorAll('th, td')].flatMap((cell) => {
+        const words = [];
+        const range = document.createRange();
+        const texts = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+        for (let text = texts.nextNode(); text; text = texts.nextNode())
+          for (const { 0: word, index = 0 } of (text.textContent ?? '').matchAll(/\S+/g)) {
+            range.setStart(text, index);
+            range.setEnd(text, index + word.length);
+            if (range.getClientRects().length > 1) words.push(word);
+          }
+        return words;
+      }),
+    );
   for (const path of paths) {
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1, name: headings[path] })).toBeVisible();
     expect.soft(await sticksOut(), path).toEqual([]);
+    expect.soft(await cutWords(), path).toEqual([]);
   }
   await page.getByRole('button', { name: 'Delete everything…' }).click();
   await expect(deleteDialog(page)).toBeVisible();
@@ -211,6 +228,18 @@ test('nothing sticks out at 320 pixels', async ({ page }) => {
   await page.getByText('The same numbers in a table').click();
   await expect(page.getByRole('table')).toHaveCount(2);
   expect(await sticksOut()).toEqual([]);
+  expect(await cutWords()).toEqual([]);
+});
+
+test('the four pages have the same width, whatever they say', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const widths: Array<number | undefined> = [];
+  for (const path of paths) {
+    await page.goto(path);
+    const title = page.getByRole('heading', { level: 1, name: headings[path] });
+    widths.push((await title.boundingBox())?.width);
+  }
+  expect(widths).toEqual([1024, 1024, 1024, 1024]);
 });
 
 test('two visits to /analytics with the same data show the same', async ({ page }) => {

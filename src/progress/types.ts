@@ -85,7 +85,6 @@ export interface TopicProgress {
   total: number;
   percentage: number;
   averageScore: number | null;
-  attempts: number;
   timeSpent: number;
 }
 

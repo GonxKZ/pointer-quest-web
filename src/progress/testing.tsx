@@ -52,9 +52,9 @@ export function blockStorage(): () => void {
 }
 
 /** Noon of a day of January 2026, a month that starts on a Thursday. */
-export const january = (day: number, hour = 12) => new Date(2026, 0, day, hour);
+const january = (day: number) => new Date(2026, 0, day, 12);
 
-type Study = [day: number, lessonId: number, score: number | null, minutes: number];
+export type Study = [day: number, lessonId: number, score: number | null, minutes: number];
 
 /** The progress of somebody who has done all that, seen on the 15th. */
 export async function study(...attempts: Study[]): Promise<StudentProgressManager> {
@@ -74,21 +74,27 @@ function Speak({ language }: { language: Language }) {
   return null;
 }
 
-export const renderPage = (
+/** Returns also `speak`, which changes the language of the page. */
+export function renderPage(
   page: ReactElement,
   progress: StudentProgressManager,
-  language: Language = 'en',
-) =>
-  render(
+  first: Language = 'en',
+) {
+  const pageIn = (language: Language) => (
     <AppProvider>
       <Speak language={language} />
       <ThemeProvider>
         <StudentProgressProvider progress={progress}>
-          <MemoryRouter>{page}</MemoryRouter>
+          <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+            {page}
+          </MemoryRouter>
         </StudentProgressProvider>
       </ThemeProvider>
-    </AppProvider>,
+    </AppProvider>
   );
+  const { rerender, ...rest } = render(pageIn(first));
+  return { ...rest, speak: (language: Language) => rerender(pageIn(language)) };
+}
 
 /** What each row of a table says, without the one of the headings. */
 export const rowsOf = (table: HTMLElement): Array<Array<string | null>> =>

@@ -135,6 +135,7 @@ export function ActivityCharts({ activity, isWeekly }: ActivityChartsProps) {
   const number = (value: number) => formatNumber(value, language);
   const numberOrNone = (value: number | null) => (value === null ? '—' : number(value));
   const day = (date: Date) => formatDate(date, language);
+  const when = (date: Date) => (isWeekly ? `${text.week} ${day(date)}` : day(date));
 
   const chart = ({ title, summary, values, format, top, isScore }: ChartProps) => {
     const value = pointed === null ? null : values[pointed];
@@ -144,7 +145,7 @@ export function ActivityCharts({ activity, isWeekly }: ActivityChartsProps) {
         <Muted>
           {pointed === null
             ? summary
-            : `${day(activity[pointed].date)}: ${value === null ? '—' : format(value)}`}
+            : `${when(activity[pointed].date)}: ${value === null ? '—' : format(value)}`}
         </Muted>
         <Plot
           role="img"

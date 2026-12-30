@@ -23,19 +23,20 @@ const texts = {
     currentStreak: 'Current streak',
     longestStreak: 'Longest streak',
     days: count('day', 'days'),
-    lastWeek: 'Last seven days',
+    weeklyGoal: 'Weekly goal',
     goal: (number: number) => `${number} of ${WEEKLY_GOAL} lessons`,
-    lessonsByDay: 'Lessons completed each day',
+    lastWeek: 'Lessons completed in the last seven days',
     topics: 'Topics',
     topic: 'Topic',
     range: (range: string) => `Lessons ${range}`,
+    completedLessons: 'Completed',
     of: (completed: number, total: number) => `${completed} of ${total}`,
     lessons: 'Your lessons',
     noLessons:
       'There is no lesson yet. Each one that you finish appears here with your best score.',
     lesson: 'Lesson',
     bestScore: 'Best score',
-    noQuiz: 'No quiz',
+    noScore: 'No score',
     attempts: 'Attempts',
     completedOn: 'Completed on',
     notYet: 'Not yet',
@@ -57,18 +58,19 @@ const texts = {
     currentStreak: 'Racha actual',
     longestStreak: 'Racha más larga',
     days: count('día', 'días'),
-    lastWeek: 'Últimos siete días',
+    weeklyGoal: 'Meta semanal',
     goal: (number: number) => `${number} de ${WEEKLY_GOAL} lecciones`,
-    lessonsByDay: 'Lecciones completadas cada día',
+    lastWeek: 'Lecciones completadas en los últimos siete días',
     topics: 'Temas',
     topic: 'Tema',
     range: (range: string) => `Lecciones ${range}`,
+    completedLessons: 'Completadas',
     of: (completed: number, total: number) => `${completed} de ${total}`,
     lessons: 'Tus lecciones',
     noLessons: 'Todavía no hay ninguna. Cada una que termines aparece aquí con tu mejor nota.',
     lesson: 'Lección',
     bestScore: 'Mejor nota',
-    noQuiz: 'Sin cuestionario',
+    noScore: 'Sin nota',
     attempts: 'Intentos',
     completedOn: 'Completada el',
     notYet: 'Todavía no',
@@ -105,6 +107,11 @@ const Week = styled.ol`
     display: block;
     color: ${({ theme }) => theme.colors.text.secondary};
   }
+`;
+
+const Range = styled(Muted)`
+  font-weight: 400;
+  white-space: nowrap;
 `;
 
 const Achievements = styled.ul`
@@ -168,11 +175,12 @@ export function ProgressDashboard() {
             <dd>{text.days(stats.longestStreak)}</dd>
           </div>
           <div>
-            <dt>{text.lastWeek}</dt>
+            <dt>{text.weeklyGoal}</dt>
             <dd>{text.goal(completedThisWeek)}</dd>
           </div>
         </Figures>
-        <Week aria-label={text.lessonsByDay}>
+        <Muted id="last-week">{text.lastWeek}</Muted>
+        <Week aria-labelledby="last-week">
           {lastWeek.map(({ date, lessonsCompleted }) => (
             <li key={date.getTime()}>
               <span>{date.toLocaleDateString(language, { weekday: 'short' })}</span>
@@ -189,7 +197,7 @@ export function ProgressDashboard() {
             <thead>
               <tr>
                 <th scope="col">{text.topic}</th>
-                <th scope="col">{text.lessons}</th>
+                <th scope="col">{text.completedLessons}</th>
                 <th scope="col">{text.averageScore}</th>
               </tr>
             </thead>
@@ -198,7 +206,7 @@ export function ProgressDashboard() {
                 <tr key={topic.topic}>
                   <th scope="row">
                     {topicName(topic.topic)[language]}
-                    <Muted as="div">{text.range(topic.range)}</Muted>
+                    <Range>{text.range(topic.range)}</Range>
                   </th>
                   <td>
                     {text.of(topic.completed, topic.total)}
@@ -261,7 +269,7 @@ export function ProgressDashboard() {
                       {text.lesson} {lesson.lessonId}
                     </TextLink>
                   </th>
-                  <td>{lesson.score === null ? text.noQuiz : score(lesson.score)}</td>
+                  <td>{lesson.score === null ? text.noScore : score(lesson.score)}</td>
                   <td>{lesson.attempts}</td>
                   <td>
                     {lesson.completedAt ? formatDate(lesson.completedAt, language) : text.notYet}

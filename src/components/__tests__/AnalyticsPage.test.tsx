@@ -39,10 +39,10 @@ test('each number is the one that comes from the lessons', async () => {
     ['Jan 15, 2026', '0', '0 s', '—'],
   ]);
   expect(rowsOf(screen.getByRole('table', { name: 'By topic, since you started' }))).toEqual([
-    ['Basic pointers', '3 of 10', '85', '3', '45 min'],
-    ['Smart pointers', '1 of 30', '80', '2', '1 h 0 min'],
-    ['Advanced', '0 of 40', '—', '0', '0 s'],
-    ['Expert', '0 of 40', '—', '0', '0 s'],
+    ['Basic pointers', '3 of 10', '85', '45 min'],
+    ['Smart pointers', '1 of 30', '80', '1 h 0 min'],
+    ['Advanced', '0 of 40', '—', '0 s'],
+    ['Expert', '0 of 40', '—', '0 s'],
   ]);
 });
 
@@ -84,6 +84,10 @@ test('pointing at a day says its numbers', async () => {
   await userEvent.hover(within(chart).getAllByTestId('value')[2]);
   expect(screen.getByText('Jan 14, 2026: 45 min')).toBeInTheDocument();
   expect(screen.getByText('Jan 14, 2026: 2')).toBeInTheDocument();
+
+  await userEvent.click(screen.getByRole('button', { name: '13 weeks' }));
+  await userEvent.hover(within(chart).getAllByTestId('value')[1]);
+  expect(screen.getByText('Seven days from Jan 9, 2026: 1 h 15 min')).toBeInTheDocument();
 });
 
 test('two visits with the same data show the same', async () => {

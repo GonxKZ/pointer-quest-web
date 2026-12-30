@@ -87,7 +87,8 @@ test('when there is progress it asks before replacing it, and says what is lost'
 const noFile: Array<[string, string, RegExp]> = [
   ['a file that is not JSON', 'hello', /not a JSON file/],
   ['a file of something else', '{"name":"react","version":"18.3.1"}', /version .*18\.3\.1/],
-  ['a file without lessons', '{"profile":null}', /in “progress” there should be a list/],
+  ['a list', '[1, 2]', /not imported: there should be an object\. Nothing/],
+  ['a file without lessons', '{"profile":null}', /there should be a list in “progress”/],
   [
     'an impossible score',
     JSON.stringify({
@@ -95,7 +96,7 @@ const noFile: Array<[string, string, RegExp]> = [
       sessions: [],
       progress: [lesson(1), lesson(2, { score: 900 })],
     }),
-    /in “progress\[1\]\.score” there should be .* from 0 to 100/,
+    /there should be .* from 0 to 100 in “progress\[1\]\.score”/,
   ],
 ];
 test.each(noFile)('%s says why and changes nothing', async (_name, content, reason) => {
@@ -207,6 +208,14 @@ describe('with the storage forbidden', () => {
     await press('Make a backup');
     expect(await screen.findByText(/The backup could not be made/)).toBeInTheDocument();
   });
+});
+
+test('what it has already said changes with the language too', async () => {
+  const { speak } = renderPage(<DataManagement />, await study());
+  await userEvent.upload(input(), jsonFile('[1, 2]'));
+  expect(await screen.findByText(/there should be an object/)).toBeInTheDocument();
+  speak('es');
+  expect(screen.getByText(/tendría que haber un objeto/)).toBeInTheDocument();
 });
 
 test('it is in Spanish too', async () => {

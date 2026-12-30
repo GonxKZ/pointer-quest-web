@@ -28,7 +28,6 @@ const texts = {
     topic: 'Topic',
     completed: 'Completed',
     averageScore: 'Average score',
-    attempts: 'Attempts',
     time: 'Time',
     of: 'of',
   },
@@ -45,7 +44,6 @@ const texts = {
     topic: 'Tema',
     completed: 'Completadas',
     averageScore: 'Nota media',
-    attempts: 'Intentos',
     time: 'Tiempo',
     of: 'de',
   },
@@ -96,7 +94,6 @@ export default function AnalyticsPage() {
               <th scope="col">{text.topic}</th>
               <th scope="col">{text.completed}</th>
               <th scope="col">{text.averageScore}</th>
-              <th scope="col">{text.attempts}</th>
               <th scope="col">{text.time}</th>
             </tr>
           </thead>
@@ -110,7 +107,6 @@ export default function AnalyticsPage() {
                 <td>
                   {topic.averageScore === null ? '—' : formatNumber(topic.averageScore, language)}
                 </td>
-                <td>{topic.attempts}</td>
                 <td>{formatTime(topic.timeSpent)}</td>
               </tr>
             ))}

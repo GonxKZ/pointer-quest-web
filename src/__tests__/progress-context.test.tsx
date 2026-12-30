@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { StudentProgressProvider, useStudentProgress } from '../context/StudentProgressContext';
 import { useLessonProgress, useProgressStats, useStudySession } from '../hooks/useStudentProgress';
 import { fillStorage, renderPage, study } from '../progress/testing';
-import { StudentProgressManager } from '../utils/studentProgress';
+import { StudentProgressManager, studentProgress } from '../utils/studentProgress';
 
 let progress: ReturnType<typeof useStudentProgress>;
 
@@ -26,7 +26,11 @@ const dismiss = () => act(() => progress.dismissAchievementNotification());
 
 const ids = (achievements: Array<{ id: string }>) => achievements.map(({ id }) => id);
 
-beforeEach(() => localStorage.clear());
+beforeEach(async () => {
+  localStorage.clear();
+  // Most of the tests use the one of the application, which remembers what the others did
+  await studentProgress.clearAllProgress();
+});
 
 test('a lesson completed without giving any data reaches the panels', async () => {
   openPanel();

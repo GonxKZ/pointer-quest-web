@@ -1,5 +1,5 @@
 import { screen, within } from '@testing-library/react';
-import { renderPage, rowsOf, study } from '../../progress/testing';
+import { renderPage, rowsOf, study, type Study } from '../../progress/testing';
 import ProgressDashboard from '../ProgressDashboard';
 
 const main = () => document.body.textContent;
@@ -30,7 +30,7 @@ test('without any lesson it says where to start, and no figure is made up', asyn
     'Time in lessons': '0 s',
     'Current streak': '0 days',
     'Longest streak': '0 days',
-    'Last seven days': '0 of 5 lessons',
+    'Weekly goal': '0 of 5 lessons',
   });
   expect(main()).not.toMatch(/NaN|Invalid|undefined|null/);
 });
@@ -56,12 +56,18 @@ test('every figure comes from the lessons', async () => {
     'Time in lessons': '2 h 10 min',
     'Current streak': '3 days',
     'Longest streak': '3 days',
-    'Last seven days': '2 of 5 lessons',
+    'Weekly goal': '2 of 5 lessons',
   });
+  const week = screen.getByRole('list', { name: 'Lessons completed in the last seven days' });
+  expect(
+    within(week)
+      .getAllByRole('listitem')
+      .map(({ textContent }) => textContent),
+  ).toEqual(['Fri0', 'Sat0', 'Sun0', 'Mon0', 'Tue0', 'Wed1', 'Thu1']);
 
   expect(rows('Your lessons')).toEqual([
     ['Lesson 1', '90', '1', 'Jan 8, 2026'],
-    ['Lesson 2', 'No quiz', '1', 'Jan 15, 2026'],
+    ['Lesson 2', 'No score', '1', 'Jan 15, 2026'],
     ['Lesson 3', '60', '1', 'Not yet'],
     ['Lesson 40', '85', '2', 'Jan 14, 2026'],
   ]);
@@ -80,8 +86,8 @@ test('every figure comes from the lessons', async () => {
 });
 
 test('at the end of the course there is no next lesson', async () => {
-  const whole = Array.from({ length: 120 }, (_, i) => [14, i + 1, 100, 1] as const);
-  renderPage(<ProgressDashboard />, await study(...whole.map((entry) => [...entry] as never)));
+  const whole = Array.from({ length: 120 }, (_, i): Study => [14, i + 1, 100, 1]);
+  renderPage(<ProgressDashboard />, await study(...whole));
   expect(screen.getByText('120 of 120 lessons completed')).toBeInTheDocument();
   expect(screen.queryByRole('link', { name: /lesson 1$|with lesson/ })).toBeNull();
   expect(screen.getByText('You have completed the whole course.')).toBeInTheDocument();

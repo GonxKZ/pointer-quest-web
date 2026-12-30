@@ -8,7 +8,7 @@ export const startOfDay = (date: Date): Date =>
   new Date(date.getFullYear(), date.getMonth(), date.getDate());
 
 /** Not 24 hours for each day: the ones when the clock changes have 23 or 25. */
-export const addDays = (date: Date, days: number): Date =>
+const addDays = (date: Date, days: number): Date =>
   new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
 
 const isSame = (one: Date, other: Date) => one.getTime() === other.getTime();
@@ -77,7 +77,6 @@ export const topicProgress = (lessons: LessonProgress[]): TopicProgress[] =>
       total,
       percentage: (completed.length / total) * 100,
       averageScore: average(completed.map(({ score }) => score)),
-      attempts: sum(inTopic.map(({ attempts }) => attempts)),
       timeSpent: sum(inTopic.map(({ timeSpent }) => timeSpent)),
     };
   });

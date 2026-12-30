@@ -5,11 +5,10 @@ import { useStudentProgress } from '../context/StudentProgressContext';
 import { Actions, Button, DangerButton } from '../progress/controls';
 import { download, downloadProgress, readText } from '../progress/files';
 import { Figures, Muted, Page } from '../progress/Page';
-import { StorageError } from '../progress/storage';
+import { StorageError, type Backup } from '../progress/storage';
 import { count, formatDate, formatDateTime } from '../progress/text';
 import type { Language } from '../progress/types';
 import { DataError, readExport, readJson } from '../progress/validation';
-import type { Backup } from '../utils/studentProgress';
 import { Dialog } from './Dialog';
 
 const lessonsEn = count('completed lesson', 'completed lessons');
@@ -19,7 +18,7 @@ const texts = {
   en: {
     title: 'Your data',
     intro:
-      'Your progress is kept only in this browser and in this device: nobody else receives it. If you delete the data of the browser it goes away, so keep a copy.',
+      'Your progress is kept only in this browser, on this device: nobody else receives it. Clearing the data of the browser deletes it, so keep a copy.',
     stored: 'What is stored',
     lessons: 'Completed lessons',
     email: 'Email address',
@@ -28,7 +27,7 @@ const texts = {
     files: 'Copies in a file',
     exportHelp: 'The file has everything, and works in any other browser or device.',
     export: 'Download my progress',
-    importHelp: 'It takes the place of what you have now, and before that it is checked.',
+    importHelp: 'A file is checked first and, if it is valid, it replaces what you have now.',
     chooseFile: 'Choose a file or drop it here',
     imported: (number: number) =>
       `${lessonsEn(number)} ${number === 1 ? 'has' : 'have'} been imported.`,
@@ -36,7 +35,8 @@ const texts = {
       `“${name}” was not imported: ${reason} Nothing has changed.`,
 
     backups: 'Backups in this browser',
-    backupsHelp: 'They are quick to restore, but they go away with the data of the browser.',
+    backupsHelp:
+      'They are quick to restore, but clearing the data of the browser deletes them too.',
     noBackups: 'There are no backups.',
     contents: lessonsEn,
     backup: 'Make a backup',
@@ -91,7 +91,8 @@ const texts = {
       version: (version: string) =>
         `its version is ${version}, which this application cannot read.`,
       changed: 'it is not as it was exported, so somebody has changed it or it is damaged.',
-      value: (path: string, expected: string) => `in “${path}” there should be ${expected}.`,
+      value: (path: string, expected: string) =>
+        `there should be ${expected}${path && ` in “${path}”`}.`,
       blocked: 'the browser does not let this page store anything.',
       full: 'there is no room left in the browser.',
       newer: 'your progress was saved by a newer version of the application. Reload the page.',
@@ -101,7 +102,7 @@ const texts = {
   es: {
     title: 'Tus datos',
     intro:
-      'Tu progreso se guarda solo en este navegador y en este dispositivo: nadie más lo recibe. Si borras los datos del navegador desaparece, así que guarda una copia.',
+      'Tu progreso se guarda solo en este navegador, en este dispositivo: nadie más lo recibe. Si borras los datos del navegador se borra también, así que guarda una copia.',
     stored: 'Qué hay guardado',
     lessons: 'Lecciones completadas',
     email: 'Correo',
@@ -110,7 +111,7 @@ const texts = {
     files: 'Copias en un archivo',
     exportHelp: 'El archivo lo lleva todo y sirve en cualquier otro navegador o dispositivo.',
     export: 'Descargar mi progreso',
-    importHelp: 'Ocupa el lugar de lo que tienes ahora, y antes se comprueba.',
+    importHelp: 'Primero se comprueba el archivo y, si vale, sustituye a lo que tienes ahora.',
     chooseFile: 'Elige un archivo o suéltalo aquí',
     imported: (number: number) =>
       number === 1
@@ -120,7 +121,8 @@ const texts = {
       `«${name}» no se ha importado: ${reason} No ha cambiado nada.`,
 
     backups: 'Copias en este navegador',
-    backupsHelp: 'Se restauran enseguida, pero desaparecen con los datos del navegador.',
+    backupsHelp:
+      'Se restauran enseguida, pero si borras los datos del navegador se borran también.',
     noBackups: 'No hay ninguna copia.',
     contents: lessonsEs,
     backup: 'Hacer una copia',
@@ -176,7 +178,8 @@ const texts = {
       json: 'no es un archivo JSON.',
       version: (version: string) => `su versión es ${version}, y esta aplicación no la conoce.`,
       changed: 'no está como se exportó, así que alguien lo ha cambiado o está dañado.',
-      value: (path: string, expected: string) => `en «${path}» tendría que haber ${expected}.`,
+      value: (path: string, expected: string) =>
+        `tendría que haber ${expected}${path && ` en «${path}»`}.`,
       blocked: 'el navegador no deja que esta página guarde nada.',
       full: 'no queda sitio en el navegador.',
       newer: 'tu progreso lo guardó una versión más nueva de la aplicación. Recarga la página.',
@@ -250,6 +253,9 @@ const Confirm = styled(Actions)`
 
 type Place = 'files' | 'backups' | 'clear';
 
+/** A function and not a text, because the language can change while it is on the page. */
+type Words = (text: (typeof texts)[Language], language: Language) => string;
+
 interface Question {
   title: string;
   detail: ReactNode;
@@ -272,17 +278,19 @@ export default function DataManagement() {
     getAllProgress,
     getDamaged,
   } = useStudentProgress();
-  const [message, setMessage] = useState<{ place: Place; text: string } | null>(null);
+  const [message, setMessage] = useState<{ place: Place; words: Words } | null>(null);
   const [question, setQuestion] = useState<Question | null>(null);
 
   const backups = listBackups();
   const damaged = getDamaged();
   const { lessonsCompleted } = profile;
 
-  const say = (place: Place, words: string) => setMessage({ place, text: words });
-  const status = (place: Place) => <p role="status">{message?.place === place && message.text}</p>;
+  const say = (place: Place, words: Words) => setMessage({ place, words });
+  const status = (place: Place) => (
+    <p role="status">{message?.place === place && message.words(text, language)}</p>
+  );
 
-  /** Replacing asks first, unless there is nothing to lose. */
+  /** Replacing asks first, unless there are no lessons to lose. */
   const askToReplace = (lessons: number, action: Question['action']) => {
     if (getAllProgress().length === 0) return action();
     const { title, confirm, detail } = text.replace;
@@ -291,12 +299,12 @@ export default function DataManagement() {
 
   const importFile = async (file: File) => {
     const fail = (error: unknown) =>
-      say('files', text.notImported(file.name, explain(error, language)));
+      say('files', ({ notImported }, spoken) => notImported(file.name, explain(error, spoken)));
     try {
       const content = readJson(await readText(file));
       const lessons = readExport(content).progress.filter(({ completed }) => completed).length;
       await askToReplace(lessons, () =>
-        importProgress(content).then(() => say('files', text.imported(lessons)), fail),
+        importProgress(content).then(() => say('files', ({ imported }) => imported(lessons)), fail),
       );
     } catch (error) {
       fail(error);
@@ -306,17 +314,17 @@ export default function DataManagement() {
   const makeBackup = () => {
     try {
       createBackup();
-      say('backups', text.backedUp);
+      say('backups', ({ backedUp }) => backedUp);
     } catch (error) {
-      say('backups', text.notBackedUp(explain(error, language)));
+      say('backups', ({ notBackedUp }, spoken) => notBackedUp(explain(error, spoken)));
     }
   };
 
   const askToRestore = ({ key, lessons }: Backup) =>
     askToReplace(lessons ?? 0, () =>
       restoreBackup(key).then(
-        () => say('backups', text.restored(lessons ?? 0)),
-        (error) => say('backups', text.notRestored(explain(error, language))),
+        () => say('backups', ({ restored }) => restored(lessons ?? 0)),
+        (error) => say('backups', ({ notRestored }, spoken) => notRestored(explain(error, spoken))),
       ),
     );
 
@@ -328,7 +336,7 @@ export default function DataManagement() {
       detail: detail(formatDateTime(date, language)),
       action: () => {
         deleteBackup(key);
-        say('backups', text.deleted);
+        say('backups', ({ deleted }) => deleted);
       },
     });
   };
@@ -350,8 +358,8 @@ export default function DataManagement() {
       ),
       action: () =>
         clearAllProgress().then(
-          () => say('clear', text.cleared),
-          (error) => say('clear', text.notCleared(explain(error, language))),
+          () => say('clear', ({ cleared }) => cleared),
+          (error) => say('clear', ({ notCleared }, spoken) => notCleared(explain(error, spoken))),
         ),
     });
   };

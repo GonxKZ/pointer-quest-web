@@ -22,16 +22,7 @@ import {
 } from '../progress/validation';
 
 export type { Achievement } from '../progress/achievements';
-export type { Backup, StorageProblem } from '../progress/storage';
-export type {
-  Activity,
-  Attempt,
-  CourseStats,
-  ExerciseProgress,
-  LessonProgress,
-  StudySession,
-  TopicProgress,
-} from '../progress/types';
+export type { ExerciseProgress, LessonProgress, StudySession } from '../progress/types';
 
 export interface StudentProfile extends Profile {
   totalTimeSpent: number;
@@ -147,6 +138,7 @@ export class StudentProgressManager {
 
   updateProfile = async (updates: Partial<Pick<Profile, 'name' | 'email'>>): Promise<void> => {
     const update = (before: Profile | null) => checkProfile({ ...before, ...updates }, 'profile');
+    // If they are not valid it has to throw here, and not each time that the changes are applied
     update(this.newProfile);
     this.change((data) => ({ ...data, profile: update(data.profile) }));
   };

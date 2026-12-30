@@ -11,6 +11,8 @@ import { downloadProgress } from './files';
 export const TextLink = styled(Link)`
   display: inline-flex;
   align-items: center;
+  /* As in the buttons */
+  margin: 0;
   color: inherit;
 `;
 
@@ -29,6 +31,7 @@ export const Muted = styled.p`
 `;
 
 const Frame = styled.div`
+  width: 100%;
   max-width: 68rem;
   margin: 0 auto;
   padding: 2rem clamp(0.75rem, 4vw, 2rem) 6rem;
@@ -61,12 +64,19 @@ const Frame = styled.div`
     padding: 0.5rem 0;
     cursor: pointer;
   }
+
+  /* It has to be there before it says something, but until then it leaves no gap */
+  [role='status']:empty {
+    margin-top: -1rem;
+  }
 `;
 
 export const Table = styled.table`
   width: 100%;
   border-collapse: collapse;
   font-variant-numeric: tabular-nums;
+  /* With the rule of the page the columns would get narrower than their words */
+  overflow-wrap: normal;
 
   caption {
     padding-bottom: 0.5rem;
@@ -84,6 +94,15 @@ export const Table = styled.table`
   thead th {
     color: ${({ theme }) => theme.colors.text.secondary};
     font-weight: 400;
+  }
+
+  @media (max-width: 30rem) {
+    font-size: 0.875rem;
+
+    th,
+    td {
+      padding-right: 0.5rem;
+    }
   }
 `;
 

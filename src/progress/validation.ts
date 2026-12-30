@@ -15,7 +15,7 @@ import type {
 export const VERSION = 2;
 
 /** Why something is not valid. The page that shows it puts it into words. */
-export type DataProblem =
+type DataProblem =
   | { kind: 'json' }
   | { kind: 'version'; version: unknown }
   | { kind: 'changed' }

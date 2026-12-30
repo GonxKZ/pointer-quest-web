@@ -101,7 +101,6 @@ test('each lesson counts in the topic that has its number', () => {
     total: 10,
     percentage: 20,
     averageScore: 80,
-    attempts: 3,
     timeSpent: 720,
   });
 });
