@@ -13,7 +13,7 @@ import {
 } from 'react';
 import { Canvas, useFrame, useThree, type CanvasProps } from '@react-three/fiber';
 import styled from 'styled-components';
-import type { Object3D, Texture } from 'three';
+import { ArrowHelper, type Object3D, type Texture } from 'three';
 import { useAccessibility } from '../../accessibility/AccessibilityManager';
 import { useApp } from '../../context/AppContext';
 import ErrorBoundary from '../ErrorBoundary';
@@ -54,8 +54,8 @@ function leaveTheWheelToThePage(event: WheelEvent) {
   if (!event.ctrlKey && !event.metaKey) event.stopPropagation();
 }
 
-/** A 3D text keeps here what it draws, which is null until its letters are ready. Other objects have nothing. */
-type MaybeText = Object3D & { textRenderInfo?: { sdfTexture: Texture } | null };
+/** Only the 3D texts have it: what they draw, which is null until their letters are ready. */
+type SceneObject = Object3D & { textRenderInfo?: { sdfTexture: Texture } | null };
 
 /** Milliseconds that a still scene has to show a change. Lesson 3 takes two seconds to make a variable vanish. */
 const SETTLING = 2500;
@@ -81,7 +81,7 @@ function Stillness({ scene: content }: { scene: ReactNode }) {
     let timer: number;
     const rest = () => {
       let unfinished = false;
-      scene.traverse((object: MaybeText) => {
+      scene.traverse((object: SceneObject) => {
         if (object.textRenderInfo === null) unfinished = true;
       });
       if (unfinished) timer = window.setTimeout(rest, SETTLING);
@@ -105,14 +105,20 @@ function Stillness({ scene: content }: { scene: ReactNode }) {
 }
 
 /**
- * The 3D texts of all the scenes take their letters from one texture, which lives as long as the application and keeps a
- * list of the renderers that have used it. Each renderer holds its canvas, and the canvas holds the page of its lesson.
- * To dispose the texture empties that list. The next scene uploads it again.
+ * Each renderer leaves a listener in what it draws, to free its copy. Two things outlive the scene and would keep it, with
+ * its canvas and the page around it: the texture with the letters of all the 3D texts, and the two geometries that three.js
+ * shares among all its arrows. To dispose them takes the listener away. The next scene uploads them again.
  */
-function ReleaseLetters() {
+function ReleaseOnLeaving() {
   const scene = useThree((state) => state.scene);
   useLayoutEffect(
-    () => () => scene.traverse((object: MaybeText) => object.textRenderInfo?.sdfTexture.dispose()),
+    () => () => {
+      scene.traverse((object: SceneObject) => object.textRenderInfo?.sdfTexture.dispose());
+      // Any arrow gives them, and the ones of the scene may have gone before
+      const { line, cone } = new ArrowHelper();
+      line.geometry.dispose();
+      cone.geometry.dispose();
+    },
     [scene],
   );
   return null;
@@ -163,7 +169,7 @@ const Scene = memo(
             frameloop={pace}
             style={{ position: 'absolute', inset: 0, ...style }}
           >
-            <ReleaseLetters />
+            <ReleaseOnLeaving />
             {/* Without it, fiber passes the wait for the font to the page, and React hides the lesson */}
             <Suspense fallback={null}>
               {children}
