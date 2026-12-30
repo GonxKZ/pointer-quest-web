@@ -1,0 +1,18 @@
+{
+  "color-contrast": {
+    "main div:nth-child(7) > span": "«I.12»: #2ed573 on #bccdc3 has a contrast of 1.16 and needs 4.5",
+    "main div:nth-child(2) > div:nth-child(2) > div:nth-child(2) strong": "«Demonstration:»: #e0e6ed on #cccccc has a contrast of 1.27 and needs 4.5",
+    "main div:nth-child(2) > h4": "«No Null Checks»: #e0e6ed on #8f8f8f has a contrast of 2.57 and needs 4.5",
+    "main div:nth-child(4) > h4": "«Static Analysis»: #e0e6ed on #8f8f8f has a contrast of 2.57 and needs 4.5",
+    "main div:nth-child(2) > div:nth-child(7)": "«Guidelines Integration:»: #4ade80 on #bccdc3 has a contrast of 1.05 and needs 4.5"
+  },
+  "heading-order": {
+    "main h3": "«📚 not_null Theory»: an h3 right after an h1"
+  },
+  "overflow": {
+    "main div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div": "«📚 not_null Theory»: it sticks out 300 pixels of a phone"
+  },
+  "scrollable-region-focusable": {
+    "main pre:nth-child(2)": "«// Before: Unclear intent void process(Widget…»: it scrolls and the keyboard cannot reach it"
+  }
+}

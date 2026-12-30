@@ -1,0 +1,23 @@
+{
+  "color-contrast": {
+    "main div:nth-child(2) > div:nth-child(2) > div:nth-child(2) strong": "«Source Container:»: #e0e6ed on #cccccc has a contrast of 1.27 and needs 4.5",
+    "main label": "«Offset:»: #e0e6ed on #cccccc has a contrast of 1.27 and needs 4.5",
+    "main input[type='number']": "«1»: #e0e6ed on #8f8f8f has a contrast of 2.57 and needs 4.5",
+    "main div:nth-child(2) > h4": "«Multiple Sources»: #e0e6ed on #8f8f8f has a contrast of 2.57 and needs 4.5",
+    "main span:nth-child(6)": "«No dynamic allocation, just pointer + size»: #00d4ff on #b8cdd1 has a contrast of 1.06 and needs 4.5",
+    "main div:nth-child(3) > h4": "«Subspan Operations»: #e0e6ed on #8f8f8f has a contrast of 2.57 and needs 4.5",
+    "main div:nth-child(2) > div:nth-child(7)": "«Current View:»: #00d4ff on #b8cdd1 has a contrast of 1.06 and needs 4.5"
+  },
+  "heading-order": {
+    "main h3": "«📚 std::span Theory»: an h3 right after an h1"
+  },
+  "label": {
+    "main input[type='number']": "«1»: the field has no name"
+  },
+  "overflow": {
+    "main div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div": "«📚 std::span Theory»: it sticks out 482 pixels of a phone"
+  },
+  "scrollable-region-focusable": {
+    "main pre:nth-child(2)": "«// std::span doesn't own data std::span<int>…»: it scrolls and the keyboard cannot reach it"
+  }
+}

@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import styled from 'styled-components';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text } from '@react-three/drei';
 import { Mesh, Group } from 'three';
 import { THREE } from '../utils/three';
@@ -244,7 +245,7 @@ const MemoryVisualization: React.FC<{
             anchorX="center"
             anchorY="middle"
           >
-            ⚠️ REALLOCATING
+            ⚠ REALLOCATING
           </Text>
         )}
       </group>
@@ -587,7 +588,7 @@ const Lesson19_AliasingConstructor: React.FC = () => {
     setState(prev => ({
       ...prev,
       operation: 'reallocate',
-      message: '💥 vec_ptr->push_back() triggers reallocation - elem_ptr invalidated!',
+      message: '✗ vec_ptr->push_back() triggers reallocation - elem_ptr invalidated!',
       currentStep: 3,
       reallocationRisk: { 
         level: 'critical', 
@@ -633,7 +634,7 @@ const Lesson19_AliasingConstructor: React.FC = () => {
     setState(prev => ({
       ...prev,
       operation: 'access_after_realloc',
-      message: '⚠️ *elem_ptr - UNDEFINED BEHAVIOR: accessing invalidated pointer',
+      message: '⚠ *elem_ptr - UNDEFINED BEHAVIOR: accessing invalidated pointer',
       currentStep: 4
     }));
 
@@ -648,7 +649,7 @@ const Lesson19_AliasingConstructor: React.FC = () => {
   const demonstrateSafePractice = () => {
     setState(prev => ({
       ...prev,
-      message: '✅ Solución: usar indices o iteradores, no punteros a elementos',
+      message: '✓ Solución: usar indices o iteradores, no punteros a elementos',
       currentStep: 5
     }));
   };
@@ -714,14 +715,21 @@ const Lesson19_AliasingConstructor: React.FC = () => {
       topic="intermediate"
     >
       <VisualizationPanel>
-          <Canvas camera={{ position: [0, 5, 10], fov: 60 }}>
+          <SceneCanvas
+            label={{ en: 'A shared_ptr to an element of a vector', es: 'Un shared_ptr a un elemento de un vector' }}
+            description={{
+              en: 'A vector with its elements and the shared_ptr that use it: one points to the whole vector and another to one of its elements. When the vector reallocates, the second is marked as invalidated.',
+              es: 'Un vector con sus elementos y los shared_ptr que lo usan: uno apunta al vector entero y otro a uno de sus elementos. Cuando el vector cambia de sitio, el segundo queda marcado como invalidado.',
+            }}
+            camera={{ position: [0, 5, 10], fov: 60 }}
+          >
             <MemoryVisualization 
               state={state} 
               vector={vector}
               sharedPtrs={sharedPtrs}
             />
             <OrbitControls enableZoom={true} enablePan={true} enableRotate={true} />
-          </Canvas>
+          </SceneCanvas>
         </VisualizationPanel>
 
         <TheoryPanel>

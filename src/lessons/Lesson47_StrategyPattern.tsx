@@ -1,5 +1,5 @@
 import React, { useState, useCallback } from 'react';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text } from '@react-three/drei';
 import styled from 'styled-components';
 import { THREE } from '../utils/three';
@@ -447,10 +447,17 @@ const Lesson47_StrategyPattern: React.FC = () => {
 
       <MainContent>
         <VisualizationPanel>
-          <Canvas camera={{ position: [0, 8, 12], fov: 60 }}>
+          <SceneCanvas
+            label={{ en: 'A sorting strategy at work', es: 'Una estrategia de ordenación en marcha' }}
+            description={{
+              en: 'One bar for each number, as tall as its value. Around them, the name of the chosen strategy, its complexity, whether it is stable and how many comparisons and swaps it has made.',
+              es: 'Una barra por cada número, tan alta como su valor. Alrededor, el nombre de la estrategia elegida, su complejidad, si es estable y cuántas comparaciones e intercambios lleva.',
+            }}
+            camera={{ position: [0, 8, 12], fov: 60 }}
+          >
             <StrategyVisualization state={state} strategies={strategies} />
             <OrbitControls enableZoom={true} enablePan={true} enableRotate={true} />
-          </Canvas>
+          </SceneCanvas>
         </VisualizationPanel>
 
         <ControlPanel>

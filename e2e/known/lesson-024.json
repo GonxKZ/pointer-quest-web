@@ -1,0 +1,18 @@
+{
+  "color-contrast": {
+    "main div:nth-child(3) > h2": "«Pointer Comparison»: #4ecdc4 on #f5f5f5 has a contrast of 1.77 and needs 3",
+    "main div:nth-child(4) > div:nth-child(1) > h2": "«Basic Operations»: #4ecdc4 on #f5f5f5 has a contrast of 1.77 and needs 3"
+  },
+  "landmark-main-is-top-level": {
+    "main main": "«📚 Pointer Arithmetic Theory»: a main content inside another"
+  },
+  "landmark-no-duplicate-main": {
+    "#main-content": "There are two main contents, and this is the one of the frame"
+  },
+  "overflow": {
+    "main main:nth-child(2) > div:nth-child(1) > div:nth-child(4) > div": "«Basic Operations»: it sticks out 1905 pixels of a screen of 1440, and 2866 of a phone"
+  },
+  "select-name": {
+    "main select": "«ptr + n»: the field has no name"
+  }
+}

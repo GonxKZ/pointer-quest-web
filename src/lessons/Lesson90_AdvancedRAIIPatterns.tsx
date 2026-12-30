@@ -4,7 +4,8 @@
  */
 
 import React, { useState, useCallback, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Group } from 'three';
 import {
   LessonLayout,
@@ -563,13 +564,20 @@ void demonstrate_performance_raii() {
         </SectionTitle>
         
         <div style={{ height: '400px', marginBottom: '2rem', border: '1px solid #333', borderRadius: '8px' }}>
-          <Canvas camera={{ position: [0, 0, 8], fov: 50 }}>
+          <SceneCanvas
+            label={{ en: 'Resources managed with an RAII pattern', es: 'Recursos gestionados con un patrón RAII' }}
+            description={{
+              en: 'A ring of cubes, the resources, with the colour of the chosen pattern.',
+              es: 'Un anillo de cubos, los recursos, con el color del patrón elegido.',
+            }}
+            camera={{ position: [0, 0, 8], fov: 50 }}
+          >
             <AdvancedRAIIVisualization 
               scenario={state.scenario}
               isAnimating={state.isAnimating}
               onMetrics={updateMetrics}
             />
-          </Canvas>
+          </SceneCanvas>
         </div>
 
         <ButtonGroup>

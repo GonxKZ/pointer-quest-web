@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Canvas } from '@react-three/fiber';
+import LessonStyles from '../components/scene/LessonStyles';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box, Sphere, Cylinder, Cone } from '@react-three/drei';
 import { THREE } from '../utils/three';
 import { useApp } from '../context/AppContext';
@@ -2538,17 +2539,24 @@ void metaprogramming_demo() {
   ];
 
   return (
-    <div className="lesson-container">
+    <LessonStyles className="lesson-container">
       <h2>{state.language === 'en' ? 'Lesson 109: Modern C++ Features Integration' : 'Lección 109: Integración de Características Modernas de C++'}</h2>
       
       <div className="visualization-container">
-        <Canvas camera={{ position: [0, 0, 12], fov: 75 }}>
+        <SceneCanvas
+          label={{ en: 'Modern C++ features that work together', es: 'Novedades de C++ moderno que trabajan juntas' }}
+          description={{
+            en: 'Six boxes: concepts, ranges, coroutines, modules, std::span and metaprogramming, each with a sphere that grows with its complexity. Pressing one selects it.',
+            es: 'Seis cajas: conceptos, rangos, corrutinas, módulos, std::span y metaprogramación, cada una con una esfera que crece con su complejidad. Al pulsar una, queda elegida.',
+          }}
+          camera={{ position: [0, 0, 12], fov: 75 }}
+        >
           <ambientLight intensity={0.6} />
           <pointLight position={[10, 10, 10]} intensity={1} />
           <pointLight position={[-10, -10, 10]} intensity={0.5} color="#4ecdc4" />
           <ModernCppFeaturesVisualization />
           <OrbitControls enableZoom={true} enableRotate={true} />
-        </Canvas>
+        </SceneCanvas>
       </div>
 
       <div className="content-container">
@@ -2768,6 +2776,6 @@ void metaprogramming_demo() {
           </div>
         </div>
       </div>
-    </div>
+    </LessonStyles>
   );
 }

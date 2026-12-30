@@ -1,0 +1,9 @@
+{
+  "color-contrast": {
+    "main button[style*='color: white']": "«Sin PIMPL ❌»: #ffffff on #f44336 has a contrast of 3.68 and needs 4.5"
+  },
+  "heading-order": {
+    "main h5:nth-child(4)": "«1. El Destructor Debe Estar en .cpp:»: an h5 right after an h2",
+    "main h5:nth-child(11)": "«Fast PIMPL (para hot paths):»: an h5 right after an h2"
+  }
+}

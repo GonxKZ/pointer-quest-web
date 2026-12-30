@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import styled from 'styled-components';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text } from '@react-three/drei';
 import { THREE } from '../utils/three';
 import {
@@ -482,9 +483,16 @@ void safe_writer() {
       </Description>
 
       <CanvasContainer>
-        <Canvas camera={{ position: [0, 0, 10], fov: 60 }}>
+        <SceneCanvas
+          label={{ en: 'Threads that share a shared_ptr', es: 'Hilos que comparten un shared_ptr' }}
+          description={{
+            en: 'In the centre, the shared pointer with its reference count; around it, the threads, each with the operation it is doing. When the pointer is not atomic, a race between them is marked.',
+            es: 'En el centro, el puntero compartido con su cuenta de referencias; alrededor, los hilos, cada uno con la operación que está haciendo. Si el puntero no es atómico, se marca la carrera entre ellos.',
+          }}
+          camera={{ position: [0, 0, 10], fov: 60 }}
+        >
           <AtomicSimulation scenario={currentScenario} isRunning={isSimulationRunning} />
-        </Canvas>
+        </SceneCanvas>
       </CanvasContainer>
 
       <SimulationControls>

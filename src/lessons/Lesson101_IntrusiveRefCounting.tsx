@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Canvas } from '@react-three/fiber';
+import LessonStyles from '../components/scene/LessonStyles';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box, Sphere, Line } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
 import {
@@ -1332,16 +1333,23 @@ void run_performance_comparison() {
   ];
 
   return (
-    <div className="lesson-container">
+    <LessonStyles className="lesson-container">
       <h2>{state.language === 'en' ? 'Lesson 101: Advanced Intrusive Reference Counting' : 'Lección 101: Conteo de Referencias Intrusivo Avanzado'}</h2>
       
       <div className="visualization-container">
-        <Canvas camera={{ position: [0, 0, 8], fov: 75 }}>
+        <SceneCanvas
+          label={{ en: 'References counted inside the object', es: 'Referencias contadas dentro del objeto' }}
+          description={{
+            en: 'Four boxes with a figure each: the strong references, the weak ones, the cycles and the performance. Below them, a sphere for the object that keeps the count.',
+            es: 'Cuatro cajas con una cifra cada una: las referencias fuertes, las débiles, los ciclos y el rendimiento. Debajo, una esfera que es el objeto que lleva la cuenta.',
+          }}
+          camera={{ position: [0, 0, 8], fov: 75 }}
+        >
           <ambientLight intensity={0.6} />
           <pointLight position={[10, 10, 10]} intensity={1} />
           <IntrusiveRefVisualization />
           <OrbitControls enableZoom={true} />
-        </Canvas>
+        </SceneCanvas>
       </div>
 
       <div className="content-container">
@@ -1438,6 +1446,6 @@ void run_performance_comparison() {
           </ul>
           </div>
       </div>
-    </div>
+    </LessonStyles>
   );
 }

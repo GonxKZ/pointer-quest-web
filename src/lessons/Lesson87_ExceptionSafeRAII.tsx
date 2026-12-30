@@ -4,7 +4,8 @@
  */
 
 import React, { useState, useCallback, useRef, useEffect } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Mesh, BufferGeometry, BufferAttribute, MeshBasicMaterial, MeshStandardMaterial, Group } from 'three';
 import {
   LessonLayout,
@@ -321,7 +322,14 @@ const Lesson87_ExceptionSafeRAII: React.FC = () => {
         </ButtonGroup>
 
         <div style={{ height: '400px', background: 'linear-gradient(135deg, #1a1a2e, #16213e)', borderRadius: '8px', overflow: 'hidden' }}>
-          <Canvas camera={{ position: [5, 5, 5], fov: 60 }}>
+          <SceneCanvas
+            label={{ en: 'Levels of exception safety', es: 'Niveles de seguridad ante excepciones' }}
+            description={{
+              en: 'A surface of triangles with the colour of the chosen guarantee. In front of it, a green plate stands for the unwinding of the stack, and an orange sphere for the level of the guarantee.',
+              es: 'Una superficie de triángulos con el color de la garantía elegida. Delante, una placa verde representa el desenrollado de la pila, y una esfera naranja, el nivel de la garantía.',
+            }}
+            camera={{ position: [5, 5, 5], fov: 60 }}
+          >
             <ambientLight intensity={0.6} />
             <pointLight position={[10, 10, 10]} />
             <ExceptionSafeRAIIVisualization 
@@ -329,7 +337,7 @@ const Lesson87_ExceptionSafeRAII: React.FC = () => {
               isAnimating={state.isAnimating}
               onMetrics={handleVisualizationMetrics}
             />
-          </Canvas>
+          </SceneCanvas>
         </div>
 
         <PerformanceMonitor

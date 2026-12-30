@@ -1,0 +1,9 @@
+{
+  "color-contrast": {
+    "main div:nth-child(2) > div:nth-child(4) > button": "«Escenario 1 ⚠️»: #ffffff on #f44336 has a contrast of 3.68 and needs 4.5"
+  },
+  "heading-order": {
+    "main h5:nth-child(2)": "«Optimizaciones del Compilador:»: an h5 right after an h2",
+    "main h5:nth-child(7)": "«1. Mutable para Casos Específicos:»: an h5 right after an h2"
+  }
+}

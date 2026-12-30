@@ -1,0 +1,8 @@
+{
+  "heading-order": {
+    "main div:nth-child(1) > h4": "«Reference Cycle Breaking»: an h4 right after an h2"
+  },
+  "overflow": {
+    "main div:nth-child(4) > div:nth-child(3) > div": "«Reference Cycle Breaking»: it sticks out 2393 pixels of a screen of 1440, and 3426 of a phone"
+  }
+}

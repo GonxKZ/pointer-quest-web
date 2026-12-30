@@ -1,0 +1,22 @@
+{
+  "color-contrast": {
+    "main div:nth-child(2) > div:nth-child(2) > div:nth-child(2) strong": "«Cast Type:»: #e0e6ed on #cccccc has a contrast of 1.27 and needs 4.5",
+    "main select": "«int»: #e0e6ed on #8f8f8f has a contrast of 2.57 and needs 4.5",
+    "main div:nth-child(2) > h4": "«dynamic_cast<T>»: #e0e6ed on #8f8f8f has a contrast of 2.57 and needs 4.5",
+    "main input[value='42']": "«42»: #e0e6ed on #8f8f8f has a contrast of 2.57 and needs 4.5",
+    "main span:nth-child(5)": "«✅ Safe conversion»: #2ed573 on #b8cdd1 has a contrast of 1.16 and needs 4.5",
+    "main div:nth-child(4) > h4": "«reinterpret_cast<T>»: #e0e6ed on #8f8f8f has a contrast of 2.57 and needs 4.5"
+  },
+  "heading-order": {
+    "main h3": "«📚 C++ Cast Theory»: an h3 right after an h1"
+  },
+  "overflow": {
+    "main div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div": "«📚 C++ Cast Theory»: it sticks out 258 pixels of a phone"
+  },
+  "scrollable-region-focusable": {
+    "main pre:nth-child(2)": "«// Well-defined conversions int i = 42; float…»: it scrolls and the keyboard cannot reach it"
+  },
+  "select-name": {
+    "main select": "«int»: the field has no name"
+  }
+}

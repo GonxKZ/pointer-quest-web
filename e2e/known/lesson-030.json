@@ -1,0 +1,27 @@
+{
+  "color-contrast": {
+    "main div:nth-child(2) > div:nth-child(2) > div:nth-child(2) strong": "«Demonstration:»: #e0e6ed on #cccccc has a contrast of 1.27 and needs 4.5",
+    "main div:nth-child(7) > span": "«Manual destructor»: #ff4757 on #d1c8b8 has a contrast of 2.01 and needs 4.5",
+    "main label": "«Size:»: #e0e6ed on #cccccc has a contrast of 1.27 and needs 4.5",
+    "main input[type='number']": "«64»: #e0e6ed on #8f8f8f has a contrast of 2.57 and needs 4.5",
+    "main div:nth-child(2) > h4": "«Alignment Handling»: #e0e6ed on #8f8f8f has a contrast of 2.57 and needs 4.5",
+    "main select": "«int (4 bytes)»: #e0e6ed on #8f8f8f has a contrast of 2.57 and needs 4.5",
+    "main div:nth-child(3) > h4": "«Array Construction»: #e0e6ed on #8f8f8f has a contrast of 2.57 and needs 4.5",
+    "main div:nth-child(2) > div:nth-child(7)": "«Key Requirements:»: #ffb84d on #d1c8b8 has a contrast of 1.03 and needs 4.5"
+  },
+  "heading-order": {
+    "main h3": "«📚 Placement New Theory»: an h3 right after an h1"
+  },
+  "label": {
+    "main input[type='number']": "«64»: the field has no name"
+  },
+  "overflow": {
+    "main div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div": "«📚 Placement New Theory»: it sticks out 499 pixels of a phone"
+  },
+  "scrollable-region-focusable": {
+    "main pre:nth-child(2)": "«// Include for placement new #include <new> /…»: it scrolls and the keyboard cannot reach it"
+  },
+  "select-name": {
+    "main select": "«int (4 bytes)»: the field has no name"
+  }
+}

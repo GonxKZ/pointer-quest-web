@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import styled from 'styled-components';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
@@ -488,9 +489,16 @@ int main() {
       </Description>
 
       <CanvasContainer>
-        <Canvas camera={{ position: [0, 0, 6], fov: 60 }}>
+        <SceneCanvas
+          label={{ en: 'Memory cells in a double delete', es: 'Celdas de memoria en un double delete' }}
+          description={{
+            en: "Three memory cells for the chosen case: a double delete, its detection by the debug heap, a smart pointer or a registry of one's own. The damaged ones are marked as corrupted.",
+            es: 'Tres celdas de memoria del caso elegido: un double delete, su detección con el montón de depuración, un puntero inteligente o un registro propio. Las dañadas salen marcadas como corruptas.',
+          }}
+          camera={{ position: [0, 0, 6], fov: 60 }}
+        >
           <DetectionVisualization scenario={currentScenario} />
-        </Canvas>
+        </SceneCanvas>
       </CanvasContainer>
 
       <TechniqueSelector>

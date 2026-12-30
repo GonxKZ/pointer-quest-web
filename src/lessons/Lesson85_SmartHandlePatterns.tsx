@@ -4,7 +4,8 @@
  */
 
 import React, { useState, useCallback, useRef, useEffect } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Mesh, BufferGeometry, BufferAttribute, MeshBasicMaterial, MeshStandardMaterial, Group } from 'three';
 import {
   LessonLayout,
@@ -2482,13 +2483,20 @@ void demonstrate_observability() {
         </SectionTitle>
         
         <div style={{ height: '400px', marginBottom: '2rem', border: '1px solid #333', borderRadius: '8px' }}>
-          <Canvas camera={{ position: [0, 0, 8], fov: 50 }}>
+          <SceneCanvas
+            label={{ en: 'Smart handles and how they are related', es: 'Manejadores inteligentes y cómo se relacionan' }}
+            description={{
+              en: 'One piece for each handle, placed according to the chosen pattern: in rings, in a grid or, with hierarchies, in a tree.',
+              es: 'Una pieza por cada manejador, colocada según el patrón elegido: en anillos, en una cuadrícula o, con jerarquías, en un árbol.',
+            }}
+            camera={{ position: [0, 0, 8], fov: 50 }}
+          >
             <SmartHandleVisualization 
               scenario={state.scenario}
               isAnimating={state.isAnimating}
               onMetrics={updateMetrics}
             />
-          </Canvas>
+          </SceneCanvas>
         </div>
 
         <ButtonGroup>

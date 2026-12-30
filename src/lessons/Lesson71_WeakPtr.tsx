@@ -5,7 +5,7 @@ import {
   LearningObjectives, Button, CodeBlock, PerformanceMonitor,
   AccessibilityAnnouncer, theme
 } from '../design-system';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box, Line } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
@@ -376,7 +376,14 @@ const WeakPtrVisualization: React.FC<{ state: WeakPtrAdvancedState }> = ({ state
   );
 
   return (
-    <Canvas camera={{ position: [0, 0, 12], fov: 60 }}>
+    <SceneCanvas
+      label={{ en: 'weak_ptr in cycles, observers, caches and threads', es: 'weak_ptr en ciclos, observadores, cachés e hilos' }}
+      description={{
+        en: 'Nodes in a ring with their reference count, and a warning on those that leak. Other views show subjects with their weak observers, the entries of a cache that can expire, and threads that use the same weak_ptr.',
+        es: 'Nodos en círculo con su cuenta de referencias y un aviso en los que pierden memoria. Otras vistas enseñan sujetos con sus observadores débiles, las entradas de una caché que pueden caducar y varios hilos que usan el mismo weak_ptr.',
+      }}
+      camera={{ position: [0, 0, 12], fov: 60 }}
+    >
       <OrbitControls enablePan={true} enableZoom={true} enableRotate={true} />
       
       <Text position={[0, 4.2, 0]} fontSize={0.25} color="#00d4ff" anchorX="center">
@@ -394,7 +401,7 @@ const WeakPtrVisualization: React.FC<{ state: WeakPtrAdvancedState }> = ({ state
       
       <ambientLight intensity={0.6} />
       <pointLight position={[10, 10, 10]} intensity={1} />
-    </Canvas>
+    </SceneCanvas>
   );
 };
 

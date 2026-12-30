@@ -4,7 +4,8 @@
  */
 
 import React, { useState, useCallback, useRef, useEffect } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Mesh, BufferGeometry, BufferAttribute, MeshBasicMaterial, MeshStandardMaterial, Group, Color } from 'three';
 import {
   LessonLayout,
@@ -1104,7 +1105,14 @@ void sigusr1_handler(int sig) {
           borderRadius: theme.borderRadius.lg,
           marginBottom: theme.spacing.large 
         }}>
-          <Canvas camera={{ position: [0, 0, 8], fov: 60 }}>
+          <SceneCanvas
+            label={{ en: 'What a profiler measures', es: 'Lo que mide un perfilador' }}
+            description={{
+              en: 'The profiler in the centre, with the colour of the chosen tool. Around it, red cubes for the processor, blue cylinders for the memory and a pink cone for the branches. A bar on the left grows with the cost of the tool itself.',
+              es: 'El perfilador en el centro, con el color de la herramienta elegida. Alrededor, cubos rojos para el procesador, cilindros azules para la memoria y un cono rosa para los saltos. Una barra a la izquierda crece con el coste de la propia herramienta.',
+            }}
+            camera={{ position: [0, 0, 8], fov: 60 }}
+          >
             <ambientLight intensity={0.4} />
             <directionalLight position={[10, 10, 5]} intensity={0.8} />
             <PerformanceProfilingVisualization
@@ -1113,7 +1121,7 @@ void sigusr1_handler(int sig) {
               isAnimating={lessonState.isAnimating}
               onMetrics={handleMetricsUpdate}
             />
-          </Canvas>
+          </SceneCanvas>
           </div>
 
         <div style={{ 

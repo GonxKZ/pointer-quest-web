@@ -4,7 +4,8 @@
  */
 
 import React, { useState, useCallback, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Group } from 'three';
 import {
   LessonLayout,
@@ -1055,13 +1056,20 @@ void demonstrate_performance_analysis() {
         </SectionTitle>
         
         <div style={{ height: '400px', marginBottom: '2rem', border: '1px solid #333', borderRadius: '8px' }}>
-          <Canvas camera={{ position: [0, 0, 8], fov: 50 }}>
+          <SceneCanvas
+            label={{ en: 'Pointers that keep a tag in their low bits', es: 'Punteros que guardan una etiqueta en sus bits bajos' }}
+            description={{
+              en: 'A ring of pieces, the pointers, whose shape changes with the chosen technique. In the basic case and in the platform one, a row of eight bits below marks in red the three that hold the tag.',
+              es: 'Un anillo de piezas, los punteros, cuya forma cambia con la técnica elegida. En el caso básico y en el de cada plataforma, una fila de ocho bits, abajo, marca en rojo los tres que llevan la etiqueta.',
+            }}
+            camera={{ position: [0, 0, 8], fov: 50 }}
+          >
             <TaggedPointerVisualization 
               scenario={state.scenario}
               isAnimating={state.isAnimating}
               onMetrics={updateMetrics}
             />
-          </Canvas>
+          </SceneCanvas>
         </div>
 
         <ButtonGroup>

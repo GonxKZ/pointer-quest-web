@@ -12,7 +12,8 @@ import {
   ButtonGroup,
   theme
 } from '../design-system';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text } from '@react-three/drei';
 import { Mesh, Group } from 'three';
 import { THREE } from '../utils/three';
@@ -536,7 +537,7 @@ const Lesson12_UniquePtrMovable: React.FC = () => {
     setState(prev => ({
       ...prev,
       operation: 'copy_attempt',
-      message: '❌ auto ptr2 = ptr1 - ERROR: copy constructor está eliminado',
+      message: '✗ auto ptr2 = ptr1 - ERROR: copy constructor está eliminado',
       error: 'error: call to deleted constructor of std::unique_ptr<int>',
       currentStep: 4
     }));
@@ -579,7 +580,7 @@ const Lesson12_UniquePtrMovable: React.FC = () => {
 
     setState(prev => ({
       ...prev,
-      message: '⚠️ ptr1.get() == nullptr - estado moved-from válido pero vacío',
+      message: '⚠ ptr1.get() == nullptr - estado moved-from válido pero vacío',
       error: null
     }));
   };
@@ -640,10 +641,17 @@ const Lesson12_UniquePtrMovable: React.FC = () => {
       topic="intermediate"
     >
       <VisualizationPanel>
-          <Canvas camera={{ position: [0, 5, 10], fov: 60 }}>
+          <SceneCanvas
+            label={{ en: 'Ownership moving from one unique_ptr to another', es: 'La propiedad pasa de un unique_ptr a otro' }}
+            description={{
+              en: 'Two unique_ptr and one block. A line joins the block with its owner; when it is moved, the line goes to the other one and the first is marked as moved-from. Trying to copy shows a compiler error.',
+              es: 'Dos unique_ptr y un bloque. Una línea une el bloque con su dueño; al moverlo, la línea pasa al otro y el primero queda marcado como moved-from. Al intentar copiarlo sale un error de compilación.',
+            }}
+            camera={{ position: [0, 5, 10], fov: 60 }}
+          >
             <MemoryVisualization state={state} smartPtrs={smartPtrs} memoryBlocks={memoryBlocks} />
             <OrbitControls enableZoom={true} enablePan={true} enableRotate={true} />
-          </Canvas>
+          </SceneCanvas>
         </VisualizationPanel>
 
         <TheoryPanel>

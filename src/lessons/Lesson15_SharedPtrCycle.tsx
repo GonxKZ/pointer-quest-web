@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text } from '@react-three/drei';
 import { Mesh, Group } from 'three';
 import { THREE } from '../utils/three';
@@ -198,7 +199,7 @@ const MemoryVisualization: React.FC<{
             anchorX="center"
             anchorY="middle"
           >
-            ⚠️ LEAKED
+            ⚠ LEAKED
           </Text>
         )}
       </group>
@@ -285,7 +286,7 @@ const MemoryVisualization: React.FC<{
           anchorX="center"
           anchorY="middle"
         >
-          {state.hasLeak ? '💥 MEMORY LEAK CYCLE' : '✅ CYCLE BROKEN'}
+          {state.hasLeak ? '✗ MEMORY LEAK CYCLE' : '✓ CYCLE BROKEN'}
         </Text>
       </group>
     );
@@ -423,7 +424,7 @@ const Lesson15_SharedPtrCycle: React.FC = () => {
     setState(prev => ({
       ...prev,
       operation: 'create_cycle',
-      message: '💥 child->parent = parent - CYCLE CREATED! Memory leak detected',
+      message: '✗ child->parent = parent - CYCLE CREATED! Memory leak detected',
       currentStep: 3,
       hasCycle: true,
       hasLeak: true,
@@ -445,7 +446,7 @@ const Lesson15_SharedPtrCycle: React.FC = () => {
     setState(prev => ({
       ...prev,
       operation: 'break_cycle',
-      message: '✅ child->parent = weak_ptr(parent) - cycle broken, leak fixed!',
+      message: '✓ child->parent = weak_ptr(parent) - cycle broken, leak fixed!',
       currentStep: 4,
       hasLeak: false,
       nodes: prev.nodes.map(node => {
@@ -541,10 +542,17 @@ const Lesson15_SharedPtrCycle: React.FC = () => {
       topic="intermediate"
     >
       <VisualizationPanel>
-          <Canvas camera={{ position: [0, 5, 10], fov: 60 }}>
+          <SceneCanvas
+            label={{ en: 'Two nodes that own each other', es: 'Dos nodos que se poseen el uno al otro' }}
+            description={{
+              en: 'A parent and a child, each with its value and its reference count, joined by an arrow in each direction. A ring below says whether they form a cycle that leaks or a weak_ptr has broken it.',
+              es: 'Un nodo padre y uno hijo, cada uno con su valor y su cuenta de referencias, unidos por una flecha en cada sentido. Un aro abajo dice si forman un ciclo que pierde memoria o si un weak_ptr lo ha roto.',
+            }}
+            camera={{ position: [0, 5, 10], fov: 60 }}
+          >
             <MemoryVisualization state={state} />
             <OrbitControls enableZoom={true} enablePan={true} enableRotate={true} />
-          </Canvas>
+          </SceneCanvas>
         </VisualizationPanel>
 
         <TheoryPanel>

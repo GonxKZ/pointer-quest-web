@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Html } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
 import { THREE } from '../utils/three';
@@ -203,7 +204,7 @@ function DebtVisualizer({ position, amount }: {
         anchorX="center"
         anchorY="middle"
       >
-        💳 DEBT: {amount}
+        DEBT: {amount}
       </Text>
       <Text
         position={[0, -0.5, 0]}
@@ -708,7 +709,14 @@ auto create_widget() -> std::unique_ptr<Widget> {
           <div>📊 Estado: {state.status}</div>
         </StatusDisplay>
         
-        <Canvas camera={{ position: [0, 5, 10], fov: 45 }}>
+        <SceneCanvas
+          label={{ en: 'Two ways of returning an object through a parameter', es: 'Dos formas de devolver un objeto por un parámetro' }}
+          description={{
+            en: 'Above, the two methods: a double pointer and a reference to unique_ptr. In the centre, the object created and its owner. Below, how many deletes are still owed and how safe the method is.',
+            es: 'Arriba, los dos métodos: un puntero doble y una referencia a unique_ptr. En el centro, el objeto creado y su dueño. Abajo, los delete que quedan por hacer y lo seguro que es el método.',
+          }}
+          camera={{ position: [0, 5, 10], fov: 45 }}
+        >
           <Lesson09Scene state={state} />
           <OrbitControls 
             enablePan={true}
@@ -717,7 +725,7 @@ auto create_widget() -> std::unique_ptr<Widget> {
             minDistance={3}
             maxDistance={15}
           />
-        </Canvas>
+        </SceneCanvas>
       </VisualizationPanel>
     </LessonLayout>
   );

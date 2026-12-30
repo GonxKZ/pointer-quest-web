@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import styled from 'styled-components';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
@@ -313,10 +314,17 @@ export default function Lesson51_SharedPtrMultipleInheritance({ onComplete, isCo
       </Description>
 
       <VisualizationContainer>
-        <Canvas camera={{ position: [0, 0, 10], fov: 75 }}>
+        <SceneCanvas
+          label={{ en: 'A class with several bases', es: 'Una clase con varias bases' }}
+          description={{
+            en: 'The base classes above and the derived one below, joined by arrows. In the diamond case, a virtual base appears on top of all.',
+            es: 'Las clases base arriba y la derivada abajo, unidas por flechas. En el caso del diamante aparece encima de todas una base virtual.',
+          }}
+          camera={{ position: [0, 0, 10], fov: 75 }}
+        >
           <InheritanceVisualization stage={currentStage} />
           <OrbitControls enablePan={false} enableZoom={false} />
-        </Canvas>
+        </SceneCanvas>
       </VisualizationContainer>
 
       <button 

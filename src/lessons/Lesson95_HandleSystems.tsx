@@ -4,7 +4,8 @@
  */
 
 import React, { useState, useCallback, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Group } from 'three';
 import {
   LessonLayout,
@@ -1476,13 +1477,20 @@ void demonstrate_cross_platform_handles() {
         </SectionTitle>
         
         <div style={{ height: '400px', marginBottom: '2rem', border: '1px solid #333', borderRadius: '8px' }}>
-          <Canvas camera={{ position: [0, 0, 8], fov: 50 }}>
+          <SceneCanvas
+            label={{ en: 'Handles in place of pointers', es: 'Manejadores en lugar de punteros' }}
+            description={{
+              en: 'A ring of cylinders, the handles, with the colour of the chosen system. With generations, they are at different distances from the centre.',
+              es: 'Un anillo de cilindros, los manejadores, con el color del sistema elegido. Con generaciones, están a distintas distancias del centro.',
+            }}
+            camera={{ position: [0, 0, 8], fov: 50 }}
+          >
             <HandleSystemVisualization 
               scenario={state.scenario}
               isAnimating={state.isAnimating}
               onMetrics={updateMetrics}
             />
-          </Canvas>
+          </SceneCanvas>
         </div>
 
         <ButtonGroup>

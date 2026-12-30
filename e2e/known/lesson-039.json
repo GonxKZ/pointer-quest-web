@@ -1,0 +1,18 @@
+{
+  "color-contrast": {
+    "main div:nth-child(2) > div:nth-child(2) > div:nth-child(2) > div:nth-child(2) span": "«Base: Non-virtual destructor»: #ff4757 on #cccccc has a contrast of 2.07 and needs 4.5",
+    "main div:nth-child(2) > div:nth-child(2) > div:nth-child(2) strong": "«Demonstration:»: #e0e6ed on #cccccc has a contrast of 1.27 and needs 4.5",
+    "main div:nth-child(2) > h4": "«Why This Happens»: #e0e6ed on #8f8f8f has a contrast of 2.57 and needs 4.5",
+    "main div:nth-child(4) > h4": "«Memory & Performance Impact»: #e0e6ed on #8f8f8f has a contrast of 2.57 and needs 4.5",
+    "main div:nth-child(2) > div:nth-child(7)": "«Key Rules:»: #ffb84d on #d1c8b8 has a contrast of 1.03 and needs 4.5"
+  },
+  "heading-order": {
+    "main h3": "«📚 Virtual Destructor Theory»: an h3 right after an h1"
+  },
+  "overflow": {
+    "main div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div": "«📚 Virtual Destructor Theory»: it sticks out 300 pixels of a phone"
+  },
+  "scrollable-region-focusable": {
+    "main pre:nth-child(2)": "«// DANGEROUS: Non-virtual destructor class Ba…»: it scrolls and the keyboard cannot reach it"
+  }
+}

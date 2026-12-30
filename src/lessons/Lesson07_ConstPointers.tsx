@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Html } from '@react-three/drei';
 import styled from 'styled-components';
 import { useApp } from '../context/AppContext';
@@ -139,7 +140,7 @@ function ConstVisualBlock({ position, size, color, label, value, isConst, isPoin
           anchorX="center"
           anchorY="middle"
         >
-          🔒 CONST
+          CONST
         </Text>
       )}
       
@@ -648,7 +649,14 @@ void modern_function(const int& value) {  // Más claro que const int*
           <div>🎯 Estado: {state.status}</div>
         </StatusDisplay>
         
-        <Canvas camera={{ position: [0, 5, 8], fov: 45 }}>
+        <SceneCanvas
+          label={{ en: 'What const protects: the pointer, the data or both', es: 'Qué protege const: el puntero, el dato o los dos' }}
+          description={{
+            en: 'The pointer ptr, with its address, and the data it points to, with its value. Whatever is const turns purple and gets a CONST sign.',
+            es: 'El puntero ptr, con su dirección, y el dato al que apunta, con su valor. Lo que es const se pone morado y lleva el rótulo CONST.',
+          }}
+          camera={{ position: [0, 5, 8], fov: 45 }}
+        >
           <Lesson07Scene state={state} />
           <OrbitControls 
             enablePan={true}
@@ -657,7 +665,7 @@ void modern_function(const int& value) {  // Más claro que const int*
             minDistance={3}
             maxDistance={15}
           />
-        </Canvas>
+        </SceneCanvas>
       </Section>
     </LessonLayout>
   );

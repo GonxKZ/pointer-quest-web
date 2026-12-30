@@ -1,5 +1,5 @@
 import React, { useState, useCallback, useRef } from 'react';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text } from '@react-three/drei';
 import styled from 'styled-components';
 import { THREE } from '../utils/three';
@@ -522,10 +522,17 @@ const Lesson45_CommandPattern: React.FC = () => {
 
       <MainContent>
         <VisualizationPanel>
-          <Canvas camera={{ position: [10, 5, 10], fov: 60 }}>
+          <SceneCanvas
+            label={{ en: 'A document and the commands that change it', es: 'Un documento y los comandos que lo cambian' }}
+            description={{
+              en: 'The document, with its text and its version, with the commands around it and a line to those already executed. At the sides, two columns grow and shrink: the commands that can be undone and those that can be redone.',
+              es: 'El documento, con su texto y su versión, rodeado de los comandos y con una línea hasta los ya ejecutados. A los lados crecen y menguan dos columnas: los comandos que se pueden deshacer y los que se pueden rehacer.',
+            }}
+            camera={{ position: [10, 5, 10], fov: 60 }}
+          >
             <CommandVisualization state={state} />
             <OrbitControls enableZoom={true} enablePan={true} enableRotate={true} />
-          </Canvas>
+          </SceneCanvas>
         </VisualizationPanel>
 
         <ControlPanel>

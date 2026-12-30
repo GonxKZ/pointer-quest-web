@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import styled from 'styled-components';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
@@ -295,10 +296,17 @@ export default function Lesson50_VectorUniquePtrReallocation({ onComplete, isCom
       </Description>
 
       <VisualizationContainer>
-        <Canvas camera={{ position: [0, 0, 8], fov: 75 }}>
+        <SceneCanvas
+          label={{ en: 'A vector of unique_ptr that grows', es: 'Un vector de unique_ptr que crece' }}
+          description={{
+            en: 'The positions of the vector in a row, used and free. With each stage the capacity doubles, from 2 to 4 and to 8, and the pointers move to the new memory.',
+            es: 'Las posiciones del vector en fila, ocupadas y libres. En cada etapa la capacidad se duplica, de 2 a 4 y a 8, y los punteros pasan a la memoria nueva.',
+          }}
+          camera={{ position: [0, 0, 8], fov: 75 }}
+        >
           <VectorVisualization stage={currentStage} />
           <OrbitControls enablePan={false} enableZoom={false} />
-        </Canvas>
+        </SceneCanvas>
       </VisualizationContainer>
 
       <button 

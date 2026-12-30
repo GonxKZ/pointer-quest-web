@@ -4,7 +4,8 @@
  */
 
 import React, { useState, useCallback, useRef, useEffect } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Mesh, BufferGeometry, BufferAttribute, MeshBasicMaterial, MeshStandardMaterial, Group } from 'three';
 import {
   LessonLayout,
@@ -878,13 +879,20 @@ void benchmark_rope_operations() {
         </SectionTitle>
         
         <div style={{ height: '400px', marginBottom: '2rem', border: '1px solid #333', borderRadius: '8px' }}>
-          <Canvas camera={{ position: [0, 0, 8], fov: 50 }}>
+          <SceneCanvas
+            label={{ en: 'Strings inside the object, on the heap or shared', es: 'Cadenas dentro del objeto, en el montón o compartidas' }}
+            description={{
+              en: 'A ring of cubes, the strings. In the short string case, the green ones fit inside the object and the orange ones are on the heap; with string interning, the shared ones are yellow.',
+              es: 'Un anillo de cubos, las cadenas. En el caso de las cadenas cortas, las verdes caben dentro del objeto y las naranjas están en el montón; con string interning, las compartidas van en amarillo.',
+            }}
+            camera={{ position: [0, 0, 8], fov: 50 }}
+          >
             <StringOptimizationVisualization 
               scenario={state.scenario}
               isAnimating={state.isAnimating}
               onMetrics={updateMetrics}
             />
-          </Canvas>
+          </SceneCanvas>
         </div>
 
         <ButtonGroup>

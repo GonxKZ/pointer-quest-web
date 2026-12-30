@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
@@ -441,7 +441,7 @@ function PlacementNewVisualization({ state }: { state: PlacementNewState }) {
           color="#ff4757"
           anchorX="center"
         >
-          ⚠️ Must manually call destructor!
+          ⚠ Must manually call destructor!
         </Text>
         <Text
           position={[0, -0.3, 0]}
@@ -456,7 +456,14 @@ function PlacementNewVisualization({ state }: { state: PlacementNewState }) {
   );
 
   return (
-    <Canvas camera={{ position: [0, 0, 8], fov: 60 }}>
+    <SceneCanvas
+      label={{ en: 'Objects built inside a buffer of bytes', es: 'Objetos construidos dentro de un búfer de bytes' }}
+      description={{
+        en: 'The numbered bytes of the buffer, with those that each object occupies, and a list that says which objects are alive. Other views show how many bytes of padding the alignment needs and the steps from reserving memory to calling the destructor by hand.',
+        es: 'Los bytes numerados del búfer, con los que ocupa cada objeto, y una lista que dice qué objetos siguen vivos. Otras vistas enseñan cuántos bytes de relleno pide la alineación y los pasos desde reservar la memoria hasta llamar a mano al destructor.',
+      }}
+      camera={{ position: [0, 0, 8], fov: 60 }}
+    >
       <OrbitControls enablePan={true} enableZoom={true} enableRotate={true} />
       
       {demonstration === 'basic' && renderBufferVisualization()}
@@ -465,7 +472,7 @@ function PlacementNewVisualization({ state }: { state: PlacementNewState }) {
       
       <ambientLight intensity={0.6} />
       <pointLight position={[10, 10, 10]} intensity={1} />
-    </Canvas>
+    </SceneCanvas>
   );
 }
 

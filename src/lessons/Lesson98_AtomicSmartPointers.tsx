@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Canvas } from '@react-three/fiber';
+import LessonStyles from '../components/scene/LessonStyles';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box, Sphere } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
 import {
@@ -1075,16 +1076,23 @@ void production_example() {
   ];
 
   return (
-    <div className="lesson-container">
+    <LessonStyles className="lesson-container">
       <h2>{state.language === 'en' ? 'Lesson 98: Atomic Smart Pointers' : 'Lección 98: Punteros Inteligentes Atómicos'}</h2>
       
       <div className="visualization-container">
-        <Canvas camera={{ position: [0, 0, 8], fov: 75 }}>
+        <SceneCanvas
+          label={{ en: 'Operations on an atomic pointer', es: 'Operaciones sobre un puntero atómico' }}
+          description={{
+            en: 'Four boxes, one for each operation: store, load, exchange and compare_exchange. Below them, a sphere for the atomic pointer and a count of the operations.',
+            es: 'Cuatro cajas, una por cada operación: store, load, exchange y compare_exchange. Debajo, una esfera que es el puntero atómico y la cuenta de las operaciones.',
+          }}
+          camera={{ position: [0, 0, 8], fov: 75 }}
+        >
           <ambientLight intensity={0.6} />
           <pointLight position={[10, 10, 10]} intensity={1} />
           <AtomicPointerVisualization />
           <OrbitControls enableZoom={true} />
-        </Canvas>
+        </SceneCanvas>
       </div>
 
       <div className="content-container">
@@ -1181,6 +1189,6 @@ void production_example() {
           </ul>
           </div>
       </div>
-    </div>
+    </LessonStyles>
   );
 }

@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import styled from 'styled-components';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text } from '@react-three/drei';
 import { Mesh, Group } from 'three';
 import { THREE } from '../utils/three';
@@ -689,14 +690,21 @@ const Lesson22_FunctionPointers: React.FC = () => {
       topic="intermediate"
     >
       <VisualizationPanel>
-          <Canvas camera={{ position: [0, 5, 10], fov: 60 }}>
+          <SceneCanvas
+            label={{ en: 'Function pointers, std::function and what they call', es: 'Punteros a función, std::function y lo que llaman' }}
+            description={{
+              en: 'Each kind of pointer, with the bytes it adds, has a line to what it calls: a function, a member function or a lambda. Whatever is running is marked.',
+              es: 'Cada tipo de puntero, con los bytes que añade, tiene una línea hasta lo que llama: una función, una función miembro o una lambda. Lo que se está ejecutando lleva un rótulo.',
+            }}
+            camera={{ position: [0, 5, 10], fov: 60 }}
+          >
             <MemoryVisualization 
               state={state} 
               functions={functions}
               functionPointers={functionPointers}
             />
             <OrbitControls enableZoom={true} enablePan={true} enableRotate={true} />
-          </Canvas>
+          </SceneCanvas>
         </VisualizationPanel>
 
         <TheoryPanel>

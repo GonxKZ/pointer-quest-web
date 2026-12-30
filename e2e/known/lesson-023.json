@@ -1,0 +1,20 @@
+{
+  "color-contrast": {
+    "main div:nth-child(2) > div:nth-child(2) > div:nth-child(2) strong": "«Select Class:»: #e0e6ed on #cccccc has a contrast of 1.27 and needs 4.5",
+    "main code": "«obj.*pm = value;»: #00d4ff on #b8cdd1 has a contrast of 1.06 and needs 4.5",
+    "main span:nth-child(3)": "«&PlayerStats::health»: #00d4ff on #b8cdd1 has a contrast of 1.06 and needs 4.5",
+    "main div:nth-child(3) > h4": "«Offset Calculation»: #e0e6ed on #8f8f8f has a contrast of 2.57 and needs 4.5",
+    "main div:nth-child(4) > h4": "«Runtime Selection»: #e0e6ed on #8f8f8f has a contrast of 2.57 and needs 4.5",
+    "main div:nth-child(2) > div:nth-child(5)": "«Current Pointer:»: #00d4ff on #b8cdd1 has a contrast of 1.06 and needs 4.5",
+    "main div:nth-child(2) > div:nth-child(2) > h4": "«🎮 Interactive Controls»: #e0e6ed on #cccccc has a contrast of 1.27 and needs 4.5"
+  },
+  "heading-order": {
+    "main h3": "«📚 Member Data Pointer Theory»: an h3 right after an h1"
+  },
+  "overflow": {
+    "main div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div": "«📚 Member Data Pointer Theory»: it sticks out 568 pixels of a phone"
+  },
+  "scrollable-region-focusable": {
+    "main div:nth-child(4) pre": "«// Pattern: Type Class::* name int PlayerStat…»: it scrolls and the keyboard cannot reach it"
+  }
+}

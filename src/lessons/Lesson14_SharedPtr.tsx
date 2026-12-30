@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text } from '@react-three/drei';
 import { Mesh, Group } from 'three';
 import { THREE } from '../utils/three';
@@ -668,7 +669,14 @@ const Lesson14_SharedPtr: React.FC = () => {
       topic="intermediate"
     >
       <VisualizationPanel>
-          <Canvas camera={{ position: [0, 5, 12], fov: 60 }}>
+          <SceneCanvas
+            label={{ en: 'Several shared_ptr and their control block', es: 'Varios shared_ptr y su bloque de control' }}
+            description={{
+              en: 'Each shared_ptr has an arrow to the control block, which shows how many strong and weak references there are. Another arrow goes from it to the shared object, with its value.',
+              es: 'Cada shared_ptr tiene una flecha hasta el bloque de control, que enseña cuántas referencias fuertes y débiles hay. Otra flecha va de él al objeto compartido, con su valor.',
+            }}
+            camera={{ position: [0, 5, 12], fov: 60 }}
+          >
             <MemoryVisualization 
               state={state} 
               sharedPtrs={sharedPtrs} 
@@ -676,7 +684,7 @@ const Lesson14_SharedPtr: React.FC = () => {
               sharedObject={sharedObject}
             />
             <OrbitControls enableZoom={true} enablePan={true} enableRotate={true} />
-          </Canvas>
+          </SceneCanvas>
         </VisualizationPanel>
 
         <TheoryPanel>

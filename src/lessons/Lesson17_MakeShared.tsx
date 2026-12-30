@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import styled from 'styled-components';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text } from '@react-three/drei';
 import { Mesh, Group } from 'three';
 import { THREE } from '../utils/three';
@@ -210,7 +211,7 @@ const MemoryVisualization: React.FC<{
             anchorX="center"
             anchorY="middle"
           >
-            ✨ Single Allocation
+            ✓ Single Allocation
           </Text>
         )}
       </group>
@@ -251,7 +252,7 @@ const MemoryVisualization: React.FC<{
     if (state.exceptionSafety === 'not_tested') return null;
 
     const color = state.exceptionSafety === 'safe' ? '#00ff88' : '#ff4444';
-    const icon = state.exceptionSafety === 'safe' ? '🛡️' : '⚠️';
+    const icon = state.exceptionSafety === 'safe' ? '✓' : '⚠';
 
     return (
       <group position={[0, 3, 0]}>
@@ -375,7 +376,7 @@ const Lesson17_MakeShared: React.FC = () => {
   const simulateExceptionBetweenAllocations = () => {
     setState(prev => ({
       ...prev,
-      message: '💥 Excepción entre new int(42) y construcción de shared_ptr = MEMORY LEAK',
+      message: '✗ Excepción entre new int(42) y construcción de shared_ptr = MEMORY LEAK',
       exceptionSafety: 'unsafe',
       allocations: prev.allocations.map(alloc => 
         alloc.type === 'object' ? { ...alloc, color: '#ff4444' } : alloc
@@ -436,7 +437,7 @@ const Lesson17_MakeShared: React.FC = () => {
   const showWeakPtrConsequence = () => {
     setState(prev => ({
       ...prev,
-      message: '⚠️ make_shared mantiene objeto vivo hasta que weak_ptr expiren',
+      message: '⚠ make_shared mantiene objeto vivo hasta que weak_ptr expiren',
       currentStep: Math.max(prev.currentStep, 4)
     }));
 
@@ -498,10 +499,17 @@ const Lesson17_MakeShared: React.FC = () => {
       topic="intermediate"
     >
       <VisualizationPanel>
-          <Canvas camera={{ position: [0, 5, 10], fov: 60 }}>
+          <SceneCanvas
+            label={{ en: 'Memory blocks with make_shared and with new', es: 'Bloques de memoria con make_shared y con new' }}
+            description={{
+              en: 'With new there are separate blocks for the object and the control block; with make_shared, a single one. Each shows its size in bytes, and below come the number of allocations and the cache locality.',
+              es: 'Con new hay un bloque para el objeto y otro para el de control; con make_shared, uno solo. Cada uno enseña su tamaño en bytes, y abajo salen el número de reservas y la localidad de caché.',
+            }}
+            camera={{ position: [0, 5, 10], fov: 60 }}
+          >
             <MemoryVisualization state={state} />
             <OrbitControls enableZoom={true} enablePan={true} enableRotate={true} />
-          </Canvas>
+          </SceneCanvas>
         </VisualizationPanel>
 
         <TheoryPanel>

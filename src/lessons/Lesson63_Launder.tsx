@@ -5,7 +5,7 @@ import {
   LearningObjectives, Button, CodeBlock, PerformanceMonitor,
   AccessibilityAnnouncer, theme, type LessonProgress 
 } from '../design-system';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box, Line, Sphere } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
@@ -69,7 +69,14 @@ const LaunderVisualization: React.FC<{ state: LaunderState }> = ({ state }) => {
   const currentScenario = scenarios[state.scenario];
 
   return (
-    <Canvas camera={{ position: [0, 0, 10], fov: 60 }}>
+    <SceneCanvas
+      label={{ en: 'A pointer to an object replaced in its place', es: 'Un puntero a un objeto sustituido en su sitio' }}
+      description={{
+        en: 'The original object on the left and, after the placement new, the new one on the right, with their type, their value and whether they are const. Below, whether the old pointer is valid with std::launder and without it.',
+        es: 'El objeto original a la izquierda y, tras el placement new, el nuevo a la derecha, con su tipo, su valor y si son const. Debajo, si el puntero antiguo es válido con std::launder y sin él.',
+      }}
+      camera={{ position: [0, 0, 10], fov: 60 }}
+    >
       <OrbitControls enablePan={true} enableZoom={true} enableRotate={true} />
       
       {/* Title */}
@@ -347,7 +354,7 @@ const LaunderVisualization: React.FC<{ state: LaunderState }> = ({ state }) => {
       
       <ambientLight intensity={0.6} />
       <pointLight position={[10, 10, 10]} intensity={1} />
-    </Canvas>
+    </SceneCanvas>
   );
 };
 

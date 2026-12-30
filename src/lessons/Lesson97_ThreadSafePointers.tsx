@@ -4,7 +4,8 @@
  */
 
 import React, { useState, useCallback, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Group } from 'three';
 import {
   LessonLayout,
@@ -2042,13 +2043,20 @@ void demonstrate_memory_ordering() {
         </SectionTitle>
         
         <div style={{ height: '400px', marginBottom: '2rem', border: '1px solid #333', borderRadius: '8px' }}>
-          <Canvas camera={{ position: [0, 0, 8], fov: 50 }}>
+          <SceneCanvas
+            label={{ en: 'Threads around the point where they synchronize', es: 'Hilos alrededor del punto donde se sincronizan' }}
+            description={{
+              en: 'A ring of spheres, the threads, each joined to the next by a line, with a cube in the centre: the point where they synchronize.',
+              es: 'Un anillo de esferas, los hilos, cada una unida a la siguiente por una línea, con un cubo en el centro: el punto donde se sincronizan.',
+            }}
+            camera={{ position: [0, 0, 8], fov: 50 }}
+          >
             <ThreadSafeVisualization 
               scenario={state.scenario}
               isAnimating={state.isAnimating}
               onMetrics={updateMetrics}
             />
-          </Canvas>
+          </SceneCanvas>
         </div>
 
         <ButtonGroup>

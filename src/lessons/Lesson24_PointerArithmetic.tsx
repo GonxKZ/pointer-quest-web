@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box } from '@react-three/drei';
 import { THREE } from '../utils/three';
 import {
@@ -236,7 +236,7 @@ function ArrayVisualization({ state }: { state: PointerArithmeticState }) {
             color="#ff4757"
             anchorX="center"
           >
-            ⚠️ UNDEFINED BEHAVIOR
+            ⚠ UNDEFINED BEHAVIOR
           </Text>
         </group>
       )}
@@ -385,7 +385,14 @@ function ArrayVisualization({ state }: { state: PointerArithmeticState }) {
   );
 
   return (
-    <Canvas camera={{ position: [0, 2, 8], fov: 60 }}>
+    <SceneCanvas
+      label={{ en: 'A pointer that moves along an array', es: 'Un puntero que recorre un array' }}
+      description={{
+        en: 'The elements of the array in a row, with their value and their address, and the pointer above the current one. The zones before the first and after the last are marked as undefined behavior. Other views show the four bytes of each int and which positions are safe.',
+        es: 'Los elementos del array en fila, con su valor y su dirección, y el puntero encima del actual. Las zonas de antes del primero y de después del último salen marcadas como comportamiento indefinido. Otras vistas enseñan los cuatro bytes de cada int y qué posiciones son seguras.',
+      }}
+      camera={{ position: [0, 2, 8], fov: 60 }}
+    >
       <OrbitControls enablePan={true} enableZoom={true} enableRotate={true} />
       
       {visualization === 'linear' && renderArrayLinear()}
@@ -394,7 +401,7 @@ function ArrayVisualization({ state }: { state: PointerArithmeticState }) {
       
       <ambientLight intensity={0.6} />
       <pointLight position={[10, 10, 10]} intensity={1} />
-    </Canvas>
+    </SceneCanvas>
   );
 }
 

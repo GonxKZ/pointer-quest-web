@@ -4,7 +4,8 @@
  */
 
 import React, { useState, useCallback, useRef, useEffect } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Mesh, BufferGeometry, BufferAttribute, MeshBasicMaterial, MeshStandardMaterial, Group } from 'three';
 import {
   LessonLayout,
@@ -939,13 +940,20 @@ void demonstrate_custom_implementations() {
         </SectionTitle>
         
         <div style={{ height: '400px', marginBottom: '2rem', border: '1px solid #333', borderRadius: '8px' }}>
-          <Canvas camera={{ position: [0, 0, 8], fov: 50 }}>
+          <SceneCanvas
+            label={{ en: 'Memory with make_shared and with new', es: 'Memoria con make_shared y con new' }}
+            description={{
+              en: 'Two rows of cubes: the green ones, above, stand for the single allocation of make_shared, and the orange ones, below, for the two of new. In the other cases the cubes form a ring.',
+              es: 'Dos filas de cubos: los verdes, arriba, representan la única reserva de make_shared, y los naranjas, abajo, las dos de new. En los demás casos los cubos forman un anillo.',
+            }}
+            camera={{ position: [0, 0, 8], fov: 50 }}
+          >
             <MakeSharedVisualization 
               scenario={state.scenario}
               isAnimating={state.isAnimating}
               onMetrics={updateMetrics}
             />
-          </Canvas>
+          </SceneCanvas>
         </div>
 
         <ButtonGroup>

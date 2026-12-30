@@ -1,5 +1,5 @@
 import React, { useState, useCallback, useRef } from 'react';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text } from '@react-three/drei';
 import styled from 'styled-components';
 import { THREE } from '../utils/three';
@@ -368,10 +368,17 @@ const Lesson44_ObserverPattern: React.FC = () => {
 
       <MainContent>
         <VisualizationPanel>
-          <Canvas camera={{ position: [8, 8, 8], fov: 60 }}>
+          <SceneCanvas
+            label={{ en: 'A subject and its observers', es: 'Un sujeto y sus observadores' }}
+            description={{
+              en: 'The subject in the centre, with its value, and the observers around it, each joined to it by a line. A wave goes out from the subject when it notifies a change.',
+              es: 'El sujeto en el centro, con su valor, y los observadores alrededor, cada uno unido a él por una línea. Cuando avisa de un cambio, sale de él una onda.',
+            }}
+            camera={{ position: [8, 8, 8], fov: 60 }}
+          >
             <ObserverVisualization state={state} />
             <OrbitControls enableZoom={true} enablePan={true} enableRotate={true} />
-          </Canvas>
+          </SceneCanvas>
         </VisualizationPanel>
 
         <ControlPanel>

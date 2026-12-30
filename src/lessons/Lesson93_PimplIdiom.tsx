@@ -4,7 +4,8 @@
  */
 
 import React, { useState, useCallback, useRef, useMemo } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Group, Mesh } from 'three';
 import {
   LessonLayout,
@@ -492,14 +493,21 @@ public:
           </ButtonGroup>
 
           <div style={{ height: '400px', margin: '20px 0', border: '2px solid #4CAF50', borderRadius: '8px' }}>
-            <Canvas camera={{ position: [0, 0, 6], fov: 60 }}>
+            <SceneCanvas
+              label={{ en: 'An interface and its hidden implementation', es: 'Una interfaz y su implementación oculta' }}
+              description={{
+                en: 'A green box, the interface, joined by a line to a larger blue one, the implementation. Four smaller boxes below the blue one are its dependencies, which the interface never sees.',
+                es: 'Una caja verde, la interfaz, unida por una línea a otra azul y mayor, la implementación. Cuatro cajas pequeñas debajo de la azul son sus dependencias, que la interfaz no ve.',
+              }}
+              camera={{ position: [0, 0, 6], fov: 60 }}
+            >
               <AdvancedPimplVisualization 
                 scenario={lessonState.scenario}
                 isAnimating={lessonState.isAnimating}
                 language={lessonState.language}
                 onMetrics={handleMetricsUpdate}
               />
-            </Canvas>
+            </SceneCanvas>
           </div>
 
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '20px' }}>

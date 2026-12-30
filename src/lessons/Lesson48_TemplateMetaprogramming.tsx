@@ -1,5 +1,5 @@
 import React, { useState, useCallback } from 'react';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text } from '@react-three/drei';
 import styled from 'styled-components';
 import { THREE } from '../utils/three';
@@ -437,10 +437,17 @@ const Lesson48_TemplateMetaprogramming: React.FC = () => {
 
       <MainContent>
         <VisualizationPanel>
-          <Canvas camera={{ position: [12, 8, 12], fov: 60 }}>
+          <SceneCanvas
+            label={{ en: 'The steps of compiling a template', es: 'Los pasos al compilar una plantilla' }}
+            description={{
+              en: 'The steps of the compilation in layers, one on top of another, and around them the types of the parameters, each with the one that the compiler deduces. Below, the result.',
+              es: 'Los pasos de la compilación en capas, una sobre otra, y alrededor los tipos de los parámetros, cada uno con el que deduce el compilador. Abajo, el resultado.',
+            }}
+            camera={{ position: [12, 8, 12], fov: 60 }}
+          >
             <TemplateVisualization state={state} />
             <OrbitControls enableZoom={true} enablePan={true} enableRotate={true} />
-          </Canvas>
+          </SceneCanvas>
         </VisualizationPanel>
 
         <ControlPanel>

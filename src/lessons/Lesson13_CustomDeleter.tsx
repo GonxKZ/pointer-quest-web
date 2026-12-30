@@ -1,5 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
+import { drawable } from '../components/scene/sceneFont';
 import { OrbitControls, Text } from '@react-three/drei';
 import { Mesh, Group } from 'three';
 import { THREE } from '../utils/three';
@@ -282,7 +284,7 @@ const MemoryVisualization: React.FC<{
           anchorX="center"
           anchorY="middle"
         >
-          📄
+          FILE
         </Text>
         
         <Text
@@ -292,7 +294,7 @@ const MemoryVisualization: React.FC<{
           anchorX="center"
           anchorY="middle"
         >
-          {file.filename}
+          {drawable(file.filename)}
         </Text>
 
         <Text
@@ -339,7 +341,7 @@ const MemoryVisualization: React.FC<{
           anchorX="center"
           anchorY="middle"
         >
-          ✨ Empty Base Optimization Activa
+          ✓ Empty Base Optimization Activa
         </Text>
       </group>
     );
@@ -628,10 +630,17 @@ const Lesson13_CustomDeleter: React.FC = () => {
       topic="intermediate"
     >
       <VisualizationPanel>
-          <Canvas camera={{ position: [0, 5, 10], fov: 60 }}>
+          <SceneCanvas
+            label={{ en: 'A unique_ptr with its own way to close a file', es: 'Un unique_ptr con su propia forma de cerrar un archivo' }}
+            description={{
+              en: 'The unique_ptr, with its size in bytes, joined by lines to the file it owns and to its deleter. A deleter with state makes the pointer larger.',
+              es: 'El unique_ptr, con su tamaño en bytes, unido por líneas al archivo que posee y a su deleter. Un deleter con estado agranda el puntero.',
+            }}
+            camera={{ position: [0, 5, 10], fov: 60 }}
+          >
             <MemoryVisualization state={state} deleters={deleters} fileResource={fileResource} />
             <OrbitControls enableZoom={true} enablePan={true} enableRotate={true} />
-          </Canvas>
+          </SceneCanvas>
         </VisualizationPanel>
 
         <TheoryPanel>

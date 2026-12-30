@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
@@ -222,7 +222,14 @@ function SpanVisualization({ state }: { state: SpanState }) {
   const isSubspanActive = showSubspan && spanView === 'subspan';
 
   return (
-    <Canvas camera={{ position: [0, 2, 8], fov: 60 }}>
+    <SceneCanvas
+      label={{ en: 'A std::span over a container', es: 'Un std::span sobre un contenedor' }}
+      description={{
+        en: 'Above, the container with its elements. Below, the span with the ones it covers, its size and the address where it starts. Lines join each element of the span with the original.',
+        es: 'Arriba, el contenedor con sus elementos. Abajo, el span con los que abarca, su tamaño y la dirección donde empieza. Unas líneas unen cada elemento del span con el original.',
+      }}
+      camera={{ position: [0, 2, 8], fov: 60 }}
+    >
       <OrbitControls enablePan={true} enableZoom={true} enableRotate={true} />
       
       {/* Original source container */}
@@ -369,7 +376,7 @@ function SpanVisualization({ state }: { state: SpanState }) {
       
       <ambientLight intensity={0.6} />
       <pointLight position={[10, 10, 10]} intensity={1} />
-    </Canvas>
+    </SceneCanvas>
   );
 }
 

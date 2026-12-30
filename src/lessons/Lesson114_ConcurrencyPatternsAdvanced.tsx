@@ -1,5 +1,7 @@
 import React, { useState, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import LessonStyles from '../components/scene/LessonStyles';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Text, Box, Sphere, Cylinder, Cone } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
 import {
@@ -1804,7 +1806,7 @@ public:
   };
 
   return (
-    <div className="lesson-container">
+    <LessonStyles className="lesson-container">
       <header className="lesson-header">
         <h1>{state.language === 'en' ? 'Lesson 114: Concurrency Patterns Advanced' : 'Lección 114: Patrones de Concurrencia Avanzados'}</h1>
         <p className="lesson-description">
@@ -1818,7 +1820,14 @@ public:
         <div className="visualization-section">
           <SectionTitle>{state.language === 'en' ? 'Concurrency Patterns Visualization' : 'Visualización de Patrones de Concurrencia'}</SectionTitle>
 <div className="canvas-container" style={{ height: '400px', background: '#f0f0f0', borderRadius: '8px', marginBottom: '20px' }}>
-            <Canvas camera={{ position: [6, 4, 6] }}>
+            <SceneCanvas
+              label={{ en: 'Patterns for sharing data between threads', es: 'Patrones para compartir datos entre hilos' }}
+              description={{
+                en: 'Five boxes around a synchronization point: lock-free, wait-free, RCU, hazard pointers and atomic shared_ptr, each with a sphere that grows with its performance. Pressing one selects it.',
+                es: 'Cinco cajas alrededor de un punto de sincronización: sin cerrojos, sin esperas, RCU, hazard pointers y shared_ptr atómico, cada una con una esfera que crece con su rendimiento. Al pulsar una, queda elegida.',
+              }}
+              camera={{ position: [6, 4, 6] }}
+            >
               <ambientLight intensity={0.6} />
               <pointLight position={[10, 10, 10]} />
               <ConcurrencyVisualization 
@@ -1826,7 +1835,7 @@ public:
                 activePattern={selectedPattern}
                 onPatternSelect={handlePatternSelect}
               />
-            </Canvas>
+            </SceneCanvas>
           </div>
           
           <div className="pattern-info">
@@ -1925,7 +1934,7 @@ public:
         </div>
       </div>
 
-    </div>
+    </LessonStyles>
   );
 };
 

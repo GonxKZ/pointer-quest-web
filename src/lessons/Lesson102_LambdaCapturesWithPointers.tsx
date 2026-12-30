@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Canvas } from '@react-three/fiber';
+import LessonStyles from '../components/scene/LessonStyles';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box, Sphere, Line } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
 import {
@@ -1546,16 +1547,23 @@ void demonstrate_memory_safety() {
   ];
 
   return (
-    <div className="lesson-container">
+    <LessonStyles className="lesson-container">
       <h2>{state.language === 'en' ? 'Lesson 102: Advanced Lambda Captures with Pointers' : 'Lección 102: Capturas Lambda Avanzadas con Punteros'}</h2>
       
       <div className="visualization-container">
-        <Canvas camera={{ position: [0, 0, 10], fov: 75 }}>
+        <SceneCanvas
+          label={{ en: 'Ways of capturing a smart pointer in a lambda', es: 'Formas de capturar un puntero inteligente en una lambda' }}
+          description={{
+            en: 'Four boxes with a counter each: by copy, by move, with a weak_ptr and with an initializer. Below them, a sphere for the lambda.',
+            es: 'Cuatro cajas con un contador cada una: por copia, por movimiento, con un weak_ptr y con un inicializador. Debajo, una esfera que es la lambda.',
+          }}
+          camera={{ position: [0, 0, 10], fov: 75 }}
+        >
           <ambientLight intensity={0.6} />
           <pointLight position={[10, 10, 10]} intensity={1} />
           <LambdaCaptureVisualization />
           <OrbitControls enableZoom={true} />
-        </Canvas>
+        </SceneCanvas>
       </div>
 
       <div className="content-container">
@@ -1707,6 +1715,6 @@ void demonstrate_memory_safety() {
           </div>
         </div>
       </div>
-    </div>
+    </LessonStyles>
   );
 }

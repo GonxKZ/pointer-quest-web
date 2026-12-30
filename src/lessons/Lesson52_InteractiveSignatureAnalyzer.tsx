@@ -1,6 +1,7 @@
 import React, { useState, useRef, useCallback } from 'react';
 import styled from 'styled-components';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
@@ -619,10 +620,17 @@ export default function Lesson52_InteractiveSignatureAnalyzer({ onComplete, isCo
       </InteractiveSection>
 
       <VisualizationContainer>
-        <Canvas camera={{ position: [0, 0, 8], fov: 75 }}>
+        <SceneCanvas
+          label={{ en: 'A function and the lifetime of its parameters', es: 'Una función y la vida de sus parámetros' }}
+          description={{
+            en: 'The analysed function in the centre and its parameters around it, each with its name and an arrow. Below, how safe the signature is. With no signature written, it only asks for one.',
+            es: 'La función analizada en el centro y sus parámetros alrededor, cada uno con su nombre y una flecha. Abajo, lo segura que es la firma. Si no hay ninguna escrita, solo la pide.',
+          }}
+          camera={{ position: [0, 0, 8], fov: 75 }}
+        >
           <LifetimeVisualization analysis={analysis} />
           <OrbitControls enablePan={false} enableZoom={false} />
-        </Canvas>
+        </SceneCanvas>
       </VisualizationContainer>
 
       <h3>Common Signature Patterns</h3>

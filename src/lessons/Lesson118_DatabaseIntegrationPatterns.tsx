@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Text, Box, Sphere, Cylinder, Cone, Line } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
 import {
@@ -2887,7 +2888,14 @@ private:
         </div>
 
         <div className="canvas-container">
-          <Canvas camera={{ position: [0, 0, 10], fov: 60 }}>
+          <SceneCanvas
+            label={{ en: 'A program and its database', es: 'Un programa y su base de datos' }}
+            description={{
+              en: 'The objects of the ORM on the left, the pool of connections in front, the rows of a result on the right and, at the back, the transactions, with the letters ACID around them. Pressing one selects it.',
+              es: 'Los objetos del ORM a la izquierda, la reserva de conexiones delante, las filas de un resultado a la derecha y, al fondo, las transacciones, rodeadas por las letras ACID. Al pulsar una, queda elegida.',
+            }}
+            camera={{ position: [0, 0, 10], fov: 60 }}
+          >
             <ambientLight intensity={0.6} />
             <directionalLight position={[10, 10, 5]} intensity={1} />
             <pointLight position={[0, 10, 0]} intensity={0.8} />
@@ -2896,7 +2904,7 @@ private:
               activePattern={selectedPattern}
               onPatternSelect={setSelectedPattern}
             />
-          </Canvas>
+          </SceneCanvas>
         </div>
       </div>
 

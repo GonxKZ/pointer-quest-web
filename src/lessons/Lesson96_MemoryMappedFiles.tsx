@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Canvas } from '@react-three/fiber';
+import LessonStyles from '../components/scene/LessonStyles';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
 import {
@@ -614,16 +615,23 @@ public:
   ];
 
   return (
-    <div className="lesson-container">
+    <LessonStyles className="lesson-container">
       <h2>{state.language === 'en' ? 'Lesson 96: Memory-Mapped Files' : 'Lección 96: Archivos Mapeados en Memoria'}</h2>
       
       <div className="visualization-container">
-        <Canvas camera={{ position: [0, 0, 8], fov: 75 }}>
+        <SceneCanvas
+          label={{ en: 'A file mapped into memory', es: 'Un archivo proyectado en memoria' }}
+          description={{
+            en: 'Above, the header, the data and the index of the file; below, the virtual memory where they are seen. Pressing a part highlights it.',
+            es: 'Arriba, la cabecera, los datos y el índice del archivo; debajo, la memoria virtual donde se ven. Al pulsar una parte, se resalta.',
+          }}
+          camera={{ position: [0, 0, 8], fov: 75 }}
+        >
           <ambientLight intensity={0.6} />
           <pointLight position={[10, 10, 10]} intensity={1} />
           <MemoryMappedVisualization />
           <OrbitControls enableZoom={true} />
-        </Canvas>
+        </SceneCanvas>
       </div>
 
       <div className="content-container">
@@ -720,6 +728,6 @@ public:
           </ul>
           </div>
       </div>
-    </div>
+    </LessonStyles>
   );
 }

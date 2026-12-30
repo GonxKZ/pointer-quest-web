@@ -4,7 +4,8 @@
  */
 
 import React, { useState, useCallback, useRef, useEffect } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Mesh, BufferGeometry, BufferAttribute, MeshBasicMaterial, MeshStandardMaterial, Group, Color } from 'three';
 import {
   LessonLayout,
@@ -2443,13 +2444,20 @@ void demonstrate_real_time_profiling() {
         </SectionTitle>
         
         <div style={{ height: '400px', marginBottom: '2rem', border: '1px solid #333', borderRadius: '8px' }}>
-          <Canvas camera={{ position: [0, 0, 8], fov: 50 }}>
+          <SceneCanvas
+            label={{ en: 'Allocations under watch', es: 'Reservas de memoria vigiladas' }}
+            description={{
+              en: 'Empty until the simulation starts. Then there is one piece for each allocation, placed according to the chosen kind of tracking, and those that leak stand out in red.',
+              es: 'Vacía hasta que empieza la simulación. Entonces hay una pieza por cada reserva, colocada según el tipo de seguimiento elegido, y las que se pierden destacan en rojo.',
+            }}
+            camera={{ position: [0, 0, 8], fov: 50 }}
+          >
             <MemoryTrackingVisualization 
               trackingMode={state.trackingMode}
               isAnimating={state.isAnimating}
               onMetrics={updateMetrics}
             />
-          </Canvas>
+          </SceneCanvas>
         </div>
 
         <ButtonGroup>

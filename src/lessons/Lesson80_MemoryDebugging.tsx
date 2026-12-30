@@ -4,7 +4,8 @@
  */
 
 import React, { useState, useCallback, useRef, useEffect } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Mesh, BufferGeometry, BufferAttribute, MeshBasicMaterial, MeshStandardMaterial, Group, Color } from 'three';
 import {
   LessonLayout,
@@ -387,13 +388,20 @@ const Lesson80_MemoryDebugging: React.FC = () => {
         </div>
 
         <div style={{ height: '400px', marginBottom: '2rem', border: '1px solid #ddd', borderRadius: '8px', overflow: 'hidden' }}>
-          <Canvas camera={{ position: [0, 8, 12], fov: 60 }}>
+          <SceneCanvas
+            label={{ en: 'Memory regions under a debugging tool', es: 'Zonas de memoria bajo una herramienta de depuración' }}
+            description={{
+              en: 'A disc with the colour of the chosen tool. When the simulation starts, a grid of blocks appears above it: the damaged regions are taller and change colour, and the serious ones carry a yellow warning.',
+              es: 'Un disco con el color de la herramienta elegida. Al empezar la simulación aparece encima una cuadrícula de bloques: las zonas dañadas son más altas y cambian de color, y las graves llevan un aviso amarillo.',
+            }}
+            camera={{ position: [0, 8, 12], fov: 60 }}
+          >
             <MemoryDebuggingVisualization 
               debuggingTool={state.debuggingTool} 
               isAnimating={state.isAnimating}
               onMetrics={handleMetrics}
             />
-          </Canvas>
+          </SceneCanvas>
         </div>
 
         <PerformanceMonitor

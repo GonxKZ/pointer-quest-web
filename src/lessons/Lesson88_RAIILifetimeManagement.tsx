@@ -4,7 +4,8 @@
  */
 
 import React, { useState, useCallback, useRef, useEffect } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Mesh, BufferGeometry, BufferAttribute, MeshBasicMaterial, MeshStandardMaterial, Group } from 'three';
 import {
   LessonLayout,
@@ -323,7 +324,14 @@ const Lesson88_RAIILifetimeManagement: React.FC = () => {
         </ButtonGroup>
 
         <div style={{ height: '400px', background: 'linear-gradient(135deg, #1a1a2e, #16213e)', borderRadius: '8px', overflow: 'hidden' }}>
-          <Canvas camera={{ position: [5, 5, 5], fov: 60 }}>
+          <SceneCanvas
+            label={{ en: 'Objects and how long they live', es: 'Objetos y cuánto viven' }}
+            description={{
+              en: 'A surface of triangles, the lives of the objects, with the colour of the chosen case. In front of it, a green plate stands for the dependencies between them, and an orange sphere for their state.',
+              es: 'Una superficie de triángulos, las vidas de los objetos, con el color del caso elegido. Delante, una placa verde representa las dependencias entre ellos, y una esfera naranja, su estado.',
+            }}
+            camera={{ position: [5, 5, 5], fov: 60 }}
+          >
             <ambientLight intensity={0.6} />
             <pointLight position={[10, 10, 10]} />
             <RAIILifetimeManagementVisualization 
@@ -331,7 +339,7 @@ const Lesson88_RAIILifetimeManagement: React.FC = () => {
               isAnimating={state.isAnimating}
               onMetrics={handleVisualizationMetrics}
             />
-          </Canvas>
+          </SceneCanvas>
         </div>
 
         <PerformanceMonitor

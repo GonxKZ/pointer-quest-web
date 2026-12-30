@@ -1,0 +1,5 @@
+{
+  "color-contrast": {
+    "main button[style*='background: rgb(255, 107, 107)']": "«Problema: Ciclo de Referencias»: #ffffff on #ff6b6b has a contrast of 2.77 and needs 4.5"
+  }
+}

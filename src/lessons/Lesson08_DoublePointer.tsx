@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Html } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
 import { THREE } from '../utils/three';
@@ -629,7 +630,14 @@ ppp = &other_ppp;       // Modifica el puntero triple
           <div>🎪 Último: {state.lastAccess || 'none'}</div>
         </StatusDisplay>
         
-        <Canvas camera={{ position: [0, 5, 10], fov: 45 }}>
+        <SceneCanvas
+          label={{ en: 'A pointer to a pointer', es: 'Un puntero a un puntero' }}
+          description={{
+            en: 'Three boxes in a row: pp holds the address of p, and p the address of an int. An arrow labelled *pp goes from pp to p, and another labelled *p, from p to the int.',
+            es: 'Tres cajas en fila: pp guarda la dirección de p, y p, la de un int. Una flecha con el rótulo *pp va de pp a p, y otra con *p, de p al int.',
+          }}
+          camera={{ position: [0, 5, 10], fov: 45 }}
+        >
           <Lesson08Scene state={state} />
           <OrbitControls 
             enablePan={true}
@@ -638,7 +646,7 @@ ppp = &other_ppp;       // Modifica el puntero triple
             minDistance={3}
             maxDistance={15}
           />
-        </Canvas>
+        </SceneCanvas>
       </VisualizationPanel>
     </LessonLayout>
   );

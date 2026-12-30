@@ -4,7 +4,8 @@
  */
 
 import React, { useState, useCallback, useRef, useEffect } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Mesh, BufferGeometry, BufferAttribute, MeshBasicMaterial, MeshStandardMaterial, Group } from 'three';
 import {
   LessonLayout,
@@ -1248,13 +1249,20 @@ void demonstrate_memory_pools() {
         </SectionTitle>
         
         <div style={{ height: '400px', marginBottom: '2rem', border: '1px solid #333', borderRadius: '8px' }}>
-          <Canvas camera={{ position: [0, 0, 8], fov: 50 }}>
+          <SceneCanvas
+            label={{ en: 'The resources that a pool keeps', es: 'Los recursos que guarda una reserva' }}
+            description={{
+              en: 'One cube for each resource of the chosen pool: the objects in a ring, and the connections, the threads and the memory blocks in a grid.',
+              es: 'Un cubo por cada recurso de la reserva elegida: los objetos en un anillo, y las conexiones, los hilos y los bloques de memoria en una cuadrícula.',
+            }}
+            camera={{ position: [0, 0, 8], fov: 50 }}
+          >
             <ResourcePoolVisualization 
               scenario={state.scenario}
               isAnimating={state.isAnimating}
               onMetrics={updateMetrics}
             />
-          </Canvas>
+          </SceneCanvas>
         </div>
 
         <ButtonGroup>

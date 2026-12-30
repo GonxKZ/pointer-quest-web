@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Html } from '@react-three/drei';
 import styled from 'styled-components';
 import { useApp } from '../context/AppContext';
@@ -669,7 +670,14 @@ std::unique_ptr<int> smart_ptr = std::make_unique<int>(42);
           <div>⚠️ Deuda: {state.needsDelete ? 'DELETE PENDIENTE' : 'NONE'}</div>
         </StatusDisplay>
         
-        <Canvas camera={{ position: [0, 5, 10], fov: 45 }}>
+        <SceneCanvas
+          label={{ en: 'Stack and heap, with a block created by new', es: 'La pila y el montón, con un bloque creado con new' }}
+          description={{
+            en: 'On the left, the stack, with the pointer d. On the right, the heap, with the block it points to, its value, its address and its owner. The block turns grey when it is deleted.',
+            es: 'A la izquierda, la pila, con el puntero d. A la derecha, el montón, con el bloque al que apunta, su valor, su dirección y su propietario. El bloque se vuelve gris al liberarlo.',
+          }}
+          camera={{ position: [0, 5, 10], fov: 45 }}
+        >
           <Lesson04Scene state={state} />
           <OrbitControls 
             enablePan={true}
@@ -678,7 +686,7 @@ std::unique_ptr<int> smart_ptr = std::make_unique<int>(42);
             minDistance={3}
             maxDistance={15}
           />
-        </Canvas>
+        </SceneCanvas>
       </VisualizationPanel>
     </LessonLayout>
   );

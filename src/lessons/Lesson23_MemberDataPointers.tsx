@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
@@ -355,10 +355,17 @@ function ClassVisualization({ state }: { state: MemberDataPointerState }) {
   };
 
   return (
-    <Canvas camera={{ position: [0, 0, 8], fov: 60 }}>
+    <SceneCanvas
+      label={{ en: 'A pointer to a member and the layout of its class', es: 'Un puntero a un miembro y la disposición de su clase' }}
+      description={{
+        en: 'On the left, the members of the class one under another, each with its type and its offset, and a pointer to the one selected. On the right, an object of that class with the value of each member.',
+        es: 'A la izquierda, los miembros de la clase uno debajo de otro, cada uno con su tipo y su desplazamiento, y un puntero al elegido. A la derecha, un objeto de esa clase con el valor de cada miembro.',
+      }}
+      camera={{ position: [0, 0, 8], fov: 60 }}
+    >
       <OrbitControls enablePan={true} enableZoom={true} enableRotate={true} />
       {renderClass()}
-    </Canvas>
+    </SceneCanvas>
   );
 }
 

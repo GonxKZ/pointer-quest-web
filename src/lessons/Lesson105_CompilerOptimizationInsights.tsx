@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Canvas } from '@react-three/fiber';
+import LessonStyles from '../components/scene/LessonStyles';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box, Sphere, Line, Cylinder, Cone } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
 import {
@@ -1857,17 +1858,24 @@ void demonstrate_compiler_assumptions_and_semantics() {
   ];
 
   return (
-    <div className="lesson-container">
+    <LessonStyles className="lesson-container">
       <h2>{state.language === 'en' ? 'Lesson 105: Compiler Optimization Insights' : 'Lección 105: Insights de Optimización del Compilador'}</h2>
       
       <div className="visualization-container">
-        <Canvas camera={{ position: [0, 0, 12], fov: 75 }}>
+        <SceneCanvas
+          label={{ en: 'Passes of the compiler that affect pointers', es: 'Pasadas del compilador que afectan a los punteros' }}
+          description={{
+            en: 'Four boxes with a counter each: alias analysis, vectorization, inlining and link-time optimization. A sphere below them is the optimizer, with a cone in front for what is guided by a profile (PGO).',
+            es: 'Cuatro cajas con un contador cada una: análisis de alias, vectorización, funciones en línea y optimización al enlazar. Una esfera debajo es el optimizador, con un cono delante para lo que se guía por un perfil (PGO).',
+          }}
+          camera={{ position: [0, 0, 12], fov: 75 }}
+        >
           <ambientLight intensity={0.6} />
           <pointLight position={[10, 10, 10]} intensity={1} />
           <pointLight position={[-10, -10, -10]} intensity={0.5} />
           <CompilerOptimizationVisualization />
           <OrbitControls enableZoom={true} />
-        </Canvas>
+        </SceneCanvas>
       </div>
 
       <div className="content-container">
@@ -2047,6 +2055,6 @@ void demonstrate_compiler_assumptions_and_semantics() {
           </div>
         </div>
       </div>
-    </div>
+    </LessonStyles>
   );
 }

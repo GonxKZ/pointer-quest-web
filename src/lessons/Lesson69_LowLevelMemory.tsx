@@ -5,7 +5,7 @@ import {
   LearningObjectives, Button, CodeBlock, PerformanceMonitor,
   AccessibilityAnnouncer, theme
 } from '../design-system';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box, Line } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
@@ -82,7 +82,14 @@ const LowLevelMemoryVisualization: React.FC<{ state: LowLevelMemoryState }> = ({
   const currentScenario = scenarios[state.currentScenario] || scenarios[0];
 
   return (
-    <Canvas camera={{ position: [0, 0, 12], fov: 60 }}>
+    <SceneCanvas
+      label={{ en: 'Memory levels and how they are accessed', es: 'Niveles de memoria y cómo se accede a ellos' }}
+      description={{
+        en: 'The memory blocks with their size, address and cache level, and whether they are aligned, fetched in advance or ready for SIMD. Below, the cache hits, the bandwidth and the time before and after optimizing.',
+        es: 'Los bloques de memoria con su tamaño, su dirección y su nivel de caché, y si están alineados, traídos por adelantado o listos para SIMD. Debajo, los aciertos de caché, el ancho de banda y el tiempo antes y después de optimizar.',
+      }}
+      camera={{ position: [0, 0, 12], fov: 60 }}
+    >
       <OrbitControls enablePan={true} enableZoom={true} enableRotate={true} />
       
       {/* Title */}
@@ -363,7 +370,7 @@ const LowLevelMemoryVisualization: React.FC<{ state: LowLevelMemoryState }> = ({
       
       <ambientLight intensity={0.6} />
       <pointLight position={[10, 10, 10]} intensity={1} />
-    </Canvas>
+    </SceneCanvas>
   );
 };
 

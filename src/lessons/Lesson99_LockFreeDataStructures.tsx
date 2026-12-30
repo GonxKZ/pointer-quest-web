@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Canvas } from '@react-three/fiber';
+import LessonStyles from '../components/scene/LessonStyles';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box, Sphere, Line } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
 import {
@@ -1393,16 +1394,23 @@ public:
   ];
 
   return (
-    <div className="lesson-container">
+    <LessonStyles className="lesson-container">
       <h2>{state.language === 'en' ? 'Lesson 99: Lock-Free Data Structures' : 'Lección 99: Estructuras de Datos Lock-Free'}</h2>
       
       <div className="visualization-container">
-        <Canvas camera={{ position: [0, 0, 8], fov: 75 }}>
+        <SceneCanvas
+          label={{ en: 'Four data structures without locks', es: 'Cuatro estructuras de datos sin cerrojos' }}
+          description={{
+            en: 'Four boxes: a stack, a queue, a hash table and a tree. Below them, a count of the elements pushed, popped, enqueued and dequeued.',
+            es: 'Cuatro cajas: una pila, una cola, una tabla hash y un árbol. Debajo, la cuenta de los elementos apilados, desapilados, encolados y desencolados.',
+          }}
+          camera={{ position: [0, 0, 8], fov: 75 }}
+        >
           <ambientLight intensity={0.6} />
           <pointLight position={[10, 10, 10]} intensity={1} />
           <LockFreeVisualization />
           <OrbitControls enableZoom={true} />
-        </Canvas>
+        </SceneCanvas>
       </div>
 
       <div className="content-container">
@@ -1499,6 +1507,6 @@ public:
           </ul>
           </div>
       </div>
-    </div>
+    </LessonStyles>
   );
 }

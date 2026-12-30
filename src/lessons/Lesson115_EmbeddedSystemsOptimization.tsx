@@ -1,5 +1,7 @@
 import React, { useState, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import LessonStyles from '../components/scene/LessonStyles';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Text, Box, Sphere, Cylinder, Cone } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
 import {
@@ -2089,7 +2091,7 @@ public:
   };
 
   return (
-    <div className="lesson-container">
+    <LessonStyles className="lesson-container">
       <header className="lesson-header">
         <h1>{state.language === 'en' ? 'Lesson 115: Embedded Systems Optimization' : 'Lección 115: Optimización de Sistemas Embebidos'}</h1>
         <p className="lesson-description">
@@ -2103,7 +2105,14 @@ public:
         <div className="visualization-section">
           <SectionTitle>{state.language === 'en' ? 'Embedded Systems Visualization' : 'Visualización de Sistemas Embebidos'}</SectionTitle>
 <div className="canvas-container" style={{ height: '400px', background: '#f0f0f0', borderRadius: '8px', marginBottom: '20px' }}>
-            <Canvas camera={{ position: [8, 5, 8] }}>
+            <SceneCanvas
+              label={{ en: 'Pointers in an embedded system', es: 'Punteros en un sistema empotrado' }}
+              description={{
+                en: 'The processor in the centre, between its stack and its heap. Around it, seven techniques, each with a bar that grows with its efficiency: stack, pool, real time, RTOS, DMA, low power and interrupts. Pressing one selects it.',
+                es: 'El procesador en el centro, entre su pila y su montón. Alrededor, siete técnicas, cada una con una barra que crece con su eficiencia: pila, reserva, tiempo real, RTOS, DMA, bajo consumo e interrupciones. Al pulsar una, queda elegida.',
+              }}
+              camera={{ position: [8, 5, 8] }}
+            >
               <ambientLight intensity={0.6} />
               <pointLight position={[10, 10, 10]} />
               <EmbeddedVisualization 
@@ -2111,7 +2120,7 @@ public:
                 activePattern={selectedPattern}
                 onPatternSelect={handlePatternSelect}
               />
-            </Canvas>
+            </SceneCanvas>
           </div>
           
           <div className="pattern-info">
@@ -2210,7 +2219,7 @@ public:
         </div>
       </div>
 
-    </div>
+    </LessonStyles>
   );
 };
 

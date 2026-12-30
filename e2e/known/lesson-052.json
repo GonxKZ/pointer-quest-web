@@ -1,0 +1,8 @@
+{
+  "heading-order": {
+    "main div:nth-child(2) > div:nth-child(2) > h3": "«Analyzing Parameter Lifetimes and Safety»: an h3 right after an h1"
+  },
+  "scrollable-region-focusable": {
+    "main pre": "«// Input parameters - safe patterns void proc…»: it scrolls and the keyboard cannot reach it"
+  }
+}

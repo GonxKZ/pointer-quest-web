@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Text, Box, Sphere, Cylinder, Cone, Line, Torus, Dodecahedron } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
 
@@ -161,7 +162,6 @@ const MasterVisualization: React.FC<MasterVisualizationProps> = ({
           color="#ffffff"
           anchorX="center"
           anchorY="middle"
-          font="/fonts/inter-bold.woff"
         >
           MASTER
         </Text>
@@ -1792,9 +1792,13 @@ void testRealTimeSystem() {
             overflow: 'hidden',
             position: 'relative'
           }}>
-            <Canvas
+            <SceneCanvas
+              label={{ en: 'The challenges of the final examination', es: 'Los retos del examen final' }}
+              description={{
+                en: 'The challenges around a core, each with its title and its points. Above, how they fit together; below, the stages of the final project, from the design to the optimization; on the right, the level, the score and the challenges solved. Pressing a challenge selects it.',
+                es: 'Los retos alrededor de un núcleo, cada uno con su título y sus puntos. Arriba, cómo encajan; abajo, las etapas del proyecto final, del diseño a la optimización; a la derecha, el nivel, la puntuación y los retos resueltos. Al pulsar un reto, queda elegido.',
+              }}
               camera={{ position: [12, 8, 12], fov: 60 }}
-              style={{ width: '100%', height: '100%' }}
             >
               <ambientLight intensity={0.4} />
               <pointLight position={[15, 15, 15]} intensity={1} color="#ffffff" />
@@ -1805,7 +1809,7 @@ void testRealTimeSystem() {
                 state={examinationState}
                 onChallengeSelect={selectChallenge}
               />
-            </Canvas>
+            </SceneCanvas>
 
             {/* Overlay Information */}
             <div style={{

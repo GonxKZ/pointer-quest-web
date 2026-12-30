@@ -4,7 +4,8 @@
  */
 
 import React, { useState, useCallback, useRef, useEffect } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Mesh, BufferGeometry, BufferAttribute, MeshBasicMaterial, MeshStandardMaterial, Group } from 'three';
 import {
   LessonLayout,
@@ -1953,13 +1954,20 @@ void demonstrate_thread_safe_ownership() {
         </SectionTitle>
         
         <div style={{ height: '400px', marginBottom: '2rem', border: '1px solid #333', borderRadius: '8px' }}>
-          <Canvas camera={{ position: [0, 0, 8], fov: 50 }}>
+          <SceneCanvas
+            label={{ en: 'Who owns each resource', es: 'Quién posee cada recurso' }}
+            description={{
+              en: 'One cube for each resource. With a single owner they form a ring; with shared ownership, four larger ones, the owners, have the rest around them; in the other cases they form a grid.',
+              es: 'Un cubo por cada recurso. Con un solo dueño forman un anillo; con propiedad compartida, cuatro mayores, los dueños, tienen a los demás alrededor; en los otros casos forman una cuadrícula.',
+            }}
+            camera={{ position: [0, 0, 8], fov: 50 }}
+          >
             <ResourceOwnershipVisualization 
               scenario={state.scenario}
               isAnimating={state.isAnimating}
               onMetrics={updateMetrics}
             />
-          </Canvas>
+          </SceneCanvas>
         </div>
 
         <ButtonGroup>

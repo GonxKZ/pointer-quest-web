@@ -1,0 +1,8 @@
+{
+  "heading-order": {
+    "main div:nth-child(1) > h4": "«Exception Safety»: an h4 right after an h2"
+  },
+  "overflow": {
+    "main div:nth-child(4) > div:nth-child(3) > div": "«Exception Safety»: it sticks out 1372 pixels of a screen of 1440, and 2405 of a phone"
+  }
+}

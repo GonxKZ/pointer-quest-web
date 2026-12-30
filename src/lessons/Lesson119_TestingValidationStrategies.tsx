@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Text, Box, Sphere, Cylinder, Cone, Line } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
 
@@ -1424,9 +1425,13 @@ int main(int argc, char** argv) {
             overflow: 'hidden',
             position: 'relative'
           }}>
-            <Canvas
+            <SceneCanvas
+              label={{ en: 'Four ways of testing code that uses pointers', es: 'Cuatro formas de probar código con punteros' }}
+              description={{
+                en: 'Unit tests on the left, mock objects in front, memory tools on the right and performance tests at the back, joined by lines and each with the percentage it covers. Pressing one selects it.',
+                es: 'Pruebas unitarias a la izquierda, objetos simulados delante, herramientas de memoria a la derecha y pruebas de rendimiento al fondo, unidas por líneas y cada una con el porcentaje que cubre. Al pulsar una, queda elegida.',
+              }}
               camera={{ position: [8, 8, 8], fov: 60 }}
-              style={{ width: '100%', height: '100%' }}
             >
               <ambientLight intensity={0.4} />
               <pointLight position={[10, 10, 10]} intensity={1} />
@@ -1436,7 +1441,7 @@ int main(int argc, char** argv) {
                 activeFramework={selectedFramework}
                 onFrameworkSelect={setSelectedFramework}
               />
-            </Canvas>
+            </SceneCanvas>
 
             <div style={{
               position: 'absolute',

@@ -5,7 +5,7 @@ import {
   LearningObjectives, Button, CodeBlock, PerformanceMonitor,
   AccessibilityAnnouncer, theme
 } from '../design-system';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box, Line } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
@@ -378,7 +378,14 @@ const MemoryAliasingVisualization: React.FC<{ state: MemoryAliasingState }> = ({
   );
 
   return (
-    <Canvas camera={{ position: [0, 0, 12], fov: 60 }}>
+    <SceneCanvas
+      label={{ en: 'Memory blocks that may be the same', es: 'Bloques de memoria que pueden ser el mismo' }}
+      description={{
+        en: 'The memory blocks with their type, address and accesses, and the pairs that the compiler must take for the same memory. Other views show what restrict promises, how the compiler tells the blocks apart and what each optimization level gains.',
+        es: 'Los bloques de memoria con su tipo, su dirección y sus accesos, y las parejas que el compilador debe tomar por la misma memoria. Otras vistas enseñan qué promete restrict, cómo distingue el compilador los bloques y qué gana cada nivel de optimización.',
+      }}
+      camera={{ position: [0, 0, 12], fov: 60 }}
+    >
       <OrbitControls enablePan={true} enableZoom={true} enableRotate={true} />
       
       <Text position={[0, 4.2, 0]} fontSize={0.25} color="#00d4ff" anchorX="center">
@@ -396,7 +403,7 @@ const MemoryAliasingVisualization: React.FC<{ state: MemoryAliasingState }> = ({
       
       <ambientLight intensity={0.6} />
       <pointLight position={[10, 10, 10]} intensity={1} />
-    </Canvas>
+    </SceneCanvas>
   );
 };
 

@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import styled from 'styled-components';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text } from '@react-three/drei';
 import { Mesh, Group } from 'three';
 import { THREE } from '../utils/three';
@@ -623,8 +624,8 @@ const Lesson21_ConstDeep: React.FC = () => {
       ...prev,
       operation: 'attempt_modify',
       message: canModify ? 
-        `✅ Modificación permitida en ${ptrId}` :
-        `❌ ${errorMessage}`,
+        `✓ Modificación permitida en ${ptrId}` :
+        `✗ ${errorMessage}`,
       constAnalysis: {
         ...prev.constAnalysis,
         violationAttempted: !canModify,
@@ -701,14 +702,21 @@ const Lesson21_ConstDeep: React.FC = () => {
       topic="intermediate"
     >
       <VisualizationPanel>
-          <Canvas camera={{ position: [0, 5, 10], fov: 60 }}>
+          <SceneCanvas
+            label={{ en: 'Which part const protects in a smart pointer', es: 'Qué parte protege const en un puntero inteligente' }}
+            description={{
+              en: 'Each smart pointer has a line to its Widget and a label that says what is const: nothing, the pointer, what it points to, or both.',
+              es: 'Cada puntero inteligente tiene una línea hasta su Widget y un rótulo que dice qué es const: nada, el puntero, lo apuntado o los dos.',
+            }}
+            camera={{ position: [0, 5, 10], fov: 60 }}
+          >
             <MemoryVisualization 
               state={state} 
               widgets={widgets}
               smartPointers={smartPointers}
             />
             <OrbitControls enableZoom={true} enablePan={true} enableRotate={true} />
-          </Canvas>
+          </SceneCanvas>
         </VisualizationPanel>
 
         <TheoryPanel>

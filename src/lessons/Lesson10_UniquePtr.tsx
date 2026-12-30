@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text } from '@react-three/drei';
 import { Mesh, Group } from 'three';
 import { THREE } from '../utils/three';
@@ -311,7 +312,7 @@ export default function Lesson10_UniquePtr() {
     if (!state.hasObject) {
       setState(prev => ({
         ...prev,
-        message: '⚠️ unique_ptr está vacío, no hay nada que resetear'
+        message: '⚠ unique_ptr está vacío, no hay nada que resetear'
       }));
       return;
     }
@@ -353,7 +354,7 @@ export default function Lesson10_UniquePtr() {
     if (!state.hasObject) {
       setState(prev => ({
         ...prev,
-        message: '⚠️ unique_ptr está vacío, no se puede liberar ownership'
+        message: '⚠ unique_ptr está vacío, no se puede liberar ownership'
       }));
       return;
     }
@@ -363,7 +364,7 @@ export default function Lesson10_UniquePtr() {
       operation: 'release',
       hasObject: false,
       rawPtr: { visible: true, value: prev.value },
-      message: '⚠️ int* raw = ptr.release() - transfiere ownership a puntero crudo'
+      message: '⚠ int* raw = ptr.release() - transfiere ownership a puntero crudo'
     }));
 
     setMemoryBlocks(prev => prev.map(block => 
@@ -728,10 +729,17 @@ std::unique_ptr<Widget> factory() {
           <div>🔄 Swap Partner: {state.swapPartner.hasObject ? 'activo' : 'vacío'}</div>
         </StatusDisplay>
         
-        <Canvas camera={{ position: [0, 5, 10], fov: 60 }}>
+        <SceneCanvas
+          label={{ en: 'Two unique_ptr and the objects they own', es: 'Dos unique_ptr y los objetos que poseen' }}
+          description={{
+            en: 'Two unique_ptr boxes, each with a line to the block it owns. A raw pointer obtained from them appears below.',
+            es: 'Dos cajas de unique_ptr, cada una con una línea hasta el bloque que posee. Si se saca de ellos un puntero crudo, aparece abajo.',
+          }}
+          camera={{ position: [0, 5, 10], fov: 60 }}
+        >
           <MemoryVisualization state={state} memoryBlocks={memoryBlocks} />
           <OrbitControls enableZoom={true} enablePan={true} enableRotate={true} />
-        </Canvas>
+        </SceneCanvas>
       </VisualizationPanel>
     </LessonLayout>
   );

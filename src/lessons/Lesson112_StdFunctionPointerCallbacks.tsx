@@ -1,5 +1,7 @@
 import React, { useState, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import LessonStyles from '../components/scene/LessonStyles';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Text, Box, Sphere, Cylinder, Line } from '@react-three/drei';
 import { THREE, Group } from '../utils/three';
 import { useApp } from '../context/AppContext';
@@ -1586,7 +1588,7 @@ public:
   };
 
   return (
-    <div className="lesson-container">
+    <LessonStyles className="lesson-container">
       <header className="lesson-header">
         <h1>{state.language === 'en' ? 'Lesson 112: std::function and Pointer Callbacks' : 'Lección 112: std::function y Callbacks con Punteros'}</h1>
         <p className="lesson-description">
@@ -1600,7 +1602,14 @@ public:
         <div className="visualization-section">
           <SectionTitle>{state.language === 'en' ? 'Callback System Visualization' : 'Visualización de Sistema de Callbacks'}</SectionTitle>
 <div className="canvas-container" style={{ height: '400px', background: '#f0f0f0', borderRadius: '8px', marginBottom: '20px' }}>
-            <Canvas camera={{ position: [6, 4, 6] }}>
+            <SceneCanvas
+              label={{ en: 'Ways of passing a callback', es: 'Formas de pasar un callback' }}
+              description={{
+                en: 'Five boxes joined by lines: function pointer, std::function, lambda, functor and chain of callbacks, each with a sphere that grows with its performance. Pressing one selects it.',
+                es: 'Cinco cajas unidas por líneas: puntero a función, std::function, lambda, functor y cadena de callbacks, cada una con una esfera que crece con su rendimiento. Al pulsar una, queda elegida.',
+              }}
+              camera={{ position: [6, 4, 6] }}
+            >
               <ambientLight intensity={0.6} />
               <pointLight position={[10, 10, 10]} />
               <CallbackVisualization 
@@ -1608,7 +1617,7 @@ public:
                 activeCallback={selectedCallback}
                 onCallbackSelect={handleCallbackSelect}
               />
-            </Canvas>
+            </SceneCanvas>
           </div>
           
           <div className="callback-info">
@@ -1707,7 +1716,7 @@ public:
         </div>
       </div>
 
-    </div>
+    </LessonStyles>
   );
 };
 

@@ -4,7 +4,8 @@
  */
 
 import React, { useState, useCallback, useRef, useEffect } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Mesh, BufferGeometry, BufferAttribute, MeshBasicMaterial, MeshStandardMaterial, Group } from 'three';
 import {
   LessonLayout,
@@ -1395,13 +1396,20 @@ int main() {
         </SectionTitle>
         
         <div style={{ height: '400px', marginBottom: '2rem', border: '1px solid #333', borderRadius: '8px' }}>
-          <Canvas camera={{ position: [0, 0, 6], fov: 50 }}>
+          <SceneCanvas
+            label={{ en: 'Resources around their deleter', es: 'Recursos alrededor de su deleter' }}
+            description={{
+              en: 'A ring of cubes, the resources, with a colour for each kind. When managing resources and memory pools, a larger piece in the centre stands for whoever releases them.',
+              es: 'Un anillo de cubos, los recursos, con un color para cada tipo. En la gestión de recursos y en las reservas de memoria, una pieza mayor en el centro representa a quien los suelta.',
+            }}
+            camera={{ position: [0, 0, 6], fov: 50 }}
+          >
             <CustomDeletersVisualization 
               scenario={state.scenario}
               isAnimating={state.isAnimating}
               onMetrics={updateMetrics}
             />
-          </Canvas>
+          </SceneCanvas>
         </div>
 
         <ButtonGroup>

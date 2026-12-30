@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
@@ -401,7 +401,7 @@ function NotNullVisualization({ state }: { state: NotNullState }) {
           color="#2ed573"
           anchorX="center"
         >
-          ✅ Self-documenting code
+          ✓ Self-documenting code
         </Text>
         <Text
           position={[0, -0.2, 0]}
@@ -409,7 +409,7 @@ function NotNullVisualization({ state }: { state: NotNullState }) {
           color="#2ed573"
           anchorX="center"
         >
-          ✅ Eliminates unnecessary null checks
+          ✓ Eliminates unnecessary null checks
         </Text>
         <Text
           position={[0, -0.4, 0]}
@@ -417,7 +417,7 @@ function NotNullVisualization({ state }: { state: NotNullState }) {
           color="#2ed573"
           anchorX="center"
         >
-          ✅ Compiler/analyzer support
+          ✓ Compiler/analyzer support
         </Text>
       </group>
     </group>
@@ -479,7 +479,7 @@ function NotNullVisualization({ state }: { state: NotNullState }) {
             color="#ff4757"
             anchorX="center"
           >
-            🚨 {currentError}
+            ⚠ {currentError}
           </Text>
         </group>
       )}
@@ -580,7 +580,7 @@ function NotNullVisualization({ state }: { state: NotNullState }) {
             color="#2ed573"
             anchorX="center"
           >
-            ✅ {tool}
+            ✓ {tool}
           </Text>
         ))}
       </group>
@@ -617,7 +617,14 @@ function NotNullVisualization({ state }: { state: NotNullState }) {
   );
 
   return (
-    <Canvas camera={{ position: [0, 0, 8], fov: 60 }}>
+    <SceneCanvas
+      label={{ en: 'not_null beside an ordinary pointer', es: 'not_null junto a un puntero corriente' }}
+      description={{
+        en: 'Each pointer with its type, whether it is valid, the value it leads to and whether it has to be checked before using it. Other views show signatures that state their intent, the levels of validation and the support of the guidelines and tools.',
+        es: 'Cada puntero con su tipo, si es válido, el valor al que lleva y si hay que comprobarlo antes de usarlo. Otras vistas enseñan firmas que dicen su intención, los niveles de validación y el apoyo de las guías y las herramientas.',
+      }}
+      camera={{ position: [0, 0, 8], fov: 60 }}
+    >
       <OrbitControls enablePan={true} enableZoom={true} enableRotate={true} />
       
       {demonstration === 'basic_wrapper' && renderBasicWrapper()}
@@ -627,7 +634,7 @@ function NotNullVisualization({ state }: { state: NotNullState }) {
       
       <ambientLight intensity={0.6} />
       <pointLight position={[10, 10, 10]} intensity={1} />
-    </Canvas>
+    </SceneCanvas>
   );
 }
 

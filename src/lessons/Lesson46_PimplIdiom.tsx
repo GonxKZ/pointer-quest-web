@@ -1,6 +1,8 @@
 import React, { useState, useRef } from 'react';
 import styled from 'styled-components';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import LessonStyles from '../components/scene/LessonStyles';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Line as DreiLine } from '@react-three/drei';
 import { THREE } from '../utils/three';
 import {
@@ -19,7 +21,6 @@ import {
   CanvasContainer,
   QuizContainer,
   ScoreDisplay,
-  BenefitsList,
   theme
 } from '../design-system';
 
@@ -429,9 +430,16 @@ int MyClass::getValue() const {
       </Description>
 
       <CanvasContainer>
-        <Canvas camera={{ position: [0, 0, 8], fov: 60 }}>
+        <SceneCanvas
+          label={{ en: 'What a header drags in, with and without PIMPL', es: 'Lo que arrastra una cabecera, con PIMPL y sin él' }}
+          description={{
+            en: 'Without PIMPL, arrows go from the header to every library it needs. With PIMPL, the header only reaches its .cpp file, and the libraries hang from it, out of sight of whoever includes the header.',
+            es: 'Sin PIMPL, salen flechas de la cabecera a cada biblioteca que necesita. Con PIMPL, la cabecera solo llega a su archivo .cpp, y las bibliotecas cuelgan de él, fuera de la vista de quien la incluye.',
+          }}
+          camera={{ position: [0, 0, 8], fov: 60 }}
+        >
           <PimplVisualization showImplementation={showImplementation} />
-        </Canvas>
+        </SceneCanvas>
       </CanvasContainer>
 
       <div style={{ textAlign: 'center', margin: '20px 0' }}>
@@ -453,7 +461,7 @@ int MyClass::getValue() const {
 
       <Description>
         <SectionTitle>🎁 Beneficios del PIMPL</SectionTitle>
-<BenefitsList>
+<LessonStyles className="benefits">
           <div className="benefit">
             <div className="icon">🚀
           </div>
@@ -483,7 +491,7 @@ int MyClass::getValue() const {
               Headers no incluyen librerías pesadas como Boost o Qt
             </div>
           </div>
-        </BenefitsList>
+        </LessonStyles>
 
         <SectionTitle>⚠️ Consideraciones Importantes</SectionTitle>
 <h5>1. El Destructor Debe Estar en .cpp:</h5>

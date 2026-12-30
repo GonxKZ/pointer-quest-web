@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import styled from 'styled-components';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
@@ -363,10 +364,17 @@ export default function Lesson59_SharedOwnerWithViewAliasing({ onComplete, isCom
       </Description>
 
       <VisualizationContainer>
-        <Canvas camera={{ position: [0, 0, 8], fov: 75 }}>
+        <SceneCanvas
+          label={{ en: 'A shared_ptr to a part of an object', es: 'Un shared_ptr a una parte de un objeto' }}
+          description={{
+            en: 'An object with the shared_ptr that owns it and another that shares that ownership but points elsewhere: to a member or to an element of an array, depending on the chosen case.',
+            es: 'Un objeto con el shared_ptr que lo posee y otro que comparte esa propiedad pero apunta a otro sitio: a un miembro o a un elemento de un array, según el caso elegido.',
+          }}
+          camera={{ position: [0, 0, 8], fov: 75 }}
+        >
           <AliasingVisualization scenario={currentScenario} />
           <OrbitControls enablePan={false} enableZoom={false} />
-        </Canvas>
+        </SceneCanvas>
       </VisualizationContainer>
 
       <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', margin: '20px 0' }}>

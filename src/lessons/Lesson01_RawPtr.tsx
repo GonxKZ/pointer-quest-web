@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Html } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
 import { Lesson01_RawPtrTranslation, Lesson01_StepsSpanish, Lesson01_MessagesSpanish } from '../translations/lessons/Lesson01_RawPtr.es';
@@ -314,10 +314,17 @@ int main() {
           <div>📍 {state.language === 'en' ? `Step: ${currentStep + 1}/${steps.length}` : `Paso: ${currentStep + 1}/${steps.length}`}</div>
           <div>🔗 {state.language === 'en' ? `Status: ${memoryState.status}` : `Estado: ${memoryState.status}`}</div>
         </StatusDisplay>
-        <Canvas camera={{ position: [0, 5, 8], fov: 45 }}>
+        <SceneCanvas
+          label={{ en: 'Pointer p and the variable x', es: 'El puntero p y la variable x' }}
+          description={{
+            en: 'A box shows x and its value; the other, the pointer p and the address it holds. An arrow goes from p to x as long as p points to it.',
+            es: 'Una caja enseña x y su valor; la otra, el puntero p y la dirección que guarda. Una flecha va de p a x mientras p apunte a ella.',
+          }}
+          camera={{ position: [0, 5, 8], fov: 45 }}
+        >
           <Lesson01Scene memoryState={memoryState} />
           <OrbitControls enablePan={true} enableZoom={true} enableRotate={true} minDistance={3} maxDistance={15} />
-        </Canvas>
+        </SceneCanvas>
       </VisualizationPanel>
     </LessonLayout>
   );

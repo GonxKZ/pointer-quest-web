@@ -5,7 +5,7 @@ import {
   LearningObjectives, Button, CodeBlock, PerformanceMonitor,
   AccessibilityAnnouncer, theme, type LessonProgress 
 } from '../design-system';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box, Sphere } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
@@ -59,7 +59,14 @@ const BitCastVisualization: React.FC<{ state: BitCastState }> = ({ state }) => {
   };
 
   return (
-    <Canvas camera={{ position: [0, 0, 10], fov: 60 }}>
+    <SceneCanvas
+      label={{ en: 'The same bits read as another type', es: 'Los mismos bits leídos como otro tipo' }}
+      description={{
+        en: 'On the left, the value and its type; on the right, the value that comes out with the other type; in the middle, the bits they share. Below, the method of conversion and whether it is safe.',
+        es: 'A la izquierda, el valor y su tipo; a la derecha, el valor que sale con el otro tipo; en el centro, los bits que comparten. Debajo, el método de conversión y si es seguro.',
+      }}
+      camera={{ position: [0, 0, 10], fov: 60 }}
+    >
       <OrbitControls enablePan={true} enableZoom={true} enableRotate={true} />
       
       {/* Title */}
@@ -213,7 +220,7 @@ const BitCastVisualization: React.FC<{ state: BitCastState }> = ({ state }) => {
           color={state.isLegalConversion ? '#2ed573' : '#ff4757'}
           anchorX="center"
         >
-          {state.isLegalConversion ? '✅ Safe Conversion' : '⚠️ Potentially Unsafe'}
+          {state.isLegalConversion ? '✓ Safe Conversion' : '⚠ Potentially Unsafe'}
         </Text>
         
         {!state.isLegalConversion && (
@@ -271,7 +278,7 @@ const BitCastVisualization: React.FC<{ state: BitCastState }> = ({ state }) => {
       
       <ambientLight intensity={0.6} />
       <pointLight position={[10, 10, 10]} intensity={1} />
-    </Canvas>
+    </SceneCanvas>
   );
 };
 

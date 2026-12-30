@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
@@ -389,7 +389,7 @@ function VectorVisualization({ state }: { state: VectorInvalidationState }) {
             color="#ff4757"
             anchorX="center"
           >
-            ⚠️ REALLOCATION DETECTED!
+            ⚠ REALLOCATION DETECTED!
           </Text>
           <Text
             position={[0, -0.4, 0]}
@@ -475,7 +475,14 @@ function VectorVisualization({ state }: { state: VectorInvalidationState }) {
   };
 
   return (
-    <Canvas camera={{ position: [0, 2, 8], fov: 60 }}>
+    <SceneCanvas
+      label={{ en: 'Iterators and pointers to a vector that grows', es: 'Iteradores y punteros a un vector que crece' }}
+      description={{
+        en: 'The positions of the vector, used and free, with the iterators and pointers that look at them. When it reallocates they are marked as invalid. Other views list their state and show how the capacity doubles.',
+        es: 'Las posiciones del vector, ocupadas y libres, con los iteradores y punteros que las miran. Cuando el vector cambia de sitio, quedan marcados como no válidos. Otras vistas enumeran su estado y enseñan cómo se duplica la capacidad.',
+      }}
+      camera={{ position: [0, 2, 8], fov: 60 }}
+    >
       <OrbitControls enablePan={true} enableZoom={true} enableRotate={true} />
       
       {view === 'memory_layout' && renderMemoryLayout()}
@@ -484,7 +491,7 @@ function VectorVisualization({ state }: { state: VectorInvalidationState }) {
       
       <ambientLight intensity={0.6} />
       <pointLight position={[10, 10, 10]} intensity={1} />
-    </Canvas>
+    </SceneCanvas>
   );
 }
 

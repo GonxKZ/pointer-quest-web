@@ -1,0 +1,13 @@
+{
+  "color-contrast": {
+    "main .metric-label": "«ORM Efficiency»: #7f8c8d on #ffffff has a contrast of 3.47 and needs 4.5",
+    "main div:nth-child(6) > div:nth-child(2) h2": "«ORM with Smart Pointers»: #4ecdc4 on #f8f9fa has a contrast of 1.83 and needs 3",
+    "main div:nth-child(6) > h2": "«Key Database Integration Concepts»: #4ecdc4 on #ffffff has a contrast of 1.93 and needs 3"
+  },
+  "heading-order": {
+    "main h3[style*='color: rgb(44, 62, 80)']": "«Database Performance Metrics»: an h3 right after an h1"
+  },
+  "scrollable-region-focusable": {
+    "main .code-content": "«#include <memory> #include <vector> #include…»: it scrolls and the keyboard cannot reach it"
+  }
+}

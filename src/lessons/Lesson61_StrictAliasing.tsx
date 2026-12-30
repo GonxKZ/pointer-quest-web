@@ -5,7 +5,7 @@ import {
   LearningObjectives, Button, CodeBlock, PerformanceMonitor,
   AccessibilityAnnouncer, theme, type LessonProgress 
 } from '../design-system';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box, Line } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
@@ -76,7 +76,14 @@ const StrictAliasingVisualization: React.FC<{ state: AliasingState }> = ({ state
   };
 
   return (
-    <Canvas camera={{ position: [0, 0, 10], fov: 60 }}>
+    <SceneCanvas
+      label={{ en: 'Which types may read each memory block', es: 'Qué tipos pueden leer cada bloque de memoria' }}
+      description={{
+        en: 'The blocks of the chosen case, with their address, type and value, and a mark on the one that is accessed through a forbidden type. Below, the types that are allowed.',
+        es: 'Los bloques del caso elegido, con su dirección, su tipo y su valor, y una marca en el que se lee con un tipo prohibido. Debajo, los tipos permitidos.',
+      }}
+      camera={{ position: [0, 0, 10], fov: 60 }}
+    >
       <OrbitControls enablePan={true} enableZoom={true} enableRotate={true} />
       
       {/* Title */}
@@ -158,7 +165,7 @@ const StrictAliasingVisualization: React.FC<{ state: AliasingState }> = ({ state
                 color="#ff4757"
                 anchorX="center"
               >
-                ⚠️ {(mem as any).violation} violation
+                ⚠ {(mem as any).violation} violation
               </Text>
             )}
           </group>
@@ -274,7 +281,7 @@ const StrictAliasingVisualization: React.FC<{ state: AliasingState }> = ({ state
       
       <ambientLight intensity={0.6} />
       <pointLight position={[10, 10, 10]} intensity={1} />
-    </Canvas>
+    </SceneCanvas>
   );
 };
 

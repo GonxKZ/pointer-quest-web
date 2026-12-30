@@ -1,7 +1,7 @@
-import { useRef, useMemo, useCallback, memo, Suspense } from 'react';
+import { useRef, useMemo, useCallback, memo } from 'react';
 import type { RootState } from '@react-three/fiber';
-import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Text, Html } from '@react-three/drei';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { useApp } from '../context/AppContext';
 import { useTheme } from '../context/ThemeContext';
 import { MemoryBlock3D, Pointer3D } from '../types';
@@ -152,7 +152,6 @@ const DanglingPointerWarning = memo(({ position, isActive }: {
         color="#FFFFFF"
         anchorX="center"
         anchorY="middle"
-        font="/fonts/FiraCode-Regular.woff"
       >
         ⚠
       </Text>
@@ -312,7 +311,6 @@ const MemoryRegion = memo(({ type, position, blocks, showBoundaries = true }: {
             color={colors.primary}
             anchorX="center"
             anchorY="middle"
-            font="/fonts/FiraCode-Regular.woff"
           >
             ↓ GROWS DOWN
           </Text>
@@ -328,9 +326,8 @@ const MemoryRegion = memo(({ type, position, blocks, showBoundaries = true }: {
             color={colors.primary}
             anchorX="center"
             anchorY="middle"
-            font="/fonts/FiraCode-Regular.woff"
           >
-            🔄 DYNAMIC
+            ↻ DYNAMIC
           </Text>
         </group>
       )}
@@ -455,7 +452,6 @@ const Pointer3DComponent = memo(({ pointer }: { pointer: Pointer3D }) => {
         color={pointer.color}
         anchorX="center"
         anchorY="middle"
-        font="/fonts/FiraCode-Regular.woff"
       >
         {pointer.type.toUpperCase()}
       </Text>
@@ -930,21 +926,6 @@ export function MemoryScene() {
   );
 }
 
-// Performance optimized loading component
-const LoadingFallback = memo(() => (
-  <div style={{
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    height: '600px',
-    background: 'linear-gradient(135deg, #0a0a0a 0%, #1a1a2a 50%, #2a2a4a 100%)',
-    color: '#00d4ff',
-    fontSize: '18px'
-  }}>
-    🔄 Cargando visualización 3D...
-  </div>
-));
-
 // Performance optimized Canvas configuration
 const canvasProps = {
   camera: { position: [0, 5, 10] as [number, number, number], fov: 60 },
@@ -967,6 +948,7 @@ const canvasProps = {
 // Componente principal exportado
 export default function MemoryVisualizer3D() {
   const { theme } = useTheme();
+  const { language } = useApp().state;
   
   // Theme-aware canvas background
   const canvasBackground = useMemo(() => {
@@ -990,13 +972,19 @@ export default function MemoryVisualizer3D() {
 
   return (
     <div style={{ width: '100%', height: '600px', position: 'relative' }}>
-      <Suspense fallback={<LoadingFallback />}>
-        <Canvas {...canvasProps} style={{ background: canvasBackground }}>
-          <MemoryScene />
-        </Canvas>
-      </Suspense>
+      <SceneCanvas
+        label={{ en: 'The stack, the heap and the global memory of a program', es: 'La pila, el montón y la memoria global de un programa' }}
+        description={{
+          en: 'Three columns with a block for each variable and its value: the stack on the left, the heap in the centre and the global memory on the right. Arrows go from each pointer to the block it points to. Those that point nowhere, and the heap blocks that nobody points to, carry a warning.',
+          es: 'Tres columnas con un bloque por cada variable y su valor: la pila a la izquierda, el montón en el centro y la memoria global a la derecha. Unas flechas van de cada puntero al bloque al que apunta. Los que no apuntan a ninguno, y los bloques del montón a los que nadie apunta, llevan un aviso.',
+        }}
+        {...canvasProps}
+        style={{ background: canvasBackground }}
+      >
+        <MemoryScene />
+      </SceneCanvas>
       <div style={overlayStyle}>
-        🖱️ {get3DLabel('controls.rotate', 'Click y arrastra para rotar')} • 📏 {get3DLabel('controls.zoom', 'Rueda para zoom')}
+        🖱️ {get3DLabel('controls.rotate', 'Click y arrastra para rotar')} • 📏 {get3DLabel('controls.zoom', 'Rueda para zoom')} ({language === 'es' ? 'Ctrl + rueda' : 'Ctrl + wheel'})
       </div>
     </div>
   );

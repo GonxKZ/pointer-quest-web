@@ -1,0 +1,9 @@
+{
+  "color-contrast": {
+    "main section:nth-child(11) p": "«Design and implement a complete resource mana…»: #ffffff on #f8f9fa has a contrast of 1.05 and needs 4.5",
+    "main section:nth-child(11) h4": "«Exercise 1: Polymorphic Resource Manager»: #ffffff on #f8f9fa has a contrast of 1.05 and needs 4.5"
+  },
+  "heading-order": {
+    "main div:nth-child(2) > h4": "«Exercise 1: Polymorphic Resource Manager»: an h4 right after an h2"
+  }
+}
