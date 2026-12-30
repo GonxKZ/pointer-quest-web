@@ -1,0 +1,33 @@
+{
+  "sources": ["src/lessons/Lesson120_MastersFinalExamination.tsx"],
+  "examples": [
+    {
+      "name": "codeSnippet",
+      "hash": "32a72d8ad0acab61",
+      "kind": "complete",
+      "gcc": "28: non-template type 'ArenaAllocator' used as a template [-Wtemplate-body] (7 errors)",
+      "clang": "28: expected ')' (7 errors)"
+    },
+    {
+      "name": "solution",
+      "hash": "3c439562b7beddca",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "codeSnippet-2",
+      "hash": "e3cba544a5462b28",
+      "kind": "complete",
+      "gcc": "438: 'hash' is not a class template",
+      "clang": "438: no template named 'hash'; did you mean 'std::hash'?"
+    },
+    {
+      "name": "codeSnippet-3",
+      "hash": "125c9a05f9938103",
+      "kind": "complete",
+      "gcc": "271: cannot convert 'time_point<std::chrono::_V2::system_clock,[...]>' to 'time_point<std::chrono::_V2::steady_clock,[...]>' (3 errors)",
+      "clang": "271: no viable conversion from 'time_point<system_clock, [...]>' to 'time_point<steady_clock, [...]>' (3 errors)"
+    }
+  ]
+}

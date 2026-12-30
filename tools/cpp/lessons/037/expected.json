@@ -1,0 +1,33 @@
+{
+  "sources": ["src/lessons/Lesson37_CyclicSharedPtr.tsx"],
+  "examples": [
+    {
+      "name": "examples",
+      "hash": "0eadd5fb339fa643",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "examples-2",
+      "hash": "25c2dd34023f6019",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "examples-3",
+      "hash": "7fe561ef86720ee2",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example",
+      "hash": "a94d38924a260a38",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "sources": ["src/lessons/Lesson27_DequeStability.tsx"],
+  "examples": [
+    {
+      "name": "push_front",
+      "hash": "8cb9d590b3029ba7",
+      "kind": "snippet",
+      "note": "The page fills in what goes between ${ and }",
+      "gcc": "1: 'deque' does not name a type (4 errors)",
+      "clang": "1: unknown type name 'deque' (4 errors)"
+    },
+    {
+      "name": "push_back",
+      "hash": "870a28127e5da18b",
+      "kind": "snippet",
+      "note": "The page fills in what goes between ${ and }",
+      "gcc": "1: 'deque' does not name a type (4 errors)",
+      "clang": "1: unknown type name 'deque' (4 errors)"
+    },
+    {
+      "name": "insert_middle",
+      "hash": "85df8aaa7ae137d4",
+      "kind": "snippet",
+      "note": "The page fills in what goes between ${ and }",
+      "gcc": "1: 'deque' does not name a type (8 errors)",
+      "clang": "1: unknown type name 'deque' (4 errors)"
+    },
+    {
+      "name": "pop_front",
+      "hash": "24f27b2b2902bfba",
+      "kind": "snippet",
+      "gcc": "1: 'deque' does not name a type (2 errors)",
+      "clang": "1: unknown type name 'deque' (4 errors)"
+    },
+    {
+      "name": "pop_back",
+      "hash": "e1d12fa7bc19cba4",
+      "kind": "snippet",
+      "gcc": "1: 'deque' does not name a type (2 errors)",
+      "clang": "1: unknown type name 'deque' (4 errors)"
+    },
+    {
+      "name": "getCurrentCode",
+      "hash": "b0c4032fe93d8b94",
+      "kind": "snippet",
+      "note": "The page fills in what goes between ${ and }",
+      "gcc": "1: '$' was not declared in this scope (6 errors)",
+      "clang": "1: use of undeclared identifier '$' (3 errors)"
+    },
+    {
+      "name": "example",
+      "hash": "260478c71c310a0a",
+      "kind": "snippet",
+      "gcc": "3: 'Block' does not name a type; did you mean 'flock'? (4 errors)",
+      "clang": "3: unknown type name 'Block'; did you mean 'flock'? (5 errors)"
+    },
+    {
+      "name": "example-2",
+      "hash": "3441cb65ae839366",
+      "kind": "snippet",
+      "gcc": "3: 'T' does not name a type (3 errors)",
+      "clang": "3: unknown type name 'T' (3 errors)"
+    },
+    {
+      "name": "example-3",
+      "hash": "8212a4e412a6bf2b",
+      "kind": "snippet",
+      "gcc": "2: 'deque' does not name a type (6 errors)",
+      "clang": "2: unknown type name 'deque' (12 errors)"
+    },
+    {
+      "name": "example-4",
+      "hash": "fa70919c273d4895",
+      "kind": "snippet",
+      "gcc": "2: 'vec' does not name a type; did you mean 'iovec'? (4 errors)",
+      "clang": "2: unknown type name 'vec' (8 errors)"
+    },
+    {
+      "name": "example-5",
+      "hash": "99dff1941605dc62",
+      "kind": "other-language"
+    }
+  ]
+}

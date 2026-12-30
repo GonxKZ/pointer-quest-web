@@ -1,0 +1,54 @@
+{
+  "sources": ["src/lessons/Lesson98_AtomicSmartPointers.tsx"],
+  "examples": [
+    {
+      "name": "examples",
+      "hash": "0bb72d1516e1ac7c",
+      "kind": "complete",
+      "gcc": "50: 'using std::__shared_ptr_access<SharedResource, __gnu_cxx::_S_atomic, false, false>::element_type = class SharedResource' {aka 'class SharedResource'} has no member named 'get_value'",
+      "clang": "50: no member named 'get_value' in 'SharedResource'"
+    },
+    {
+      "name": "examples-2",
+      "hash": "b7fc597cb6f3f632",
+      "kind": "complete",
+      "uses": [
+        "template struct AtomicUniquePtr<int>;",
+        "template struct SafeAtomicSharedPtr<int>;"
+      ],
+      "gcc": "173: 'SafeAtomicSharedPtr<int>::ControlBlock* SafeAtomicSharedPtr<int>::SharedPtr::control_' is private within this context (3 errors)",
+      "clang": "173: 'control_' is a private member of 'SafeAtomicSharedPtr<int>::SharedPtr' (3 errors)"
+    },
+    {
+      "name": "examples-3",
+      "hash": "812379f80ed4dde4",
+      "kind": "complete",
+      "uses": [
+        "template struct LockFreeStack<int>;",
+        "template struct LockFreeQueue<int>;",
+        "template struct LockFreeHashMap<int, int>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "examples-4",
+      "hash": "98c11aecf9548789",
+      "kind": "complete",
+      "uses": [
+        "template struct RCUPattern<int>;",
+        "template struct Use<&RCUPattern<int>::read<void (*)(int)>>;",
+        "template struct Use<&RCUPattern<int>::update<void (*)(int)>>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "examples-5",
+      "hash": "fc9348af537a0f25",
+      "kind": "complete",
+      "gcc": "71: no matching function for call to 'std::atomic<long unsigned int>::fetch_add(int, const std::memory_order&) const' [-Wtemplate-body] (2 errors)",
+      "clang": "71: no matching member function for call to 'fetch_add' (2 errors)"
+    }
+  ]
+}

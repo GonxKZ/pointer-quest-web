@@ -1,0 +1,62 @@
+{
+  "sources": ["src/lessons/Lesson85_SmartHandlePatterns.tsx"],
+  "examples": [
+    {
+      "name": "template_handles",
+      "hash": "5e57358f17634df4",
+      "kind": "complete",
+      "gcc": "161: passing 'const GPUResource' as 'this' argument discards qualifiers [-fpermissive] (2 errors)",
+      "clang": "161: 'this' argument to member function 'bind_gpu_buffer' has type 'const GPUResource', but function is not marked const (2 errors)"
+    },
+    {
+      "name": "reference_counting",
+      "hash": "1f781f19488968c5",
+      "kind": "complete",
+      "gcc": "247: deduction guide for 'RefCountedHandle<T>' must have trailing return type [-Wtemplate-body] (2 errors)",
+      "clang": "247: deduction guide must be declared in the same scope as template 'RefCountedHandle' (3 errors)"
+    },
+    {
+      "name": "weak_handles",
+      "hash": "789fc3c6b232bd21",
+      "kind": "complete",
+      "gcc": "266: 'HandleControlBlock<Subject>* StrongHandle<Subject>::control_block_' is private within this context (3 errors)",
+      "clang": "60: invalid operands to binary expression ('const std::function<void ()>' and 'const std::function<void ()>') (4 errors)"
+    },
+    {
+      "name": "handle_hierarchies",
+      "hash": "f8b995661351718b",
+      "kind": "complete",
+      "gcc": "59: 'class HierarchicalNode<FileInfo>' has no member named 'node_' (5 errors)",
+      "clang": "43: no member named 'node_' in 'HierarchicalNode<FileInfo>' (3 errors)"
+    },
+    {
+      "name": "thread_safe",
+      "hash": "c7f3e9f57a619dcc",
+      "kind": "complete",
+      "gcc": "286: passing 'const std::atomic<long unsigned int>' as 'this' argument discards qualifiers [-fpermissive] (3 errors)",
+      "clang": "286: no matching member function for call to 'fetch_add' (2 errors)"
+    },
+    {
+      "name": "observability",
+      "hash": "64b4a13382105d29",
+      "kind": "complete",
+      "uses": ["template struct ObservableHandle<int>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "codeExample",
+      "hash": "10c8bd512612d3dc",
+      "kind": "snippet",
+      "gcc": "2: 'Node' was not declared in this scope (2 errors)",
+      "clang": "2: use of undeclared identifier 'Node' (4 errors)"
+    },
+    {
+      "name": "codeExample-2",
+      "hash": "54782f2222ae5992",
+      "kind": "snippet",
+      "gcc": "2: 'shared_handle' was not declared in this scope; did you mean 'file_handle'?",
+      "clang": "2: use of undeclared identifier 'shared_handle'"
+    }
+  ]
+}

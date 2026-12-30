@@ -1,0 +1,50 @@
+{
+  "sources": ["src/lessons/Lesson92_PointerCompression.tsx"],
+  "examples": [
+    {
+      "name": "base_offset",
+      "hash": "c9835ed7f9b41f00",
+      "kind": "complete",
+      "gcc": "7: invalid application of '__alignof__' to incomplete type 'LargeStruct' (4 errors)",
+      "clang": "7: invalid application of 'alignof' to an incomplete type 'LargeStruct' (2 errors)"
+    },
+    {
+      "name": "segmented_memory",
+      "hash": "245873ac51a4e129",
+      "kind": "complete",
+      "gcc": "53: no matching function for call to 'Node::Node()'",
+      "clang": "53: no matching constructor for initialization of 'remove_extent_t<Node[]>[]' (aka 'Node[]')"
+    },
+    {
+      "name": "alignment_based",
+      "hash": "cc722eb6b5578fa2",
+      "kind": "complete",
+      "gcc": "10: invalid application of '__alignof__' to incomplete type 'CacheLineAlignedData'",
+      "clang": "10: invalid application of 'alignof' to an incomplete type 'CacheLineAlignedData'"
+    },
+    {
+      "name": "custom_compression",
+      "hash": "6b96f804e80a5630",
+      "kind": "complete",
+      "uses": ["template struct CustomCompressedPointer<int>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "v8_example",
+      "hash": "9a9d4192d39dea51",
+      "kind": "complete",
+      "uses": ["template struct Use<&v8_style::JSValue::as_heap_object<int>>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "performance_analysis",
+      "hash": "5c770ca7c4f6ad18",
+      "kind": "complete",
+      "uses": ["template struct BenchmarkCompressedPointer<int>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

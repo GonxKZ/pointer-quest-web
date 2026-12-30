@@ -1,0 +1,52 @@
+{
+  "sources": ["src/lessons/Lesson105_CompilerOptimizationInsights.tsx"],
+  "examples": [
+    {
+      "name": "examples",
+      "hash": "f8e2e3a93a2de647",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "examples-2",
+      "hash": "b2e958aadc6e9644",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "examples-3",
+      "hash": "375eccd9b5d99992",
+      "kind": "complete",
+      "uses": ["template struct LTODemo::StaticOptimizationCandidate<int, 8>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "examples-4",
+      "hash": "c08954701004a8f5",
+      "kind": "complete",
+      "uses": [
+        "struct Every { template <class Node> bool operator()(Node*) const { return true; } };",
+        "template struct Use<&PGODemo::PointerIntensiveWorkload::filter_nodes<Every>>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "examples-5",
+      "hash": "6b22a85bb3060d82",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "examples-6",
+      "hash": "0540d1c5bf995be5",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "sources": ["src/lessons/Lesson73_Span.tsx"],
+  "examples": [
+    {
+      "name": "basic_operations",
+      "hash": "2211e2bde82a8ddb",
+      "kind": "complete",
+      "gcc": "32: no matching function for call to 'process_range(std::span<int, 8>)' (2 errors)",
+      "clang": "32: no matching function for call to 'process_range' (2 errors)"
+    },
+    {
+      "name": "simd_algorithms",
+      "hash": "c90179319631a7f9",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "memory_mapping",
+      "hash": "2388bad0e822f650",
+      "kind": "snippet",
+      "context": ["int transform_data(int value);"],
+      "uses": [
+        "template struct Use<&MemoryMappedFile::as_span<int>>;",
+        "template struct Use<&process_large_dataset<int>>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "multidimensional",
+      "hash": "117defefea2a1e10",
+      "kind": "complete",
+      "uses": [
+        "template struct span_2d<int>;",
+        "template struct Use<&gaussian_blur<float>>;",
+        "template struct Use<&transpose_matrix<float>>;"
+      ],
+      "gcc": "79: 'class span_2d<float>' has no member named 'height'; did you mean 'size_t span_2d<float>::height_'? (not accessible from this context) (8 errors)",
+      "clang": "79: no member named 'height' in 'span_2d<float>' (4 errors)"
+    }
+  ]
+}

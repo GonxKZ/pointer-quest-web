@@ -1,0 +1,50 @@
+{
+  "sources": ["src/lessons/Lesson70_AdvancedMemoryPatterns.tsx"],
+  "examples": [
+    {
+      "name": "pool_allocators",
+      "hash": "1a4324f1741f5f57",
+      "kind": "complete",
+      "uses": [
+        "template struct StackAllocator<8>;",
+        "template struct ObjectPool<int, 8>;",
+        "template struct RingAllocator<8>;",
+        "template struct Use<&StackAllocator<8>::allocate<int>>;",
+        "template struct Use<&ObjectPool<int, 8>::construct<>>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "object_recycling",
+      "hash": "b7cabd9524e4a337",
+      "kind": "complete",
+      "gcc": "259: return type specified for 'operator bool' [-Wtemplate-body]",
+      "clang": "259: conversion function cannot have a return type"
+    },
+    {
+      "name": "compression",
+      "hash": "83d91a78cf2dee85",
+      "kind": "complete",
+      "uses": [
+        "template struct BitPackedArray<int, 8>;",
+        "template struct RunLengthEncoder<int>;",
+        "template struct DictionaryCompressor<int>;"
+      ],
+      "gcc": "163: static assertion failed: hash function must be copy constructible (13 errors)",
+      "clang": "163: static assertion failed due to requirement 'is_copy_constructible<std::hash<std::vector<int, std::allocator<int>>>>::value': hash function must be copy constructible (13 errors)"
+    },
+    {
+      "name": "profiling",
+      "hash": "d1f97f4b2c1ced9d",
+      "kind": "complete",
+      "uses": [
+        "struct Heap { void* allocate(size_t); void deallocate(void*); size_t allocated_count() const; size_t deallocated_count() const; };",
+        "template struct AllocatorBenchmark<Heap>;",
+        "template struct Use<&MemoryDebugger::check_leaks<Heap>>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

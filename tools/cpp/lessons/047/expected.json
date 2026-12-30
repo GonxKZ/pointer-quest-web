@@ -1,0 +1,33 @@
+{
+  "sources": ["src/lessons/Lesson47_StrategyPattern.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "72091f321dcc753e",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-2",
+      "hash": "5b4f78a3e006dab1",
+      "kind": "snippet",
+      "gcc": "44: 'sorter' does not name a type (3 errors)",
+      "clang": "44: unknown type name 'sorter' (4 errors)"
+    },
+    {
+      "name": "example-3",
+      "hash": "055fcf429955ee7d",
+      "kind": "snippet",
+      "gcc": "31: 'byAbsValue' does not name a type",
+      "clang": "31: unknown type name 'byAbsValue' (2 errors)"
+    },
+    {
+      "name": "example-4",
+      "hash": "27c22b45a0039358",
+      "kind": "snippet",
+      "gcc": "4: 'SortStrategy' was not declared in this scope (12 errors)",
+      "clang": "4: use of undeclared identifier 'SortStrategy' (5 errors)"
+    }
+  ]
+}

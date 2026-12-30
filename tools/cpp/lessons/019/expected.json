@@ -1,0 +1,33 @@
+{
+  "sources": ["src/lessons/Lesson19_AliasingConstructor.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "4332df6d0ab62190",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-2",
+      "hash": "6c193ae32329d1fd",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-3",
+      "hash": "6865a528329f3644",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-4",
+      "hash": "2954248c8eec404c",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "sources": ["src/lessons/Lesson76_ResourceGuards.tsx"],
+  "examples": [
+    {
+      "name": "lock_guards",
+      "hash": "99221eb025abf17d",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "unique_lock",
+      "hash": "18e4ba116be15296",
+      "kind": "complete",
+      "gcc": "218: binding reference of type 'std::lock_guard<std::mutex>::mutex_type&' {aka 'std::mutex&'} to 'const std::mutex' discards qualifiers (3 errors)",
+      "clang": "218: no matching constructor for initialization of 'std::lock_guard<std::mutex>' (3 errors)"
+    },
+    {
+      "name": "scope_guards",
+      "hash": "53e33774f9820014",
+      "kind": "complete",
+      "uses": [
+        "template struct ScopeGuard<void (*)()>;",
+        "template struct ConditionalScopeGuard<void (*)()>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "transaction_guards",
+      "hash": "7d7400ead4c4cee2",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

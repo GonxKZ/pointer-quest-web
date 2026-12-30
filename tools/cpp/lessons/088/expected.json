@@ -1,0 +1,89 @@
+{
+  "sources": ["src/lessons/Lesson88_RAIILifetimeManagement.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "6be0a8bfdade9585",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-translated",
+      "hash": "46dda2b30d355a1f",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-2",
+      "hash": "bc1a5abd8baa6467",
+      "kind": "complete",
+      "gcc": "238: no matching function for call to 'LifetimeExtension::CallbackSystem::register_callback(std::shared_ptr<LifetimeExtension::ExpensiveResource>&, demonstrate_lifetime_extension()::<lambda(LifetimeExtension::ExpensiveResource&)>)' (2 errors)",
+      "clang": "238: no matching member function for call to 'register_callback' (2 errors)"
+    },
+    {
+      "name": "example-2-translated",
+      "hash": "129fdd60ad73e55b",
+      "kind": "complete",
+      "gcc": "238: no matching function for call to 'LifetimeExtension::CallbackSystem::register_callback(std::shared_ptr<LifetimeExtension::ExpensiveResource>&, demonstrate_lifetime_extension()::<lambda(LifetimeExtension::ExpensiveResource&)>)' (2 errors)",
+      "clang": "238: no matching member function for call to 'register_callback' (2 errors)"
+    },
+    {
+      "name": "example-3",
+      "hash": "4eef1c9d0dccc2e6",
+      "kind": "complete",
+      "gcc": "53: invalid use of incomplete type 'using std::__shared_ptr_access<WeakReferences::Observer, __gnu_cxx::_S_atomic, false, false>::element_type = class WeakReferences::Observer' {aka 'class WeakReferences::Observer'} (16 errors)",
+      "clang": "53: member access into incomplete type 'element_type' (aka 'WeakReferences::Observer') (6 errors)"
+    },
+    {
+      "name": "example-3-translated",
+      "hash": "2db19bb6151a9118",
+      "kind": "complete",
+      "gcc": "53: invalid use of incomplete type 'using std::__shared_ptr_access<WeakReferences::Observer, __gnu_cxx::_S_atomic, false, false>::element_type = class WeakReferences::Observer' {aka 'class WeakReferences::Observer'} (16 errors)",
+      "clang": "53: member access into incomplete type 'element_type' (aka 'WeakReferences::Observer') (6 errors)"
+    },
+    {
+      "name": "example-4",
+      "hash": "7e9e688119aec65a",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-4-translated",
+      "hash": "27972ebe0172873b",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-5",
+      "hash": "8bd75fb468fb3cdd",
+      "kind": "complete",
+      "gcc": "400: 'futures' was not declared in this scope; did you mean 'future'?",
+      "clang": "400: use of undeclared identifier 'futures'; did you mean 'futimes'? (2 errors)"
+    },
+    {
+      "name": "example-5-translated",
+      "hash": "56929e2094889a0b",
+      "kind": "complete",
+      "gcc": "400: 'futures' was not declared in this scope; did you mean 'future'?",
+      "clang": "400: use of undeclared identifier 'futures'; did you mean 'futimes'? (2 errors)"
+    },
+    {
+      "name": "example-6",
+      "hash": "936d1867db992f66",
+      "kind": "snippet",
+      "gcc": "38: 'DatabaseConnection' was not declared in this scope (4 errors)",
+      "clang": "38: use of undeclared identifier 'DatabaseConnection' (2 errors)"
+    },
+    {
+      "name": "example-7",
+      "hash": "b4bd10c54a7f0b3a",
+      "kind": "snippet",
+      "gcc": "36: 'ExpensiveResource' was not declared in this scope (3 errors)",
+      "clang": "36: use of undeclared identifier 'ExpensiveResource'"
+    }
+  ]
+}

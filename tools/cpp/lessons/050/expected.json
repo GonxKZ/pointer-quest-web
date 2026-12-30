@@ -1,0 +1,33 @@
+{
+  "sources": ["src/lessons/Lesson50_VectorUniquePtrReallocation.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "4fbc6f1bd8b6fa74",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-2",
+      "hash": "6307e340118a9852",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-3",
+      "hash": "1ea87d2ad8ec3d3e",
+      "kind": "snippet",
+      "gcc": "40: 'LargeObject' was not declared in this scope (8 errors)",
+      "clang": "40: use of undeclared identifier 'LargeObject' (2 errors)"
+    },
+    {
+      "name": "example-4",
+      "hash": "eaceae3cfd72565e",
+      "kind": "snippet",
+      "gcc": "7: 'Resource' was not declared in this scope (15 errors)",
+      "clang": "7: use of undeclared identifier 'Resource' (4 errors)"
+    }
+  ]
+}

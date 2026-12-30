@@ -1,0 +1,28 @@
+{
+  "sources": ["src/lessons/Lesson52_InteractiveSignatureAnalyzer.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "27e615cf802401c7",
+      "kind": "snippet",
+      "note": "The page shows its HTML tags as if they were part of the code",
+      "gcc": "4: ISO C++ forbids declaration of 'type name' with no type [-fpermissive] (29 errors)",
+      "clang": "4: unknown type name 'Texture' (12 errors)"
+    },
+    {
+      "name": "example-2",
+      "hash": "49c0785e310bd6d9",
+      "kind": "snippet",
+      "gcc": "2: 'Resource' was not declared in this scope (36 errors)",
+      "clang": "2: use of undeclared identifier 'Resource' (14 errors)"
+    },
+    {
+      "name": "example-3",
+      "hash": "9c72196401319078",
+      "kind": "complete",
+      "note": "The page shows its HTML tags as if they were part of the code",
+      "gcc": "27: expected unqualified-id before '<' token (12 errors)",
+      "clang": "27: expected unqualified-id (7 errors)"
+    }
+  ]
+}

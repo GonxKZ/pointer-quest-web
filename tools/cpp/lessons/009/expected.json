@@ -1,0 +1,33 @@
+{
+  "sources": ["src/lessons/Lesson09_ParameterOutput.tsx"],
+  "examples": [
+    {
+      "name": "doublePointerCode",
+      "hash": "45d36600d8ce3d45",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "uniquePtrCode",
+      "hash": "08a90baf27cfb38c",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "comparisonCode",
+      "hash": "9cd1f008edae91ab",
+      "kind": "snippet",
+      "gcc": "12: conflicting declaration 'auto ptr' (5 errors)",
+      "clang": "12: redefinition of 'ptr' (5 errors)"
+    },
+    {
+      "name": "migrationGuideCode",
+      "hash": "14e20b861af092c6",
+      "kind": "snippet",
+      "gcc": "15: 'valid' was not declared in this scope (11 errors)",
+      "clang": "15: use of undeclared identifier 'valid' (9 errors)"
+    }
+  ]
+}

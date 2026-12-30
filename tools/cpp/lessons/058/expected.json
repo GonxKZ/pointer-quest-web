@@ -1,0 +1,32 @@
+{
+  "sources": ["src/lessons/Lesson58_PerformanceBattleCopyVsMove.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "9e81c92b7c7b2682",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-2",
+      "hash": "b36f642d84965434",
+      "kind": "complete",
+      "uses": [
+        "template struct MoveOptimizedContainer<int>;",
+        "template struct ConditionalMover<int>;",
+        "template struct Use<&MoveOptimizedContainer<int>::emplace_back<>>;",
+        "template struct Use<&MoveOptimizedContainer<int>::universal_push<int>>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-3",
+      "hash": "44403c2fd580bc5f",
+      "kind": "snippet",
+      "gcc": "5: 'HeavyObject' does not name a type (20 errors)",
+      "clang": "5: unknown type name 'HeavyObject' (19 errors)"
+    }
+  ]
+}

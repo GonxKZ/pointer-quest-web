@@ -1,0 +1,72 @@
+{
+  "sources": ["src/lessons/Lesson62_BitCast.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "32435eb6727cdaac",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-2",
+      "hash": "e05177da4fa1480b",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-3",
+      "hash": "857808d45db111b8",
+      "kind": "snippet",
+      "gcc": "16: expected constructor, destructor, or type conversion before '(' token (3 errors)",
+      "clang": "16: a type specifier is required for all declarations (3 errors)"
+    },
+    {
+      "name": "example-4",
+      "hash": "795dbfe6ff7d5802",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-5",
+      "hash": "1a4937d7a1b4b104",
+      "kind": "complete",
+      "uses": [
+        "template struct Use<&bit_hash<int>>;",
+        "template struct Use<&bit_hash<std::array<double, 4>>>;"
+      ],
+      "gcc": "7: no matching function for call to 'bit_cast<std::size_t>(const int&)'",
+      "clang": "7: no matching function for call to 'bit_cast'"
+    },
+    {
+      "name": "example-6",
+      "hash": "e44ad079aba4fec5",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-7",
+      "hash": "79497126897c8fb5",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-8",
+      "hash": "146de1e2fdc61cb7",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-9",
+      "hash": "b1269028161651e5",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

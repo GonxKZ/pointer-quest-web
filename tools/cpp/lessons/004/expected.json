@@ -1,0 +1,24 @@
+{
+  "sources": ["src/lessons/Lesson04_HeapOwnership.tsx"],
+  "examples": [
+    {
+      "name": "cppCode",
+      "hash": "bd04e7e0a8d46d03",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "heapVsStackCode",
+      "hash": "c05ec1044825419b",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "ownershipRulesCode",
+      "hash": "4dab2dbe1dfdf3c9",
+      "kind": "other-language"
+    }
+  ]
+}

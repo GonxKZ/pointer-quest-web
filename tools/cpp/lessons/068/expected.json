@@ -1,0 +1,50 @@
+{
+  "sources": ["src/lessons/Lesson68_ObjectLifetime.tsx"],
+  "examples": [
+    {
+      "name": "trivial_relocation",
+      "hash": "f84667268585a7a4",
+      "kind": "complete",
+      "uses": [
+        "template struct OptimizedVector<int>;",
+        "template struct Use<&unsafe_relocate<int>>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "const_objects",
+      "hash": "e560d0be6cd38159",
+      "kind": "complete",
+      "gcc": "56: expected identifier before 'int' (2 errors)",
+      "clang": "56: expected a class name after '~' to name a destructor (2 errors)"
+    },
+    {
+      "name": "virtual_inheritance",
+      "hash": "2a40e3bfd7eb0e4a",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "launder_cases",
+      "hash": "b3e6978e411be9a7",
+      "kind": "complete",
+      "gcc": "189: expected identifier before 'int' (6 errors)",
+      "clang": "189: expected a class name after '~' to name a destructor (6 errors)"
+    },
+    {
+      "name": "example",
+      "hash": "4421feb4f8b6caee",
+      "kind": "complete",
+      "uses": [
+        "template struct LifetimeGuard<int>;",
+        "template struct Use<&safe_object_replacement<int>>;",
+        "template struct Use<&process_with_lifetime_requirements<int>>;",
+        "template LifetimeGuard<int>::LifetimeGuard();"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

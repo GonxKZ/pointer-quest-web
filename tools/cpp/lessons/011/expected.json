@@ -1,0 +1,19 @@
+{
+  "sources": ["src/lessons/Lesson11_UniquePtrArray.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "6b460537c722c210",
+      "kind": "snippet",
+      "gcc": "2: 'size' was not declared in this scope",
+      "clang": "2: use of undeclared identifier 'size'; did you mean 'std::size'? (5 errors)"
+    },
+    {
+      "name": "example-2",
+      "hash": "303956bfc1b39298",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

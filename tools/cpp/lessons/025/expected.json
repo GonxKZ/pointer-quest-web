@@ -1,0 +1,56 @@
+{
+  "sources": ["src/lessons/Lesson25_Span.tsx"],
+  "examples": [
+    {
+      "name": "getCurrentCode",
+      "hash": "f081324b5b1ba4a4",
+      "kind": "snippet",
+      "note": "The page fills in what goes between ${ and }",
+      "gcc": "6: stray '`' in program (6 errors)",
+      "clang": "1: use of undeclared identifier '$' (2 errors)"
+    },
+    {
+      "name": "getCurrentCode-2",
+      "hash": "1d664693cb3fab1a",
+      "kind": "snippet",
+      "note": "The page fills in what goes between ${ and }",
+      "gcc": "3: 'span' was not declared in this scope; did you mean 'std::span'? (3 errors)",
+      "clang": "3: use of undeclared identifier 'span' (3 errors)"
+    },
+    {
+      "name": "example",
+      "hash": "43a516cfefb7925a",
+      "kind": "complete",
+      "gcc": "2: 'data' was not declared in this scope (5 errors)",
+      "clang": "2: use of undeclared identifier 'data'; did you mean 'std::data'? (6 errors)"
+    },
+    {
+      "name": "example-2",
+      "hash": "f4265e30111a4c8c",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-3",
+      "hash": "6a62869109f5e899",
+      "kind": "snippet",
+      "gcc": "1: 'data' was not declared in this scope",
+      "clang": "1: use of undeclared identifier 'data'; did you mean 'std::data'? (2 errors)"
+    },
+    {
+      "name": "example-4",
+      "hash": "aaaf0f05c6135eee",
+      "kind": "complete",
+      "gcc": "1: 'data' was not declared in this scope (3 errors)",
+      "clang": "1: use of undeclared identifier 'data'; did you mean 'std::data'? (4 errors)"
+    },
+    {
+      "name": "example-5",
+      "hash": "10a26b1e03c7bb71",
+      "kind": "complete",
+      "gcc": "13: expected constructor, destructor, or type conversion before '(' token (7 errors)",
+      "clang": "13: unknown type name 'process' (11 errors)"
+    }
+  ]
+}

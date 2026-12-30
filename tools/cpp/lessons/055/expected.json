@@ -1,0 +1,47 @@
+{
+  "sources": ["src/lessons/Lesson55_OwnershipAuditSystem.tsx"],
+  "examples": [
+    {
+      "name": "presetCodes",
+      "hash": "01a82d8d245cbbe7",
+      "kind": "snippet",
+      "gcc": "4: 'some_condition' was not declared in this scope",
+      "clang": "4: use of undeclared identifier 'some_condition'"
+    },
+    {
+      "name": "presetCodes-2",
+      "hash": "4906ce471b6cf3ba",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "presetCodes-3",
+      "hash": "6f70dcef07046f9c",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "presetCodes-4",
+      "hash": "5278a68e27844462",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example",
+      "hash": "f64ba72fc28d9404",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-2",
+      "hash": "df5206c0413fdfa0",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

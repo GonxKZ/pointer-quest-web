@@ -1,0 +1,61 @@
+{
+  "sources": ["src/lessons/Lesson41_ConstCastTraps.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "f5c303a039f6bdf7",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-2",
+      "hash": "b1c0497af43a60df",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-3",
+      "hash": "9eedd78f7e0efa55",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-4",
+      "hash": "cb3dd0940651cacb",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-5",
+      "hash": "a24716f1eb2e7d09",
+      "kind": "snippet",
+      "gcc": "9: 'process' was not declared in this scope",
+      "clang": "9: use of undeclared identifier 'process'"
+    },
+    {
+      "name": "example-6",
+      "hash": "8ed695b9fba6e51a",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-7",
+      "hash": "d681e4600dc53c22",
+      "kind": "snippet",
+      "gcc": "8: 'expensive_computation' was not declared in this scope",
+      "clang": "8: use of undeclared identifier 'expensive_computation'"
+    },
+    {
+      "name": "example-8",
+      "hash": "4b5aa754eca79475",
+      "kind": "snippet",
+      "gcc": "10: 'legacy_strlen' was not declared in this scope (2 errors)",
+      "clang": "10: use of undeclared identifier 'legacy_strlen' (2 errors)"
+    }
+  ]
+}

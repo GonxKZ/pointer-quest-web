@@ -1,0 +1,75 @@
+{
+  "sources": ["src/lessons/Lesson81_VirtualDestructors.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "975e04c206c28ea3",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-2",
+      "hash": "8209b319b024ff0c",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-3",
+      "hash": "57f92a3f8c17dd62",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-4",
+      "hash": "c0f489a11b16a4df",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-5",
+      "hash": "21d16a08ec554c70",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-6",
+      "hash": "54c20c75bd4fd1b9",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-7",
+      "hash": "f4abc4495c306b4f",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-8",
+      "hash": "593921d9ccc67963",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-9",
+      "hash": "16dfee207a9ced95",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-10",
+      "hash": "4c93cf94aa7ed71b",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

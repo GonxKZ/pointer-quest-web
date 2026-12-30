@@ -1,0 +1,42 @@
+{
+  "sources": ["src/lessons/Lesson106_AdvancedDebuggingTechniques.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "1db00d01f678f09b",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-2",
+      "hash": "cf13f0bc1f6ca8cf",
+      "kind": "snippet",
+      "note": "Only Clang has MemorySanitizer",
+      "uses": ["template struct MemorySanitizerAdvanced::CustomUninitDetector::TrackedValue<int>;"],
+      "gcc": "5: sanitizer/msan_interface.h: No such file or directory",
+      "clang": "ok"
+    },
+    {
+      "name": "example-3",
+      "hash": "80db5d0d4a1579f1",
+      "kind": "other-language",
+      "note": "Python"
+    },
+    {
+      "name": "example-4",
+      "hash": "bc4be1b4d55848db",
+      "kind": "complete",
+      "uses": ["template struct HardwareTrackedPtr<int>;"],
+      "gcc": "66: invalid 'static_cast' from type 'int*' to type 'char*'",
+      "clang": "66: static_cast from 'int *' to 'char *' is not allowed"
+    },
+    {
+      "name": "example-5",
+      "hash": "1efbda9dd259a180",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "sources": ["src/lessons/Lesson102_LambdaCapturesWithPointers.tsx"],
+  "examples": [
+    {
+      "name": "examples",
+      "hash": "44ddbd4bbfa62365",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "examples-2",
+      "hash": "ca471353cafb0224",
+      "kind": "complete",
+      "gcc": "211: no matching function for call to 'make_shared<AdvancedResource>(const char [8], <brace-enclosed initializer list>)' (13 errors)",
+      "clang": "30: 'this' cannot be implicitly captured in this context (6 errors)"
+    },
+    {
+      "name": "examples-3",
+      "hash": "109a86f1531132bd",
+      "kind": "complete",
+      "gcc": "324: no matching function for call to 'make_shared<ComplexResource>(const char [11], <brace-enclosed initializer list>)' (17 errors)",
+      "clang": "324: no matching function for call to 'make_shared' (8 errors)"
+    },
+    {
+      "name": "examples-4",
+      "hash": "1662113791e83e14",
+      "kind": "complete",
+      "gcc": "341: no matching function for call to 'make_shared<ManagedResource>(const char [17], <brace-enclosed initializer list>)' (17 errors)",
+      "clang": "252: no matching constructor for initialization of 'std::lock_guard<std::mutex>' (8 errors)"
+    }
+  ]
+}

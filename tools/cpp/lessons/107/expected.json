@@ -1,0 +1,48 @@
+{
+  "sources": ["src/lessons/Lesson107_PerformanceProfiling.tsx"],
+  "examples": [
+    {
+      "name": "perfProfiling",
+      "hash": "58b35586afd79f7a",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "vtuneProfiling",
+      "hash": "a267823b6fa27e88",
+      "kind": "snippet",
+      "note": "It needs the library of Intel VTune",
+      "gcc": "2: ittnotify.h: No such file or directory",
+      "clang": "2: 'ittnotify.h' file not found"
+    },
+    {
+      "name": "valgrindMemcheck",
+      "hash": "0a928c71575e0f51",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "gperftoolsProfiling",
+      "hash": "51c69db76a246837",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "customProfiling",
+      "hash": "dc943dbd6a3293aa",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "productionProfiling",
+      "hash": "52c7eeb8eef034e5",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "84: non-constant-expression cannot be narrowed from type 'rep' (aka 'long') to 'uint64_t' (aka 'unsigned long') in initializer list [-Wc++11-narrowing]"
+    }
+  ]
+}

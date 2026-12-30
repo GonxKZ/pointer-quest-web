@@ -1,0 +1,40 @@
+{
+  "sources": ["src/lessons/Lesson22_FunctionPointers.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "213aa6da71b9a42a",
+      "kind": "snippet",
+      "gcc": "2: 'add' was not declared in this scope; did you mean 'std::filesystem::perm_options::add'? (6 errors)",
+      "clang": "2: use of undeclared identifier 'add'; did you mean 'fadd'? (8 errors)"
+    },
+    {
+      "name": "example-2",
+      "hash": "862fb56b9b403090",
+      "kind": "complete",
+      "gcc": "17: 'add' is not a member of 'Widget' (3 errors)",
+      "clang": "17: no member named 'add' in 'Widget'; did you mean 'fadd'? (3 errors)"
+    },
+    {
+      "name": "example-3",
+      "hash": "bc4a415eafd4bc40",
+      "kind": "snippet",
+      "gcc": "3: 'Widget' was not declared in this scope (2 errors)",
+      "clang": "3: use of undeclared identifier 'Widget'"
+    },
+    {
+      "name": "example-4",
+      "hash": "e599403c934660fb",
+      "kind": "complete",
+      "gcc": "22: missing terminating \" character (9 errors)",
+      "clang": "16: use of undeclared identifier 'subtract_function' (6 errors)"
+    },
+    {
+      "name": "example-5",
+      "hash": "7a159e3e89d0c380",
+      "kind": "snippet",
+      "gcc": "2: 'add' was not declared in this scope; did you mean 'std::filesystem::perm_options::add'? (4 errors)",
+      "clang": "2: use of undeclared identifier 'add'; did you mean 'fadd'? (4 errors)"
+    }
+  ]
+}

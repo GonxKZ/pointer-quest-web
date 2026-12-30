@@ -1,0 +1,54 @@
+{
+  "sources": ["src/lessons/Lesson49_DoubleDeleteDetection.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "7779938b60f8d526",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-2",
+      "hash": "f858942a3987e898",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-3",
+      "hash": "228a2f0f5e0778e3",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-4",
+      "hash": "15114d4a78a4efb7",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-5",
+      "hash": "1215b4a4d953a534",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-6",
+      "hash": "5dc4d0535fa37675",
+      "kind": "complete",
+      "gcc": "41: expected constructor, destructor, or type conversion before '=' token (3 errors)",
+      "clang": "41: a type specifier is required for all declarations (3 errors)"
+    },
+    {
+      "name": "example-7",
+      "hash": "7edeaa18d65c1591",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

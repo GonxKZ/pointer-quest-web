@@ -1,0 +1,78 @@
+{
+  "sources": ["src/lessons/Lesson35_NotNull.tsx"],
+  "examples": [
+    {
+      "name": "getCurrentExample",
+      "hash": "3866d3dd2c9bb6bf",
+      "kind": "snippet",
+      "gcc": "5: 'Widget' was not declared in this scope (18 errors)",
+      "clang": "5: use of undeclared identifier 'Widget' (7 errors)"
+    },
+    {
+      "name": "getCurrentExample-2",
+      "hash": "dc2c9fe2b6974b86",
+      "kind": "snippet",
+      "gcc": "5: 'Resource' has not been declared (12 errors)",
+      "clang": "5: unknown type name 'Resource' (13 errors)"
+    },
+    {
+      "name": "getCurrentExample-3",
+      "hash": "e88fdefef15e65e1",
+      "kind": "complete",
+      "uses": [
+        "template struct not_null<std::shared_ptr<int>>;",
+        "template not_null<std::shared_ptr<int>>::not_null(std::unique_ptr<int> &&);",
+        "template struct Use<&not_null<std::shared_ptr<int>>::operator=<std::unique_ptr<int>>>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "getCurrentExample-4",
+      "hash": "766c5944ce51035c",
+      "kind": "snippet",
+      "gcc": "7: variable or field 'analyze_function' declared void (14 errors)",
+      "clang": "7: use of undeclared identifier 'gsl' (14 errors)"
+    },
+    {
+      "name": "example",
+      "hash": "f8d3bb7ea5c58bf9",
+      "kind": "snippet",
+      "gcc": "2: variable or field 'process' declared void (10 errors)",
+      "clang": "2: unknown type name 'Widget' (9 errors)"
+    },
+    {
+      "name": "example-2",
+      "hash": "a9beac9c4a54f3a8",
+      "kind": "snippet",
+      "gcc": "2: variable or field 'old_function' declared void (6 errors)",
+      "clang": "2: unknown type name 'Widget' (8 errors)"
+    },
+    {
+      "name": "example-3",
+      "hash": "a098891fb4ff1b9c",
+      "kind": "snippet",
+      "gcc": "2: 'Widget' does not name a type (2 errors)",
+      "clang": "2: unknown type name 'Widget' (5 errors)"
+    },
+    {
+      "name": "example-4",
+      "hash": "3b28a3cd8fabcc4f",
+      "kind": "snippet",
+      "gcc": "2: variable or field 'analyze_me' declared void (6 errors)",
+      "clang": "2: use of undeclared identifier 'gsl' (8 errors)"
+    },
+    {
+      "name": "example-5",
+      "hash": "78a51555d93752e0",
+      "kind": "complete",
+      "uses": [
+        "template struct not_null<std::shared_ptr<int>>;",
+        "template not_null<int>::not_null(int &&);",
+        "template struct Use<&not_null<int>::operator=<int>>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

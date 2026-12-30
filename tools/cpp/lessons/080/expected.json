@@ -1,0 +1,40 @@
+{
+  "sources": ["src/lessons/Lesson80_MemoryDebugging.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "97ad8e94cf656d70",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-2",
+      "hash": "28fd9b8285e18f80",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-3",
+      "hash": "70b936d75fae3105",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-4",
+      "hash": "d3c544f12c9fa34d",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-5",
+      "hash": "a06e06390263ced9",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "sources": ["src/lessons/Lesson45_CommandPattern.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "e7721734bdcb643a",
+      "kind": "snippet",
+      "gcc": "15: 'Document' does not name a type (4 errors)",
+      "clang": "15: unknown type name 'Document' (2 errors)"
+    },
+    {
+      "name": "example-2",
+      "hash": "0b703b42c763de12",
+      "kind": "snippet",
+      "gcc": "2: expected class-name before '{' token (21 errors)",
+      "clang": "2: expected class name (12 errors)"
+    },
+    {
+      "name": "example-3",
+      "hash": "195777a3696bccf3",
+      "kind": "snippet",
+      "gcc": "4: 'Command' was not declared in this scope (14 errors)",
+      "clang": "4: use of undeclared identifier 'Command' (3 errors)"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "sources": ["src/lessons/Lesson71_WeakPtr.tsx"],
+  "examples": [
+    {
+      "name": "cycle_breaking",
+      "hash": "c40ebb8e5cdb385d",
+      "kind": "complete",
+      "gcc": "13: 'shared_from_this' was not declared in this scope (3 errors)",
+      "clang": "13: use of undeclared identifier 'shared_from_this' (2 errors)"
+    },
+    {
+      "name": "observer_pattern",
+      "hash": "70d483de8300c321",
+      "kind": "complete",
+      "gcc": "113: 'weak_from_this' was not declared in this scope",
+      "clang": "113: use of undeclared identifier 'weak_from_this'"
+    },
+    {
+      "name": "cache_implementation",
+      "hash": "962ae34ac4c11a43",
+      "kind": "complete",
+      "gcc": "232: 'AdvancedWeakCache<Key, Value>::ValuePtr AdvancedWeakCache<Key, Value>::get(const Key&) [with Key = std::__cxx11::basic_string<char>; Value = Resource; ValuePtr = std::shared_ptr<Resource>]' marked 'override', but does not override (2 errors)",
+      "clang": "232: only virtual member functions can be marked 'override' (2 errors)"
+    },
+    {
+      "name": "thread_safety",
+      "hash": "2817f0eae719f738",
+      "kind": "complete",
+      "uses": ["template struct AtomicWeakPtr<int>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

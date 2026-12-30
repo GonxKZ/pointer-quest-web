@@ -1,0 +1,49 @@
+{
+  "sources": ["src/lessons/Lesson104_MemoryAlignmentMastery.tsx"],
+  "examples": [
+    {
+      "name": "examples",
+      "hash": "75a9272da928c091",
+      "kind": "complete",
+      "uses": ["template struct Use<&analyze_alignment_requirements<int>>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "examples-2",
+      "hash": "c2dc9f2bcf1a8ea1",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "examples-3",
+      "hash": "78eed14bd0c04ce4",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "examples-4",
+      "hash": "731d26357c2c3158",
+      "kind": "complete",
+      "gcc": "62: use of deleted function 'OptimizedNode::OptimizedNode(const OptimizedNode&)' (4 errors)",
+      "clang": "62: call to implicitly-deleted copy constructor of 'OptimizedNode' (2 errors)"
+    },
+    {
+      "name": "examples-5",
+      "hash": "0e742f2fb8f49258",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "examples-6",
+      "hash": "2917ca0f1dd903b2",
+      "kind": "complete",
+      "uses": ["template struct PlatformAligned<int>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

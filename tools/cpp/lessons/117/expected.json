@@ -1,0 +1,34 @@
+{
+  "sources": ["src/lessons/Lesson117_NetworkProgrammingPointers.tsx"],
+  "examples": [
+    {
+      "name": "buffer-management",
+      "hash": "b939bb5168c7880e",
+      "kind": "complete",
+      "gcc": "115: 'struct NetworkBuffers::BufferPool<4096>::Buffer' has no member named 'in_use_'; did you mean 'in_use'? (6 errors)",
+      "clang": "115: no member named 'in_use_' in 'NetworkBuffers::BufferPool<>::Buffer' (6 errors)"
+    },
+    {
+      "name": "zero-copy",
+      "hash": "231bd2ed727da51f",
+      "kind": "complete",
+      "uses": ["template struct ZeroCopy::ZeroCopyRingBuffer<8>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "protocol-buffers",
+      "hash": "2c7bf03ba24891ff",
+      "kind": "complete",
+      "gcc": "192: 'void ProtocolBuffers::BinaryBuffer::ensure_capacity(size_t)' is private within this context (2 errors)",
+      "clang": "192: 'ensure_capacity' is a private member of 'ProtocolBuffers::BinaryBuffer' (2 errors)"
+    },
+    {
+      "name": "resource-management",
+      "hash": "e0ecb56a12f9166d",
+      "kind": "complete",
+      "gcc": "390: 'class NetworkResources::ConnectionPool::ConnectionHandle' has no member named 'get_fd'",
+      "clang": "390: no member named 'get_fd' in 'NetworkResources::ConnectionPool::ConnectionHandle'"
+    }
+  ]
+}

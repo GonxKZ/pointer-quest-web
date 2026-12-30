@@ -1,0 +1,35 @@
+{
+  "sources": ["src/lessons/Lesson54_InteriorPointersStringViewSpan.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "9c13c7007426211a",
+      "kind": "complete",
+      "note": "The page shows its HTML tags as if they were part of the code",
+      "gcc": "9: expected primary-expression before '<' token (32 errors)",
+      "clang": "9: expected expression (41 errors)"
+    },
+    {
+      "name": "example-2",
+      "hash": "94cb903a9d48384a",
+      "kind": "complete",
+      "gcc": "14: expected primary-expression before '<' token (37 errors)",
+      "clang": "14: expected expression (48 errors)"
+    },
+    {
+      "name": "example-3",
+      "hash": "ec7bc5825b572e1b",
+      "kind": "complete",
+      "note": "The page shows its HTML tags as if they were part of the code",
+      "gcc": "22: expected primary-expression before '<' token (2 errors)",
+      "clang": "22: expected expression (2 errors)"
+    },
+    {
+      "name": "example-4",
+      "hash": "36d11d721e803d25",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "sources": ["src/lessons/Lesson115_EmbeddedSystemsOptimization.tsx"],
+  "examples": [
+    {
+      "name": "memory-constrained",
+      "hash": "5d46cdca7e1fca56",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "83: a template argument list is expected after a name prefixed by the template keyword [-Wmissing-template-arg-list-after-template-kw]"
+    },
+    {
+      "name": "realtime-management",
+      "hash": "75f5df379e42ae09",
+      "kind": "complete",
+      "uses": [
+        "template struct realtime_management::ISRSafePtr<int>;",
+        "template struct realtime_management::RealtimeAllocator<8, 8>;",
+        "template struct realtime_management::RealtimePtr<int, 8>;",
+        "template struct realtime_management::PriorityAllocator<int>;",
+        "template struct Use<&realtime_management::RealtimePtr<int, 8>::make<>>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "stack-heap-optimization",
+      "hash": "f79e5ac3d56e687d",
+      "kind": "complete",
+      "gcc": "380: 'reinterpret_cast' from type 'volatile int*' to type 'const char*' casts away qualifiers (2 errors)",
+      "clang": "380: reinterpret_cast from 'volatile int *' to 'const char *' casts away qualifiers (2 errors)"
+    },
+    {
+      "name": "embedded-patterns",
+      "hash": "d8b36d8079d37c79",
+      "kind": "complete",
+      "gcc": "469: request for member 'compare_exchange_strong' in 'i->embedded_patterns::ResourceTrackingPtr<T>::resource_usage_.std::array<bool, 64>::operator[]()', which is of non-class type 'std::array<bool, 64>::value_type' {aka 'bool'} [-Wtemplate-body] (2 errors)",
+      "clang": "469: member reference base type 'value_type' (aka 'bool') is not a structure or union (2 errors)"
+    }
+  ]
+}

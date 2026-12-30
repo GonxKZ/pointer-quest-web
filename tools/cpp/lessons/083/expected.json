@@ -1,0 +1,42 @@
+{
+  "sources": ["src/lessons/Lesson83_RAIIHandles.tsx"],
+  "examples": [
+    {
+      "name": "file_handles",
+      "hash": "fb3a6728a142228b",
+      "kind": "complete",
+      "uses": [
+        "template struct Use<&FileHandle::read<int>>;",
+        "template struct Use<&FileHandle::write<int>>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "gpu_resources",
+      "hash": "f605f8da48ab62cd",
+      "kind": "complete",
+      "uses": [
+        "template struct GPUResourceHandle<int, void (*)(int)>;",
+        "template struct GPUResourcePool<int>;",
+        "template struct Use<&GPUResourceManager::register_resource<int>>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "database_connections",
+      "hash": "fb5a63671c424cc4",
+      "kind": "complete",
+      "gcc": "414: binding reference of type 'std::lock_guard<std::mutex>::mutex_type&' {aka 'std::mutex&'} to 'const std::mutex' discards qualifiers (2 errors)",
+      "clang": "414: no matching constructor for initialization of 'std::lock_guard<std::mutex>' (2 errors)"
+    },
+    {
+      "name": "custom_handles",
+      "hash": "83ced585fb0fd191",
+      "kind": "complete",
+      "gcc": "353: binding reference of type 'std::lock_guard<std::mutex>::mutex_type&' {aka 'std::mutex&'} to 'const std::mutex' discards qualifiers (3 errors)",
+      "clang": "353: no matching constructor for initialization of 'std::lock_guard<std::mutex>' (3 errors)"
+    }
+  ]
+}

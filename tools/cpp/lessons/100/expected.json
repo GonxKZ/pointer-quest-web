@@ -1,0 +1,82 @@
+{
+  "sources": ["src/lessons/Lesson100_AdvancedPointerPatterns.tsx"],
+  "examples": [
+    {
+      "name": "examples",
+      "hash": "51576e9bc8ccdb26",
+      "kind": "complete",
+      "uses": [
+        "struct Item : IntrusiveRefCountBase, intrusive_list_node<Item> {};",
+        "template struct intrusive_ptr<Item>;",
+        "template struct intrusive_list<Item>;",
+        "template struct Use<&make_intrusive<Item>>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "examples-2",
+      "hash": "6bbd627c9018e097",
+      "kind": "complete",
+      "uses": [
+        "template struct Use<&make_arena_unique<int>>;",
+        "template struct pool_allocator<int, 8>;",
+        "template struct stack_allocator<8>;",
+        "template struct arena_unique_ptr<int>;",
+        "template struct Use<&pool_allocator<int, 8>::operator!=<int>>;",
+        "template struct pool_allocator<int, 8>::rebind<int>;",
+        "template pool_allocator<int, 8>::pool_allocator(const pool_allocator<double, 8> &);",
+        "template struct Use<&pool_allocator<int, 8>::construct<int>>;",
+        "template struct Use<&pool_allocator<int, 8>::destroy<int>>;",
+        "template struct Use<&stack_allocator<8>::allocate<int>>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "examples-3",
+      "hash": "04301f2fdb2fa0ca",
+      "kind": "complete",
+      "uses": [
+        "template struct EventDispatcher<int>;",
+        "struct Screen { void show(const int&); };",
+        "template size_t EventDispatcher<int>::subscribe<Screen>(std::shared_ptr<Screen>, void (Screen::*)(const int&));",
+        "template size_t EventDispatcher<int>::subscribe_weak<Screen>(std::weak_ptr<Screen>, void (Screen::*)(const int&));",
+        "template struct StrategyManager<int, int>;",
+        "struct Shape { virtual ~Shape() = default; };",
+        "struct Circle : Shape {};",
+        "template struct Use<&Factory<Shape>::register_type<Circle>>;",
+        "template struct Use<&Factory<Shape>::create<>>;",
+        "template struct Use<&Factory<Shape>::registered_types<>>;",
+        "template struct AutoRegister<Factory<Shape>, Circle, std::string>;",
+        "template AutoRegister<Factory<Shape>, Circle, std::string>::AutoRegister(const std::string&);",
+        "template struct PointerVariant<int, double>;",
+        "template PointerVariant<int, double>::PointerVariant(std::unique_ptr<double>);",
+        "template struct Use<&PointerVariant<int, double>::get<double>>;",
+        "template struct Use<&PointerVariant<int, double>::visit<void (*)(void*)>>;"
+      ],
+      "gcc": "31: 'const class std::shared_ptr<Screen>' has no member named 'lock' (2 errors)",
+      "clang": "31: no member named 'lock' in 'std::shared_ptr<Screen>' (2 errors)"
+    },
+    {
+      "name": "examples-4",
+      "hash": "4bebd085ae9e10e1",
+      "kind": "complete",
+      "uses": [
+        "template struct Use<&PrefetchOptimizer::prefetch_range<std::vector<int>::iterator>>;",
+        "template struct cache_line_aligned<int>;",
+        "template struct Use<&BranchOptimizer::conditional_process_optimized<std::vector<int>, bool (*)(int), void (*)(int)>>;",
+        "template struct cache_friendly_vector<int>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "examples-5",
+      "hash": "4103f74308236b0a",
+      "kind": "complete",
+      "gcc": "10: 'std::type_info' is not a template (4 errors)",
+      "clang": "10: redefinition of 'type_info' as different kind of symbol (6 errors)"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "sources": ["src/lessons/Lesson101_IntrusiveRefCounting.tsx"],
+  "examples": [
+    {
+      "name": "examples",
+      "hash": "e8f03543ab408b13",
+      "kind": "complete",
+      "uses": [
+        "struct Counted : intrusive_ref_count_base {};",
+        "template struct intrusive_ptr<Counted>;",
+        "template struct Use<&make_intrusive<Counted>>;",
+        "template bool operator==<Counted, Counted>(const intrusive_ptr<Counted>&, const intrusive_ptr<Counted>&);",
+        "template bool operator==<Counted>(const intrusive_ptr<Counted>&, std::nullptr_t);",
+        "template bool operator==<Counted>(std::nullptr_t, const intrusive_ptr<Counted>&);",
+        "template struct Use<&static_pointer_cast<Counted, Counted>>;",
+        "template struct Use<&dynamic_pointer_cast<Counted, Counted>>;",
+        "template struct Use<&const_pointer_cast<Counted, Counted>>;",
+        "template struct intrusive_ref_count_base_deleter<>;",
+        "struct Deleted : intrusive_ref_count_base_deleter<> { using Base = intrusive_ref_count_base_deleter<>; using Base::Base; };",
+        "template struct Use<&make_intrusive_with_deleter<Deleted, std::default_delete<void>>>;"
+      ],
+      "gcc": "91: static assertion failed: can't delete pointer to incomplete type",
+      "clang": "91: static assertion failed due to requirement '!is_void<void>::value': can't delete pointer to incomplete type (2 errors)"
+    },
+    {
+      "name": "examples-2",
+      "hash": "80365df9acf26cfa",
+      "kind": "complete",
+      "gcc": "10: 'intrusive_ref_count_base' was not declared in this scope [-Wtemplate-body] (36 errors)",
+      "clang": "10: use of undeclared identifier 'intrusive_ref_count_base' (19 errors)"
+    },
+    {
+      "name": "examples-3",
+      "hash": "b3b9e01133d050b9",
+      "kind": "complete",
+      "gcc": "269: 'intrusive_ptr' does not name a type; did you mean 'intrusive_factory'? [-Wtemplate-body] (9 errors)",
+      "clang": "269: no template named 'intrusive_ptr' (2 errors)"
+    },
+    {
+      "name": "examples-4",
+      "hash": "e1cfaea6ff60e34a",
+      "kind": "complete",
+      "gcc": "26: expected class-name before '{' token (16 errors)",
+      "clang": "26: expected class name (7 errors)"
+    }
+  ]
+}

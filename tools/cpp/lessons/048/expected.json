@@ -1,0 +1,73 @@
+{
+  "sources": ["src/lessons/Lesson48_TemplateMetaprogramming.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "ce8a344786364ff0",
+      "kind": "complete",
+      "uses": ["template struct remove_pointer<int>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-2",
+      "hash": "fa11c495649be845",
+      "kind": "complete",
+      "uses": [
+        "template struct Use<&make_smart_pointer<std::unique_ptr<int>>>;",
+        "template struct is_smart_pointer<int>;",
+        "template struct is_smart_pointer<std::unique_ptr<int>>;",
+        "template struct smart_pointer_element<int>;",
+        "template struct is_smart_pointer<std::shared_ptr<int>>;",
+        "template struct is_smart_pointer<std::weak_ptr<int>>;",
+        "template struct smart_pointer_element<std::shared_ptr<int>>;",
+        "static_assert(!is_smart_pointer_v<int>);"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-3",
+      "hash": "417786fb0efb2bc4",
+      "kind": "complete",
+      "uses": [
+        "template struct Use<&process_container<std::vector<int>>>;",
+        "template std::enable_if_t<std::is_pointer_v<int*>, void> process_container<int*>(int*);"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-4",
+      "hash": "b340dc1fd3d0cf55",
+      "kind": "complete",
+      "uses": ["template struct Use<&array_size<int, 8>>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-5",
+      "hash": "d2d62d1ceeae13ac",
+      "kind": "complete",
+      "uses": [
+        "template struct Use<&process_data<int*>>;",
+        "template struct Use<&process_data<std::unique_ptr<int>>>;",
+        "template struct Use<&process_data<std::vector<int>>>;",
+        "int number;",
+        "template struct Use<&process_raw_pointer<&number>>;",
+        "struct Borrowed { using element_type = int; int* get() const; explicit operator bool() const; };",
+        "template struct Use<&process_smart_pointer<Borrowed{}>>;"
+      ],
+      "gcc": "47: no matching function for call to 'process_raw_pointer(int*&)' (2 errors)",
+      "clang": "47: no matching function for call to 'process_raw_pointer' (2 errors)"
+    },
+    {
+      "name": "example-6",
+      "hash": "4da86abedc7f01bd",
+      "kind": "complete",
+      "uses": ["template void expensive_template_function<int>();"],
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

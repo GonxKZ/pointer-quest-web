@@ -1,0 +1,33 @@
+{
+  "sources": ["src/lessons/Lesson74_PMR.tsx"],
+  "examples": [
+    {
+      "name": "basic_pmr",
+      "hash": "000c5339ecdb397c",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "monotonic_buffer",
+      "hash": "0afe8a2ac28d2cad",
+      "kind": "complete",
+      "gcc": "74: static assertion failed: construction with an allocator must be possible if uses_allocator is true (12 errors)",
+      "clang": "static assertion failed due to requirement 'is_constructible_v<std::basic_string<char, std::char_traits<char>, std::pmr::polymorphic_allocator<char>>, const char (&)[6], std::pmr::monotonic_buffer_resource *, const std::pmr::polymorphic_allocator<std::basic_string<char, std::char_traits<char>, std::pmr::polymorphic_allocator<char>>> &>': construction with an allocator must be possible if uses_allocator is true (12 errors)"
+    },
+    {
+      "name": "pool_resources",
+      "hash": "39030b8dc0bbd30f",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "custom_tracker",
+      "hash": "b51a2c140dd7309e",
+      "kind": "complete",
+      "gcc": "264: static assertion failed: construction with an allocator must be possible if uses_allocator is true (16 errors)",
+      "clang": "static assertion failed due to requirement 'is_constructible_v<std::basic_string<char, std::char_traits<char>, std::pmr::polymorphic_allocator<char>>, const char (&)[6], LoggingMemoryResource *, const std::pmr::polymorphic_allocator<std::basic_string<char, std::char_traits<char>, std::pmr::polymorphic_allocator<char>>> &>': construction with an allocator must be possible if uses_allocator is true (16 errors)"
+    }
+  ]
+}

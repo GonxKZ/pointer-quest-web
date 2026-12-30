@@ -1,0 +1,47 @@
+{
+  "sources": ["src/lessons/Lesson108_CrossPlatformConsiderations.tsx"],
+  "examples": [
+    {
+      "name": "examples",
+      "hash": "61a2a86e64093309",
+      "kind": "complete",
+      "gcc": "60: invalid conversion from 'const uint8_t*' {aka 'const unsigned char*'} to 'uint8_t*' {aka 'unsigned char*'} [-fpermissive] (2 errors)",
+      "clang": "60: cannot initialize a variable of type 'uint8_t *const' (aka 'unsigned char *const') with an rvalue of type 'const uint8_t *' (aka 'const unsigned char *')"
+    },
+    {
+      "name": "examples-2",
+      "hash": "b8615ec436b3e792",
+      "kind": "complete",
+      "gcc": "8: expected identifier before numeric constant (19 errors)",
+      "clang": "8: expected identifier (7 errors)"
+    },
+    {
+      "name": "examples-3",
+      "hash": "e6630e63d96cc1ce",
+      "kind": "complete",
+      "gcc": "148: conversion from pointer type 'unsigned int*' to arithmetic type 'size_t' {aka 'long unsigned int'} in a constant expression (3 errors)",
+      "clang": "174: constexpr variable 'magic_offset' must be initialized by a constant expression (3 errors)"
+    },
+    {
+      "name": "examples-4",
+      "hash": "65df0d041444859c",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "examples-5",
+      "hash": "b0da7c69ec4c9635",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "examples-6",
+      "hash": "bf7b3da3635b1d56",
+      "kind": "complete",
+      "gcc": "49: '__cpuid' was not declared in this scope; did you mean '_clui'?",
+      "clang": "49: use of undeclared identifier '__cpuid' (2 errors)"
+    }
+  ]
+}

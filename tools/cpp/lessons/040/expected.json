@@ -1,0 +1,41 @@
+{
+  "sources": ["src/lessons/Lesson40_DeleterState.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "b59d28816c13ddd3",
+      "kind": "complete",
+      "gcc": "20: no matching function for call to 'std::unique_ptr<MyClass, void (*)(MyClass*)>::unique_ptr()' (4 errors)",
+      "clang": "20: no matching constructor for initialization of 'std::unique_ptr<MyClass, void (*)(MyClass *)>' (2 errors)"
+    },
+    {
+      "name": "example-2",
+      "hash": "744c04d809f71ba0",
+      "kind": "complete",
+      "uses": ["template struct unique_ptr<int, std::default_delete<int>>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-3",
+      "hash": "6ab61e446e0163a0",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-4",
+      "hash": "63a6de4dbdac75df",
+      "kind": "snippet",
+      "gcc": "3: 'MyClass' has not been declared; did you mean 'class'? (2 errors)",
+      "clang": "3: unknown type name 'MyClass' (2 errors)"
+    },
+    {
+      "name": "example-5",
+      "hash": "183eb53c783c4d40",
+      "kind": "snippet",
+      "gcc": "11: 'FilePtr' was not declared in this scope (3 errors)",
+      "clang": "11: use of undeclared identifier 'FilePtr'"
+    }
+  ]
+}

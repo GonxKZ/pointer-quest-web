@@ -1,0 +1,40 @@
+{
+  "sources": ["src/lessons/Lesson79_MemoryTracking.tsx"],
+  "examples": [
+    {
+      "name": "custom_allocator",
+      "hash": "f36ac6ff201c7da4",
+      "kind": "complete",
+      "uses": [
+        "template struct TrackedPtr<int>;",
+        "template TrackedAllocator<int>::TrackedAllocator(const TrackedAllocator<double> &);",
+        "template struct Use<&TrackedAllocator<int>::operator==<int>>;",
+        "template struct Use<&TrackedAllocator<int>::operator!=<int>>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "call_stack",
+      "hash": "dc91054448fc9d77",
+      "kind": "complete",
+      "uses": ["template struct StackTrackedPtr<int>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "leak_detection",
+      "hash": "f22a4721490871ea",
+      "kind": "complete",
+      "gcc": "511: 'class LeakDetectedPtr<std::vector<int> >' has no member named 'resize'",
+      "clang": "511: no member named 'resize' in 'LeakDetectedPtr<std::vector<int>>'"
+    },
+    {
+      "name": "real_time_profiling",
+      "hash": "f2251c1cc1ea87b1",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

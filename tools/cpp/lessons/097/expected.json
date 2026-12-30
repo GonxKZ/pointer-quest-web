@@ -1,0 +1,48 @@
+{
+  "sources": ["src/lessons/Lesson97_ThreadSafePointers.tsx"],
+  "examples": [
+    {
+      "name": "atomic_ref_counting",
+      "hash": "8e8bce291853d3d5",
+      "kind": "complete",
+      "uses": ["template struct AtomicSharedPtr<int>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "hazard_pointers",
+      "hash": "88be2ac86a124b22",
+      "kind": "complete",
+      "gcc": "242: 'struct LockFreeStack<int>::Node' is private within this context (2 errors)",
+      "clang": "242: 'Node' is a private member of 'LockFreeStack<int>' (2 errors)"
+    },
+    {
+      "name": "rcu_patterns",
+      "hash": "0d0262f8d17879ed",
+      "kind": "complete",
+      "gcc": "339: 'struct RCUHashTable<int, std::__cxx11::basic_string<char> >::Entry' is private within this context",
+      "clang": "339: 'Entry' is a private member of 'RCUHashTable<int, std::basic_string<char>>'"
+    },
+    {
+      "name": "double_checked_locking",
+      "hash": "1db6be311dd8c69d",
+      "kind": "complete",
+      "gcc": "90: no matching function for call to 'std::atomic<long unsigned int>::store(const size_t&, const std::memory_order&) const' [-Wtemplate-body] (4 errors)",
+      "clang": "90: no matching member function for call to 'store' (3 errors)"
+    },
+    {
+      "name": "lazy_initialization",
+      "hash": "f847ee403314304d",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "35: overload resolution selected deleted operator '='"
+    },
+    {
+      "name": "memory_ordering",
+      "hash": "e7216e18628c638b",
+      "kind": "complete",
+      "gcc": "184: cannot bind non-const lvalue reference of type 'LockFreeQueue<int>::Node*&' to an rvalue of type 'std::atomic<LockFreeQueue<int>::Node*>::__pointer_type' {aka 'LockFreeQueue<int>::Node*'}",
+      "clang": "184: no matching member function for call to 'compare_exchange_weak'"
+    }
+  ]
+}

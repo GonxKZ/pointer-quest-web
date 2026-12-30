@@ -1,0 +1,41 @@
+{
+  "sources": ["src/lessons/Lesson84_ResourcePooling.tsx"],
+  "examples": [
+    {
+      "name": "object_pools",
+      "hash": "10f24c26a0294e54",
+      "kind": "complete",
+      "uses": ["template struct ObjectPool<int>::PooledObject;"],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "connection_pools",
+      "hash": "11c81dfeebd91f7f",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "thread_pools",
+      "hash": "2fce30f10736e1d6",
+      "kind": "complete",
+      "gcc": "154: expected identifier before '*' token [-Wtemplate-body] (2 errors)",
+      "clang": "154: expected variable name or 'this' in lambda capture list (2 errors)"
+    },
+    {
+      "name": "memory_pools",
+      "hash": "5b3ed416007b12c8",
+      "kind": "complete",
+      "uses": [
+        "template struct FixedMemoryPool<8, 8>;",
+        "template struct PoolAllocator<int>;",
+        "template struct Use<&PoolAllocator<int>::operator!=<int>>;",
+        "template struct PoolAllocator<int>::rebind<int>;",
+        "template PoolAllocator<int>::PoolAllocator(const PoolAllocator<double>&);"
+      ],
+      "gcc": "215: 'MultiSizeMemoryPool* PoolAllocator<double>::pool_' is private within this context",
+      "clang": "215: 'pool_' is a private member of 'PoolAllocator<double>'"
+    }
+  ]
+}

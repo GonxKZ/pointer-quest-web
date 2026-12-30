@@ -1,0 +1,55 @@
+{
+  "sources": ["src/lessons/Lesson26_VectorInvalidation.tsx"],
+  "examples": [
+    {
+      "name": "getCurrentCode",
+      "hash": "2680ca9af3667a70",
+      "kind": "snippet",
+      "note": "The page fills in what goes between ${ and }",
+      "gcc": "1: '$' was not declared in this scope (6 errors)",
+      "clang": "1: use of undeclared identifier '$' (3 errors)"
+    },
+    {
+      "name": "getCurrentCode-2",
+      "hash": "53f650be728e3dc5",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example",
+      "hash": "e8431968d3fb8974",
+      "kind": "snippet",
+      "gcc": "2: 'vec' does not name a type; did you mean 'iovec'? (2 errors)",
+      "clang": "2: unknown type name 'vec' (4 errors)"
+    },
+    {
+      "name": "example-2",
+      "hash": "814e630dbdb9bd86",
+      "kind": "snippet",
+      "gcc": "2: 'vec' was not declared in this scope (3 errors)",
+      "clang": "2: use of undeclared identifier 'vec' (3 errors)"
+    },
+    {
+      "name": "example-3",
+      "hash": "659dbe0288269c99",
+      "kind": "snippet",
+      "gcc": "2: 'vec' does not name a type; did you mean 'iovec'? (2 errors)",
+      "clang": "2: unknown type name 'vec' (4 errors)"
+    },
+    {
+      "name": "example-4",
+      "hash": "26cf936fe361843b",
+      "kind": "snippet",
+      "gcc": "2: 'vec' does not name a type; did you mean 'iovec'? (2 errors)",
+      "clang": "2: unknown type name 'vec' (4 errors)"
+    },
+    {
+      "name": "example-5",
+      "hash": "d3ff78126f3a98a6",
+      "kind": "snippet",
+      "gcc": "8: redeclaration of 'std::vector<int> vec' (5 errors)",
+      "clang": "8: redefinition of 'vec' (5 errors)"
+    }
+  ]
+}

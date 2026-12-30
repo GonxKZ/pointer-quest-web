@@ -1,0 +1,41 @@
+{
+  "sources": ["src/lessons/Lesson116_GameEngineArchitecture.tsx"],
+  "examples": [
+    {
+      "name": "component-systems",
+      "hash": "49b13249ea264c75",
+      "kind": "complete",
+      "gcc": "252: no matching function for call to 'std::unique_ptr<void, void (*)(void*)>::unique_ptr()' (2 errors)",
+      "clang": "249: no matching constructor for initialization of 'std::unique_ptr<void, void (*)(void *)>'"
+    },
+    {
+      "name": "ecs-patterns",
+      "hash": "0b0bc6159a793162",
+      "kind": "complete",
+      "gcc": "375: 'TransformComponent' was not declared in this scope (52 errors)",
+      "clang": "375: use of undeclared identifier 'TransformComponent' (26 errors)"
+    },
+    {
+      "name": "memory-pools",
+      "hash": "ec62a674c2fe1c11",
+      "kind": "complete",
+      "uses": [
+        "template struct memory_pools::FixedSizePool<8, 8>;",
+        "template struct memory_pools::TypedPool<double>;",
+        "template struct memory_pools::StackAllocator<64>;",
+        "template struct Use<&memory_pools::StackAllocator<64>::construct<int>>;",
+        "template struct memory_pools::GameObjectPool<int>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "performance-optimization",
+      "hash": "a3143d85d33e9596",
+      "kind": "snippet",
+      "note": "It needs a header that does not exist",
+      "gcc": "8: prefetch.h: No such file or directory",
+      "clang": "8: 'prefetch.h' file not found"
+    }
+  ]
+}

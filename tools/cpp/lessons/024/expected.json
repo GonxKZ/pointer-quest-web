@@ -1,0 +1,48 @@
+{
+  "sources": ["src/lessons/Lesson24_PointerArithmetic.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "fd555d35f62b6117",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-2",
+      "hash": "9947768435d5a5ec",
+      "kind": "snippet",
+      "gcc": "4: 'arr' was not declared in this scope",
+      "clang": "4: use of undeclared identifier 'arr'"
+    },
+    {
+      "name": "example-3",
+      "hash": "126b056123c78fc3",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-4",
+      "hash": "7346c7bad45b6fe3",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-5",
+      "hash": "0af1eccdfa2a86e8",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-6",
+      "hash": "8e8e5ed659d9cd7a",
+      "kind": "snippet",
+      "note": "The page fills in what goes between ${ and }",
+      "gcc": "5: empty character constant (13 errors)",
+      "clang": "1: use of undeclared identifier '$' (10 errors)"
+    }
+  ]
+}

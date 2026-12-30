@@ -1,0 +1,33 @@
+{
+  "sources": ["src/lessons/Lesson08_DoublePointer.tsx"],
+  "examples": [
+    {
+      "name": "doublePointerCode",
+      "hash": "0478906cbbaba9ca",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "cApiUseCaseCode",
+      "hash": "a8827e73f963af27",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "modernAlternativesCode",
+      "hash": "409485484d5eb2a6",
+      "kind": "snippet",
+      "gcc": "15: 'MAX_SIZE' was not declared in this scope; did you mean 'STATX_SIZE'?",
+      "clang": "15: use of undeclared identifier 'MAX_SIZE'"
+    },
+    {
+      "name": "complexIndirectionCode",
+      "hash": "1d727eb506436f27",
+      "kind": "snippet",
+      "gcc": "15: 'other_int' was not declared in this scope (3 errors)",
+      "clang": "15: use of undeclared identifier 'other_int' (3 errors)"
+    }
+  ]
+}

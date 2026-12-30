@@ -1,0 +1,40 @@
+{
+  "sources": ["src/lessons/Lesson96_MemoryMappedFiles.tsx"],
+  "examples": [
+    {
+      "name": "examples",
+      "hash": "8ce78799d2045a32",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "examples-2",
+      "hash": "bdffd812cf58cf58",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "examples-3",
+      "hash": "6ef9ffaa3a7eed9d",
+      "kind": "snippet",
+      "gcc": "4: 'CrossPlatformMMap' does not name a type [-Wtemplate-body] (8 errors)",
+      "clang": "4: unknown type name 'CrossPlatformMMap' (2 errors)"
+    },
+    {
+      "name": "examples-4",
+      "hash": "3cc1939ccc2982b6",
+      "kind": "complete",
+      "gcc": "3: 'CrossPlatformMMap' does not name a type (11 errors)",
+      "clang": "3: unknown type name 'CrossPlatformMMap' (2 errors)"
+    },
+    {
+      "name": "examples-5",
+      "hash": "05bea5a1f3fe689d",
+      "kind": "complete",
+      "gcc": "3: 'CrossPlatformMMap' does not name a type (14 errors)",
+      "clang": "3: unknown type name 'CrossPlatformMMap'"
+    }
+  ]
+}

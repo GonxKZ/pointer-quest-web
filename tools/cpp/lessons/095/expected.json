@@ -1,0 +1,49 @@
+{
+  "sources": ["src/lessons/Lesson95_HandleSystems.tsx"],
+  "examples": [
+    {
+      "name": "basic_handles",
+      "hash": "7e5a7b1aa8bb8043",
+      "kind": "complete",
+      "uses": ["template struct BasicHandleSystem<int>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "generational_handles",
+      "hash": "66f5efbb5ccdbf06",
+      "kind": "complete",
+      "gcc": "107: template parameters not deducible in partial specialization: (3 errors)",
+      "clang": "107: class template partial specialization contains a template parameter that cannot be deduced; this partial specialization will never be used [-Wunusable-partial-specialization] (2 errors)"
+    },
+    {
+      "name": "handle_tables",
+      "hash": "08affed2e341938d",
+      "kind": "complete",
+      "uses": ["template struct HandleTableSystem<int>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "type_safe_handles",
+      "hash": "b5ca8c4f4e966a46",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "19: constexpr variable cannot have non-literal type 'const TypedHandle<Entity, EntityTag>' (6 errors)"
+    },
+    {
+      "name": "performance_handles",
+      "hash": "57e89332bab06826",
+      "kind": "complete",
+      "gcc": "52: use of deleted function 'HighPerformanceHandleSystem<Particle>::Entry::Entry()' (2 errors)",
+      "clang": "52: call to implicitly-deleted default constructor of 'remove_extent_t<HighPerformanceHandleSystem<Particle>::Entry[]>[]' (aka 'HighPerformanceHandleSystem<Particle>::Entry[]')"
+    },
+    {
+      "name": "cross_platform",
+      "hash": "74b74e433a87be3e",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

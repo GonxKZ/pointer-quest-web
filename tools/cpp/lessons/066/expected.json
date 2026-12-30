@@ -1,0 +1,51 @@
+{
+  "sources": ["src/lessons/Lesson66_TypePunning.tsx"],
+  "examples": [
+    {
+      "name": "bit_cast",
+      "hash": "378779331c0f5b75",
+      "kind": "complete",
+      "uses": ["template struct Use<&safe_bit_cast<std::uint32_t, float>>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "memcpy_method",
+      "hash": "23e21bc519ff2a91",
+      "kind": "complete",
+      "uses": ["template struct Use<&memcpy_cast<std::uint32_t, float>>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "union_method",
+      "hash": "bb4031b6feaa548d",
+      "kind": "complete",
+      "uses": [
+        "template union TypePunUnion<int>;",
+        "template union TypePunUnion<int, float>;",
+        "template struct Use<&TypePunUnion<int, float>::set<float>>;",
+        "template struct Use<&TypePunUnion<int, float>::get<float>>;",
+        "template struct SafeUnion<int, double>;",
+        "template struct Use<&SafeUnion<int, double>::set<double>>;",
+        "template struct Use<&SafeUnion<int, double>::get<double>>;"
+      ],
+      "gcc": "56: 'union TypePunUnion<float>' has no member named 'set' (2 errors)",
+      "clang": "56: no member named 'set' in 'TypePunUnion<float>' (2 errors)"
+    },
+    {
+      "name": "unsafe_patterns",
+      "hash": "faa0f045b425e2c4",
+      "kind": "complete",
+      "gcc": "37: invalid types 'float[int]' for array subscript (2 errors)",
+      "clang": "37: subscripted value is not an array, pointer, or vector (2 errors)"
+    },
+    {
+      "name": "example",
+      "hash": "87c65d73d40b8375",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "100: non-constant-expression cannot be narrowed from type 'unsigned int' to 'bool' in initializer list [-Wc++11-narrowing]"
+    }
+  ]
+}

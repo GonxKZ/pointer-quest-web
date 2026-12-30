@@ -1,0 +1,54 @@
+{
+  "sources": ["src/lessons/Lesson90_AdvancedRAIIPatterns.tsx"],
+  "examples": [
+    {
+      "name": "composite_raii",
+      "hash": "a3e6a1b0e228e745",
+      "kind": "complete",
+      "uses": ["template struct Use<&CompositeRAII<int>::get<int>>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "template_raii",
+      "hash": "07dbb72da4158fd4",
+      "kind": "complete",
+      "uses": ["template struct TemplateRAII<FileHandle, LoggingPolicy>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "policy_raii",
+      "hash": "640966e36d78abb9",
+      "kind": "complete",
+      "uses": [
+        "template struct PolicyRAII<std::mutex&, MutexAcquisition, MutexRelease, MutexErrorPolicy>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "lazy_raii",
+      "hash": "ae4ac65dad7ce624",
+      "kind": "complete",
+      "uses": ["template struct LazyRAII<int>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "coroutine_raii",
+      "hash": "b68d155a3ca5193e",
+      "kind": "complete",
+      "uses": ["template struct AsyncRAII<std::unique_ptr<int>>;"],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "performance_raii",
+      "hash": "b4cf9366829be407",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

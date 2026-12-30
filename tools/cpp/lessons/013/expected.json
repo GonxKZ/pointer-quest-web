@@ -1,0 +1,24 @@
+{
+  "sources": ["src/lessons/Lesson13_CustomDeleter.tsx"],
+  "examples": [
+    {
+      "name": "example",
+      "hash": "de0d05de030a83c3",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example-2",
+      "hash": "569802a2ebd356d5",
+      "kind": "other-language"
+    },
+    {
+      "name": "example-3",
+      "hash": "682f604bc558b9b4",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

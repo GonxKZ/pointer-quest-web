@@ -1,0 +1,40 @@
+{
+  "sources": ["src/lessons/Lesson78_MemoryArenas.tsx"],
+  "examples": [
+    {
+      "name": "linear_allocator",
+      "hash": "914cd56ea43a25d7",
+      "kind": "complete",
+      "gcc": "113: 'class LinearArena' has no member named 'reset_to'; did you mean 'reset'? (4 errors)",
+      "clang": "113: no member named 'reset_to' in 'LinearArena' (4 errors)"
+    },
+    {
+      "name": "stack_allocator",
+      "hash": "658e3e378201a020",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "151: overload resolution selected deleted operator '='"
+    },
+    {
+      "name": "pool_allocator",
+      "hash": "78fc664967ecf452",
+      "kind": "complete",
+      "uses": [
+        "template struct ObjectPool<int>;",
+        "template struct Use<&make_pooled<int, 8>>;",
+        "template struct ThreadSafeObjectPool<int, 8>;",
+        "template struct PoolPtr<int, 8>;",
+        "template struct Use<&ThreadSafeObjectPool<int, 8>::allocate<>>;"
+      ],
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "ring_buffer",
+      "hash": "ca46a13e46553759",
+      "kind": "complete",
+      "gcc": "253: no matching function for call to 'RingBufferArena::RingBufferArena()' (2 errors)",
+      "clang": "252: constructor for 'AudioProcessor' must explicitly initialize the member 'buffer_arena_' which does not have a default constructor (2 errors)"
+    }
+  ]
+}

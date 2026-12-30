@@ -1,0 +1,82 @@
+{
+  "sources": ["src/lessons/Lesson36_ExplicitOwnership.tsx"],
+  "examples": [
+    {
+      "name": "codeSnippets",
+      "hash": "228b8c2a82973264",
+      "kind": "snippet",
+      "gcc": "1: variable or field 'process' declared void (3 errors)",
+      "clang": "1: unknown type name 'Widget'"
+    },
+    {
+      "name": "codeSnippets-2",
+      "hash": "e5facf4fdd6eb724",
+      "kind": "snippet",
+      "gcc": "1: 'Widget' was not declared in this scope (9 errors)",
+      "clang": "1: use of undeclared identifier 'Widget' (3 errors)"
+    },
+    {
+      "name": "codeSnippets-3",
+      "hash": "5c60b7b82705748d",
+      "kind": "snippet",
+      "gcc": "1: variable or field 'observe_widget' declared void (3 errors)",
+      "clang": "1: unknown type name 'Widget'"
+    },
+    {
+      "name": "getCurrentCodeExample",
+      "hash": "fa84c8489d0c5502",
+      "kind": "snippet",
+      "gcc": "6: variable or field 'bad_api' declared void (15 errors)",
+      "clang": "6: unknown type name 'Widget' (7 errors)"
+    },
+    {
+      "name": "getCurrentCodeExample-2",
+      "hash": "5292881ad325d44d",
+      "kind": "snippet",
+      "gcc": "5: 'Resource' has not been declared (24 errors)",
+      "clang": "5: unknown type name 'Resource' (8 errors)"
+    },
+    {
+      "name": "getCurrentCodeExample-3",
+      "hash": "68f545101aff47d8",
+      "kind": "snippet",
+      "gcc": "12: 'Widget' was not declared in this scope (29 errors)",
+      "clang": "12: use of undeclared identifier 'Widget' (10 errors)"
+    },
+    {
+      "name": "example",
+      "hash": "d38bbae83231a463",
+      "kind": "snippet",
+      "gcc": "2: variable or field 'process' declared void (5 errors)",
+      "clang": "2: unknown type name 'Widget' (4 errors)"
+    },
+    {
+      "name": "example-2",
+      "hash": "22bdf0cd573b65dc",
+      "kind": "snippet",
+      "gcc": "2: 'gsl' has not been declared (11 errors)",
+      "clang": "2: use of undeclared identifier 'gsl' (6 errors)"
+    },
+    {
+      "name": "example-3",
+      "hash": "503521b523bd1dbe",
+      "kind": "snippet",
+      "gcc": "8: 'owner' does not name a type (2 errors)",
+      "clang": "8: no template named 'owner'; did you mean 'gsl::owner'? (2 errors)"
+    },
+    {
+      "name": "example-4",
+      "hash": "aab48e8b619807fa",
+      "kind": "snippet",
+      "gcc": "7: redefinition of 'class FileManager'",
+      "clang": "7: redefinition of 'FileManager'"
+    },
+    {
+      "name": "example-5",
+      "hash": "a98dd0bea0cd6c97",
+      "kind": "snippet",
+      "gcc": "2: 'Resource' was not declared in this scope (17 errors)",
+      "clang": "2: use of undeclared identifier 'Resource' (15 errors)"
+    }
+  ]
+}

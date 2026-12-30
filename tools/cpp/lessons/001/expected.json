@@ -1,0 +1,19 @@
+{
+  "sources": ["src/lessons/Lesson01_RawPtr.tsx"],
+  "examples": [
+    {
+      "name": "cppCode",
+      "hash": "ddf499e4d2cbbe87",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "danglingPointerCode",
+      "hash": "734a79939ecd4595",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    }
+  ]
+}

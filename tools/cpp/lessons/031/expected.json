@@ -1,0 +1,59 @@
+{
+  "sources": ["src/lessons/Lesson31_CInterfaces.tsx"],
+  "examples": [
+    {
+      "name": "basic",
+      "hash": "4f263dc9548ad063",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "const_correct",
+      "hash": "255cc813ac15d2ac",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "modern_wrapper",
+      "hash": "6ce11a32e12d0ca1",
+      "kind": "complete",
+      "gcc": "ok",
+      "clang": "ok"
+    },
+    {
+      "name": "example",
+      "hash": "f1a7788b5f203cc9",
+      "kind": "complete",
+      "gcc": "2: scalar object 'argv' requires one element in initializer",
+      "clang": "2: excess elements in scalar initializer"
+    },
+    {
+      "name": "example-2",
+      "hash": "d72e0cb04d3fc838",
+      "kind": "other-language"
+    },
+    {
+      "name": "example-3",
+      "hash": "e91935ec7846dc56",
+      "kind": "snippet",
+      "gcc": "2: 'argc' was not declared in this scope (5 errors)",
+      "clang": "2: use of undeclared identifier 'argc' (5 errors)"
+    },
+    {
+      "name": "example-4",
+      "hash": "aa59bfedc9700cc4",
+      "kind": "complete",
+      "gcc": "2: 'argv' was not declared in this scope (6 errors)",
+      "clang": "2: use of undeclared identifier 'argv' (8 errors)"
+    },
+    {
+      "name": "example-5",
+      "hash": "595da80315520ea7",
+      "kind": "complete",
+      "gcc": "37: variable or field 'process_args' declared void (5 errors)",
+      "clang": "37: use of undeclared identifier 'gsl' (5 errors)"
+    }
+  ]
+}
