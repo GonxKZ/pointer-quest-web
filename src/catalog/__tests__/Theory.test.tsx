@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { AppProvider, useApp } from '../../context/AppContext';
 import { ThemeProvider } from '../../context/ThemeContext';
@@ -21,6 +21,8 @@ const both: LessonContent = {
   en: [{ title: 'Beginner level', theory: ['A pointer holds an address.'] }],
 };
 
+type Load = () => Promise<LessonContent>;
+
 function InLanguage({ language, children }: { language: Language; children: React.ReactNode }) {
   const { dispatch } = useApp();
   React.useEffect(
@@ -30,16 +32,19 @@ function InLanguage({ language, children }: { language: Language; children: Reac
   return <>{children}</>;
 }
 
-function show(load: () => Promise<LessonContent>, language: Language = 'es') {
-  render(
+function show(load: Load, language: Language = 'es') {
+  const page = (loader: Load) => (
     <AppProvider>
       <ThemeProvider>
         <InLanguage language={language}>
-          <Theory load={load} headingLevel={3} />
+          <button>Before the theory</button>
+          <Theory load={loader} headingLevel={3} />
         </InLanguage>
       </ThemeProvider>
-    </AppProvider>,
+    </AppProvider>
   );
+  const { rerender } = render(page(load));
+  return { change: (loader: Load) => rerender(page(loader)) };
 }
 
 const loadSpanish = async () => spanish;
@@ -76,7 +81,7 @@ test('a text that is written in one language says so, and is shown all the same'
   expect(screen.getByRole('heading', { name: 'Ejercicios' })).toBeInTheDocument();
 });
 
-test('if the download fails it says so, and it can be tried again', async () => {
+test('if the download fails it says so, and the keyboard stays there to try again', async () => {
   let connected = false;
   const load = async () => {
     if (!connected) throw new Error('offline');
@@ -85,7 +90,39 @@ test('if the download fails it says so, and it can be tried again', async () => 
   show(load);
   expect(await screen.findByRole('alert')).toHaveTextContent('No se ha podido descargar el texto');
 
+  const user = userEvent.setup();
+  const retryButton = () => screen.findByRole('button', { name: 'Volver a intentarlo' });
+  await user.click(await retryButton());
+  // The button goes away while it downloads. From <body>, Tab would go back to the first button
+  await retryButton();
+  await user.tab();
+  expect(await retryButton()).toHaveFocus();
+
   connected = true;
-  await userEvent.setup().click(screen.getByRole('button', { name: 'Volver a intentarlo' }));
+  await user.keyboard('{Enter}');
   expect(await screen.findByRole('heading', { name: 'Nivel principiante' })).toBeInTheDocument();
+  await user.tab();
+  expect(screen.getByRole('group', { name: 'Código del ejemplo 1' })).toHaveFocus();
+});
+
+test('the text goes away while the one of another lesson is downloaded', async () => {
+  const { change } = show(loadSpanish);
+  const title = await screen.findByRole('heading', { name: 'Nivel principiante' });
+  change(() => new Promise(() => {}));
+  expect(title).not.toBeInTheDocument();
+  expect(screen.getByText('Descargando el texto…')).toBeInTheDocument();
+});
+
+test('a slow download does not put its text where another lesson is now', async () => {
+  let arrive = (_content: LessonContent) => {};
+  const slow = new Promise<LessonContent>((resolve) => {
+    arrive = resolve;
+  });
+  const { change } = show(() => slow);
+  change(async () => ({ es: [{ title: 'Otra lección', theory: ['Otro texto.'] }] }));
+  const title = await screen.findByRole('heading', { name: 'Otra lección' });
+
+  await act(async () => arrive(spanish));
+  expect(title).toBeInTheDocument();
+  expect(screen.queryByRole('heading', { name: 'Nivel principiante' })).not.toBeInTheDocument();
 });

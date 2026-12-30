@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 import { useApp } from '../context/AppContext';
 import TheoryText from './TheoryText';
@@ -75,6 +75,14 @@ const Code = styled.pre`
   line-height: 1.5;
 `;
 
+/** It takes the focus of the button to try again, which goes away when it is pressed. */
+const Frame = styled.div`
+  > p {
+    margin: 0.5rem 0;
+    color: ${({ theme }) => theme.colors.text.secondary};
+  }
+`;
+
 interface TheoryProps {
   /** What getContentLoader gives. It is called when this appears */
   load: () => Promise<LessonContent>;
@@ -87,26 +95,49 @@ export default function Theory({ load, headingLevel }: TheoryProps) {
   const { language } = useApp().state;
   const [content, setContent] = useState<LessonContent | 'failed'>();
   const [attempt, setAttempt] = useState(1);
+  const frame = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    load().then(setContent, () => setContent('failed'));
+    let ignore = false;
+    const show = (result: LessonContent | 'failed') => {
+      if (!ignore) setContent(result);
+    };
+    setContent(undefined);
+    load().then(show, () => show('failed'));
+    // A slow download must not put its text where another lesson is now
+    return () => {
+      ignore = true;
+    };
   }, [load, attempt]);
 
   const retry = () => {
-    setContent(undefined);
     setAttempt(attempt + 1);
+    frame.current?.focus();
   };
 
   const message = messages[language];
-  if (!content) return <p>{message.loading}</p>;
-  if (content === 'failed') {
-    return (
-      <p role="alert">
-        {message.failed} <button onClick={retry}>{message.retry}</button>
-      </p>
-    );
-  }
+  return (
+    <Frame ref={frame} tabIndex={-1}>
+      {!content && <p>{message.loading}</p>}
+      {content === 'failed' && (
+        <p role="alert">
+          {message.failed} <button onClick={retry}>{message.retry}</button>
+        </p>
+      )}
+      {content && content !== 'failed' && (
+        <Downloaded content={content} headingLevel={headingLevel} />
+      )}
+    </Frame>
+  );
+}
 
+interface DownloadedProps {
+  content: LessonContent;
+  headingLevel: 3 | 4;
+}
+
+function Downloaded({ content, headingLevel }: DownloadedProps) {
+  const { language } = useApp().state;
   // There may be only one language, and it may not be the one of the application
   const other = language === 'es' ? 'en' : 'es';
   const written = content[language] ? language : other;
@@ -116,7 +147,7 @@ export default function Theory({ load, headingLevel }: TheoryProps) {
 
   return (
     <>
-      {written !== language && <p>{message.onlyIn[written]}</p>}
+      {written !== language && <p>{messages[language].onlyIn[written]}</p>}
       <Text lang={written}>
         {content[written]?.map(({ title, theory, examples = [], exercises = [] }) => (
           <section key={title}>
