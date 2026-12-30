@@ -7,7 +7,7 @@ const content002: LessonContent = {
       theory: [
         '**¿Qué es nullptr?**',
         "nullptr es un literal especial que representa 'ningún objeto'. Es como decir 'este puntero no apunta a nada'.",
-        '**Concepto Clave:**',
+        '**Concepto clave:**',
         [
           '**nullptr = puntero vacío/sin dirección**',
           '**0 = número cero**',

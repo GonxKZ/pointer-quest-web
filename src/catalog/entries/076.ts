@@ -7,8 +7,8 @@ const lesson076: LessonEntry = {
     en: 'Resource guards',
   },
   description: {
-    es: 'lock_guard, scoped_lock y unique_lock con variables de condición, y guardas propias que deshacen el trabajo si no llegas a confirmarlo.',
-    en: 'lock_guard, scoped_lock and unique_lock with condition variables, and guards of your own that undo the work if you never commit it.',
+    es: 'RAII en la práctica: lock_guard, scoped_lock y unique_lock con variables de condición, y guardas propias que deshacen el trabajo si no llegas a confirmarlo.',
+    en: 'RAII in practice: lock_guard, scoped_lock and unique_lock with condition variables, and guards of your own that undo the work if you never commit it.',
   },
   topic: 'ownership',
   difficulty: 'advanced',

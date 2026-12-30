@@ -7,7 +7,7 @@ const content006: LessonContent = {
       theory: [
         '**¿Qué son los Arrays Dinámicos?**',
         'Los arrays dinámicos permiten crear arrays cuyo tamaño se determina en tiempo de ejecución. A diferencia de los arrays normales que tienen tamaño fijo, los arrays dinámicos se crean en el HEAP.',
-        '**Concepto Clave:**',
+        '**Concepto clave:**',
         [
           '**Array estático**: `int arr[5];` - Tamaño fijo en compilación',
           '**Array dinámico**: `new int[5];` - Tamaño decidido en ejecución',
@@ -100,14 +100,14 @@ int main() {
 }`,
           explanation: [
             '**Comparación clave:**',
-            '**Array Estático:**',
+            '**Array estático:**',
             [
               'Tamaño conocido en compilación',
               'Vive en el stack si es una variable local',
               'Se destruye automáticamente',
               'Sintaxis simple: `int arr[5]`',
             ],
-            '**Array Dinámico:**',
+            '**Array dinámico:**',
             [
               'Tamaño decidido en ejecución',
               'Vive en heap',

@@ -300,7 +300,7 @@ int main() {
               'Fácil olvidar delete',
               'Riesgos de double delete',
             ],
-            '**Smart Pointers:**',
+            '**Smart pointers:**',
             [
               'Ownership claro y automático',
               'Excepción-safe',

@@ -7,7 +7,7 @@ const content024: LessonContent = {
       theory: [
         '**¿Qué es la aritmética de punteros?**',
         'La aritmética de punteros permite navegar por la memoria usando operaciones matemáticas. ¡Pero cuidado! Los punteros no cuentan bytes, sino elementos.',
-        '**Concepto Clave:**',
+        '**Concepto clave:**',
         [
           '**ptr + 1**: Avanza un elemento completo, no 1 byte',
           '**ptr - 1**: Retrocede un elemento completo',

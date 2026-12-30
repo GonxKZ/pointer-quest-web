@@ -54,7 +54,7 @@ int main() {
     return 0;
 }`,
           explanation: [
-            '**Move vs Copy:**',
+            '**Move y copy:**',
             {
               steps: [
                 '**Crear unique_ptr**: `original` tiene propiedad del objeto',

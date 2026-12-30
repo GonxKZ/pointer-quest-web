@@ -164,14 +164,14 @@ int main() {
 }`,
           explanation: [
             'Comparación crítica entre gestión manual y smart pointers:',
-            '**Gestión Manual (Peligrosa):**',
+            '**Gestión manual (peligrosa):**',
             [
               'Fácil olvidar delete',
               'Return temprano = fuga de memoria',
               'Excepciones = fuga de memoria',
               'Requiere disciplina extrema',
             ],
-            '**Smart Pointers (Seguros):**',
+            '**Smart pointers (seguros):**',
             [
               'Liberación automática',
               'Excepciones-safe',

@@ -7,7 +7,7 @@ const content005: LessonContent = {
       theory: [
         '**¿Qué es el Double Delete?**',
         'El **double delete** es uno de los errores más peligrosos en C++. Ocurre cuando llamas `delete` dos veces sobre la misma memoria. Es comportamiento indefinido: el programa puede abortar, corromper el heap o seguir como si nada.',
-        '**Concepto Clave:**',
+        '**Concepto clave:**',
         [
           '**Primera llamada a delete**: Libera memoria correctamente',
           '**Segunda llamada a delete**: **COMPORTAMIENTO INDEFINIDO**',
@@ -346,7 +346,7 @@ int main() {
             'Ejemplo avanzado de detección y prevención de double delete:',
             {
               steps: [
-                '**Heap Monitor** personalizado para debugging',
+                '**Heap monitor** personalizado para debugging',
                 '**Tracking de bloques** asignados',
                 '**Detección de double free**',
                 '**Comparación** raw pointers vs smart pointers',

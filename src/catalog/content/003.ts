@@ -7,7 +7,7 @@ const content003: LessonContent = {
       theory: [
         '**¿Qué es un puntero colgante?**',
         'Un puntero colgante (dangling pointer) es un puntero que apunta a un objeto que ya no existe, por ejemplo porque su memoria ha sido liberada. Es como tener una llave que abre una puerta que ya no existe.',
-        '**Concepto Clave:**',
+        '**Concepto clave:**',
         [
           '**Puntero válido** = Apunta a memoria viva y accesible',
           '**Puntero colgante** = Apunta a memoria muerta/liberada',
