@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box, Sphere, Line } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
 import {
@@ -2071,12 +2071,19 @@ void future_features_demo() {
       <h2>{state.language === 'en' ? 'Lesson 100: Advanced Pointer Patterns - C++ Mastery' : 'Lección 100: Patrones Avanzados de Punteros - Maestría en C++'}</h2>
       
       <div className="visualization-container">
-        <Canvas camera={{ position: [0, 0, 10], fov: 75 }}>
+        <SceneCanvas
+          label={{ en: 'The advanced pointer patterns of the course', es: 'Los patrones avanzados con punteros del curso' }}
+          description={{
+            en: 'Five boxes with a counter each: intrusive containers, custom allocators, design patterns, optimizations and the level reached.',
+            es: 'Cinco cajas con un contador cada una: contenedores intrusivos, asignadores propios, patrones de diseño, optimizaciones y el nivel alcanzado.',
+          }}
+          camera={{ position: [0, 0, 10], fov: 75 }}
+        >
           <ambientLight intensity={0.6} />
           <pointLight position={[10, 10, 10]} intensity={1} />
           <MasterPointerVisualization />
           <OrbitControls enableZoom={true} />
-        </Canvas>
+        </SceneCanvas>
       </div>
 
       <div className="content-container">

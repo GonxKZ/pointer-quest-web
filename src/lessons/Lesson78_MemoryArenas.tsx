@@ -4,7 +4,8 @@
  */
 
 import React, { useState, useCallback, useRef, useEffect } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Mesh, BufferGeometry, BufferAttribute, MeshBasicMaterial, MeshStandardMaterial, Group } from 'three';
 import {
   LessonLayout,
@@ -1504,13 +1505,20 @@ void benchmark_ring_buffer() {
         </SectionTitle>
         
         <div style={{ height: '400px', marginBottom: '2rem', border: '1px solid #333', borderRadius: '8px' }}>
-          <Canvas camera={{ position: [0, 0, 8], fov: 50 }}>
+          <SceneCanvas
+            label={{ en: 'The blocks of a memory arena', es: 'Los bloques de una arena de memoria' }}
+            description={{
+              en: 'Cubes, the blocks, placed as the chosen arena does it: in a line, in a stack, in a grid of equal blocks or in a ring. Those in use light up.',
+              es: 'Cubos, los bloques, colocados como lo hace la arena elegida: en línea, en pila, en una cuadrícula de bloques iguales o en anillo. Los que están en uso se iluminan.',
+            }}
+            camera={{ position: [0, 0, 8], fov: 50 }}
+          >
             <MemoryArenaVisualization 
               arenaType={state.arenaType}
               isAnimating={state.isAnimating}
               onMetrics={updateMetrics}
             />
-          </Canvas>
+          </SceneCanvas>
         </div>
 
         <ButtonGroup>

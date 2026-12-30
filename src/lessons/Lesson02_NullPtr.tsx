@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Html } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
 import { THREE } from '../utils/three';
@@ -289,10 +289,17 @@ int main() {
           <div>🔗 {appState.language === 'en' ? `Status: ${state.status}` : `Estado: ${state.status}`}</div>
           <div>🛡️ {appState.language === 'en' ? `Input Blocked: ${state.blockingInput ? 'YES' : 'NO'}` : `Input Bloqueado: ${state.blockingInput ? 'SÍ' : 'NO'}`}</div>
         </StatusDisplay>
-        <Canvas camera={{ position: [0, 5, 8], fov: 45 }}>
+        <SceneCanvas
+          label={{ en: 'A pointer that may be null', es: 'Un puntero que puede ser nulo' }}
+          description={{
+            en: 'The variable x and the pointer p. When p holds an address, an arrow goes from it to x; when it holds nullptr, an empty set sign takes the place of the arrow.',
+            es: 'La variable x y el puntero p. Si p guarda una dirección, una flecha va de p a x; si vale nullptr, el signo de conjunto vacío ocupa el lugar de la flecha.',
+          }}
+          camera={{ position: [0, 5, 8], fov: 45 }}
+        >
           <Lesson02Scene state={state} />
           <OrbitControls enablePan={true} enableZoom={true} enableRotate={true} minDistance={3} maxDistance={15} />
-        </Canvas>
+        </SceneCanvas>
       </VisualizationPanel>
     </LessonLayout>
   );

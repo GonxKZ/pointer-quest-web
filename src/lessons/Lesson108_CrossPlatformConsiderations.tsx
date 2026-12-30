@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box, Sphere, Cylinder } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
 import {
@@ -2001,12 +2001,19 @@ void optimization_demo() {
       <h2>{state.language === 'en' ? 'Lesson 108: Cross-Platform Considerations' : 'Lección 108: Consideraciones Multiplataforma'}</h2>
       
       <div className="visualization-container">
-        <Canvas camera={{ position: [0, 0, 10], fov: 75 }}>
+        <SceneCanvas
+          label={{ en: 'Pointers on six platforms', es: 'Punteros en seis plataformas' }}
+          description={{
+            en: 'One box for each platform, from x86_64 to an embedded system, with the size of its pointers and the order of its bytes. Pressing one selects it.',
+            es: 'Una caja por cada plataforma, de x86_64 a un sistema empotrado, con el tamaño de sus punteros y el orden de sus bytes. Al pulsar una, queda elegida.',
+          }}
+          camera={{ position: [0, 0, 10], fov: 75 }}
+        >
           <ambientLight intensity={0.6} />
           <pointLight position={[10, 10, 10]} intensity={1} />
           <CrossPlatformVisualization />
           <OrbitControls enableZoom={true} />
-        </Canvas>
+        </SceneCanvas>
       </div>
 
       <div className="content-container">

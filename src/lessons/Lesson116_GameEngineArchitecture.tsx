@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Text, Box, Sphere, Cylinder, Cone } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
 import {
@@ -2599,7 +2600,14 @@ public:
         <div className="visualization-section">
           <SectionTitle>{state.language === 'en' ? 'Game Engine Architecture Visualization' : 'Visualización de Arquitectura del Motor de Juegos'}</SectionTitle>
 <div className="canvas-container" style={{ height: '400px', background: '#f0f0f0', borderRadius: '8px', marginBottom: '20px' }}>
-            <Canvas camera={{ position: [8, 5, 8] }}>
+            <SceneCanvas
+              label={{ en: 'The parts of a game engine', es: 'Las partes de un motor de videojuegos' }}
+              description={{
+                en: 'The core of the engine in the centre, between its components and its memory pools. Around it, seven parts, such as the entities, the systems and the resources, each with a bar that grows with its efficiency. Pressing one selects it.',
+                es: 'El núcleo del motor en el centro, entre sus componentes y sus reservas de memoria. Alrededor, siete partes, como las entidades, los sistemas y los recursos, cada una con una barra que crece con su eficiencia. Al pulsar una, queda elegida.',
+              }}
+              camera={{ position: [8, 5, 8] }}
+            >
               <ambientLight intensity={0.6} />
               <pointLight position={[10, 10, 10]} />
               <GameEngineVisualization 
@@ -2607,7 +2615,7 @@ public:
                 activePattern={selectedPattern}
                 onPatternSelect={handlePatternSelect}
               />
-            </Canvas>
+            </SceneCanvas>
           </div>
           
           <div className="pattern-info">

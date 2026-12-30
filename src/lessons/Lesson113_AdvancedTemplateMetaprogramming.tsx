@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Text, Box, Sphere, Cylinder, Cone, Line } from '@react-three/drei';
 import { THREE, Group } from '../utils/three';
 import { useApp } from '../context/AppContext';
@@ -1328,7 +1329,14 @@ struct PointerValidator {
         <div className="visualization-section">
           <SectionTitle>{state.language === 'en' ? 'Metaprogramming Patterns Visualization' : 'Visualización de Patrones de Metaprogramación'}</SectionTitle>
 <div className="canvas-container" style={{ height: '400px', background: '#f0f0f0', borderRadius: '8px', marginBottom: '20px' }}>
-            <Canvas camera={{ position: [8, 5, 8] }}>
+            <SceneCanvas
+              label={{ en: 'Techniques of template metaprogramming', es: 'Técnicas de metaprogramación con plantillas' }}
+              description={{
+                en: 'Seven boxes around the template engine: SFINAE, concepts, specialization, CRTP, variadic templates, metafunctions and type traits, each with a cone that grows with its complexity. Pressing one selects it.',
+                es: 'Siete cajas alrededor del motor de plantillas: SFINAE, conceptos, especialización, CRTP, plantillas variádicas, metafunciones y type traits, cada una con un cono que crece con su complejidad. Al pulsar una, queda elegida.',
+              }}
+              camera={{ position: [8, 5, 8] }}
+            >
               <ambientLight intensity={0.6} />
               <pointLight position={[10, 10, 10]} />
               <MetaprogrammingVisualization 
@@ -1336,7 +1344,7 @@ struct PointerValidator {
                 activePattern={selectedPattern}
                 onPatternSelect={handlePatternSelect}
               />
-            </Canvas>
+            </SceneCanvas>
           </div>
           
           <div className="pattern-info">

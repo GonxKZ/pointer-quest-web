@@ -5,7 +5,7 @@ import {
   LearningObjectives, Button, CodeBlock, PerformanceMonitor,
   AccessibilityAnnouncer, theme, type LessonProgress 
 } from '../design-system';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box, Line } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
@@ -267,7 +267,14 @@ const AdvancedPlacementVisualization: React.FC<{ state: AdvancedPlacementState }
   );
 
   return (
-    <Canvas camera={{ position: [0, 0, 10], fov: 60 }}>
+    <SceneCanvas
+      label={{ en: 'Arrays, exceptions and allocators with placement new', es: 'Arrays, excepciones y asignadores con placement new' }}
+      description={{
+        en: 'The elements built one by one, and what happens when one of them throws: whether those already built are destroyed. Other views show the order in which an array is built and destroyed, the blocks of an allocator and a comparison with the ordinary new.',
+        es: 'Los elementos que se construyen uno a uno, y qué pasa cuando uno lanza una excepción: si se destruyen los ya construidos. Otras vistas enseñan en qué orden se construye y se destruye un array, los bloques de un asignador y una comparación con el new corriente.',
+      }}
+      camera={{ position: [0, 0, 10], fov: 60 }}
+    >
       <OrbitControls enablePan={true} enableZoom={true} enableRotate={true} />
       
       <Text position={[0, 4, 0]} fontSize={0.25} color="#00d4ff" anchorX="center">
@@ -285,7 +292,7 @@ const AdvancedPlacementVisualization: React.FC<{ state: AdvancedPlacementState }
       
       <ambientLight intensity={0.6} />
       <pointLight position={[10, 10, 10]} intensity={1} />
-    </Canvas>
+    </SceneCanvas>
   );
 };
 

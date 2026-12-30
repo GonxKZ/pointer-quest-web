@@ -4,7 +4,8 @@
  */
 
 import React, { useState, useCallback, useRef, useEffect } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Mesh, BufferGeometry, BufferAttribute, MeshBasicMaterial, MeshStandardMaterial, Group } from 'three';
 import {
   LessonLayout,
@@ -1079,13 +1080,20 @@ int main() {
         </SectionTitle>
         
         <div style={{ height: '400px', marginBottom: '2rem', border: '1px solid #333', borderRadius: '8px' }}>
-          <Canvas camera={{ position: [0, 0, 8], fov: 50 }}>
+          <SceneCanvas
+            label={{ en: 'Blocks given out by a memory resource', es: 'Bloques que reparte un recurso de memoria' }}
+            description={{
+              en: 'Cubes, the blocks, placed as the chosen resource gives them out: in a row, in the layers of a buffer that only grows or in three colours, one for each pool.',
+              es: 'Cubos, los bloques, colocados como los reparte el recurso elegido: en una fila, en las capas de un búfer que solo crece o de tres colores, uno por cada reserva.',
+            }}
+            camera={{ position: [0, 0, 8], fov: 50 }}
+          >
             <PMRVisualization 
               scenario={state.scenario}
               isAnimating={state.isAnimating}
               onMetrics={updateMetrics}
             />
-          </Canvas>
+          </SceneCanvas>
         </div>
 
         <ButtonGroup>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box, Sphere, Line } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
 import {
@@ -2329,13 +2329,20 @@ void demonstrate_modern_implementation_ub() {
       <h2>{state.language === 'en' ? 'Lesson 103: The Undefined Behavior Museum' : 'Lección 103: El Museo del Comportamiento Indefinido'}</h2>
       
       <div className="visualization-container">
-        <Canvas camera={{ position: [0, 0, 12], fov: 75 }}>
+        <SceneCanvas
+          label={{ en: 'A museum of undefined behavior', es: 'Un museo del comportamiento indefinido' }}
+          description={{
+            en: 'Six boxes with a counter each: null pointer, use after free, double free, buffer overflow, data race and forbidden alias. Red lines join them to a sphere, the program, and below it comes its stability.',
+            es: 'Seis cajas con un contador cada una: puntero nulo, uso después de liberar, doble liberación, desbordamiento de búfer, carrera de datos y alias prohibido. Unas líneas rojas las unen a una esfera, el programa, y debajo sale su estabilidad.',
+          }}
+          camera={{ position: [0, 0, 12], fov: 75 }}
+        >
           <ambientLight intensity={0.4} />
           <pointLight position={[10, 10, 10]} intensity={1} />
           <pointLight position={[-10, -10, -10]} intensity={0.5} color="#ff4444" />
           <UndefinedBehaviorVisualization />
           <OrbitControls enableZoom={true} />
-        </Canvas>
+        </SceneCanvas>
       </div>
 
       <div className="content-container">

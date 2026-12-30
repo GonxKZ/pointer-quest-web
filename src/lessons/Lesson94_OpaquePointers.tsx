@@ -4,7 +4,8 @@
  */
 
 import React, { useState, useCallback, useRef, useMemo } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Group, Mesh } from 'three';
 import {
   LessonLayout,
@@ -725,14 +726,21 @@ using SqliteHandle = CApiWrapper<void, sqlite3_close>;`}
           </ButtonGroup>
 
           <div style={{ height: '400px', margin: '20px 0', border: '2px solid #607D8B', borderRadius: '8px' }}>
-            <Canvas camera={{ position: [0, 0, 6], fov: 60 }}>
+            <SceneCanvas
+              label={{ en: 'An opaque handle between the interface and the implementation', es: 'Un manejador opaco entre la interfaz y la implementación' }}
+              description={{
+                en: 'On the left, a green box, the public interface. In the centre, a grey handle and a purple barrier. On the right, a red and almost transparent box: the implementation, which cannot be seen from outside.',
+                es: 'A la izquierda, una caja verde, la interfaz pública. En el centro, un manejador gris y una barrera morada. A la derecha, una caja roja casi transparente: la implementación, que no se ve desde fuera.',
+              }}
+              camera={{ position: [0, 0, 6], fov: 60 }}
+            >
               <OpaquePointerVisualization 
                 scenario={lessonState.scenario}
                 isAnimating={lessonState.isAnimating}
                 language={lessonState.language}
                 onMetrics={handleMetricsUpdate}
               />
-            </Canvas>
+            </SceneCanvas>
           </div>
 
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '20px' }}>

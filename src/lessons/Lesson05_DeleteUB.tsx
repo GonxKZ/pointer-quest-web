@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Html } from '@react-three/drei';
 import styled from 'styled-components';
 import { useApp } from '../context/AppContext';
@@ -710,7 +711,14 @@ delete ptr;  // OK - no hace nada
           <div>💾 Heap: {state.heapBlock.exists ? 'EXISTS' : 'FREED'}</div>
         </StatusDisplay>
         
-        <Canvas camera={{ position: [0, 5, 10], fov: 45 }}>
+        <SceneCanvas
+          label={{ en: 'A heap block and how many times it is deleted', es: 'Un bloque del montón y cuántas veces se libera' }}
+          description={{
+            en: 'The pointer d points to a heap block, and a counter above says how many times delete has run on it. Once the block is freed, the pointer is left dangling.',
+            es: 'El puntero d apunta a un bloque del montón, y un contador arriba dice cuántas veces se ha hecho delete. Cuando el bloque se libera, el puntero queda colgante.',
+          }}
+          camera={{ position: [0, 5, 10], fov: 45 }}
+        >
           <Lesson05Scene state={state} />
           <OrbitControls 
             enablePan={true}
@@ -719,7 +727,7 @@ delete ptr;  // OK - no hace nada
             minDistance={3}
             maxDistance={15}
           />
-        </Canvas>
+        </SceneCanvas>
       </VisualizationPanel>
     </LessonLayout>
   );

@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Text, Box, Sphere, Cylinder } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
 import {
@@ -1728,14 +1729,21 @@ std::atomic<size_t> MemoryLeakDetector::total_freed_{0};
         <VisualizationSection>
           <h3>{state.language === 'en' ? 'Enterprise Architecture Visualization' : 'Visualización de Arquitectura Empresarial'}</h3>
 <div className="canvas-container" style={{ height: '400px', background: '#f0f0f0', borderRadius: '8px', marginBottom: '20px' }}>
-            <Canvas camera={{ position: [8, 8, 8] }}>
+            <SceneCanvas
+              label={{ en: 'The parts of an enterprise system', es: 'Las partes de un sistema empresarial' }}
+              description={{
+                en: 'The core engine in the centre and, around it, the memory manager, the resource pool, the error handler and the monitor. Each box is as large as the percentage below it.',
+                es: 'El motor en el centro y, alrededor, el gestor de memoria, la reserva de recursos, el gestor de errores y la supervisión. Cada caja es tan grande como el porcentaje que lleva debajo.',
+              }}
+              camera={{ position: [8, 8, 8] }}
+            >
               <ambientLight intensity={0.6} />
               <pointLight position={[10, 10, 10]} />
               <EnterpriseArchitectureVisualization 
                 metrics={metrics}
                 activeSystem={selectedSystem}
               />
-            </Canvas>
+            </SceneCanvas>
           </div>
           
           <SystemControls>

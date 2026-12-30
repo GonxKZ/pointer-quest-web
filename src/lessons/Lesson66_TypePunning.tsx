@@ -5,7 +5,7 @@ import {
   LearningObjectives, Button, CodeBlock, PerformanceMonitor,
   AccessibilityAnnouncer, theme
 } from '../design-system';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box, Line } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
@@ -77,7 +77,14 @@ const TypePunningVisualization: React.FC<{ state: TypePunningState }> = ({ state
   const currentExample = examples[state.currentExample] || examples[0];
 
   return (
-    <Canvas camera={{ position: [0, 0, 12], fov: 60 }}>
+    <SceneCanvas
+      label={{ en: 'A value read as another type, bit by bit', es: 'Un valor leído como otro tipo, bit a bit' }}
+      description={{
+        en: 'The source type and its value on the left, the target type and the result on the right, and the bits they share below. Then four methods, from std::bit_cast to reinterpret_cast, each marked as safe, implementation-defined or undefined behavior.',
+        es: 'El tipo de partida y su valor a la izquierda, el de destino y el resultado a la derecha, y debajo los bits que comparten. Después, cuatro métodos, de std::bit_cast a reinterpret_cast, cada uno marcado como seguro, definido por la implementación o comportamiento indefinido.',
+      }}
+      camera={{ position: [0, 0, 12], fov: 60 }}
+    >
       <OrbitControls enablePan={true} enableZoom={true} enableRotate={true} />
       
       {/* Title */}
@@ -272,7 +279,7 @@ const TypePunningVisualization: React.FC<{ state: TypePunningState }> = ({ state
       
       <ambientLight intensity={0.6} />
       <pointLight position={[10, 10, 10]} intensity={1} />
-    </Canvas>
+    </SceneCanvas>
   );
 };
 

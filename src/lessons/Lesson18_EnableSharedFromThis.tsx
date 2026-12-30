@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import styled from 'styled-components';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text } from '@react-three/drei';
 import { Mesh, Group } from 'three';
 import { THREE } from '../utils/three';
@@ -687,7 +688,14 @@ const Lesson18_EnableSharedFromThis: React.FC = () => {
       topic="intermediate"
     >
       <VisualizationPanel>
-          <Canvas camera={{ position: [0, 5, 12], fov: 60 }}>
+          <SceneCanvas
+            label={{ en: 'An object that hands out shared_ptr to itself', es: 'Un objeto que da shared_ptr a sí mismo' }}
+            description={{
+              en: 'A Widget with the shared_ptr that own it around, and the weak_ptr it keeps inside, all joined to it by lines. A sign appears on it when shared_from_this() fails.',
+              es: 'Un Widget rodeado de los shared_ptr que lo poseen y del weak_ptr que guarda por dentro, todos unidos a él por líneas. Cuando shared_from_this() falla, sale un aviso encima.',
+            }}
+            camera={{ position: [0, 5, 12], fov: 60 }}
+          >
             <MemoryVisualization 
               state={state} 
               widget={widget}
@@ -695,7 +703,7 @@ const Lesson18_EnableSharedFromThis: React.FC = () => {
               weakPtr={weakPtr}
             />
             <OrbitControls enableZoom={true} enablePan={true} enableRotate={true} />
-          </Canvas>
+          </SceneCanvas>
         </VisualizationPanel>
 
         <TheoryPanel>

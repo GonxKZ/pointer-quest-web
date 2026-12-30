@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import styled from 'styled-components';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text } from '@react-three/drei';
 import { THREE } from '../utils/three';
 import {
@@ -371,9 +372,16 @@ public:
       </Description>
 
       <CanvasContainer>
-        <Canvas camera={{ position: [0, 0, 12], fov: 60 }}>
+        <SceneCanvas
+          label={{ en: 'The size of a unique_ptr with each deleter', es: 'El tamaño de un unique_ptr con cada deleter' }}
+          description={{
+            en: 'One block for each kind of deleter, taller the more bytes the unique_ptr takes up. A deleter with no state adds nothing.',
+            es: 'Un bloque por cada tipo de deleter, más alto cuantos más bytes ocupa el unique_ptr. Un deleter sin estado no añade nada.',
+          }}
+          camera={{ position: [0, 0, 12], fov: 60 }}
+        >
           <DeleterComparison />
-        </Canvas>
+        </SceneCanvas>
       </CanvasContainer>
 
       <Description>

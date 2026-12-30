@@ -4,7 +4,8 @@
  */
 
 import React, { useState, useCallback, useRef, useEffect } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Mesh, BufferGeometry, BufferAttribute, MeshBasicMaterial, MeshStandardMaterial, Group } from 'three';
 import {
   LessonLayout,
@@ -1909,13 +1910,20 @@ int main() {
         </SectionTitle>
         
         <div style={{ height: '400px', marginBottom: '2rem', border: '1px solid #333', borderRadius: '8px' }}>
-          <Canvas camera={{ position: [0, 0, 6], fov: 50 }}>
+          <SceneCanvas
+            label={{ en: 'A guard and the resources it protects', es: 'Un guardián y los recursos que protege' }}
+            description={{
+              en: 'A ring of cubes, the resources, around the guard, whose shape changes with the chosen case: a lock, a flexible lock, a scope guard or a transaction.',
+              es: 'Un anillo de cubos, los recursos, alrededor del guardián, cuya forma cambia con el caso elegido: un cerrojo, un cerrojo flexible, un guardián de ámbito o una transacción.',
+            }}
+            camera={{ position: [0, 0, 6], fov: 50 }}
+          >
             <ResourceGuardsVisualization 
               scenario={state.scenario}
               isAnimating={state.isAnimating}
               onMetrics={updateMetrics}
             />
-          </Canvas>
+          </SceneCanvas>
         </div>
 
         <ButtonGroup>

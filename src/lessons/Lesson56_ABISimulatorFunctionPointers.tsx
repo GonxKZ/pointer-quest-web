@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import styled from 'styled-components';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
@@ -301,10 +302,17 @@ export default function Lesson56_ABISimulatorFunctionPointers({ onComplete, isCo
       </Description>
 
       <VisualizationContainer>
-        <Canvas camera={{ position: [0, 0, 8], fov: 75 }}>
+        <SceneCanvas
+          label={{ en: 'A function and its stack in each calling convention', es: 'Una función y su pila en cada convenio de llamada' }}
+          description={{
+            en: 'The function, with the name and the description of the chosen convention, and below it the blocks that the call puts on the stack.',
+            es: 'La función, con el nombre y la descripción del convenio elegido, y debajo los bloques que la llamada pone en la pila.',
+          }}
+          camera={{ position: [0, 0, 8], fov: 75 }}
+        >
           <ABIVisualization abiType={currentABI} />
           <OrbitControls enablePan={false} enableZoom={false} />
-        </Canvas>
+        </SceneCanvas>
       </VisualizationContainer>
 
       <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', margin: '20px 0' }}>

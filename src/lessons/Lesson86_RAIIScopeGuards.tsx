@@ -4,7 +4,8 @@
  */
 
 import React, { useState, useCallback, useRef, useEffect } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Mesh, BufferGeometry, BufferAttribute, MeshBasicMaterial, MeshStandardMaterial, Group } from 'three';
 import {
   LessonLayout,
@@ -315,7 +316,14 @@ const Lesson86_RAIIScopeGuards: React.FC = () => {
         </ButtonGroup>
 
         <div style={{ height: '400px', background: 'linear-gradient(135deg, #1a1a2e, #16213e)', borderRadius: '8px', overflow: 'hidden' }}>
-          <Canvas camera={{ position: [5, 5, 5], fov: 60 }}>
+          <SceneCanvas
+            label={{ en: 'Scopes with their guards', es: 'Ámbitos con sus guardianes' }}
+            description={{
+              en: 'A surface of triangles, the scopes, with the colour of the chosen case, and in front of it a green plate, the resources they manage.',
+              es: 'Una superficie de triángulos, los ámbitos, con el color del caso elegido, y delante una placa verde, los recursos que gestionan.',
+            }}
+            camera={{ position: [5, 5, 5], fov: 60 }}
+          >
             <ambientLight intensity={0.6} />
             <pointLight position={[10, 10, 10]} />
             <RAIIScopeGuardVisualization 
@@ -323,7 +331,7 @@ const Lesson86_RAIIScopeGuards: React.FC = () => {
               isAnimating={state.isAnimating}
               onMetrics={handleVisualizationMetrics}
             />
-          </Canvas>
+          </SceneCanvas>
         </div>
 
         <PerformanceMonitor

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box, Sphere, Line, Cylinder } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
 import {
@@ -1043,13 +1043,20 @@ void test_portable_allocation() {
       <h2>{state.language === 'en' ? 'Lesson 104: Memory Alignment Mastery' : 'Lección 104: Dominio de Alineación de Memoria'}</h2>
       
       <div className="visualization-container">
-        <Canvas camera={{ position: [0, 0, 12], fov: 75 }}>
+        <SceneCanvas
+          label={{ en: 'Ways of aligning data', es: 'Formas de alinear los datos' }}
+          description={{
+            en: 'Four boxes with a counter each: natural alignment, a stricter one, by cache line and for SIMD. Below them, the performance and the lanes of a 128-bit vector.',
+            es: 'Cuatro cajas con un contador cada una: alineación natural, otra más estricta, por línea de caché y para SIMD. Debajo, el rendimiento y los carriles de un vector de 128 bits.',
+          }}
+          camera={{ position: [0, 0, 12], fov: 75 }}
+        >
           <ambientLight intensity={0.6} />
           <pointLight position={[10, 10, 10]} intensity={1} />
           <pointLight position={[-10, -10, -10]} intensity={0.5} />
           <MemoryAlignmentVisualization />
           <OrbitControls enableZoom={true} />
-        </Canvas>
+        </SceneCanvas>
       </div>
 
       <div className="content-container">

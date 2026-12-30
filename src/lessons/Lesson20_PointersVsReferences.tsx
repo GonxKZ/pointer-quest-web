@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import styled from 'styled-components';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text } from '@react-three/drei';
 import { Mesh, Group } from 'three';
 import { THREE } from '../utils/three';
@@ -607,14 +608,21 @@ const Lesson20_PointersVsReferences: React.FC = () => {
       topic="intermediate"
     >
       <VisualizationPanel>
-          <Canvas camera={{ position: [0, 5, 12], fov: 60 }}>
+          <SceneCanvas
+            label={{ en: 'Pointers and references to the same objects', es: 'Punteros y referencias a los mismos objetos' }}
+            description={{
+              en: 'Objects with their value, and lines that reach them from a raw pointer, a reference or a not_null pointer. A null pointer reaches nothing.',
+              es: 'Objetos con su valor y líneas que les llegan desde un puntero crudo, una referencia o un puntero not_null. Un puntero nulo no llega a ninguno.',
+            }}
+            camera={{ position: [0, 5, 12], fov: 60 }}
+          >
             <MemoryVisualization 
               state={state} 
               objects={objects}
               pointers={pointers}
             />
             <OrbitControls enableZoom={true} enablePan={true} enableRotate={true} />
-          </Canvas>
+          </SceneCanvas>
         </VisualizationPanel>
 
         <TheoryPanel>

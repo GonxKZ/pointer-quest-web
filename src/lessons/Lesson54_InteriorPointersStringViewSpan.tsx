@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import styled from 'styled-components';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
@@ -366,10 +367,17 @@ export default function Lesson54_InteriorPointersStringViewSpan({ onComplete, is
       </Description>
 
       <VisualizationContainer>
-        <Canvas camera={{ position: [0, 0, 8], fov: 75 }}>
+        <SceneCanvas
+          label={{ en: 'A view of data that belongs to another', es: 'Una vista de datos que son de otro' }}
+          description={{
+            en: 'On the left, the original data; on the right, a string_view or a span with its window, joined to it. When the data is destroyed, the view is marked as dangling.',
+            es: 'A la izquierda, los datos originales; a la derecha, un string_view o un span con su ventana, unido a ellos. Si los datos se destruyen, la vista queda marcada como colgante.',
+          }}
+          camera={{ position: [0, 0, 8], fov: 75 }}
+        >
           <ViewVisualization viewType={currentViewType} />
           <OrbitControls enablePan={false} enableZoom={false} />
-        </Canvas>
+        </SceneCanvas>
       </VisualizationContainer>
 
       <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', margin: '20px 0' }}>

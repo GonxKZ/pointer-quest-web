@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
@@ -711,7 +711,14 @@ function VirtualDestructorVisualization({ state }: { state: VirtualDestructorSta
   );
 
   return (
-    <Canvas camera={{ position: [0, 0, 8], fov: 60 }}>
+    <SceneCanvas
+      label={{ en: 'Deleting a derived object through its base', es: 'Borrar un objeto derivado a través de su base' }}
+      description={{
+        en: 'The base class and the derived one, and what happens on delete when the destructor is not virtual: only the one of the base runs. Other views show the order with a virtual destructor, what the vtable pointer takes up and the rules to follow.',
+        es: 'La clase base y la derivada, y qué pasa con delete si el destructor no es virtual: solo se ejecuta el de la base. Otras vistas enseñan el orden con un destructor virtual, lo que ocupa el puntero a la vtable y las reglas que conviene seguir.',
+      }}
+      camera={{ position: [0, 0, 8], fov: 60 }}
+    >
       <OrbitControls enablePan={true} enableZoom={true} enableRotate={true} />
       
       {demonstration === 'basic_problem' && renderBasicProblem()}
@@ -721,7 +728,7 @@ function VirtualDestructorVisualization({ state }: { state: VirtualDestructorSta
       
       <ambientLight intensity={0.6} />
       <pointLight position={[10, 10, 10]} intensity={1} />
-    </Canvas>
+    </SceneCanvas>
   );
 }
 

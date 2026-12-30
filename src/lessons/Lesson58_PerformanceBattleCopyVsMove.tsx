@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import styled from 'styled-components';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
@@ -321,10 +322,17 @@ export default function Lesson58_PerformanceBattleCopyVsMove({ onComplete, isCom
       </Description>
 
       <VisualizationContainer>
-        <Canvas camera={{ position: [0, 0, 6], fov: 75 }}>
+        <SceneCanvas
+          label={{ en: 'Copying, moving or building in place', es: 'Copiar, mover o construir en el sitio' }}
+          description={{
+            en: 'The source and the destination of an object. With a copy both are left; with a move the source fades; with RVO there is only one object, built where it is needed.',
+            es: 'El origen y el destino de un objeto. Al copiar quedan los dos; al mover, el origen se desvanece; con RVO solo hay un objeto, construido donde hace falta.',
+          }}
+          camera={{ position: [0, 0, 6], fov: 75 }}
+        >
           <PerformanceVisualization operation={currentOperation} />
           <OrbitControls enablePan={false} enableZoom={false} />
-        </Canvas>
+        </SceneCanvas>
       </VisualizationContainer>
 
       <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', margin: '20px 0' }}>

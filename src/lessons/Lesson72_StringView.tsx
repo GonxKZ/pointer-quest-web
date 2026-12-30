@@ -5,7 +5,7 @@ import {
   LearningObjectives, Button, CodeBlock, PerformanceMonitor,
   AccessibilityAnnouncer, theme
 } from '../design-system';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box, Line } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
@@ -388,7 +388,14 @@ const StringViewVisualization: React.FC<{ state: StringViewState }> = ({ state }
   );
 
   return (
-    <Canvas camera={{ position: [0, 0, 12], fov: 60 }}>
+    <SceneCanvas
+      label={{ en: 'A string and the views that look at it', es: 'Una cadena y las vistas que la miran' }}
+      description={{
+        en: 'The original string and, below, a view joined by a line to the part it covers, with some operations and their result. Other views compare it with std::string, split a text into pieces without copying it and show several views over the same strings.',
+        es: 'La cadena original y, debajo, una vista unida por una línea a la parte que abarca, con algunas operaciones y su resultado. Otras vistas la comparan con std::string, dividen un texto en piezas sin copiarlo y enseñan varias vistas sobre las mismas cadenas.',
+      }}
+      camera={{ position: [0, 0, 12], fov: 60 }}
+    >
       <OrbitControls enablePan={true} enableZoom={true} enableRotate={true} />
       
       <Text position={[0, 4.2, 0]} fontSize={0.25} color="#00d4ff" anchorX="center">
@@ -406,7 +413,7 @@ const StringViewVisualization: React.FC<{ state: StringViewState }> = ({ state }
       
       <ambientLight intensity={0.6} />
       <pointLight position={[10, 10, 10]} intensity={1} />
-    </Canvas>
+    </SceneCanvas>
   );
 };
 

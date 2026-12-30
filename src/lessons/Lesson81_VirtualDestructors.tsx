@@ -4,7 +4,8 @@
  */
 
 import React, { useState, useCallback, useRef, useEffect } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Mesh, BufferGeometry, BufferAttribute, MeshBasicMaterial, MeshStandardMaterial, Group, Color } from 'three';
 import {
   LessonLayout,
@@ -480,13 +481,20 @@ const Lesson81_VirtualDestructors: React.FC = () => {
         </div>
 
         <div style={{ height: '400px', marginBottom: '2rem', border: '1px solid #ddd', borderRadius: '8px', overflow: 'hidden' }}>
-          <Canvas camera={{ position: [0, 2, 8], fov: 60 }}>
+          <SceneCanvas
+            label={{ en: 'A class hierarchy and its destructors', es: 'Una jerarquía de clases y sus destructores' }}
+            description={{
+              en: 'A disc, empty until the simulation starts. Then there is a block for each class, joined to its parent, with a cone that stands for its destructor. The classes that leak have a red sphere beside them.',
+              es: 'Un disco, vacío hasta que empieza la simulación. Entonces hay un bloque por cada clase, unido a su padre, con un cono que representa su destructor. Las clases que pierden memoria tienen al lado una esfera roja.',
+            }}
+            camera={{ position: [0, 2, 8], fov: 60 }}
+          >
             <VirtualDestructorVisualization 
               scenario={state.scenario} 
               isAnimating={state.isAnimating}
               onMetrics={handleMetrics}
             />
-          </Canvas>
+          </SceneCanvas>
         </div>
 
         <PerformanceMonitor

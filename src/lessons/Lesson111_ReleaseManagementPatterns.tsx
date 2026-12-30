@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Text, Box, Sphere, Cylinder, Cone } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
 import {
@@ -1228,7 +1229,14 @@ private:
         <div className="visualization-section">
           <SectionTitle>{state.language === 'en' ? 'Version Evolution Visualization' : 'Visualización de Evolución de Versiones'}</SectionTitle>
 <div className="canvas-container" style={{ height: '400px', background: '#f0f0f0', borderRadius: '8px', marginBottom: '20px' }}>
-            <Canvas camera={{ position: [8, 5, 8] }}>
+            <SceneCanvas
+              label={{ en: 'The versions of a library', es: 'Las versiones de una biblioteca' }}
+              description={{
+                en: 'Five versions joined by lines, from v1.0 to v5.0, each with a sphere that shrinks as it becomes less compatible with the first. Pressing one selects it.',
+                es: 'Cinco versiones unidas por líneas, de v1.0 a v5.0, cada una con una esfera que mengua según pierde compatibilidad con la primera. Al pulsar una, queda elegida.',
+              }}
+              camera={{ position: [8, 5, 8] }}
+            >
               <ambientLight intensity={0.6} />
               <pointLight position={[10, 10, 10]} />
               <VersioningVisualization 
@@ -1236,7 +1244,7 @@ private:
                 activeVersion={selectedVersion}
                 onVersionSelect={handleVersionSelect}
               />
-            </Canvas>
+            </SceneCanvas>
           </div>
           
           <div className="version-info">

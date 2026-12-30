@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
@@ -497,7 +497,14 @@ function ExceptionLeakVisualization({ state }: { state: ExceptionLeakState }) {
   );
 
   return (
-    <Canvas camera={{ position: [0, 0, 8], fov: 60 }}>
+    <SceneCanvas
+      label={{ en: 'An exception between new and delete', es: 'Una excepción entre new y delete' }}
+      description={{
+        en: 'The steps of a function that throws before reaching delete, and the blocks that are left without an owner. Other views repeat them with RAII and with a guard, which free everything, and list the levels of exception safety.',
+        es: 'Los pasos de una función que lanza una excepción antes de llegar a delete, y los bloques que se quedan sin dueño. Otras vistas los repiten con RAII y con un guardián, que lo liberan todo, y enumeran los niveles de seguridad ante excepciones.',
+      }}
+      camera={{ position: [0, 0, 8], fov: 60 }}
+    >
       <OrbitControls enablePan={true} enableZoom={true} enableRotate={true} />
       
       {demonstration === 'unsafe_new' && renderUnsafeNewDemo()}
@@ -507,7 +514,7 @@ function ExceptionLeakVisualization({ state }: { state: ExceptionLeakState }) {
       
       <ambientLight intensity={0.6} />
       <pointLight position={[10, 10, 10]} intensity={1} />
-    </Canvas>
+    </SceneCanvas>
   );
 }
 

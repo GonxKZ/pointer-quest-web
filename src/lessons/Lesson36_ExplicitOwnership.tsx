@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
@@ -512,7 +512,14 @@ function OwnershipVisualization({ state }: { state: OwnershipState }) {
   );
 
   return (
-    <Canvas camera={{ position: [0, 0, 8], fov: 60 }}>
+    <SceneCanvas
+      label={{ en: 'Which pointer owns and which only observes', es: 'Qué puntero posee y cuál solo observa' }}
+      description={{
+        en: 'Each pointer with its type, its resource and its role: it owns, it observes or it is not clear. Other views compare function signatures, list the steps of a migration and the rules of the C++ Core Guidelines.',
+        es: 'Cada puntero con su tipo, su recurso y su papel: posee, observa o no está claro. Otras vistas comparan firmas de funciones, enumeran los pasos de una migración y las reglas de las C++ Core Guidelines.',
+      }}
+      camera={{ position: [0, 0, 8], fov: 60 }}
+    >
       <OrbitControls enablePan={true} enableZoom={true} enableRotate={true} />
       
       {demonstration === 'ownership_intent' && renderOwnershipIntent()}
@@ -522,7 +529,7 @@ function OwnershipVisualization({ state }: { state: OwnershipState }) {
       
       <ambientLight intensity={0.6} />
       <pointLight position={[10, 10, 10]} intensity={1} />
-    </Canvas>
+    </SceneCanvas>
   );
 }
 

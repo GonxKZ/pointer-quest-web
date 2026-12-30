@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
@@ -579,7 +579,14 @@ function CustomDeleterVisualization({ state }: { state: CustomDeleterState }) {
   );
 
   return (
-    <Canvas camera={{ position: [0, 0, 8], fov: 60 }}>
+    <SceneCanvas
+      label={{ en: 'Several shared_ptr with their own deleters', es: 'Varios shared_ptr con su propio deleter' }}
+      description={{
+        en: 'Each shared_ptr with its reference count, the resource it manages and the deleter that will release it, with the bytes this adds. Other views take the control block apart, compare the kinds of deleter and compare make_shared with a custom deleter.',
+        es: 'Cada shared_ptr con su cuenta de referencias, el recurso que maneja y el deleter que lo soltará, con los bytes que añade. Otras vistas desmontan el bloque de control, comparan los tipos de deleter y comparan make_shared con un deleter propio.',
+      }}
+      camera={{ position: [0, 0, 8], fov: 60 }}
+    >
       <OrbitControls enablePan={true} enableZoom={true} enableRotate={true} />
       
       {demonstration === 'basic_custom' && renderBasicCustom()}
@@ -589,7 +596,7 @@ function CustomDeleterVisualization({ state }: { state: CustomDeleterState }) {
       
       <ambientLight intensity={0.6} />
       <pointLight position={[10, 10, 10]} intensity={1} />
-    </Canvas>
+    </SceneCanvas>
   );
 }
 

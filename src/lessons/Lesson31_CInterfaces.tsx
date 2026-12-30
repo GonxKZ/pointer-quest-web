@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
-import { Canvas } from '@react-three/fiber';
-import { OrbitControls, Text, Box } from '@react-three/drei';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { drawable } from '../components/scene/sceneFont';
+import { OrbitControls, Text, Box } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
 interface CInterfaceState {
@@ -603,7 +603,14 @@ function CInterfaceVisualization({ state }: { state: CInterfaceState }) {
   );
 
   return (
-    <Canvas camera={{ position: [0, 0, 8], fov: 60 }}>
+    <SceneCanvas
+      label={{ en: 'argc, argv and the strings they lead to', es: 'argc, argv y las cadenas a las que llevan' }}
+      description={{
+        en: 'The count argc and the array argv, with a pointer to each string, its length in bytes and a null pointer at the end. Other views show what each const protects, which changes are allowed and what to use in modern C++.',
+        es: 'El contador argc y el array argv, con un puntero a cada cadena, su longitud en bytes y un puntero nulo al final. Otras vistas enseñan qué protege cada const, qué cambios se permiten y qué usar en C++ moderno.',
+      }}
+      camera={{ position: [0, 0, 8], fov: 60 }}
+    >
       <OrbitControls enablePan={true} enableZoom={true} enableRotate={true} />
       
       {demonstration === 'argv' && renderArgvVisualization()}
@@ -613,7 +620,7 @@ function CInterfaceVisualization({ state }: { state: CInterfaceState }) {
       
       <ambientLight intensity={0.6} />
       <pointLight position={[10, 10, 10]} intensity={1} />
-    </Canvas>
+    </SceneCanvas>
   );
 }
 

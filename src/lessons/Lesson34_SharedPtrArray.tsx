@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
@@ -632,7 +632,14 @@ function SharedPtrArrayVisualization({ state }: { state: SharedPtrArrayState }) 
   );
 
   return (
-    <Canvas camera={{ position: [0, 0, 8], fov: 60 }}>
+    <SceneCanvas
+      label={{ en: 'shared_ptr to an array and shared_ptr to an object', es: 'shared_ptr a un array y shared_ptr a un objeto' }}
+      description={{
+        en: 'Two lists with the operators that each one has and lacks, and below the arrays with their elements and their reference count. Other views compare both in detail and put them beside std::vector and other options.',
+        es: 'Dos listas con los operadores que cada uno tiene y los que no, y debajo los arrays con sus elementos y su cuenta de referencias. Otras vistas los comparan al detalle y los ponen junto a std::vector y otras opciones.',
+      }}
+      camera={{ position: [0, 0, 8], fov: 60 }}
+    >
       <OrbitControls enablePan={true} enableZoom={true} enableRotate={true} />
       
       {demonstration === 'array_vs_regular' && renderArrayVsRegular()}
@@ -642,7 +649,7 @@ function SharedPtrArrayVisualization({ state }: { state: SharedPtrArrayState }) 
       
       <ambientLight intensity={0.6} />
       <pointLight position={[10, 10, 10]} intensity={1} />
-    </Canvas>
+    </SceneCanvas>
   );
 }
 

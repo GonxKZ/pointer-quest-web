@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box, Line } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
@@ -547,7 +547,14 @@ function DequeVisualization({ state }: { state: DequeStabilityState }) {
   };
 
   return (
-    <Canvas camera={{ position: [0, 2, 8], fov: 60 }}>
+    <SceneCanvas
+      label={{ en: 'A deque in blocks and a vector in one piece', es: 'Un deque por bloques y un vector de una pieza' }}
+      description={{
+        en: 'The deque keeps its elements in blocks of three, and the vector, all in a row, with the pointers to each. Another view shows the map of blocks of the deque, and another a table with the iterators that each operation invalidates.',
+        es: 'El deque guarda sus elementos en bloques de tres y el vector, todos seguidos, con los punteros a cada uno. Otra vista enseña el mapa de bloques del deque, y otra, una tabla con los iteradores que invalida cada operación.',
+      }}
+      camera={{ position: [0, 2, 8], fov: 60 }}
+    >
       <OrbitControls enablePan={true} enableZoom={true} enableRotate={true} />
       
       {view === 'comparison' && renderComparison()}
@@ -556,7 +563,7 @@ function DequeVisualization({ state }: { state: DequeStabilityState }) {
       
       <ambientLight intensity={0.6} />
       <pointLight position={[10, 10, 10]} intensity={1} />
-    </Canvas>
+    </SceneCanvas>
   );
 }
 

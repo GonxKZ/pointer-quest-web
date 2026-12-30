@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Text, Box, Sphere, Cylinder, Cone, Line } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
 import {
@@ -1790,7 +1791,14 @@ public:
         </div>
 
         <div className="canvas-container">
-          <Canvas camera={{ position: [0, 0, 8], fov: 60 }}>
+          <SceneCanvas
+            label={{ en: 'The path of a message through the network', es: 'El camino de un mensaje por la red' }}
+            description={{
+              en: 'A pool of four buffers on the left, a tube without copies in front and the layers of the protocol on the right. Above, the parts of the library, each with a bar that grows with its efficiency. Pressing one selects it.',
+              es: 'Una reserva de cuatro búferes a la izquierda, un tubo sin copias delante y las capas del protocolo a la derecha. Arriba, las partes de la biblioteca, cada una con una barra que crece con su eficiencia. Al pulsar una, queda elegida.',
+            }}
+            camera={{ position: [0, 0, 8], fov: 60 }}
+          >
             <ambientLight intensity={0.6} />
             <directionalLight position={[10, 10, 5]} intensity={1} />
             <pointLight position={[0, 10, 0]} intensity={0.8} />
@@ -1799,7 +1807,7 @@ public:
               activePattern={selectedPattern}
               onPatternSelect={setSelectedPattern}
             />
-          </Canvas>
+          </SceneCanvas>
         </div>
       </div>
 

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
@@ -515,7 +515,14 @@ function AlignmentVisualization({ state }: { state: AlignmentState }) {
   };
 
   return (
-    <Canvas camera={{ position: [0, 0, 8], fov: 60 }}>
+    <SceneCanvas
+      label={{ en: 'The bytes of a structure and its padding', es: 'Los bytes de una estructura y su relleno' }}
+      description={{
+        en: 'The bytes of the structure in a row, each with the member it belongs to or marked as padding. Other views show how many structures fit in each cache line and how std::align moves an address to the next boundary.',
+        es: 'Los bytes de la estructura en fila, cada uno con el miembro al que pertenece o marcado como relleno. Otras vistas enseñan cuántas estructuras caben en cada línea de caché y cómo std::align lleva una dirección hasta el límite siguiente.',
+      }}
+      camera={{ position: [0, 0, 8], fov: 60 }}
+    >
       <OrbitControls enablePan={true} enableZoom={true} enableRotate={true} />
       
       {memoryView === 'byte_level' && renderByteLevel()}
@@ -524,7 +531,7 @@ function AlignmentVisualization({ state }: { state: AlignmentState }) {
       
       <ambientLight intensity={0.6} />
       <pointLight position={[10, 10, 10]} intensity={1} />
-    </Canvas>
+    </SceneCanvas>
   );
 }
 

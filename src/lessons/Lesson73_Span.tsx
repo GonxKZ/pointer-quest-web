@@ -4,7 +4,8 @@
  */
 
 import React, { useState, useCallback, useRef, useEffect } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Mesh, BufferGeometry, BufferAttribute, MeshBasicMaterial, MeshStandardMaterial, Group } from 'three';
 import {
   LessonLayout,
@@ -475,13 +476,20 @@ void transpose_matrix(span_2d<const T> input, span_2d<T> output) {
         </SectionTitle>
         
         <div style={{ height: '400px', marginBottom: '2rem', border: '1px solid #333', borderRadius: '8px' }}>
-          <Canvas camera={{ position: [0, 0, 8], fov: 50 }}>
+          <SceneCanvas
+            label={{ en: 'The elements that a span covers', es: 'Los elementos que abarca un span' }}
+            description={{
+              en: 'A row of cubes, the elements. With several dimensions they form a grid of eight by eight; in the SIMD case, the first of each group of four has another colour.',
+              es: 'Una fila de cubos, los elementos. Con varias dimensiones forman una cuadrícula de ocho por ocho; en el caso SIMD, el primero de cada grupo de cuatro va de otro color.',
+            }}
+            camera={{ position: [0, 0, 8], fov: 50 }}
+          >
             <SpanVisualization 
               scenario={state.scenario}
               isAnimating={state.isAnimating}
               onMetrics={updateMetrics}
             />
-          </Canvas>
+          </SceneCanvas>
         </div>
 
         <ButtonGroup>

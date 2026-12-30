@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
@@ -232,7 +232,14 @@ function ExaminationVisualization({ state }: { state: ExaminationState }) {
   const currentScenarioData = scenarios[currentScenario];
 
   return (
-    <Canvas camera={{ position: [0, 0, 8], fov: 60 }}>
+    <SceneCanvas
+      label={{ en: 'The memory of the scenario under examination', es: 'La memoria del escenario que se examina' }}
+      description={{
+        en: 'The blocks of the chosen scenario with their state, the pointers that reach them, how serious the problem is and whether it has been solved.',
+        es: 'Los bloques del escenario elegido con su estado, los punteros que llegan a ellos, lo grave que es el problema y si ya está resuelto.',
+      }}
+      camera={{ position: [0, 0, 8], fov: 60 }}
+    >
       <OrbitControls enablePan={true} enableZoom={true} enableRotate={true} />
       
       {/* Scenario title */}
@@ -360,7 +367,7 @@ function ExaminationVisualization({ state }: { state: ExaminationState }) {
       
       <ambientLight intensity={0.6} />
       <pointLight position={[10, 10, 10]} intensity={1} />
-    </Canvas>
+    </SceneCanvas>
   );
 }
 

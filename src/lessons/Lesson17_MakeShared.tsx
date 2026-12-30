@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import styled from 'styled-components';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text } from '@react-three/drei';
 import { Mesh, Group } from 'three';
 import { THREE } from '../utils/three';
@@ -498,10 +499,17 @@ const Lesson17_MakeShared: React.FC = () => {
       topic="intermediate"
     >
       <VisualizationPanel>
-          <Canvas camera={{ position: [0, 5, 10], fov: 60 }}>
+          <SceneCanvas
+            label={{ en: 'Memory blocks with make_shared and with new', es: 'Bloques de memoria con make_shared y con new' }}
+            description={{
+              en: 'With new there are separate blocks for the object and the control block; with make_shared, a single one. Each shows its size in bytes, and below come the number of allocations and the cache locality.',
+              es: 'Con new hay un bloque para el objeto y otro para el de control; con make_shared, uno solo. Cada uno enseña su tamaño en bytes, y abajo salen el número de reservas y la localidad de caché.',
+            }}
+            camera={{ position: [0, 5, 10], fov: 60 }}
+          >
             <MemoryVisualization state={state} />
             <OrbitControls enableZoom={true} enablePan={true} enableRotate={true} />
-          </Canvas>
+          </SceneCanvas>
         </VisualizationPanel>
 
         <TheoryPanel>

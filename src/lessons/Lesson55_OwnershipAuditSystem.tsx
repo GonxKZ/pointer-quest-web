@@ -1,6 +1,7 @@
 import React, { useState, useRef, useCallback } from 'react';
 import styled from 'styled-components';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
@@ -665,10 +666,17 @@ public:
       </InteractiveSection>
 
       <VisualizationContainer>
-        <Canvas camera={{ position: [0, 0, 6], fov: 75 }}>
+        <SceneCanvas
+          label={{ en: 'The result of an ownership audit', es: 'El resultado de una auditoría de propiedad' }}
+          description={{
+            en: 'The score of the analysed code and three bars: smart pointers, raw pointers and errors. With nothing analysed, it only asks for some code.',
+            es: 'La puntuación del código analizado y tres barras: punteros inteligentes, punteros crudos y errores. Si no se ha analizado nada, solo pide un código.',
+          }}
+          camera={{ position: [0, 0, 6], fov: 75 }}
+        >
           <OwnershipVisualization audit={audit} />
           <OrbitControls enablePan={false} enableZoom={false} />
-        </Canvas>
+        </SceneCanvas>
       </VisualizationContainer>
 
       <h3>Ownership Audit Implementation</h3>

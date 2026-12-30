@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
-import { Canvas } from '@react-three/fiber';
-import { OrbitControls, Text, Box } from '@react-three/drei';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { drawable } from '../components/scene/sceneFont';
+import { OrbitControls, Text, Box } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
 interface CastState {
@@ -383,12 +383,19 @@ function CastVisualization({ state }: { state: CastState }) {
   };
 
   return (
-    <Canvas camera={{ position: [0, 0, 8], fov: 60 }}>
+    <SceneCanvas
+      label={{ en: 'A value before and after a cast', es: 'Un valor antes y después de una conversión' }}
+      description={{
+        en: 'On the left, the type and the value at the start; in the middle, the cast; on the right, the type and the value that come out, or an error. A line below says whether the cast is safe, may be unsafe or does not compile.',
+        es: 'A la izquierda, el tipo y el valor de partida; en el centro, la conversión; a la derecha, el tipo y el valor que salen, o un error. Una línea abajo dice si es segura, si puede no serlo o si no compila.',
+      }}
+      camera={{ position: [0, 0, 8], fov: 60 }}
+    >
       <OrbitControls enablePan={true} enableZoom={true} enableRotate={true} />
       {renderCastProcess()}
       <ambientLight intensity={0.6} />
       <pointLight position={[10, 10, 10]} intensity={1} />
-    </Canvas>
+    </SceneCanvas>
   );
 }
 

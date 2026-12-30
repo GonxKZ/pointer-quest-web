@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Html } from '@react-three/drei';
 import styled from 'styled-components';
 import { useApp } from '../context/AppContext';
@@ -679,7 +680,14 @@ std::unique_ptr<int> modern_function() {
           <div>⚠️ Peligro: {state.showDanglingArrow ? 'SÍ' : 'NO'}</div>
         </StatusDisplay>
         
-        <Canvas camera={{ position: [0, 5, 8], fov: 45 }}>
+        <SceneCanvas
+          label={{ en: 'A pointer to a variable that stops existing', es: 'Un puntero a una variable que deja de existir' }}
+          description={{
+            en: 'An inner scope holds a variable, and the pointer d, outside, points to it. When the scope ends, the variable vanishes and the arrow of d is left in the air, marked as dangling.',
+            es: 'Un ámbito interior contiene una variable, y el puntero d, que está fuera, la apunta. Al acabar el ámbito, la variable desaparece y la flecha de d queda en el aire, marcada como colgante.',
+          }}
+          camera={{ position: [0, 5, 8], fov: 45 }}
+        >
           <Lesson03Scene state={state} />
           <OrbitControls 
             enablePan={true}
@@ -688,7 +696,7 @@ std::unique_ptr<int> modern_function() {
             minDistance={3}
             maxDistance={15}
           />
-        </Canvas>
+        </SceneCanvas>
       </VisualizationPanel>
     </LessonLayout>
   );

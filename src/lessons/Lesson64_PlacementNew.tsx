@@ -5,7 +5,7 @@ import {
   LearningObjectives, Button, CodeBlock, PerformanceMonitor,
   AccessibilityAnnouncer, theme
 } from '../design-system';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box, Line } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
@@ -89,7 +89,14 @@ const PlacementNewVisualization: React.FC<{ state: PlacementNewState }> = ({ sta
   };
 
   return (
-    <Canvas camera={{ position: [0, 0, 12], fov: 60 }}>
+    <SceneCanvas
+      label={{ en: 'Objects built in a memory pool', es: 'Objetos construidos en una reserva de memoria' }}
+      description={{
+        en: 'The blocks of the pool, each with its address and its state: free, allocated or constructed. Below, the latest operations on them, and how many objects, allocated blocks and free blocks there are.',
+        es: 'Los bloques de la reserva, cada uno con su dirección y su estado: libre, reservado o construido. Debajo, las últimas operaciones sobre ellos, y cuántos objetos, bloques reservados y bloques libres hay.',
+      }}
+      camera={{ position: [0, 0, 12], fov: 60 }}
+    >
       <OrbitControls enablePan={true} enableZoom={true} enableRotate={true} />
       
       {/* Title */}
@@ -329,7 +336,7 @@ const PlacementNewVisualization: React.FC<{ state: PlacementNewState }> = ({ sta
       
       <ambientLight intensity={0.6} />
       <pointLight position={[10, 10, 10]} intensity={1} />
-    </Canvas>
+    </SceneCanvas>
   );
 };
 

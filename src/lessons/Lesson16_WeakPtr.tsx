@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import styled from 'styled-components';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text } from '@react-three/drei';
 import { Mesh, Group } from 'three';
 import { THREE } from '../utils/three';
@@ -736,7 +737,14 @@ const Lesson16_WeakPtr: React.FC = () => {
       topic="intermediate"
     >
       <VisualizationPanel>
-          <Canvas camera={{ position: [0, 5, 12], fov: 60 }}>
+          <SceneCanvas
+            label={{ en: 'A shared_ptr and the weak_ptr that watch it', es: 'Un shared_ptr y los weak_ptr que lo observan' }}
+            description={{
+              en: 'The shared_ptr and the weak_ptr have arrows to the control block, which counts the strong (S) and weak (W) references and says whether the object is still alive. When it is not, the weak_ptr are marked as expired.',
+              es: 'El shared_ptr y los weak_ptr tienen flechas hasta el bloque de control, que cuenta las referencias fuertes (S) y débiles (W) y dice si el objeto sigue vivo. Si no, los weak_ptr salen como caducados.',
+            }}
+            camera={{ position: [0, 5, 12], fov: 60 }}
+          >
             <MemoryVisualization 
               state={state} 
               sharedPtr={sharedPtr}
@@ -744,7 +752,7 @@ const Lesson16_WeakPtr: React.FC = () => {
               controlBlock={controlBlock}
             />
             <OrbitControls enableZoom={true} enablePan={true} enableRotate={true} />
-          </Canvas>
+          </SceneCanvas>
         </VisualizationPanel>
 
         <TheoryPanel>

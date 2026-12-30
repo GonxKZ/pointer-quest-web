@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Html } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
 import { THREE } from '../utils/three';
@@ -688,7 +689,14 @@ delete[] array; // Llama destructor de todos los elementos
           <div>⚖️ Contract: {state.contractViolated ? 'VIOLATED' : 'OK'}</div>
         </StatusDisplay>
         
-        <Canvas camera={{ position: [0, 5, 12], fov: 45 }}>
+        <SceneCanvas
+          label={{ en: 'An array on the heap and its pointer', es: 'Un array en el montón y su puntero' }}
+          description={{
+            en: 'The pointer a, on the stack, points to a row of contiguous elements on the heap, each with its value and its index. If the array is freed the wrong way, a red cross takes the place of the arrow.',
+            es: 'El puntero a, en la pila, apunta a una fila de elementos contiguos en el montón, cada uno con su valor y su índice. Si el array se libera mal, una cruz roja sustituye a la flecha.',
+          }}
+          camera={{ position: [0, 5, 12], fov: 45 }}
+        >
           <Lesson06Scene state={state} />
           <OrbitControls 
             enablePan={true}
@@ -697,7 +705,7 @@ delete[] array; // Llama destructor de todos los elementos
             minDistance={3}
             maxDistance={15}
           />
-        </Canvas>
+        </SceneCanvas>
       </VisualizationPanel>
     </LessonLayout>
   );

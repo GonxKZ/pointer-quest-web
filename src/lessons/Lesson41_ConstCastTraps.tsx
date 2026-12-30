@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import styled from 'styled-components';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text } from '@react-three/drei';
 import { THREE } from '../utils/three';
 import {
@@ -479,9 +480,16 @@ void safe_usage(const std::string& text) {
       </Description>
 
       <CanvasContainer>
-        <Canvas camera={{ position: [0, 0, 8], fov: 60 }}>
+        <SceneCanvas
+          label={{ en: 'Objects that const_cast can and cannot change', es: 'Objetos que const_cast puede y no puede cambiar' }}
+          description={{
+            en: 'The objects of the chosen case, with a mark on those that are const. Changing one that was born const is marked as undefined behavior.',
+            es: 'Los objetos del caso elegido, con una marca en los que son const. Cambiar uno que nació const sale marcado como comportamiento indefinido.',
+          }}
+          camera={{ position: [0, 0, 8], fov: 60 }}
+        >
           <ConstCastScenario scenario={currentScenario} />
-        </Canvas>
+        </SceneCanvas>
       </CanvasContainer>
 
       <ScenarioSelector>

@@ -4,7 +4,8 @@
  */
 
 import React, { useState, useCallback, useRef, useEffect } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Mesh, BufferGeometry, BufferAttribute, MeshBasicMaterial, MeshStandardMaterial, Group, Color } from 'three';
 import {
   LessonLayout,
@@ -609,7 +610,14 @@ const Lesson106_AdvancedDebuggingTechniques: React.FC = () => {
           </div>
 
         <div style={{ height: '500px', background: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)', borderRadius: '12px', marginTop: '1rem' }}>
-          <Canvas camera={{ position: [0, 2, 6], fov: 60 }}>
+          <SceneCanvas
+            label={{ en: 'Probes around a program under debugging', es: 'Sondas alrededor de un programa que se depura' }}
+            description={{
+              en: 'A white sphere in the centre, the program, with a yellow cone above and a red one below: the debug symbols and the cost. When the simulation starts, the probes of the chosen tool appear in a ring around it, and below them the regions of code, green if they are instrumented.',
+              es: 'Una esfera blanca en el centro, el programa, con un cono amarillo encima y otro rojo debajo: los símbolos de depuración y el coste. Al empezar la simulación aparecen alrededor, en anillo, las sondas de la herramienta elegida, y más abajo las zonas de código, verdes si están instrumentadas.',
+            }}
+            camera={{ position: [0, 2, 6], fov: 60 }}
+          >
             <ambientLight intensity={0.4} />
             <pointLight position={[10, 10, 10]} intensity={0.8} />
             <pointLight position={[-10, -10, -10]} intensity={0.3} />
@@ -618,7 +626,7 @@ const Lesson106_AdvancedDebuggingTechniques: React.FC = () => {
               isAnimating={state.isAnimating}
               onMetrics={handleMetrics}
             />
-          </Canvas>
+          </SceneCanvas>
         </div>
 
         <PerformanceMonitor

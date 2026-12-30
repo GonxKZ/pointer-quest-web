@@ -5,7 +5,7 @@ import {
   LearningObjectives, Button, CodeBlock, PerformanceMonitor,
   AccessibilityAnnouncer, theme
 } from '../design-system';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box, Line } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
@@ -350,7 +350,14 @@ const AdvancedMemoryVisualization: React.FC<{ state: AdvancedMemoryState }> = ({
   );
 
   return (
-    <Canvas camera={{ position: [0, 0, 12], fov: 60 }}>
+    <SceneCanvas
+      label={{ en: 'Memory pools and how full they are', es: 'Reservas de memoria y lo llenas que están' }}
+      description={{
+        en: 'Each pool with its kind, the part in use, its allocations and a warning if it is fragmented. Other views show objects that are used again instead of created, data before and after compressing it, and measurements of time and leaks.',
+        es: 'Cada reserva con su tipo, la parte ocupada, sus asignaciones y un aviso si está fragmentada. Otras vistas enseñan objetos que se vuelven a usar en lugar de crearse, datos antes y después de comprimirlos, y medidas de tiempo y de fugas.',
+      }}
+      camera={{ position: [0, 0, 12], fov: 60 }}
+    >
       <OrbitControls enablePan={true} enableZoom={true} enableRotate={true} />
       
       <Text position={[0, 4.2, 0]} fontSize={0.25} color="#00d4ff" anchorX="center">
@@ -368,7 +375,7 @@ const AdvancedMemoryVisualization: React.FC<{ state: AdvancedMemoryState }> = ({
       
       <ambientLight intensity={0.6} />
       <pointLight position={[10, 10, 10]} intensity={1} />
-    </Canvas>
+    </SceneCanvas>
   );
 };
 

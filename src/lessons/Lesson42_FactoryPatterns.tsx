@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import styled from 'styled-components';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Line as DreiLine } from '@react-three/drei';
 import { THREE } from '../utils/three';
 import {
@@ -508,9 +509,16 @@ export default function Lesson42_FactoryPatterns({ onComplete, isCompleted }: Le
       </Description>
 
       <CanvasContainer>
-        <Canvas camera={{ position: [0, 0, 8], fov: 60 }}>
+        <SceneCanvas
+          label={{ en: 'A factory that returns unique_ptr', es: 'Una fábrica que devuelve unique_ptr' }}
+          description={{
+            en: 'The classes or functions of the chosen pattern and the objects they create, joined by labelled arrows: who inherits from whom and who creates what.',
+            es: 'Las clases o funciones del patrón elegido y los objetos que crean, unidos por flechas con su rótulo: quién hereda de quién y quién crea qué.',
+          }}
+          camera={{ position: [0, 0, 8], fov: 60 }}
+        >
           <FactoryPatternVisualization pattern={currentPattern} />
-        </Canvas>
+        </SceneCanvas>
       </CanvasContainer>
 
       <PatternSelector>

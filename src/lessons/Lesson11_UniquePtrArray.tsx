@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text } from '@react-three/drei';
 import { Mesh, Group } from 'three';
 import { THREE } from '../utils/three';
@@ -501,10 +502,17 @@ const Lesson11_UniquePtrArray: React.FC = () => {
       topic="intermediate"
     >
       <VisualizationPanel>
-        <Canvas camera={{ position: [0, 5, 12], fov: 60 }}>
+        <SceneCanvas
+          label={{ en: 'A unique_ptr that owns an array', es: 'Un unique_ptr que posee un array' }}
+          description={{
+            en: 'The unique_ptr<int[]>, with its size, joined by a line to a row of elements with their value and index. The elements that are read or written get a label.',
+            es: 'El unique_ptr<int[]>, con su tamaño, unido por una línea a una fila de elementos con su valor y su índice. Los que se leen o se escriben llevan un rótulo.',
+          }}
+          camera={{ position: [0, 5, 12], fov: 60 }}
+        >
           <MemoryVisualization state={state} elements={elements} />
           <OrbitControls enableZoom={true} enablePan={true} enableRotate={true} />
-        </Canvas>
+        </SceneCanvas>
       </VisualizationPanel>
 
       <TheoryPanel>

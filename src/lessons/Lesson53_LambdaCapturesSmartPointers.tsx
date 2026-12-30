@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import styled from 'styled-components';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
@@ -333,10 +334,17 @@ export default function Lesson53_LambdaCapturesSmartPointers({ onComplete, isCom
       </Description>
 
       <VisualizationContainer>
-        <Canvas camera={{ position: [0, 0, 8], fov: 75 }}>
+        <SceneCanvas
+          label={{ en: 'A lambda that captures a smart pointer', es: 'Una lambda que captura un puntero inteligente' }}
+          description={{
+            en: 'The original smart pointer on the left and the lambda on the right, joined by an arrow, with the kind of capture below: by value, by reference, by move or with a weak_ptr.',
+            es: 'El puntero inteligente original a la izquierda y la lambda a la derecha, unidos por una flecha, con el tipo de captura debajo: por valor, por referencia, por movimiento o con un weak_ptr.',
+          }}
+          camera={{ position: [0, 0, 8], fov: 75 }}
+        >
           <CaptureVisualization captureType={currentCaptureType} />
           <OrbitControls enablePan={false} enableZoom={false} />
-        </Canvas>
+        </SceneCanvas>
       </VisualizationContainer>
 
       <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', margin: '20px 0' }}>

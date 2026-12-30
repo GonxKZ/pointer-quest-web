@@ -5,7 +5,7 @@ import {
   LearningObjectives, Button, CodeBlock, PerformanceMonitor,
   AccessibilityAnnouncer, theme
 } from '../design-system';
-import { Canvas } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box, Line } from '@react-three/drei';
 import * as THREE from 'three';
 
@@ -74,7 +74,14 @@ const ObjectLifetimeVisualization: React.FC<{ state: ObjectLifetimeState }> = ({
   const currentScenario = scenarios[state.currentScenario] || scenarios[0];
 
   return (
-    <Canvas camera={{ position: [0, 0, 12], fov: 60 }}>
+    <SceneCanvas
+      label={{ en: 'Objects from their birth to their end', es: 'Objetos desde que nacen hasta que acaban' }}
+      description={{
+        en: 'The objects with their type, state and address, and whether the pointer to each is valid or dangling. Below, the operations made on the memory and a timeline with the beginning and the end of each life.',
+        es: 'Los objetos con su tipo, su estado y su dirección, y si el puntero a cada uno es válido o está colgando. Debajo, las operaciones hechas sobre la memoria y una línea de tiempo con el principio y el final de cada vida.',
+      }}
+      camera={{ position: [0, 0, 12], fov: 60 }}
+    >
       <OrbitControls enablePan={true} enableZoom={true} enableRotate={true} />
       
       {/* Title */}
@@ -299,7 +306,7 @@ const ObjectLifetimeVisualization: React.FC<{ state: ObjectLifetimeState }> = ({
       
       <ambientLight intensity={0.6} />
       <pointLight position={[10, 10, 10]} intensity={1} />
-    </Canvas>
+    </SceneCanvas>
   );
 };
 

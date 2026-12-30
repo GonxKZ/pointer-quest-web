@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import styled from 'styled-components';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text } from '@react-three/drei';
 import { THREE } from '../utils/three';
 import {
@@ -395,9 +396,16 @@ export default function Lesson43_MakeSharedPerformance({ onComplete, isCompleted
       </Description>
 
       <CanvasContainer>
-        <Canvas camera={{ position: [0, 0, 8], fov: 60 }}>
+        <SceneCanvas
+          label={{ en: 'One memory block or two', es: 'Un bloque de memoria o dos' }}
+          description={{
+            en: 'The memory that each way of creating a shared_ptr reserves: with new, the object and the control block are apart; with make_shared, together in one block. Two more cases compare the layout and what happens with an exception.',
+            es: 'La memoria que reserva cada forma de crear un shared_ptr: con new, el objeto y el bloque de control van separados; con make_shared, juntos en un solo bloque. Otros dos casos comparan la disposición y lo que pasa con una excepción.',
+          }}
+          camera={{ position: [0, 0, 8], fov: 60 }}
+        >
           <PerformanceVisualization approach={currentApproach} />
-        </Canvas>
+        </SceneCanvas>
       </CanvasContainer>
 
       <ComparisonSelector>

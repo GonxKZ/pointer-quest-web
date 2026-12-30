@@ -4,7 +4,8 @@
  */
 
 import React, { useState, useCallback, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { Group } from 'three';
 import {
   LessonLayout,
@@ -1824,13 +1825,20 @@ void demonstrate_performance_analysis() {
         </SectionTitle>
         
         <div style={{ height: '400px', marginBottom: '2rem', border: '1px solid #333', borderRadius: '8px' }}>
-          <Canvas camera={{ position: [0, 0, 8], fov: 50 }}>
+          <SceneCanvas
+            label={{ en: 'Pointers that take up fewer bytes', es: 'Punteros que ocupan menos bytes' }}
+            description={{
+              en: 'A ring of pieces, the pointers, whose shape changes with the chosen technique. With a base and an offset, or with segments, a row below puts blocks of normal size beside compressed ones, green and half as wide.',
+              es: 'Un anillo de piezas, los punteros, cuya forma cambia con la técnica elegida. Con base y desplazamiento, o con segmentos, una fila abajo pone bloques de tamaño normal junto a otros comprimidos, verdes y la mitad de anchos.',
+            }}
+            camera={{ position: [0, 0, 8], fov: 50 }}
+          >
             <PointerCompressionVisualization 
               scenario={state.scenario}
               isAnimating={state.isAnimating}
               onMetrics={updateMetrics}
             />
-          </Canvas>
+          </SceneCanvas>
         </div>
 
         <ButtonGroup>

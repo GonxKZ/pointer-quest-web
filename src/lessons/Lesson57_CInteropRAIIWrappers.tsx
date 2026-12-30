@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import styled from 'styled-components';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text } from '@react-three/drei';
 import { THREE } from '../utils/three';
 
@@ -304,10 +305,17 @@ export default function Lesson57_CInteropRAIIWrappers({ onComplete, isCompleted:
       </Description>
 
       <VisualizationContainer>
-        <Canvas camera={{ position: [0, 0, 8], fov: 75 }}>
+        <SceneCanvas
+          label={{ en: 'A RAII wrapper between C and C++', es: 'Un envoltorio RAII entre C y C++' }}
+          description={{
+            en: 'Three boxes in a row: the C library, the wrapper of the chosen kind in the middle and the C++ code that uses it.',
+            es: 'Tres cajas en fila: la biblioteca de C, el envoltorio del tipo elegido en el centro y el código de C++ que lo usa.',
+          }}
+          camera={{ position: [0, 0, 8], fov: 75 }}
+        >
           <CInteropVisualization wrapperType={currentWrapper} />
           <OrbitControls enablePan={false} enableZoom={false} />
-        </Canvas>
+        </SceneCanvas>
       </VisualizationContainer>
 
       <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', margin: '20px 0' }}>
