@@ -107,6 +107,10 @@ for (const path of ['/', '/lessons/1']) {
     await expect.poll(asked).toBe(2);
     await visit.waitForTimeout(3_000);
     expect(asked()).toBe(2);
+
+    // Each tab stays where it was
+    expect(visit.url()).toBe(address + path);
+    expect(page.url()).toBe(`${address}/lessons/1`);
   });
 }
 
