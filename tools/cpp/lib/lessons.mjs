@@ -8,14 +8,20 @@ import prettier from 'prettier';
 import { findFragments } from './fragments.mjs';
 
 const LESSON_FILE = /^Lesson(\d+)_.*\.tsx$/;
+const CONTENT_FILE = /^(\d+)\.ts$/;
 const LESSON_PATH = /^(?:src\/lessons\/Lesson|src\/catalog\/[^/]+\/|tools\/cpp\/lessons\/)(\d+)/;
 const TOOL_PATH = /^(?:tools\/cpp\/|\.github\/workflows\/cpp\.yml$)/;
 
 const folderOf = (number) => `tools/cpp/lessons/${String(number).padStart(3, '0')}`;
 
+/** The introduction of the catalog is lesson 0, which has no file among the others. */
 export async function listLessons(root) {
-  const files = await readdir(path.join(root, 'src/lessons'));
-  const numbers = files.flatMap((file) => LESSON_FILE.exec(file)?.[1] ?? []).map(Number);
+  const numbersOf = (files, pattern) =>
+    files.flatMap((file) => pattern.exec(file)?.[1] ?? []).map(Number);
+  const numbers = [
+    ...numbersOf(await readdir(path.join(root, 'src/lessons')), LESSON_FILE),
+    ...numbersOf(await filesIn(root, 'src/catalog/content'), CONTENT_FILE),
+  ];
   return [...new Set(numbers)].sort((a, b) => a - b);
 }
 
@@ -55,7 +61,7 @@ async function fragmentsOf(root, files) {
 }
 
 async function programsOf(root, folder) {
-  const files = await readdir(path.join(root, folder)).catch(() => []);
+  const files = await filesIn(root, folder);
   return Promise.all(
     files
       .filter((file) => file.endsWith('.cpp'))
@@ -98,6 +104,11 @@ export async function changedLessons(root, commit) {
     const record = JSON.parse((await read(root, `${folderOf(number)}/expected.json`)) ?? 'null');
     return record?.sources.some((source) => files.includes(source)) ?? false;
   });
+}
+
+/** The files of a folder that may not exist yet. */
+function filesIn(root, folder) {
+  return readdir(path.join(root, folder)).catch(() => []);
 }
 
 async function filter(list, matches) {

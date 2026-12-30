@@ -25,6 +25,7 @@ describe('lessons', () => {
     await write('src/lessons/__tests__/Lesson01_RawPtr.test.tsx', cpp);
     await write('src/lessons/index.ts', '');
     await write('.prettierrc.json', '{ "printWidth": 100 }');
+    await write('src/catalog/content/000.ts', cpp);
     await write('src/catalog/content/001.ts', cpp);
     await write('src/catalog/content/012.ts', 'export const theory = `One.\nTwo.`;\n');
     await write('src/examples/stack.ts', cpp);
@@ -39,8 +40,9 @@ describe('lessons', () => {
   });
   after(() => rm(root, { recursive: true, force: true }));
 
-  it('knows the lessons by the number of their file', async () => {
-    assert.deepEqual(await listLessons(root), [1, 12, 120]);
+  it('knows the lessons by the number of their files, also when only the catalog has one', async () => {
+    assert.deepEqual(await listLessons(root), [0, 1, 12, 120]);
+    assert.deepEqual((await readLesson(root, 0)).uncovered, ['src/catalog/content/000.ts']);
   });
 
   it('reads the examples of a lesson, what is recorded of them and its programs', async () => {
@@ -101,7 +103,7 @@ describe('lessons', () => {
     assert.deepEqual(await changed('src/catalog/content/012.ts', 'src/lessons/index.ts'), [12]);
     assert.deepEqual(await changed('tools/cpp/lessons/012/moves.cpp'), [12]);
     assert.deepEqual(await changed('src/examples/stack.ts'), [12]);
-    assert.deepEqual(await changed('tools/cpp/image/prelude.h'), [1, 12, 120]);
-    assert.deepEqual(await changed('.github/workflows/cpp.yml'), [1, 12, 120]);
+    assert.deepEqual(await changed('tools/cpp/image/prelude.h'), [0, 1, 12, 120]);
+    assert.deepEqual(await changed('.github/workflows/cpp.yml'), [0, 1, 12, 120]);
   });
 });
