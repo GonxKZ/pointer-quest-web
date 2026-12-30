@@ -11,6 +11,10 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    shell: bash # It sets pipefail. Without it, a pipe only fails when its last command does
+
 # In a call, github.workflow is the name of the caller, which already holds the group without the prefix
 concurrency:
   group: security-${{ github.workflow }}-${{ github.ref }}
@@ -101,6 +105,8 @@ jobs:
         env:
           FINDINGS: ${{ runner.temp }}/findings
         run: |
+          # jq reads an empty report without a word, so first each one has to have a run
+          for report in "$FINDINGS"/*.sarif; do jq --exit-status '.runs | length > 0' "$report" >/dev/null; done
           jq --raw-output '.runs[].results[] | "\(.locations[0].physicalLocation | "\(.artifactLocation.uri):\(.region.startLine)"): \(.message.text) (\(.ruleId))"' \
             "$FINDINGS"/*.sarif >findings.txt
           cat findings.txt
