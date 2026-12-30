@@ -79,7 +79,7 @@ Sirve solo para adornos. Una cifra que quien lee pueda tomar por una medida no s
 
 ## La prueba de las 120 lecciones
 
-`e2e/lesson-scenes.spec.ts` abre cada lección a 1440 y a 375 píxeles de ancho, sin dejar salir ninguna petición a otro servidor. Comprueba lo de las tablas de arriba y además pasa axe, que busca problemas de accesibilidad, y mira si algo se sale de la pantalla. Para probar una sola:
+`e2e/lesson-scenes.spec.ts` abre cada lección a 1440 y a 375 píxeles de ancho, sin dejar salir ninguna petición a otro servidor. Comprueba que se ven el texto y la escena, que la escena tiene nombre y descansa cuando debe, y que la rueda mueve la página. Además pasa axe, que busca problemas de accesibilidad, y mira si algo se sale de la pantalla. Para probar una sola:
 
 ```bash
 npm run build
@@ -105,3 +105,5 @@ Cada archivo dice, para cada regla de axe, qué elementos la incumplen y por qu�
 ```
 
 El elemento se nombra con etiquetas, atributos o clases escritas a mano, y no con las clases que inventa styled-components, que cambian al compilar. La prueba falla si encuentra algo que no está apuntado. Si algo apuntado en una lección ya no pasa, solo avisa: la línea sobra y se puede borrar. Las líneas de `shared.json` no avisan, porque ninguna lección usa todas las piezas.
+
+Lo apuntado es lo que pasa en el CI. En un equipo con otras fuentes instaladas los textos tienen otro ancho, y puede salirse de la pantalla algo más o algo menos.
