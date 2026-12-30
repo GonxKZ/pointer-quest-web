@@ -1,0 +1,46 @@
+import { lessons } from '..';
+import { searchLessons } from '../search';
+
+const idsOf = (query: string) => searchLessons(query).map((lesson) => lesson.id);
+
+test('without words it finds every lesson', () => {
+  expect(searchLessons('')).toEqual(lessons);
+  expect(searchLessons('   ')).toEqual(lessons);
+});
+
+test('"weak" finds every lesson whose title or description names weak_ptr', () => {
+  const about = lessons.filter(({ title, description }) =>
+    [title.es, title.en, description.es, description.en].some((text) => text.includes('weak_ptr')),
+  );
+  const found = idsOf('weak');
+
+  expect(about.length).toBeGreaterThan(3);
+  expect(found).toEqual(expect.arrayContaining(about.map((lesson) => lesson.id)));
+  expect(found).not.toContain(1);
+});
+
+test('capital letters and accents do not matter', () => {
+  expect(idsOf('ARITMETICA')).toContain(24);
+  expect(idsOf('aritmética')).toEqual(idsOf('aritmetica'));
+});
+
+test('it looks in both languages, whatever the one on the screen', () => {
+  expect(idsOf('alignment')).toContain(29);
+  expect(idsOf('alineación')).toContain(29);
+});
+
+test('with several words, the lesson has to have all of them', () => {
+  const found = idsOf('punteros opacos');
+  expect(found).toContain(94);
+  expect(found.length).toBeLessThan(idsOf('punteros').length);
+});
+
+test('a number finds the lesson that has it, not those that contain its digits', () => {
+  expect(idsOf('5')).toContain(5);
+  expect(idsOf('5')).not.toContain(15);
+  expect(idsOf('5')).not.toContain(50);
+});
+
+test('text that nobody wrote finds nothing', () => {
+  expect(searchLessons('xyzzy')).toEqual([]);
+});
