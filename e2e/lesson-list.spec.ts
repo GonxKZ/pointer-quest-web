@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { source as axeSource, type AxeResults } from 'axe-core';
+import axe, { type AxeResults } from 'axe-core';
 
 const main = (page: Page) => page.getByRole('main');
 const cards = (page: Page) => main(page).getByRole('list', { name: 'Lessons' }).locator('> li');
@@ -93,7 +93,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
     await page.goto('/lessons');
     await openTexts(page, 1);
 
-    await page.evaluate(axeSource);
+    await page.evaluate(axe.source);
     // What is inside <main> is the list. The element itself belongs to the frame of every page
     const { violations } = await page.evaluate<AxeResults>("axe.run('main > *')");
     expect(
