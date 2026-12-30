@@ -103,7 +103,8 @@ for (const path of ['/', '/lessons/1']) {
       }).toPass({ timeout: 30_000 });
     }
 
-    // The visit and one reload. If there were more, some would come in this time
+    // The visit and one reload. In a loop, the third would come in this time
+    await expect.poll(asked).toBe(2);
     await visit.waitForTimeout(3_000);
     expect(asked()).toBe(2);
   });
