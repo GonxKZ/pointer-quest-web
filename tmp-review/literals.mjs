@@ -6,6 +6,7 @@ import ts from 'typescript';
 const [before, after] = process.argv.slice(2);
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 1 << 28 });
 const files = git('ls-tree', '-r', '--name-only', after, 'src/lessons').trim().split('\n').filter((f) => /Lesson\d+_.*\.tsx$/.test(f));
+let fragments = 0;
 const read = (commit, file) => {
   const source = ts.createSourceFile(file, git('show', `${commit}:${file}`), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   const texts = [];
@@ -14,7 +15,11 @@ const read = (commit, file) => {
     const text3D = inText || (ts.isJsxElement(node) && node.openingElement.tagName.getText() === 'Text');
     if (ts.isStringLiteralLike(node) || ts.isJsxText(node) || ts.isTemplateLiteralToken(node)) {
       if (node.text.trim()) texts.push(`${text3D ? '3D ' : ''}${node.text}`);
-      if (/#include|std::|\bint\b.*;|template\s*</.test(node.text) && node.text.includes('\n')) code += node.text;
+      // A 3D text can name std:: too, and those do change
+      if (!ts.isJsxText(node) && !text3D && node.text.includes('\n') && /[;{}]/.test(node.text)) {
+        code += `${node.text}\0`;
+        fragments++;
+      }
     }
     ts.forEachChild(node, (child) => walk(child, text3D));
   })(source, false);
@@ -35,4 +40,5 @@ for (const file of files) {
   for (const text of come) process.stdout.write(`+ ${file.slice(12, 21)} ${JSON.stringify(text.slice(0, 160))}\n`);
 }
 process.stdout.write(`${files.length} lessons, ${changed} with some other text\n`);
+process.stdout.write(`${fragments / 2} fragments of code in each\n`);
 process.stdout.write(`C++ before ${hashes[0].digest('hex')}\nC++ after  ${hashes[1].digest('hex')}\n`);

@@ -57,6 +57,6 @@ for lesson in ("Lesson100_AdvancedPointerPatterns", "Lesson110_EnterpriseSystemD
     text = path.read_text(encoding="utf8")
     imports = text.rindex("\nimport ")
     end = text.index(";\n", imports) + 2
-    text = text[:end] + ("const Box = ((window as unknown as { mutant?: string }).mutant === 'no-styles' ? 'div' : LessonStyles) as typeof LessonStyles;\n") + text[end:]
+    text = text[:end] + ("const StyledBox = ((window as unknown as { mutant?: string }).mutant === 'no-styles' ? 'div' : LessonStyles) as typeof LessonStyles;\n") + text[end:]
     assert text.count("<LessonStyles ") == text.count("</LessonStyles>") == 1 and line in text
-    path.write_text(text.replace("<LessonStyles ", "<Box ").replace("</LessonStyles>", "</Box>"), encoding="utf8")
+    path.write_text(text.replace("<LessonStyles ", "<StyledBox ").replace("</LessonStyles>", "</StyledBox>"), encoding="utf8")
