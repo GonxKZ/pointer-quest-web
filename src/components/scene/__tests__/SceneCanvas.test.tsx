@@ -44,10 +44,10 @@ describe('SceneCanvas', () => {
 
   it('accepts what a canvas of fiber does', () => {
     const ref = { current: null as HTMLCanvasElement | null };
-    draw(<SceneCanvas ref={ref} label="A scene" data-testid="frame" style={{ color: 'red' }} />);
+    draw(<SceneCanvas ref={ref} label="A scene" data-testid="frame" style={{ width: '50%' }} />);
     expect(ref.current).toBe(screen.getByRole('img', { name: 'A scene' }));
     expect(ref.current).not.toHaveAttribute('aria-describedby');
-    expect(screen.getByTestId('frame')).toHaveStyle({ color: 'red' });
+    expect(screen.getByTestId('frame')).toHaveStyle({ width: '50%' });
   });
 
   it('leaves the wheel to the page, except to zoom with Ctrl', () => {
