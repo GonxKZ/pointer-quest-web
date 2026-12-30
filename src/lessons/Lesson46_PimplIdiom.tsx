@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import styled from 'styled-components';
 import { useFrame } from '@react-three/fiber';
+import LessonStyles from '../components/scene/LessonStyles';
 import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Line as DreiLine } from '@react-three/drei';
 import { THREE } from '../utils/three';
@@ -20,7 +21,6 @@ import {
   CanvasContainer,
   QuizContainer,
   ScoreDisplay,
-  BenefitsList,
   theme
 } from '../design-system';
 
@@ -461,7 +461,7 @@ int MyClass::getValue() const {
 
       <Description>
         <SectionTitle>🎁 Beneficios del PIMPL</SectionTitle>
-<BenefitsList>
+<LessonStyles className="benefits">
           <div className="benefit">
             <div className="icon">🚀
           </div>
@@ -491,7 +491,7 @@ int MyClass::getValue() const {
               Headers no incluyen librerías pesadas como Boost o Qt
             </div>
           </div>
-        </BenefitsList>
+        </LessonStyles>
 
         <SectionTitle>⚠️ Consideraciones Importantes</SectionTitle>
 <h5>1. El Destructor Debe Estar en .cpp:</h5>

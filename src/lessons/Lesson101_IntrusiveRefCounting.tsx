@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import LessonStyles from '../components/scene/LessonStyles';
 import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box, Sphere, Line } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
@@ -1332,7 +1333,7 @@ void run_performance_comparison() {
   ];
 
   return (
-    <div className="lesson-container">
+    <LessonStyles className="lesson-container">
       <h2>{state.language === 'en' ? 'Lesson 101: Advanced Intrusive Reference Counting' : 'Lección 101: Conteo de Referencias Intrusivo Avanzado'}</h2>
       
       <div className="visualization-container">
@@ -1445,6 +1446,6 @@ void run_performance_comparison() {
           </ul>
           </div>
       </div>
-    </div>
+    </LessonStyles>
   );
 }

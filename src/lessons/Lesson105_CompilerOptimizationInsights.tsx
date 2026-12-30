@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import LessonStyles from '../components/scene/LessonStyles';
 import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box, Sphere, Line, Cylinder, Cone } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
@@ -1857,7 +1858,7 @@ void demonstrate_compiler_assumptions_and_semantics() {
   ];
 
   return (
-    <div className="lesson-container">
+    <LessonStyles className="lesson-container">
       <h2>{state.language === 'en' ? 'Lesson 105: Compiler Optimization Insights' : 'Lección 105: Insights de Optimización del Compilador'}</h2>
       
       <div className="visualization-container">
@@ -2054,6 +2055,6 @@ void demonstrate_compiler_assumptions_and_semantics() {
           </div>
         </div>
       </div>
-    </div>
+    </LessonStyles>
   );
 }

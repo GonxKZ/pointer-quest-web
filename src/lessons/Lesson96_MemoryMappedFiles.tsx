@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import LessonStyles from '../components/scene/LessonStyles';
 import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
@@ -614,7 +615,7 @@ public:
   ];
 
   return (
-    <div className="lesson-container">
+    <LessonStyles className="lesson-container">
       <h2>{state.language === 'en' ? 'Lesson 96: Memory-Mapped Files' : 'Lección 96: Archivos Mapeados en Memoria'}</h2>
       
       <div className="visualization-container">
@@ -727,6 +728,6 @@ public:
           </ul>
           </div>
       </div>
-    </div>
+    </LessonStyles>
   );
 }

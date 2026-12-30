@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import LessonStyles from '../components/scene/LessonStyles';
 import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box, Sphere, Line } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
@@ -2067,7 +2068,7 @@ void future_features_demo() {
   ];
 
   return (
-    <div className="lesson-container">
+    <LessonStyles className="lesson-container">
       <h2>{state.language === 'en' ? 'Lesson 100: Advanced Pointer Patterns - C++ Mastery' : 'Lección 100: Patrones Avanzados de Punteros - Maestría en C++'}</h2>
       
       <div className="visualization-container">
@@ -2212,6 +2213,6 @@ void future_features_demo() {
           </p>
           </div>
       </div>
-    </div>
+    </LessonStyles>
   );
 }

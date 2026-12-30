@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
+import LessonStyles from '../components/scene/LessonStyles';
 import SceneCanvas from '../components/scene/SceneCanvas';
 import { Text, Box, Sphere, Cylinder } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
@@ -17,7 +18,6 @@ import {
   Title,
   Subtitle,
   Header,
-  MainContent,
   SystemControls,
   SystemButtons,
   SystemButton,
@@ -1716,7 +1716,7 @@ std::atomic<size_t> MemoryLeakDetector::total_freed_{0};
   };
 
   return (
-    <MainContent>
+    <LessonStyles className="lesson-container">
       <Header>
         <Title>{state.language === 'en' ? 'Lesson 110: Enterprise Patterns Capstone' : 'Lección 110: Capstone de Patrones Empresariales'}</Title>
         <Subtitle>
@@ -1914,7 +1914,7 @@ std::atomic<size_t> MemoryLeakDetector::total_freed_{0};
           </div>
           </div>
         </div>
-    </MainContent>
+    </LessonStyles>
   );
 };
 

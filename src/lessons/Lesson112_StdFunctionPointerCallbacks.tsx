@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
+import LessonStyles from '../components/scene/LessonStyles';
 import SceneCanvas from '../components/scene/SceneCanvas';
 import { Text, Box, Sphere, Cylinder, Line } from '@react-three/drei';
 import { THREE, Group } from '../utils/three';
@@ -1587,7 +1588,7 @@ public:
   };
 
   return (
-    <div className="lesson-container">
+    <LessonStyles className="lesson-container">
       <header className="lesson-header">
         <h1>{state.language === 'en' ? 'Lesson 112: std::function and Pointer Callbacks' : 'Lección 112: std::function y Callbacks con Punteros'}</h1>
         <p className="lesson-description">
@@ -1715,7 +1716,7 @@ public:
         </div>
       </div>
 
-    </div>
+    </LessonStyles>
   );
 };
 

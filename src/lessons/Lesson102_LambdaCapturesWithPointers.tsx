@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import LessonStyles from '../components/scene/LessonStyles';
 import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box, Sphere, Line } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
@@ -1546,7 +1547,7 @@ void demonstrate_memory_safety() {
   ];
 
   return (
-    <div className="lesson-container">
+    <LessonStyles className="lesson-container">
       <h2>{state.language === 'en' ? 'Lesson 102: Advanced Lambda Captures with Pointers' : 'Lección 102: Capturas Lambda Avanzadas con Punteros'}</h2>
       
       <div className="visualization-container">
@@ -1714,6 +1715,6 @@ void demonstrate_memory_safety() {
           </div>
         </div>
       </div>
-    </div>
+    </LessonStyles>
   );
 }

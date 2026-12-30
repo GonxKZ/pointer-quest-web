@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import LessonStyles from '../components/scene/LessonStyles';
 import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box, Sphere, Line } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
@@ -1393,7 +1394,7 @@ public:
   ];
 
   return (
-    <div className="lesson-container">
+    <LessonStyles className="lesson-container">
       <h2>{state.language === 'en' ? 'Lesson 99: Lock-Free Data Structures' : 'Lección 99: Estructuras de Datos Lock-Free'}</h2>
       
       <div className="visualization-container">
@@ -1506,6 +1507,6 @@ public:
           </ul>
           </div>
       </div>
-    </div>
+    </LessonStyles>
   );
 }

@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
+import LessonStyles from '../components/scene/LessonStyles';
 import SceneCanvas from '../components/scene/SceneCanvas';
 import { Text, Box, Sphere, Cylinder, Cone } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
@@ -1805,7 +1806,7 @@ public:
   };
 
   return (
-    <div className="lesson-container">
+    <LessonStyles className="lesson-container">
       <header className="lesson-header">
         <h1>{state.language === 'en' ? 'Lesson 114: Concurrency Patterns Advanced' : 'Lección 114: Patrones de Concurrencia Avanzados'}</h1>
         <p className="lesson-description">
@@ -1933,7 +1934,7 @@ public:
         </div>
       </div>
 
-    </div>
+    </LessonStyles>
   );
 };
 

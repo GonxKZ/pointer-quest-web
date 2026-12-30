@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import LessonStyles from '../components/scene/LessonStyles';
 import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box, Sphere, Line, Cylinder } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
@@ -1039,7 +1040,7 @@ void test_portable_allocation() {
   ];
 
   return (
-    <div className="lesson-container">
+    <LessonStyles className="lesson-container">
       <h2>{state.language === 'en' ? 'Lesson 104: Memory Alignment Mastery' : 'Lección 104: Dominio de Alineación de Memoria'}</h2>
       
       <div className="visualization-container">
@@ -1236,6 +1237,6 @@ void test_portable_allocation() {
           </div>
         </div>
       </div>
-    </div>
+    </LessonStyles>
   );
 }

@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import styled from 'styled-components';
 import { useFrame } from '@react-three/fiber';
+import LessonStyles from '../components/scene/LessonStyles';
 import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text } from '@react-three/drei';
 import { THREE } from '../utils/three';
@@ -21,7 +22,6 @@ import {
   QuizContainer,
   ScoreDisplay,
   ComparisonSelector,
-  PerformanceChart,
   theme
 } from '../design-system';
 
@@ -353,7 +353,7 @@ export default function Lesson43_MakeSharedPerformance({ onComplete, isCompleted
 ].join('\n')}
         `}</CodeBlock>
 
-        <PerformanceChart>
+        <LessonStyles className="bars">
           <div className="bar">
             <div className="label">shared_ptr(new T):
           </div>
@@ -367,7 +367,7 @@ export default function Lesson43_MakeSharedPerformance({ onComplete, isCompleted
               1 allocation + contiguous
             </div>
           </div>
-        </PerformanceChart>
+        </LessonStyles>
 
         <SectionTitle>🧠 Exception Safety</SectionTitle>
 <CodeBlock>{`

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import LessonStyles from '../components/scene/LessonStyles';
 import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box, Sphere } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
@@ -1075,7 +1076,7 @@ void production_example() {
   ];
 
   return (
-    <div className="lesson-container">
+    <LessonStyles className="lesson-container">
       <h2>{state.language === 'en' ? 'Lesson 98: Atomic Smart Pointers' : 'Lección 98: Punteros Inteligentes Atómicos'}</h2>
       
       <div className="visualization-container">
@@ -1188,6 +1189,6 @@ void production_example() {
           </ul>
           </div>
       </div>
-    </div>
+    </LessonStyles>
   );
 }

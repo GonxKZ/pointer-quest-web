@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import LessonStyles from '../components/scene/LessonStyles';
 import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box, Sphere, Cylinder, Cone } from '@react-three/drei';
 import { THREE } from '../utils/three';
@@ -2538,7 +2539,7 @@ void metaprogramming_demo() {
   ];
 
   return (
-    <div className="lesson-container">
+    <LessonStyles className="lesson-container">
       <h2>{state.language === 'en' ? 'Lesson 109: Modern C++ Features Integration' : 'Lección 109: Integración de Características Modernas de C++'}</h2>
       
       <div className="visualization-container">
@@ -2775,6 +2776,6 @@ void metaprogramming_demo() {
           </div>
         </div>
       </div>
-    </div>
+    </LessonStyles>
   );
 }

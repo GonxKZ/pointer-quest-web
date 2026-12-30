@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import LessonStyles from '../components/scene/LessonStyles';
 import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box, Sphere, Cylinder } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
@@ -1997,7 +1998,7 @@ void optimization_demo() {
   ];
 
   return (
-    <div className="lesson-container">
+    <LessonStyles className="lesson-container">
       <h2>{state.language === 'en' ? 'Lesson 108: Cross-Platform Considerations' : 'Lección 108: Consideraciones Multiplataforma'}</h2>
       
       <div className="visualization-container">
@@ -2124,6 +2125,6 @@ void optimization_demo() {
           </ul>
           </div>
       </div>
-    </div>
+    </LessonStyles>
   );
 }

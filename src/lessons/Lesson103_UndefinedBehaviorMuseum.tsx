@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import LessonStyles from '../components/scene/LessonStyles';
 import SceneCanvas from '../components/scene/SceneCanvas';
 import { OrbitControls, Text, Box, Sphere, Line } from '@react-three/drei';
 import { useApp } from '../context/AppContext';
@@ -2325,7 +2326,7 @@ void demonstrate_modern_implementation_ub() {
   ];
 
   return (
-    <div className="lesson-container">
+    <LessonStyles className="lesson-container">
       <h2>{state.language === 'en' ? 'Lesson 103: The Undefined Behavior Museum' : 'Lección 103: El Museo del Comportamiento Indefinido'}</h2>
       
       <div className="visualization-container">
@@ -2597,6 +2598,6 @@ void demonstrate_modern_implementation_ub() {
           </div>
         </div>
       </div>
-    </div>
+    </LessonStyles>
   );
 }
