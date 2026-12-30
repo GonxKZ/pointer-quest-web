@@ -62,8 +62,8 @@ const state = (progress: StudentProgressManager) => ({
   showAchievementNotification: progress.getAchievementNotice(),
   /** Why what is done now is not being stored, or null if it is. */
   storageProblem: progress.getProblem(),
-  /** Whether closing the page would lose something. */
-  hasUnsavedChanges: progress.hasUnsavedChanges(),
+  /** How many changes would be lost by closing the page. */
+  unsavedChanges: progress.getUnsavedChanges(),
 });
 
 type StudentProgressContextType = ReturnType<typeof actions> &
@@ -94,8 +94,8 @@ export function StudentProgressProvider({
   progress = studentProgress,
 }: StudentProgressProviderProps) {
   const version = useSyncExternalStore(progress.subscribe, progress.getVersion);
-  // Once closed, the notice comes back with the next change that cannot be stored
-  const [closedAt, setClosedAt] = useState(-1);
+  // How many changes were waiting when the notice was closed. It comes back when there are more
+  const [closedWith, setClosedWith] = useState(0);
 
   const functions = useMemo(() => actions(progress), [progress]);
   const value = useMemo(
@@ -103,15 +103,17 @@ export function StudentProgressProvider({
       ...functions,
       ...state(progress),
       version,
-      closeStorageNotice: () => setClosedAt(version),
+      closeStorageNotice: () => setClosedWith(progress.getUnsavedChanges()),
     }),
     [functions, progress, version],
   );
+  // Stored in the meantime, so the next one that is not will be the first again
+  if (value.unsavedChanges < closedWith) setClosedWith(value.unsavedChanges);
 
   return (
     <StudentProgressContext.Provider value={value}>
       {children}
-      {value.storageProblem && value.hasUnsavedChanges && closedAt < version && (
+      {value.storageProblem && value.unsavedChanges > closedWith && (
         <StorageNotice
           problem={value.storageProblem}
           onDownload={() => downloadProgress(value.exportProgress())}

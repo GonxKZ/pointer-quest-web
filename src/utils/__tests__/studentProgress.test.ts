@@ -561,7 +561,7 @@ describe('a storage that does not work', () => {
 
     await progress.recordLessonProgress(2, 90, 60, [], 'x'.repeat(1_000));
     expect(progress.getProblem()).toBe('full');
-    expect(progress.hasUnsavedChanges()).toBe(true);
+    expect(progress.getUnsavedChanges()).toBe(1);
     expect(lessons(progress)).toEqual([1, 2]);
     expect(stored()).toEqual(before);
 
@@ -572,7 +572,7 @@ describe('a storage that does not work', () => {
     restore();
     await progress.recordLessonProgress(3, 90, 60);
     expect(progress.getProblem()).toBeNull();
-    expect(progress.hasUnsavedChanges()).toBe(false);
+    expect(progress.getUnsavedChanges()).toBe(0);
     expect(lessons(open())).toEqual([1, 2, 3]);
   });
 
@@ -668,10 +668,10 @@ describe('backups', () => {
 
     expect(() => progress.createBackup()).toThrow('full');
     await progress.recordLessonProgress(2, 90, 60);
-    expect(progress.hasUnsavedChanges()).toBe(true);
+    expect(progress.getUnsavedChanges()).toBe(1);
 
     progress.deleteBackup(key);
-    expect(progress.hasUnsavedChanges()).toBe(false);
+    expect(progress.getUnsavedChanges()).toBe(0);
     expect(lessons(open())).toEqual([1, 2]);
   });
 });

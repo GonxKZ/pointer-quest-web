@@ -105,8 +105,8 @@ export class StudentProgressManager {
   /** Why what is done now is not being stored, or null if it is. */
   getProblem = (): storage.StorageProblem | null => this.problem;
 
-  /** Whether closing the page would lose something. */
-  hasUnsavedChanges = (): boolean => this.changes.length > 0;
+  /** How many changes would be lost by closing the page. */
+  getUnsavedChanges = (): number => this.changes.length;
 
   /** The pieces that could not be read, as they were written. */
   getDamaged = (): string[] => {

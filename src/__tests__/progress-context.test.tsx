@@ -205,6 +205,9 @@ describe('when nothing can be saved', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Close the notice' }));
     expect(screen.queryByRole('alert')).toBeNull();
+    // Nothing else is lost by closing the one of an achievement
+    dismiss();
+    expect(screen.queryByRole('alert')).toBeNull();
     // The next thing that is not saved is another reason to say it
     await complete(3);
     expect(screen.getByRole('alert')).toBeInTheDocument();
@@ -214,5 +217,19 @@ describe('when nothing can be saved', () => {
     expect(screen.queryByRole('alert')).toBeNull();
     const nextVisit = await study();
     expect(nextVisit.getAllProgress().map(({ lessonId }) => lessonId)).toEqual([1, 2, 3, 4]);
+  });
+
+  test('a closed notice comes back if there was room for a while and there is none again', async () => {
+    renderPage(<Panel />, await study());
+    const close = () => userEvent.click(screen.getByRole('button', { name: 'Close the notice' }));
+    const free = fillStorage();
+    await complete(1);
+    await close();
+    free();
+    await complete(2);
+
+    fillStorage();
+    await complete(3);
+    expect(screen.getByRole('alert')).toHaveTextContent('There is no room to save your progress');
   });
 });

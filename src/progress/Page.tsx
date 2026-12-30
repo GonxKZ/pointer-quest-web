@@ -132,7 +132,7 @@ interface PageProps {
 
 export function Page({ title, intro, children }: PageProps) {
   const { language } = useApp().state;
-  const { profile, storageProblem, hasUnsavedChanges, exportProgress, closeStorageNotice } =
+  const { profile, storageProblem, unsavedChanges, exportProgress, closeStorageNotice } =
     useStudentProgress();
 
   // It is explained here, so the floating one would only repeat it
@@ -152,7 +152,7 @@ export function Page({ title, intro, children }: PageProps) {
       {storageProblem && (
         <StorageNotice
           problem={storageProblem}
-          onDownload={hasUnsavedChanges ? () => downloadProgress(exportProgress()) : undefined}
+          onDownload={unsavedChanges > 0 ? () => downloadProgress(exportProgress()) : undefined}
         />
       )}
       {children}
