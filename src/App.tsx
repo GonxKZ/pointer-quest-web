@@ -7,7 +7,6 @@ import { StudentProgressProvider } from './context/StudentProgressContext';
 import AccessibilityProvider from './accessibility/AccessibilityManager';
 import LoadingSpinner from './components/LoadingSpinner';
 import ErrorBoundary from './components/ErrorBoundary';
-import PWAManager from './components/PWAComponents';
 import ThemeToggle from './components/ThemeToggle';
 import AccessibilityPanel from './components/AccessibilityPanel';
 import { useContrastValidation } from './utils/contrastChecker';
@@ -543,9 +542,6 @@ function AppContent() {
           />
         </Suspense>
       )}
-      
-      {/* PWA Components */}
-      <PWAManager />
       
       {/* Accessibility Panel */}
       <AccessibilityPanel />
