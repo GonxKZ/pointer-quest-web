@@ -1,0 +1,115 @@
+import { execFile } from 'node:child_process';
+import { access, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { promisify } from 'node:util';
+
+import prettier from 'prettier';
+
+import { findFragments } from './fragments.mjs';
+
+const LESSON_FILE = /^Lesson(\d+)_.*\.tsx$/;
+const LESSON_PATH = /^(?:src\/lessons\/Lesson|src\/catalog\/[^/]+\/|tools\/cpp\/lessons\/)(\d+)/;
+const TOOL_PATH = /^(?:tools\/cpp\/|\.github\/workflows\/cpp\.yml$)/;
+
+const folderOf = (number) => `tools/cpp/lessons/${String(number).padStart(3, '0')}`;
+
+export async function listLessons(root) {
+  const files = await readdir(path.join(root, 'src/lessons'));
+  const numbers = files.flatMap((file) => LESSON_FILE.exec(file)?.[1] ?? []).map(Number);
+  return [...new Set(numbers)].sort((a, b) => a - b);
+}
+
+/**
+ * Reads a lesson: its examples, what `expected.json` says of them and the programs next to it.
+ *
+ * `sources` are the files whose C++ is checked. `uncovered` are the ones that have C++ of the lesson
+ * and are not among them: `--update` adds them.
+ */
+export async function readLesson(root, number) {
+  const folder = folderOf(number);
+  const record = JSON.parse((await read(root, `${folder}/expected.json`)) ?? 'null');
+  const own = (await readdir(path.join(root, 'src/lessons')))
+    .filter((file) => Number(LESSON_FILE.exec(file)?.[1]) === number)
+    .map((file) => `src/lessons/${file}`);
+  const content = `src/catalog/content/${path.basename(folder)}.ts`;
+
+  const sources = record?.sources ?? own;
+  const others = [...own, content].filter((file) => !sources.includes(file));
+  return {
+    number,
+    folder,
+    sources,
+    missing: await filter(sources, async (file) => (await read(root, file)) === undefined),
+    uncovered: await filter(others, async (file) => (await fragmentsOf(root, [file])).length > 0),
+    entries: record?.examples ?? [],
+    fragments: await fragmentsOf(root, sources),
+    programs: await programsOf(root, folder),
+  };
+}
+
+async function fragmentsOf(root, files) {
+  const sources = await Promise.all(
+    files.map(async (file) => ({ file, source: (await read(root, file)) ?? '' })),
+  );
+  return findFragments(sources);
+}
+
+async function programsOf(root, folder) {
+  const files = await readdir(path.join(root, folder)).catch(() => []);
+  return Promise.all(
+    files
+      .filter((file) => file.endsWith('.cpp'))
+      .sort()
+      .map(async (file) => ({
+        file: `${folder}/${file}`,
+        source: await read(root, `${folder}/${file}`),
+      })),
+  );
+}
+
+export async function writeRecord(root, { folder, sources, missing, uncovered }, examples) {
+  const file = path.join(root, folder, 'expected.json');
+  const record = {
+    sources: [...sources.filter((source) => !missing.includes(source)), ...uncovered],
+    examples,
+  };
+  const style = await prettier.resolveConfig(file);
+  await mkdir(path.dirname(file), { recursive: true });
+  const text = JSON.stringify(record, null, 2);
+  await writeFile(file, await prettier.format(text, { ...style, parser: 'json' }));
+}
+
+/** The lessons that change since a commit, or all of them if it is the check itself that changes. */
+export async function changedLessons(root, commit) {
+  const git = async (...args) => {
+    const { stdout } = await promisify(execFile)('git', ['-C', root, ...args]);
+    return stdout.split('\n').filter(Boolean);
+  };
+  const files = [
+    ...(await git('diff', '--name-only', '--no-renames', commit, '--')),
+    ...(await git('ls-files', '--others', '--exclude-standard')),
+  ];
+  const all = await listLessons(root);
+  if (files.some((file) => TOOL_PATH.test(file) && !LESSON_PATH.test(file))) return all;
+
+  const changed = new Set(files.map((file) => Number(LESSON_PATH.exec(file)?.[1])));
+  return filter(all, async (number) => {
+    if (changed.has(number)) return true;
+    const record = JSON.parse((await read(root, `${folderOf(number)}/expected.json`)) ?? 'null');
+    return record?.sources.some((source) => files.includes(source)) ?? false;
+  });
+}
+
+async function filter(list, matches) {
+  const kept = await Promise.all(list.map(matches));
+  return list.filter((_, index) => kept[index]);
+}
+
+async function read(root, file) {
+  const full = path.join(root, file);
+  const exists = await access(full).then(
+    () => true,
+    () => false,
+  );
+  return exists ? readFile(full, 'utf8') : undefined;
+}
