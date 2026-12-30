@@ -45,4 +45,6 @@ What changes in each version, for whoever uses or develops the project. The form
 - The source maps are no longer published with the application.
 - npm scripts for Create React App, and two that only called `npm audit`: `eject`, `dev:clean`, `build:clean`, `audit-fix` and `security-check`.
 - npm scripts that never failed or never started: `doctor`, `analyze`, `audit:a11y`, `audit:a11y:full`, `audit:a11y:ci`, `test:a11y`, `test:a11y:watch` and `test:viz`.
+- Four checks that passed whatever they found: `test-accessibility.js`, `analyze-bundle.sh`, `scripts/accessibility-audit.js` and `scripts/doctor.js`.
+- The scripts of old migrations, and `config.json`, which nothing read. All these files are still in the `archive/pre-cleanup` tag.
 - 674 generated files that were in Git by mistake: the Rust build folder, old logs and the TypeScript cache.
