@@ -1,705 +1,366 @@
-/* eslint-disable no-console */
-/**
- * Student Progress Management System
- * Handles persistent storage of learning progress with offline support
- */
+import { reachedAchievements, type Achievement } from '../progress/achievements';
+import { PASS_SCORE } from '../progress/course';
+import { activity, courseStats, recentActivity, topicProgress } from '../progress/statistics';
+import * as storage from '../progress/storage';
+import type {
+  Activity,
+  CourseStats,
+  ExerciseProgress,
+  LessonProgress,
+  Profile,
+  ProgressData,
+  StudySession,
+  TopicProgress,
+} from '../progress/types';
+import {
+  exportFile,
+  lesson as checkLesson,
+  profile as checkProfile,
+  readExport,
+  session as checkSession,
+  type ExportFile,
+} from '../progress/validation';
 
-// Types
-export interface LessonProgress {
-  lessonId: number;
-  completed: boolean;
-  score: number;
-  timeSpent: number; // seconds
-  completedAt?: Date;
-  attempts: number;
-  exercises: ExerciseProgress[];
-  notes?: string;
-}
+export type { Achievement } from '../progress/achievements';
+export type { Backup, StorageProblem } from '../progress/storage';
+export type {
+  Activity,
+  Attempt,
+  CourseStats,
+  ExerciseProgress,
+  LessonProgress,
+  StudySession,
+  TopicProgress,
+} from '../progress/types';
 
-export interface ExerciseProgress {
-  exerciseId: string;
-  completed: boolean;
-  score: number;
-  attempts: number;
-  timeSpent: number;
-  solution?: string;
-  hints: string[];
-  completedAt?: Date;
-}
-
-export interface StudentProfile {
-  id: string;
-  name: string;
-  email?: string;
-  createdAt: Date;
-  lastActive: Date;
+export interface StudentProfile extends Profile {
   totalTimeSpent: number;
   lessonsCompleted: number;
   currentStreak: number;
   longestStreak: number;
   achievements: Achievement[];
-  preferences: StudentPreferences;
 }
 
-export interface Achievement {
-  id: string;
-  name: string;
-  description: string;
-  icon: string;
-  unlockedAt: Date;
-  type: 'completion' | 'streak' | 'speed' | 'perfect' | 'exploration';
-}
+type Change = (data: ProgressData) => ProgressData;
 
-export interface StudentPreferences {
-  theme: 'dark' | 'light' | 'auto';
-  difficulty: 'beginner' | 'intermediate' | 'advanced';
-  notifications: boolean;
-  soundEffects: boolean;
-  autoSave: boolean;
-  showHints: boolean;
-  codeStyle: 'compact' | 'verbose';
-}
+const nothing: ProgressData = { profile: null, progress: [], sessions: [] };
 
-export interface StudySession {
-  id: string;
-  startTime: Date;
-  endTime?: Date;
-  lessonIds: number[];
-  totalScore: number;
-  exercisesCompleted: number;
-  timeSpent: number;
-  notes?: string;
-}
-
-// Storage keys
-const STORAGE_KEYS = {
-  PROFILE: 'pq-student-profile',
-  PROGRESS: 'pq-lesson-progress',
-  SESSIONS: 'pq-study-sessions',
-  ACHIEVEMENTS: 'pq-achievements',
-  SETTINGS: 'pq-student-settings'
-} as const;
-
-// Default preferences
-const defaultPreferences: StudentPreferences = {
-  theme: 'auto',
-  difficulty: 'beginner',
-  notifications: true,
-  soundEffects: true,
-  autoSave: true,
-  showHints: true,
-  codeStyle: 'compact'
+/** The two records of a lesson in one. Nothing that was achieved is lost for repeating it. */
+const joinAttempts = (before: LessonProgress, after: LessonProgress): LessonProgress => {
+  const isBest = after.score !== null && (before.score === null || after.score >= before.score);
+  return {
+    lessonId: before.lessonId,
+    completed: before.completed || after.completed,
+    score: isBest ? after.score : before.score,
+    timeSpent: before.timeSpent + after.timeSpent,
+    completedAt: before.completedAt ?? after.completedAt,
+    attempts: before.attempts + after.attempts,
+    // They explain the score, so they go with the best one
+    exercises: isBest && after.exercises.length > 0 ? after.exercises : before.exercises,
+    notes: after.notes ?? before.notes,
+    history: [...before.history, ...after.history],
+  };
 };
 
 /**
- * Student Progress Manager
- * Handles all student progress tracking with persistent storage
+ * What the application knows about the student. Whoever shows it subscribes to the changes.
+ *
+ * Each change reads the storage again before writing, because another tab may have written in the
+ * meantime. Nothing is written unless there is a change.
  */
 export class StudentProgressManager {
-  private profile: StudentProfile | null = null;
-  private progress: Map<number, LessonProgress> = new Map();
-  private sessions: StudySession[] = [];
-  private currentSession: StudySession | null = null;
-  private saveTimeout: NodeJS.Timeout | null = null;
-  private syncQueue: Array<() => Promise<void>> = [];
+  /** The last thing that was read from the storage. */
+  private stored = nothing;
+  /** What has been done since, until the browser lets it be written. */
+  private changes: Change[] = [];
+  /** Both together, which is what the pages show. */
+  private data = nothing;
+  private problem: storage.StorageProblem | null = null;
+  /** The profile that is stored with the first change. Nobody has to fill anything in. */
+  private newProfile: Profile;
+  private session: StudySession | null = null;
+  /** Reached during this visit. */
+  private unlocked: Achievement[] = [];
+  private notices: Achievement[] = [];
+  private version = 0;
+  private listeners = new Set<() => void>();
 
-  constructor() {
-    this.loadData();
-    this.setupAutoSave();
-    this.setupBeforeUnload();
+  constructor(private readonly now = () => new Date()) {
+    this.newProfile = { name: '', createdAt: now() };
+    this.sync();
   }
 
-  /**
-   * Initialize or load student profile
-   */
-  async initializeProfile(name: string, email?: string): Promise<StudentProfile> {
-    const existingProfile = this.loadProfile();
-    
-    if (existingProfile) {
-      existingProfile.lastActive = new Date();
-      this.profile = existingProfile;
-    } else {
-      this.profile = {
-        id: this.generateId(),
-        name,
-        email,
-        createdAt: new Date(),
-        lastActive: new Date(),
-        totalTimeSpent: 0,
-        lessonsCompleted: 0,
-        currentStreak: 0,
-        longestStreak: 0,
-        achievements: [],
-        preferences: { ...defaultPreferences }
-      };
+  /** Calls the function after each change. It listens to the browser only while somebody is subscribed. */
+  subscribe = (listener: () => void): (() => void) => {
+    if (this.listeners.size === 0) {
+      window.addEventListener('storage', this.hearOtherTab);
+      window.addEventListener('pagehide', this.closePage);
+      // Nobody was listening until now, so something may have changed
+      this.sync();
+      this.version += 1;
     }
+    this.listeners.add(listener);
+    return () => {
+      this.listeners.delete(listener);
+      if (this.listeners.size > 0) return;
+      window.removeEventListener('storage', this.hearOtherTab);
+      window.removeEventListener('pagehide', this.closePage);
+    };
+  };
 
-    await this.saveProfile();
-    return this.profile;
-  }
+  /** Another number after each change. */
+  getVersion = (): number => this.version;
 
-  /**
-   * Get current student profile
-   */
-  getProfile(): StudentProfile | null {
-    return this.profile;
-  }
+  /** Why what is done now is not being stored, or null if it is. */
+  getProblem = (): storage.StorageProblem | null => this.problem;
 
-  /**
-   * Update student profile
-   */
-  async updateProfile(updates: Partial<StudentProfile>): Promise<void> {
-    if (!this.profile) return;
+  /** Whether closing the page would lose something. */
+  hasUnsavedChanges = (): boolean => this.changes.length > 0;
 
-    this.profile = { ...this.profile, ...updates };
-    await this.saveProfile();
-  }
+  /** The pieces that could not be read, as they were written. */
+  getDamaged = (): string[] => {
+    try {
+      return storage.damagedPieces();
+    } catch {
+      return [];
+    }
+  };
 
-  /**
-   * Start a new study session
-   */
-  startSession(): StudySession {
-    this.currentSession = {
-      id: this.generateId(),
-      startTime: new Date(),
+  getProfile = (): StudentProfile => {
+    const { completedLessons, totalTimeSpent, currentStreak, longestStreak } =
+      this.getProgressStats();
+    return {
+      ...(this.data.profile ?? this.newProfile),
+      totalTimeSpent,
+      lessonsCompleted: completedLessons,
+      currentStreak,
+      longestStreak,
+      achievements: this.getAchievements(),
+    };
+  };
+
+  /** Only fills it in the first time. To change it there is `updateProfile`. */
+  initializeProfile = async (name: string, email?: string): Promise<StudentProfile> => {
+    if (!this.getProfile().name) await this.updateProfile({ name, email });
+    return this.getProfile();
+  };
+
+  updateProfile = async (updates: Partial<Pick<Profile, 'name' | 'email'>>): Promise<void> => {
+    const update = (before: Profile | null) => checkProfile({ ...before, ...updates }, 'profile');
+    update(this.newProfile);
+    this.change((data) => ({ ...data, profile: update(data.profile) }));
+  };
+
+  getCurrentSession = (): StudySession | null => this.session;
+
+  startSession = (): StudySession => {
+    this.session = {
+      startTime: this.now(),
       lessonIds: [],
       totalScore: 0,
       exercisesCompleted: 0,
-      timeSpent: 0
+      timeSpent: 0,
     };
+    this.tell();
+    return this.session;
+  };
 
-    return this.currentSession;
-  }
+  endSession = async (notes?: string): Promise<StudySession | null> => {
+    if (!this.session) return null;
+    const endTime = this.now();
+    const milliseconds = endTime.getTime() - this.session.startTime.getTime();
+    const timeSpent = Math.max(0, Math.round(milliseconds / 1000));
+    const ended = checkSession({ ...this.session, endTime, timeSpent, notes }, 'session');
+    this.session = null;
+    this.change((data) => ({ ...data, sessions: [...data.sessions, ended] }));
+    return ended;
+  };
 
-  /**
-   * End current study session
-   */
-  async endSession(notes?: string): Promise<StudySession | null> {
-    if (!this.currentSession) return null;
-
-    this.currentSession.endTime = new Date();
-    this.currentSession.timeSpent = this.calculateSessionTime();
-    this.currentSession.notes = notes;
-
-    this.sessions.push(this.currentSession);
-    await this.saveSessions();
-
-    // Update profile stats
-    if (this.profile) {
-      this.profile.totalTimeSpent += this.currentSession.timeSpent;
-      this.profile.lastActive = new Date();
-      await this.saveProfile();
-    }
-
-    const session = this.currentSession;
-    this.currentSession = null;
-    return session;
-  }
-
-  /**
-   * Record lesson progress
-   */
-  async recordLessonProgress(
+  /** `score` is null when the lesson has no quiz: then finishing it is completing it. */
+  recordLessonProgress = async (
     lessonId: number,
-    score: number,
+    score: number | null,
     timeSpent: number,
     exercises: ExerciseProgress[] = [],
-    notes?: string
-  ): Promise<void> {
-    const existing = this.progress.get(lessonId);
-    const isFirstCompletion = !existing?.completed && score >= 70;
+    notes?: string,
+  ): Promise<void> => {
+    const at = this.now();
+    // The clock of the computer can go back in the middle of a lesson
+    const seconds = Math.max(0, Math.round(timeSpent));
+    const isPassed = score === null || score >= PASS_SCORE;
+    // The same check that will read it. What does not pass would be lost in the next visit
+    const attempt = checkLesson(
+      {
+        lessonId,
+        completed: isPassed,
+        score,
+        timeSpent: seconds,
+        completedAt: isPassed ? at : undefined,
+        attempts: 1,
+        exercises,
+        notes,
+        history: [{ at, score, timeSpent: seconds }],
+      },
+      'lesson',
+    );
 
-    const lessonProgress: LessonProgress = {
-      lessonId,
-      completed: score >= 70, // 70% threshold for completion
-      score: Math.max(existing?.score || 0, score),
-      timeSpent: (existing?.timeSpent || 0) + timeSpent,
-      attempts: (existing?.attempts || 0) + 1,
-      exercises,
-      notes,
-      completedAt: score >= 70 ? new Date() : existing?.completedAt
-    };
-
-    this.progress.set(lessonId, lessonProgress);
-
-    // Update current session
-    if (this.currentSession) {
-      if (!this.currentSession.lessonIds.includes(lessonId)) {
-        this.currentSession.lessonIds.push(lessonId);
-      }
-      this.currentSession.totalScore += score;
-      this.currentSession.exercisesCompleted += exercises.filter(e => e.completed).length;
-    }
-
-    // Update profile stats
-    if (this.profile && isFirstCompletion) {
-      this.profile.lessonsCompleted++;
-      this.updateStreak();
-      await this.checkAndUnlockAchievements(lessonProgress);
-    }
-
-    await this.saveProgress();
-    await this.saveProfile();
-  }
-
-  /**
-   * Get lesson progress
-   */
-  getLessonProgress(lessonId: number): LessonProgress | null {
-    return this.progress.get(lessonId) || null;
-  }
-
-  /**
-   * Get all progress
-   */
-  getAllProgress(): LessonProgress[] {
-    return Array.from(this.progress.values());
-  }
-
-  /**
-   * Get progress statistics
-   */
-  getProgressStats(): {
-    totalLessons: number;
-    completedLessons: number;
-    completionRate: number;
-    averageScore: number;
-    totalTimeSpent: number;
-    currentStreak: number;
-    longestStreak: number;
-  } {
-    const allProgress = this.getAllProgress();
-    const completed = allProgress.filter(p => p.completed);
-    
-    return {
-      totalLessons: allProgress.length,
-      completedLessons: completed.length,
-      completionRate: allProgress.length > 0 ? (completed.length / allProgress.length) * 100 : 0,
-      averageScore: completed.length > 0 ? completed.reduce((sum, p) => sum + p.score, 0) / completed.length : 0,
-      totalTimeSpent: this.profile?.totalTimeSpent || 0,
-      currentStreak: this.profile?.currentStreak || 0,
-      longestStreak: this.profile?.longestStreak || 0
-    };
-  }
-
-  /**
-   * Get topic progress (lessons 1-20 = basic, 21-40 = smart, etc.)
-   */
-  getTopicProgress(): Array<{
-    topic: string;
-    range: string;
-    completed: number;
-    total: number;
-    percentage: number;
-    averageScore: number;
-  }> {
-    const topics = [
-      { name: 'Basic Pointers', start: 1, end: 20 },
-      { name: 'Smart Pointers', start: 21, end: 40 },
-      { name: 'Memory Management', start: 41, end: 60 },
-      { name: 'Advanced/UB', start: 61, end: 80 },
-      { name: 'Atomic/Threading', start: 81, end: 100 },
-      { name: 'Performance', start: 101, end: 120 }
-    ];
-
-    return topics.map(topic => {
-      const topicProgress = this.getAllProgress().filter(
-        p => p.lessonId >= topic.start && p.lessonId <= topic.end
-      );
-      
-      const completed = topicProgress.filter(p => p.completed);
-      const total = topic.end - topic.start + 1;
-      
-      return {
-        topic: topic.name,
-        range: `${topic.start}-${topic.end}`,
-        completed: completed.length,
-        total,
-        percentage: (completed.length / total) * 100,
-        averageScore: completed.length > 0 
-          ? completed.reduce((sum, p) => sum + p.score, 0) / completed.length 
-          : 0
+    if (this.session)
+      this.session = {
+        ...this.session,
+        lessonIds: [...new Set([...this.session.lessonIds, lessonId])],
+        totalScore: this.session.totalScore + (score ?? 0),
+        exercisesCompleted:
+          this.session.exercisesCompleted + exercises.filter(({ completed }) => completed).length,
       };
+
+    this.change((data) => {
+      const before = data.progress.find((entry) => entry.lessonId === lessonId);
+      const progress = before
+        ? data.progress.map((entry) => (entry === before ? joinAttempts(before, attempt) : entry))
+        : [...data.progress, attempt];
+      return { ...data, progress };
     });
-  }
+  };
 
-  /**
-   * Get recent activity
-   */
-  getRecentActivity(days: number = 7): Array<{
-    date: Date;
-    lessonsCompleted: number;
-    timeSpent: number;
-    averageScore: number;
-  }> {
-    const cutoffDate = new Date();
-    cutoffDate.setDate(cutoffDate.getDate() - days);
+  getLessonProgress = (lessonId: number): LessonProgress | null =>
+    this.data.progress.find((entry) => entry.lessonId === lessonId) ?? null;
 
-    const recentProgress = this.getAllProgress().filter(
-      p => p.completedAt && p.completedAt >= cutoffDate
-    );
+  getAllProgress = (): LessonProgress[] => [...this.data.progress];
 
-    const activityMap = new Map<string, {
-      date: Date;
-      lessons: LessonProgress[];
-      timeSpent: number;
-    }>();
+  getProgressStats = (): CourseStats => courseStats(this.data.progress, this.now());
 
-    recentProgress.forEach(progress => {
-      if (!progress.completedAt) return;
-      
-      const dateKey = progress.completedAt.toDateString();
-      
-      if (!activityMap.has(dateKey)) {
-        activityMap.set(dateKey, {
-          date: progress.completedAt,
-          lessons: [],
-          timeSpent: 0
-        });
-      }
-      
-      const day = activityMap.get(dateKey)!;
-      day.lessons.push(progress);
-      day.timeSpent += progress.timeSpent;
-    });
+  getTopicProgress = (): TopicProgress[] => topicProgress(this.data.progress);
 
-    return Array.from(activityMap.values()).map(day => ({
-      date: day.date,
-      lessonsCompleted: day.lessons.length,
-      timeSpent: day.timeSpent,
-      averageScore: day.lessons.reduce((sum, l) => sum + l.score, 0) / day.lessons.length || 0
-    })).sort((a, b) => b.date.getTime() - a.date.getTime());
-  }
+  /** The days when something was done, from the most recent. */
+  getRecentActivity = (days = 7): Activity[] =>
+    recentActivity(this.data.progress, days, this.now());
 
-  /**
-   * Export progress data
-   */
-  exportProgress(): {
-    profile: StudentProfile | null;
-    progress: LessonProgress[];
-    sessions: StudySession[];
-    exportedAt: Date;
-  } {
-    return {
-      profile: this.profile,
-      progress: this.getAllProgress(),
-      sessions: this.sessions,
-      exportedAt: new Date()
-    };
-  }
+  /** What was done in each of the last periods of so many days, the ones with nothing included. */
+  getActivity = (periods: number, days = 1): Activity[] =>
+    activity(this.data.progress, periods, days, this.now());
 
-  /**
-   * Import progress data
-   */
-  async importProgress(data: ReturnType<typeof this.exportProgress>): Promise<void> {
-    if (data.profile) {
-      this.profile = data.profile;
-      await this.saveProfile();
-    }
+  getAchievements = (): Achievement[] => reachedAchievements(this.data.progress);
 
-    data.progress.forEach(progress => {
-      this.progress.set(progress.lessonId, progress);
-    });
-    await this.saveProgress();
+  getUnlockedAchievements = (): Achievement[] => this.unlocked;
 
-    this.sessions = data.sessions;
-    await this.saveSessions();
-  }
+  /** The one to show now. The next one waits until it is dismissed. */
+  getAchievementNotice = (): Achievement | null => this.notices[0] ?? null;
 
-  /**
-   * Clear all progress (with confirmation)
-   */
-  async clearAllProgress(): Promise<void> {
-    this.progress.clear();
-    this.sessions = [];
-    this.currentSession = null;
-    
-    if (this.profile) {
-      this.profile.lessonsCompleted = 0;
-      this.profile.currentStreak = 0;
-      this.profile.totalTimeSpent = 0;
-      this.profile.achievements = [];
-    }
+  dismissAchievementNotice = (): void => {
+    this.notices = this.notices.slice(1);
+    this.tell();
+  };
 
-    await this.saveAll();
-  }
+  exportProgress = (): ExportFile => exportFile(this.data, this.now());
 
-  /**
-   * Private: Load data from storage
-   */
-  private loadData(): void {
-    this.loadProfile();
-    this.loadProgress();
-    this.loadSessions();
-  }
+  /** Takes the place of everything. If the file is not valid or does not fit, it throws and nothing changes. */
+  importProgress = async (file: unknown): Promise<void> => this.replace(readExport(file));
 
-  private loadProfile(): StudentProfile | null {
+  createBackup = (): string => {
+    const key = storage.createBackup(this.exportProgress());
+    this.tell();
+    return key;
+  };
+
+  listBackups = (): storage.Backup[] => {
     try {
-      const stored = localStorage.getItem(STORAGE_KEYS.PROFILE);
-      if (stored) {
-        const profile = JSON.parse(stored);
-        // Convert date strings back to Date objects
-        profile.createdAt = new Date(profile.createdAt);
-        profile.lastActive = new Date(profile.lastActive);
-        profile.achievements = profile.achievements.map((a: any) => ({
-          ...a,
-          unlockedAt: new Date(a.unlockedAt)
-        }));
-        this.profile = profile;
-        return profile;
-      }
-    } catch (error) {
-      console.warn('[Progress] Failed to load profile:', error);
+      return storage.listBackups();
+    } catch {
+      return [];
     }
-    return null;
-  }
+  };
 
-  private loadProgress(): void {
+  restoreBackup = async (key: string): Promise<void> => this.replace(storage.readBackup(key));
+
+  deleteBackup = (key: string): void => {
+    storage.deleteBackup(key);
+    // There may be room now for what did not fit
+    this.sync();
+    this.tell();
+  };
+
+  /** Deletes the progress, the profile, the backups and the pieces that could not be read. */
+  clearAllProgress = async (): Promise<void> => {
+    this.forget();
     try {
-      const stored = localStorage.getItem(STORAGE_KEYS.PROGRESS);
-      if (stored) {
-        const progressArray: LessonProgress[] = JSON.parse(stored);
-        progressArray.forEach(progress => {
-          if (progress.completedAt) {
-            progress.completedAt = new Date(progress.completedAt);
-          }
-          progress.exercises.forEach(exercise => {
-            if (exercise.completedAt) {
-              exercise.completedAt = new Date(exercise.completedAt);
-            }
-          });
-          this.progress.set(progress.lessonId, progress);
-        });
-      }
-    } catch (error) {
-      console.warn('[Progress] Failed to load progress:', error);
+      storage.clear();
+    } finally {
+      this.sync();
+      this.tell();
     }
+  };
+
+  private change(change: Change): void {
+    this.sync();
+    const before = this.getAchievements().map(({ id }) => id);
+    const { newProfile } = this;
+    this.changes.push((data) => change({ ...data, profile: data.profile ?? newProfile }));
+    this.sync();
+    const reached = this.getAchievements().filter(({ id }) => !before.includes(id));
+    this.unlocked = [...this.unlocked, ...reached];
+    this.notices = [...this.notices, ...reached];
+    this.tell();
   }
 
-  private loadSessions(): void {
+  /** Reads the storage, adds what has been done since and tries to leave it written. */
+  private sync(): void {
+    const apply = () => this.changes.reduce((data, change) => change(data), this.stored);
     try {
-      const stored = localStorage.getItem(STORAGE_KEYS.SESSIONS);
-      if (stored) {
-        this.sessions = JSON.parse(stored).map((session: any) => ({
-          ...session,
-          startTime: new Date(session.startTime),
-          endTime: session.endTime ? new Date(session.endTime) : undefined
-        }));
-      }
+      this.stored = storage.load().data;
+      this.data = apply();
+      if (this.changes.length > 0) storage.save(this.data);
+      this.stored = this.data;
+      this.changes = [];
+      this.problem = null;
     } catch (error) {
-      console.warn('[Progress] Failed to load sessions:', error);
+      if (!(error instanceof storage.StorageError)) throw error;
+      this.problem = error.problem;
+      this.data = apply();
     }
   }
 
-  /**
-   * Private: Save data to storage
-   */
-  private async saveProfile(): Promise<void> {
-    if (!this.profile) return;
-    
+  private replace(data: ProgressData): void {
     try {
-      localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(this.profile));
+      storage.save(data);
     } catch (error) {
-      console.error('[Progress] Failed to save profile:', error);
-      await this.queueSync(() => this.saveProfile());
+      // With the storage forbidden nothing can be lost, and it is useful until the page is closed
+      const isBlocked = error instanceof storage.StorageError && error.problem === 'blocked';
+      if (!isBlocked) throw error;
     }
+    this.stored = data;
+    this.changes = [];
+    this.unlocked = [];
+    this.notices = [];
+    this.sync();
+    this.tell();
   }
 
-  private async saveProgress(): Promise<void> {
-    try {
-      const progressArray = Array.from(this.progress.values());
-      localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(progressArray));
-    } catch (error) {
-      console.error('[Progress] Failed to save progress:', error);
-      await this.queueSync(() => this.saveProgress());
-    }
+  private forget(): void {
+    this.stored = nothing;
+    this.changes = [];
+    this.session = null;
+    this.unlocked = [];
+    this.notices = [];
+    this.newProfile = { name: '', createdAt: this.now() };
   }
 
-  private async saveSessions(): Promise<void> {
-    try {
-      localStorage.setItem(STORAGE_KEYS.SESSIONS, JSON.stringify(this.sessions));
-    } catch (error) {
-      console.error('[Progress] Failed to save sessions:', error);
-      await this.queueSync(() => this.saveSessions());
-    }
-  }
+  private hearOtherTab = ({ key, newValue }: StorageEvent): void => {
+    // Without a key, somebody has emptied the whole storage
+    if (key !== null && !storage.isProgressKey(key)) return;
+    // Deleted in another tab: nothing of this one can bring it back
+    if (key === null || (storage.isMainKey(key) && newValue === null)) this.forget();
+    this.sync();
+    this.tell();
+  };
 
-  private async saveAll(): Promise<void> {
-    await Promise.all([
-      this.saveProfile(),
-      this.saveProgress(),
-      this.saveSessions()
-    ]);
-  }
+  private closePage = (): void => {
+    void this.endSession();
+  };
 
-  /**
-   * Private: Utilities
-   */
-  private generateId(): string {
-    return Math.random().toString(36).substr(2, 9) + Date.now().toString(36);
-  }
-
-  private calculateSessionTime(): number {
-    if (!this.currentSession) return 0;
-    
-    const now = new Date();
-    return Math.floor((now.getTime() - this.currentSession.startTime.getTime()) / 1000);
-  }
-
-  private updateStreak(): void {
-    if (!this.profile) return;
-
-    const today = new Date();
-    const yesterday = new Date(today);
-    yesterday.setDate(yesterday.getDate() - 1);
-
-    const recentActivity = this.getRecentActivity(2);
-    const todayActivity = recentActivity.find(a => 
-      a.date.toDateString() === today.toDateString()
-    );
-    const yesterdayActivity = recentActivity.find(a => 
-      a.date.toDateString() === yesterday.toDateString()
-    );
-
-    if (todayActivity && todayActivity.lessonsCompleted > 0) {
-      if (yesterdayActivity && yesterdayActivity.lessonsCompleted > 0) {
-        this.profile.currentStreak++;
-      } else {
-        this.profile.currentStreak = 1;
-      }
-      
-      this.profile.longestStreak = Math.max(
-        this.profile.longestStreak,
-        this.profile.currentStreak
-      );
-    }
-  }
-
-  private async checkAndUnlockAchievements(progress: LessonProgress): Promise<void> {
-    if (!this.profile) return;
-
-    const achievements: Achievement[] = [];
-    // const stats = this.getProgressStats();
-
-    // First lesson completed
-    if (this.profile.lessonsCompleted === 1) {
-      achievements.push({
-        id: 'first-lesson',
-        name: 'Getting Started',
-        description: 'Completed your first lesson',
-        icon: '🎯',
-        unlockedAt: new Date(),
-        type: 'completion'
-      });
-    }
-
-    // Perfect score
-    if (progress.score === 100) {
-      achievements.push({
-        id: 'perfect-score',
-        name: 'Perfection',
-        description: 'Scored 100% on a lesson',
-        icon: '💯',
-        unlockedAt: new Date(),
-        type: 'perfect'
-      });
-    }
-
-    // Milestone completions
-    const milestones = [5, 10, 25, 50, 100];
-    milestones.forEach(milestone => {
-      if (this.profile!.lessonsCompleted === milestone) {
-        achievements.push({
-          id: `milestone-${milestone}`,
-          name: `${milestone} Lessons`,
-          description: `Completed ${milestone} lessons`,
-          icon: milestone >= 50 ? '🏆' : milestone >= 25 ? '🥉' : milestone >= 10 ? '🥈' : '🏅',
-          unlockedAt: new Date(),
-          type: 'completion'
-        });
-      }
-    });
-
-    // Streak achievements
-    if (this.profile.currentStreak === 7) {
-      achievements.push({
-        id: 'week-streak',
-        name: 'Week Warrior',
-        description: 'Completed lessons for 7 days in a row',
-        icon: '🔥',
-        unlockedAt: new Date(),
-        type: 'streak'
-      });
-    }
-
-    // Add new achievements to profile
-    achievements.forEach(achievement => {
-      if (!this.profile!.achievements.some(a => a.id === achievement.id)) {
-        this.profile!.achievements.push(achievement);
-      }
-    });
-
-    if (achievements.length > 0) {
-      await this.saveProfile();
-      
-      // Notify about new achievements
-      achievements.forEach(achievement => {
-        this.notifyAchievement(achievement);
-      });
-    }
-  }
-
-  private notifyAchievement(achievement: Achievement): void {
-    // This could integrate with a notification system
-    console.log('🎉 Achievement unlocked:', achievement.name);
-    
-    // Could dispatch custom event for UI to handle
-    window.dispatchEvent(new CustomEvent('achievement-unlocked', {
-      detail: achievement
-    }));
-  }
-
-  private setupAutoSave(): void {
-    // Auto-save every 30 seconds
-    setInterval(() => {
-      this.saveAll();
-    }, 30000);
-  }
-
-  private setupBeforeUnload(): void {
-    window.addEventListener('beforeunload', () => {
-      if (this.currentSession) {
-        this.endSession('Session ended unexpectedly');
-      }
-      this.saveAll();
-    });
-  }
-
-  private async queueSync(syncFn: () => Promise<void>): Promise<void> {
-    this.syncQueue.push(syncFn);
-    // Process sync queue when back online
-    window.addEventListener('online', () => {
-      this.processSyncQueue();
-    });
-  }
-
-  private async processSyncQueue(): Promise<void> {
-    while (this.syncQueue.length > 0) {
-      const syncFn = this.syncQueue.shift();
-      if (syncFn) {
-        try {
-          await syncFn();
-        } catch (error) {
-          console.error('[Progress] Sync failed:', error);
-          // Re-queue on failure
-          this.syncQueue.unshift(syncFn);
-          break;
-        }
-      }
-    }
+  private tell(): void {
+    this.version += 1;
+    this.listeners.forEach((listener) => listener());
   }
 }
 
-// Singleton instance
 export const studentProgress = new StudentProgressManager();
-/* eslint-disable no-console */

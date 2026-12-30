@@ -1,338 +1,278 @@
-import React from 'react';
-import { Progress, Card, Badge, Metric } from '../design-system';
-import { useProgressStats, useAchievements, useStudySession } from '../hooks/useStudentProgress';
 import styled from 'styled-components';
+import { useApp } from '../context/AppContext';
+import { Progress } from '../design-system';
+import { useProgressStats, useStudentProgress } from '../hooks/useStudentProgress';
+import { ACHIEVEMENTS } from '../progress/achievements';
+import { TOPICS, TOTAL_LESSONS, topicName } from '../progress/course';
+import { Figures, MainLink, Muted, Page, Table, TextLink } from '../progress/Page';
+import { count, formatDate, formatNumber, formatTime } from '../progress/text';
 
-const DashboardContainer = styled.div`
+const WEEKLY_GOAL = 5;
+
+const texts = {
+  en: {
+    title: 'Your progress',
+    intro: 'It comes from the lessons that you have finished, and it is kept only in this browser.',
+    completed: (number: number) => `${number} of ${TOTAL_LESSONS} lessons completed`,
+    start: 'Start with lesson 1',
+    next: (id: number) => `Go on with lesson ${id}`,
+    finished: 'You have completed the whole course.',
+    figures: 'Figures',
+    averageScore: 'Average score',
+    noScores: 'No scores yet',
+    time: 'Time in lessons',
+    currentStreak: 'Current streak',
+    longestStreak: 'Longest streak',
+    days: count('day', 'days'),
+    lastWeek: 'Last seven days',
+    goal: (number: number) => `${number} of ${WEEKLY_GOAL} lessons`,
+    lessonsByDay: 'Lessons completed each day',
+    topics: 'Topics',
+    topic: 'Topic',
+    range: (range: string) => `Lessons ${range}`,
+    of: (completed: number, total: number) => `${completed} of ${total}`,
+    lessons: 'Your lessons',
+    noLessons:
+      'There is no lesson yet. Each one that you finish appears here with your best score.',
+    lesson: 'Lesson',
+    bestScore: 'Best score',
+    noQuiz: 'No quiz',
+    attempts: 'Attempts',
+    completedOn: 'Completed on',
+    notYet: 'Not yet',
+    achievements: 'Achievements',
+    noAchievements: 'The first one comes with your first lesson.',
+    allAchievements: 'See all the achievements',
+  },
+  es: {
+    title: 'Tu progreso',
+    intro: 'Sale de las lecciones que has terminado y se guarda solo en este navegador.',
+    completed: (number: number) => `${number} de ${TOTAL_LESSONS} lecciones completadas`,
+    start: 'Empezar por la lección 1',
+    next: (id: number) => `Seguir con la lección ${id}`,
+    finished: 'Has completado el curso entero.',
+    figures: 'Cifras',
+    averageScore: 'Nota media',
+    noScores: 'Aún sin notas',
+    time: 'Tiempo en lecciones',
+    currentStreak: 'Racha actual',
+    longestStreak: 'Racha más larga',
+    days: count('día', 'días'),
+    lastWeek: 'Últimos siete días',
+    goal: (number: number) => `${number} de ${WEEKLY_GOAL} lecciones`,
+    lessonsByDay: 'Lecciones completadas cada día',
+    topics: 'Temas',
+    topic: 'Tema',
+    range: (range: string) => `Lecciones ${range}`,
+    of: (completed: number, total: number) => `${completed} de ${total}`,
+    lessons: 'Tus lecciones',
+    noLessons: 'Todavía no hay ninguna. Cada una que termines aparece aquí con tu mejor nota.',
+    lesson: 'Lección',
+    bestScore: 'Mejor nota',
+    noQuiz: 'Sin cuestionario',
+    attempts: 'Intentos',
+    completedOn: 'Completada el',
+    notYet: 'Todavía no',
+    achievements: 'Logros',
+    noAchievements: 'El primero llega con tu primera lección.',
+    allAchievements: 'Ver todos los logros',
+  },
+};
+
+const Lead = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
-  padding: 1.5rem;
-`;
-
-const StatsGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 1rem;
-  margin-bottom: 1.5rem;
-`;
+  margin-top: 2rem;
 
-const TopicProgressContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-`;
-
-const TopicItem = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1rem;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-`;
-
-const TopicInfo = styled.div`
-  flex: 1;
-  
-  h4 {
-    margin: 0 0 0.5rem 0;
-    color: #00d4ff;
-    font-size: 1rem;
-  }
-  
   p {
-    margin: 0;
-    color: #b8c5d6;
-    font-size: 0.9rem;
+    font-size: clamp(1.25rem, 4vw, 1.75rem);
+    font-weight: 600;
   }
 `;
 
-const TopicProgress = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  min-width: 150px;
+const Columns = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 0 3rem;
 `;
 
-const ActivityGrid = styled.div`
+const Week = styled.ol`
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
-  margin: 1rem 0;
-`;
+  list-style: none;
+  text-align: center;
 
-const ActivityDay = styled.div<{ activity: number }>`
-  width: 30px;
-  height: 30px;
-  border-radius: 4px;
-  background: ${props => {
-    if (props.activity === 0) return 'rgba(255, 255, 255, 0.1)';
-    if (props.activity <= 2) return '#00ff8844';
-    if (props.activity <= 4) return '#00ff88aa';
-    return '#00ff88';
-  }};
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.7rem;
-  color: ${props => props.activity > 0 ? '#000' : '#666'};
-  position: relative;
-  cursor: pointer;
-  
-  &:hover {
-    transform: scale(1.1);
-    transition: transform 0.2s ease;
+  span {
+    display: block;
+    color: ${({ theme }) => theme.colors.text.secondary};
   }
 `;
 
-const SessionStatus = styled.div<{ isActive: boolean }>`
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1rem;
-  background: ${props => props.isActive 
-    ? 'linear-gradient(45deg, #00ff88, #00cc66)' 
-    : 'rgba(255, 255, 255, 0.1)'};
-  color: ${props => props.isActive ? '#000' : '#b8c5d6'};
-  border-radius: 8px;
-  font-weight: 500;
-  
-  &::before {
-    content: ${props => props.isActive ? '"🟢"' : '"⏸️"'};
+const Achievements = styled.ul`
+  display: grid;
+  gap: 0.75rem;
+
+  li {
+    display: flex;
+    gap: 0.75rem;
   }
 `;
 
-interface ProgressDashboardProps {
-  className?: string;
-}
-
-export function ProgressDashboard({ className }: ProgressDashboardProps) {
-  const { 
-    stats, 
-    topicProgress, 
-    recentActivity, 
-    getNextLessonRecommendation,
-    getWeeklyGoalProgress,
-    getStudyConsistency 
-  } = useProgressStats();
-  
-  const { achievements, hasUnviewedAchievements } = useAchievements();
-  const { isActive, sessionDuration, formatDuration } = useStudySession();
-
-  const weeklyGoal = getWeeklyGoalProgress(5);
-  const consistency = getStudyConsistency();
-  const nextLesson = getNextLessonRecommendation();
+export function ProgressDashboard() {
+  const { language } = useApp().state;
+  const text = texts[language];
+  const { getAllProgress, achievements } = useStudentProgress();
+  const { stats, topicProgress, lastWeek, completedThisWeek, nextLesson } = useProgressStats();
+  const lessons = getAllProgress().sort((one, other) => one.lessonId - other.lessonId);
+  const score = (average: number | null) =>
+    average === null ? '—' : formatNumber(average, language);
 
   return (
-    <div className={className}>
-      <DashboardContainer>
-        {/* Overview Stats */}
-        <Card title="📊 Resumen de Progreso">
-          <StatsGrid>
-            <Metric
-              label="Lecciones Completadas"
-              value={`${stats.completedLessons}/120`}
-              variant="primary"
-            />
-            <Metric
-              label="Tasa de Completado"
-              value={`${stats.completionRate.toFixed(1)}%`}
-              variant="success"
-            />
-            <Metric
-              label="Puntuación Promedio"
-              value={`${stats.averageScore.toFixed(1)}%`}
-              variant="info"
-            />
-            <Metric
-              label="Tiempo Total"
-              value={formatDuration(stats.totalTimeSpent)}
-              variant="secondary"
-            />
-          </StatsGrid>
-          
-          <Progress 
-            value={stats.completionRate} 
-            max={100} 
-            variant="primary"
-            label={`${stats.completedLessons} de 120 lecciones completadas`}
-          />
-        </Card>
-
-        {/* Study Session */}
-        <Card title="⏱️ Sesión de Estudio">
-          <SessionStatus isActive={isActive}>
-            {isActive ? (
-              <>
-                Sesión activa: {formatDuration(sessionDuration)}
-              </>
-            ) : (
-              'Sin sesión activa'
-            )}
-          </SessionStatus>
-          
-          <StatsGrid style={{ marginTop: '1rem' }}>
-            <Metric
-              label="Racha Actual"
-              value={`${stats.currentStreak} días`}
-              variant="warning"
-            />
-            <Metric
-              label="Racha Más Larga"
-              value={`${stats.longestStreak} días`}
-              variant="info"
-            />
-            <Metric
-              label="Consistencia"
-              value={`${consistency.consistency.toFixed(1)}%`}
-              variant="success"
-            />
-          </StatsGrid>
-        </Card>
-
-        {/* Weekly Goal */}
-        <Card title="🎯 Meta Semanal">
-          <div style={{ marginBottom: '1rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
-              <span>Progreso de la semana</span>
-              <span>{weeklyGoal.completed}/5 lecciones</span>
-            </div>
-            <Progress 
-              value={weeklyGoal.percentage} 
-              max={100} 
-              variant="success"
-            />
+    <Page title={text.title} intro={text.intro}>
+      <Lead>
+        <p>{text.completed(stats.completedLessons)}</p>
+        <Progress
+          value={stats.completedLessons}
+          max={TOTAL_LESSONS}
+          showLabel={false}
+          label={text.completed(stats.completedLessons)}
+        />
+        {nextLesson === null ? (
+          <Muted>{text.finished}</Muted>
+        ) : (
+          <div>
+            <MainLink to={`/lessons/${nextLesson}`}>
+              {lessons.length === 0 ? text.start : text.next(nextLesson)}
+            </MainLink>
           </div>
-          
-          {nextLesson <= 120 && (
-            <div style={{ padding: '1rem', background: 'rgba(0, 212, 255, 0.1)', borderRadius: '8px' }}>
-              <h4 style={{ margin: '0 0 0.5rem 0', color: '#00d4ff' }}>
-                📚 Próxima Lección Recomendada
-              </h4>
-              <p style={{ margin: 0, color: '#b8c5d6' }}>
-                Lección {nextLesson}
-              </p>
-            </div>
-          )}
-        </Card>
+        )}
+      </Lead>
 
-        {/* Topic Progress */}
-        <Card title="📖 Progreso por Temas" style={{ gridColumn: 'span 2' }}>
-          <TopicProgressContainer>
-            {topicProgress.map((topic, index) => (
-              <TopicItem key={index}>
-                <TopicInfo>
-                  <h4>{topic.topic}</h4>
-                  <p>Lecciones {topic.range}</p>
-                </TopicInfo>
-                <TopicProgress>
-                  <Progress 
-                    value={topic.percentage} 
-                    max={100} 
-                    variant="primary"
-                    size="small"
-                    style={{ width: '80px' }}
-                  />
-                  <div style={{ textAlign: 'right', minWidth: '60px' }}>
-                    <div style={{ color: '#00d4ff', fontWeight: 'bold' }}>
-                      {topic.completed}/{topic.total}
-                    </div>
-                    {topic.averageScore > 0 && (
-                      <div style={{ color: '#b8c5d6', fontSize: '0.8rem' }}>
-                        {topic.averageScore.toFixed(1)}% avg
-                      </div>
-                    )}
+      <section aria-labelledby="figures">
+        <h2 id="figures">{text.figures}</h2>
+        <Figures>
+          <div>
+            <dt>{text.averageScore}</dt>
+            <dd>{stats.averageScore === null ? text.noScores : score(stats.averageScore)}</dd>
+          </div>
+          <div>
+            <dt>{text.time}</dt>
+            <dd>{formatTime(stats.totalTimeSpent)}</dd>
+          </div>
+          <div>
+            <dt>{text.currentStreak}</dt>
+            <dd>{text.days(stats.currentStreak)}</dd>
+          </div>
+          <div>
+            <dt>{text.longestStreak}</dt>
+            <dd>{text.days(stats.longestStreak)}</dd>
+          </div>
+          <div>
+            <dt>{text.lastWeek}</dt>
+            <dd>{text.goal(completedThisWeek)}</dd>
+          </div>
+        </Figures>
+        <Week aria-label={text.lessonsByDay}>
+          {lastWeek.map(({ date, lessonsCompleted }) => (
+            <li key={date.getTime()}>
+              <span>{date.toLocaleDateString(language, { weekday: 'short' })}</span>
+              {lessonsCompleted}
+            </li>
+          ))}
+        </Week>
+      </section>
+
+      <Columns>
+        <section aria-labelledby="topics">
+          <h2 id="topics">{text.topics}</h2>
+          <Table>
+            <thead>
+              <tr>
+                <th scope="col">{text.topic}</th>
+                <th scope="col">{text.lessons}</th>
+                <th scope="col">{text.averageScore}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {topicProgress.map((topic) => (
+                <tr key={topic.topic}>
+                  <th scope="row">
+                    {topicName(topic.topic)[language]}
+                    <Muted as="div">{text.range(topic.range)}</Muted>
+                  </th>
+                  <td>
+                    {text.of(topic.completed, topic.total)}
+                    <Progress
+                      value={topic.completed}
+                      max={topic.total}
+                      showLabel={false}
+                      label={topicName(topic.topic)[language]}
+                    />
+                  </td>
+                  <td>{score(topic.averageScore)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </Table>
+        </section>
+
+        <section aria-labelledby="achievements">
+          <h2 id="achievements">{text.achievements}</h2>
+          {achievements.length === 0 && <Muted>{text.noAchievements}</Muted>}
+          <Achievements>
+            {achievements
+              .slice(-3)
+              .reverse()
+              .map(({ id, icon, name, unlockedAt }) => (
+                <li key={id}>
+                  <span aria-hidden>{icon}</span>
+                  <div>
+                    <strong>{name[language]}</strong>
+                    <Muted>{formatDate(unlockedAt, language)}</Muted>
                   </div>
-                </TopicProgress>
-              </TopicItem>
-            ))}
-          </TopicProgressContainer>
-        </Card>
-
-        {/* Recent Activity */}
-        <Card title="📅 Actividad Reciente">
-          <div style={{ marginBottom: '1rem', color: '#b8c5d6', fontSize: '0.9rem' }}>
-            Últimos 7 días
+                </li>
+              ))}
+          </Achievements>
+          <div>
+            <TextLink to="/achievements">{text.allAchievements}</TextLink>
           </div>
-          <ActivityGrid>
-            {recentActivity.slice(0, 7).map((day, index) => (
-              <ActivityDay 
-                key={index} 
-                activity={day.lessonsCompleted}
-                title={`${day.date.toLocaleDateString()}: ${day.lessonsCompleted} lecciones`}
-              >
-                {day.lessonsCompleted > 0 && day.lessonsCompleted}
-              </ActivityDay>
-            ))}
-          </ActivityGrid>
-          
-          <StatsGrid style={{ marginTop: '1rem' }}>
-            <Metric
-              label="Promedio/Día"
-              value={consistency.averageLessonsPerDay.toFixed(1)}
-              variant="info"
-            />
-            <Metric
-              label="Días Activos"
-              value={`${recentActivity.filter(d => d.lessonsCompleted > 0).length}/7`}
-              variant="success"
-            />
-          </StatsGrid>
-        </Card>
+        </section>
+      </Columns>
 
-        {/* Achievements */}
-        <Card title="🏆 Logros">
-          {hasUnviewedAchievements && (
-            <Badge variant="warning" style={{ marginBottom: '1rem' }}>
-              ¡Nuevos logros desbloqueados!
-            </Badge>
-          )}
-          
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', maxHeight: '300px', overflowY: 'auto' }}>
-            {achievements.length === 0 ? (
-              <div style={{ color: '#666', textAlign: 'center', padding: '2rem' }}>
-                ¡Completa tu primera lección para desbloquear logros!
-              </div>
-            ) : (
-              achievements.slice(-10).reverse().map((achievement, _index) => (
-                <div 
-                  key={achievement.id} 
-                  style={{ 
-                    display: 'flex', 
-                    alignItems: 'center', 
-                    gap: '1rem',
-                    padding: '0.75rem',
-                    background: 'rgba(255, 255, 255, 0.05)',
-                    borderRadius: '8px'
-                  }}
-                >
-                  <div style={{ fontSize: '1.5rem' }}>{achievement.icon}</div>
-                  <div style={{ flex: 1 }}>
-                    <div style={{ color: '#00d4ff', fontWeight: 'bold' }}>
-                      {achievement.name}
-                    </div>
-                    <div style={{ color: '#b8c5d6', fontSize: '0.9rem' }}>
-                      {achievement.description}
-                    </div>
-                  </div>
-                  <Badge variant="secondary" size="small">
-                    {achievement.type}
-                  </Badge>
-                </div>
-              ))
-            )}
-          </div>
-          
-          {achievements.length > 10 && (
-            <div style={{ color: '#666', textAlign: 'center', marginTop: '1rem', fontSize: '0.9rem' }}>
-              Mostrando los últimos 10 logros de {achievements.length}
-            </div>
-          )}
-        </Card>
-      </DashboardContainer>
-    </div>
+      <section aria-labelledby="lessons">
+        <h2 id="lessons">{text.lessons}</h2>
+        {lessons.length === 0 ? (
+          <Muted>{text.noLessons}</Muted>
+        ) : (
+          <Table>
+            <thead>
+              <tr>
+                <th scope="col">{text.lesson}</th>
+                <th scope="col">{text.bestScore}</th>
+                <th scope="col">{text.attempts}</th>
+                <th scope="col">{text.completedOn}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {lessons.map((lesson) => (
+                <tr key={lesson.lessonId}>
+                  <th scope="row">
+                    <TextLink to={`/lessons/${lesson.lessonId}`}>
+                      {text.lesson} {lesson.lessonId}
+                    </TextLink>
+                  </th>
+                  <td>{lesson.score === null ? text.noQuiz : score(lesson.score)}</td>
+                  <td>{lesson.attempts}</td>
+                  <td>
+                    {lesson.completedAt ? formatDate(lesson.completedAt, language) : text.notYet}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </Table>
+        )}
+      </section>
+    </Page>
   );
 }
 

@@ -1,527 +1,504 @@
-import React, { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import styled from 'styled-components';
-import { useDataManagement, useStudentProgress } from '../hooks/useStudentProgress';
-import { Card, Button, Progress } from '../design-system';
+import { useApp } from '../context/AppContext';
+import { useStudentProgress } from '../context/StudentProgressContext';
+import { Actions, Button, DangerButton } from '../progress/controls';
+import { download, downloadProgress, readText } from '../progress/files';
+import { Figures, Muted, Page } from '../progress/Page';
+import { StorageError } from '../progress/storage';
+import { count, formatDate, formatDateTime } from '../progress/text';
+import type { Language } from '../progress/types';
+import { DataError, readExport, readJson } from '../progress/validation';
+import type { Backup } from '../utils/studentProgress';
+import { Dialog } from './Dialog';
 
-const DataManagementContainer = styled.div`
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 2rem;
-  
-  h1 {
-    color: #00d4ff;
-    font-size: 2.5rem;
-    margin-bottom: 0.5rem;
-    text-shadow: 0 0 20px #00d4ff;
-  }
-  
-  h2 {
-    color: #00d4ff;
-    margin-bottom: 1rem;
-  }
-`;
+const lessonsEn = count('completed lesson', 'completed lessons');
+const lessonsEs = count('lección completada', 'lecciones completadas');
 
-const ActionSection = styled.div`
-  margin-bottom: 2rem;
-`;
+const texts = {
+  en: {
+    title: 'Your data',
+    intro:
+      'Your progress is kept only in this browser and in this device: nobody else receives it. If you delete the data of the browser it goes away, so keep a copy.',
+    stored: 'What is stored',
+    lessons: 'Completed lessons',
+    email: 'Email address',
+    since: 'Since',
 
-const ActionGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1rem;
-  margin: 1rem 0;
-`;
+    files: 'Copies in a file',
+    exportHelp: 'The file has everything, and works in any other browser or device.',
+    export: 'Download my progress',
+    importHelp: 'It takes the place of what you have now, and before that it is checked.',
+    chooseFile: 'Choose a file or drop it here',
+    imported: (number: number) =>
+      `${lessonsEn(number)} ${number === 1 ? 'has' : 'have'} been imported.`,
+    notImported: (name: string, reason: string) =>
+      `“${name}” was not imported: ${reason} Nothing has changed.`,
 
-const ActionCard = styled.div`
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 10px;
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  
-  h3 {
-    margin: 0 0 0.5rem 0;
-    color: #00d4ff;
-    font-size: 1.2rem;
-  }
-  
-  p {
-    margin: 0;
-    color: #b8c5d6;
-    font-size: 0.9rem;
-    flex: 1;
-  }
-`;
+    backups: 'Backups in this browser',
+    backupsHelp: 'They are quick to restore, but they go away with the data of the browser.',
+    noBackups: 'There are no backups.',
+    contents: lessonsEn,
+    backup: 'Make a backup',
+    backedUp: 'The backup has been made.',
+    notBackedUp: (reason: string) => `The backup could not be made: ${reason}`,
+    unreadable: 'It cannot be read',
+    restore: 'Restore',
+    restoreIt: (date: string) => `Restore the backup of ${date}`,
+    restored: (number: number) =>
+      `${lessonsEn(number)} ${number === 1 ? 'has' : 'have'} been restored.`,
+    notRestored: (reason: string) => `The backup was not restored: ${reason} Nothing has changed.`,
+    delete: 'Delete',
+    deleteIt: (date: string) => `Delete the backup of ${date}`,
+    deleted: 'The backup has been deleted.',
 
-const BackupList = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  max-height: 300px;
-  overflow-y: auto;
-`;
+    damaged: 'What could not be read',
+    damagedHelp:
+      'Some of what was stored is damaged. The rest of your progress is here, and that part is kept apart as it was, in case something can be recovered from it.',
+    downloadDamaged: 'Download what could not be read',
 
-const BackupItem = styled.div`
-  display: flex;
-  justify-content: between;
-  align-items: center;
-  padding: 1rem;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  
-  .backup-info {
-    flex: 1;
-    
-    .backup-name {
-      color: #00d4ff;
-      font-weight: bold;
-      margin-bottom: 0.25rem;
-    }
-    
-    .backup-details {
-      color: #b8c5d6;
-      font-size: 0.8rem;
-    }
-  }
-  
-  .backup-actions {
-    display: flex;
-    gap: 0.5rem;
-  }
-`;
+    clear: 'Delete everything',
+    clearHelp: 'The theme, the language and the accessibility settings are not touched.',
+    askClear: 'Delete everything…',
+    cleared: 'Everything has been deleted.',
+    notCleared: (reason: string) => `It could not be deleted: ${reason}`,
 
-const FileDropZone = styled.div<{ isDragOver: boolean }>`
-  border: 2px dashed ${props => props.isDragOver ? '#00d4ff' : 'rgba(0, 212, 255, 0.3)'};
-  border-radius: 10px;
-  padding: 2rem;
-  text-align: center;
-  background: ${props => props.isDragOver ? 'rgba(0, 212, 255, 0.1)' : 'rgba(255, 255, 255, 0.02)'};
-  transition: all 0.3s ease;
-  cursor: pointer;
-  
-  &:hover {
-    border-color: #00d4ff;
-    background: rgba(0, 212, 255, 0.05);
-  }
-  
-  input {
-    display: none;
-  }
-`;
+    cancel: 'Cancel',
+    replace: {
+      title: 'Replace your progress?',
+      detail: (now: number, then: number) =>
+        `You have ${lessonsEn(now)}, and what is stored will be replaced with the ${lessonsEn(then)} of this copy. If you may need it, download your progress first.`,
+      confirm: 'Replace',
+    },
+    deleteBackup: {
+      title: 'Delete this backup?',
+      detail: (date: string) => `It is the one of ${date}. It cannot be recovered.`,
+      confirm: 'Delete',
+    },
+    clearAll: {
+      title: 'Delete all your data?',
+      detail: 'This goes away from this browser and cannot be recovered:',
+      items: (completed: number, backups: number) => [
+        `your progress: ${lessonsEn(completed)} and their achievements`,
+        'your profile, with the name and the email address',
+        `${count('backup', 'backups')(backups)}, and any copy of data that could not be read`,
+      ],
+      confirm: 'Delete everything',
+    },
 
-const WarningCard = styled.div`
-  background: linear-gradient(135deg, rgba(255, 107, 107, 0.2), rgba(204, 68, 68, 0.2));
-  border: 1px solid #ff6b6b;
-  border-radius: 10px;
-  padding: 1.5rem;
-  margin: 1rem 0;
-  
-  h3 {
-    color: #ff6b6b;
-    margin: 0 0 1rem 0;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    
-    &::before {
-      content: '⚠️';
-    }
-  }
-  
-  p {
-    margin: 0;
-    color: #ffaaaa;
-  }
-`;
+    reasons: {
+      json: 'it is not a JSON file.',
+      version: (version: string) =>
+        `its version is ${version}, which this application cannot read.`,
+      changed: 'it is not as it was exported, so somebody has changed it or it is damaged.',
+      value: (path: string, expected: string) => `in “${path}” there should be ${expected}.`,
+      blocked: 'the browser does not let this page store anything.',
+      full: 'there is no room left in the browser.',
+      newer: 'your progress was saved by a newer version of the application. Reload the page.',
+      unknown: 'the browser could not read it.',
+    },
+  },
+  es: {
+    title: 'Tus datos',
+    intro:
+      'Tu progreso se guarda solo en este navegador y en este dispositivo: nadie más lo recibe. Si borras los datos del navegador desaparece, así que guarda una copia.',
+    stored: 'Qué hay guardado',
+    lessons: 'Lecciones completadas',
+    email: 'Correo',
+    since: 'Desde el',
 
-const ConfirmationModal = styled.div<{ show: boolean }>`
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.8);
-  display: ${props => props.show ? 'flex' : 'none'};
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-`;
+    files: 'Copias en un archivo',
+    exportHelp: 'El archivo lo lleva todo y sirve en cualquier otro navegador o dispositivo.',
+    export: 'Descargar mi progreso',
+    importHelp: 'Ocupa el lugar de lo que tienes ahora, y antes se comprueba.',
+    chooseFile: 'Elige un archivo o suéltalo aquí',
+    imported: (number: number) =>
+      number === 1
+        ? 'Se ha importado 1 lección completada.'
+        : `Se han importado ${lessonsEs(number)}.`,
+    notImported: (name: string, reason: string) =>
+      `«${name}» no se ha importado: ${reason} No ha cambiado nada.`,
 
-const ModalContent = styled.div`
-  background: linear-gradient(135deg, rgba(26, 26, 46, 0.95), rgba(22, 33, 62, 0.95));
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 15px;
-  padding: 2rem;
-  max-width: 500px;
-  width: 90%;
-  backdrop-filter: blur(10px);
-  
-  h3 {
-    color: #ff6b6b;
-    margin: 0 0 1rem 0;
-  }
-  
-  p {
-    color: #b8c5d6;
-    margin-bottom: 2rem;
-  }
-  
-  .modal-actions {
-    display: flex;
-    gap: 1rem;
-    justify-content: flex-end;
-  }
-`;
+    backups: 'Copias en este navegador',
+    backupsHelp: 'Se restauran enseguida, pero desaparecen con los datos del navegador.',
+    noBackups: 'No hay ninguna copia.',
+    contents: lessonsEs,
+    backup: 'Hacer una copia',
+    backedUp: 'La copia está hecha.',
+    notBackedUp: (reason: string) => `No se ha podido hacer la copia: ${reason}`,
+    unreadable: 'No se puede leer',
+    restore: 'Restaurar',
+    restoreIt: (date: string) => `Restaurar la copia del ${date}`,
+    restored: (number: number) =>
+      number === 1
+        ? 'Se ha restaurado 1 lección completada.'
+        : `Se han restaurado ${lessonsEs(number)}.`,
+    notRestored: (reason: string) => `La copia no se ha restaurado: ${reason} No ha cambiado nada.`,
+    delete: 'Eliminar',
+    deleteIt: (date: string) => `Eliminar la copia del ${date}`,
+    deleted: 'La copia se ha eliminado.',
 
-const StatusMessage = styled.div<{ type: 'success' | 'error' | 'info' }>`
-  padding: 1rem;
-  border-radius: 8px;
-  margin: 1rem 0;
-  background: ${props => 
-    props.type === 'success' ? 'rgba(0, 255, 136, 0.2)' :
-    props.type === 'error' ? 'rgba(255, 107, 107, 0.2)' :
-    'rgba(0, 212, 255, 0.2)'};
-  border: 1px solid ${props => 
-    props.type === 'success' ? '#00ff88' :
-    props.type === 'error' ? '#ff6b6b' :
-    '#00d4ff'};
-  color: ${props => 
-    props.type === 'success' ? '#00ff88' :
-    props.type === 'error' ? '#ff6b6b' :
-    '#00d4ff'};
-`;
+    damaged: 'Lo que no se ha podido leer',
+    damagedHelp:
+      'Una parte de lo que había guardado está dañada. El resto de tu progreso está aquí, y esa parte se conserva aparte tal como estaba, por si se puede recuperar algo.',
+    downloadDamaged: 'Descargar lo que no se ha podido leer',
 
-interface DataManagementProps {
-  className?: string;
+    clear: 'Eliminar todo',
+    clearHelp: 'El tema, el idioma y los ajustes de accesibilidad no se tocan.',
+    askClear: 'Eliminar todo…',
+    cleared: 'Se ha eliminado todo.',
+    notCleared: (reason: string) => `No se ha podido eliminar: ${reason}`,
+
+    cancel: 'Cancelar',
+    replace: {
+      title: '¿Sustituir tu progreso?',
+      detail: (now: number, then: number) =>
+        `Tienes ${lessonsEs(now)}, y lo que hay guardado se sustituirá por las ${lessonsEs(then)} de esta copia. Si puedes necesitarlo, descarga antes tu progreso.`,
+      confirm: 'Sustituir',
+    },
+    deleteBackup: {
+      title: '¿Eliminar esta copia?',
+      detail: (date: string) => `Es la del ${date}. No se podrá recuperar.`,
+      confirm: 'Eliminar',
+    },
+    clearAll: {
+      title: '¿Eliminar todos tus datos?',
+      detail: 'Desaparece de este navegador y no se podrá recuperar:',
+      items: (completed: number, backups: number) => [
+        `tu progreso: ${lessonsEs(completed)} y sus logros`,
+        'tu perfil, con el nombre y el correo',
+        `${count('copia', 'copias')(backups)}, y lo que se hubiera apartado por no poder leerse`,
+      ],
+      confirm: 'Eliminar todo',
+    },
+
+    reasons: {
+      json: 'no es un archivo JSON.',
+      version: (version: string) => `su versión es ${version}, y esta aplicación no la conoce.`,
+      changed: 'no está como se exportó, así que alguien lo ha cambiado o está dañado.',
+      value: (path: string, expected: string) => `en «${path}» tendría que haber ${expected}.`,
+      blocked: 'el navegador no deja que esta página guarde nada.',
+      full: 'no queda sitio en el navegador.',
+      newer: 'tu progreso lo guardó una versión más nueva de la aplicación. Recarga la página.',
+      unknown: 'el navegador no ha podido leerlo.',
+    },
+  },
+};
+
+/** Why something has not worked, in words. */
+function explain(error: unknown, language: Language): string {
+  const { reasons } = texts[language];
+  if (error instanceof StorageError) return reasons[error.problem];
+  if (!(error instanceof DataError)) return reasons.unknown;
+  const { reason } = error;
+  if (reason.kind === 'version') return reasons.version(String(reason.version));
+  if (reason.kind === 'value') return reasons.value(reason.path, reason.expected[language]);
+  return reasons[reason.kind];
 }
 
-export function DataManagement({ className }: DataManagementProps) {
+/** The input covers it whole, so a click, the keyboard and dropping a file work without any code. */
+const FileZone = styled.label`
+  position: relative;
+  padding: 2rem 1rem;
+  border: 2px dashed ${({ theme }) => theme.colors.text.secondary};
+  border-radius: ${({ theme }) => theme.borderRadius.md};
+  background: ${({ theme }) => theme.colors.background.surface};
+  text-align: center;
+
+  &:hover {
+    background: ${({ theme }) => theme.colors.background.hover};
+  }
+
+  &:focus-within {
+    outline: 3px solid ${({ theme }) => theme.colors.border.focus};
+    outline-offset: 2px;
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+`;
+
+const Backups = styled.ul`
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid ${({ theme }) => theme.colors.border.primary};
+  }
+`;
+
+const Items = styled.ul`
+  margin: 0.75rem 0;
+  padding-left: 1.25rem;
+`;
+
+const Confirm = styled(Actions)`
+  margin-top: 1.5rem;
+`;
+
+type Place = 'files' | 'backups' | 'clear';
+
+interface Question {
+  title: string;
+  detail: ReactNode;
+  confirm: string;
+  action: () => Promise<void> | void;
+}
+
+export default function DataManagement() {
+  const { language } = useApp().state;
+  const text = texts[language];
   const {
-    exportToFile,
-    importFromFile,
+    profile,
+    exportProgress,
+    importProgress,
     createBackup,
-    restoreFromBackup,
     listBackups,
-    clearAllProgress
-  } = useDataManagement();
+    restoreBackup,
+    deleteBackup,
+    clearAllProgress,
+    getAllProgress,
+    getDamaged,
+  } = useStudentProgress();
+  const [message, setMessage] = useState<{ place: Place; text: string } | null>(null);
+  const [question, setQuestion] = useState<Question | null>(null);
 
-  const { profile } = useStudentProgress();
-  
-  const [backups, setBackups] = useState(listBackups());
-  const [isDragOver, setIsDragOver] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
-  const [statusMessage, setStatusMessage] = useState<{
-    type: 'success' | 'error' | 'info';
-    message: string;
-  } | null>(null);
-  const [showConfirmModal, setShowConfirmModal] = useState(false);
-  const [confirmAction, setConfirmAction] = useState<() => void>(() => {});
+  const backups = listBackups();
+  const damaged = getDamaged();
+  const { lessonsCompleted } = profile;
 
-  const showStatus = (type: 'success' | 'error' | 'info', message: string) => {
-    setStatusMessage({ type, message });
-    setTimeout(() => setStatusMessage(null), 5000);
+  const say = (place: Place, words: string) => setMessage({ place, text: words });
+  const status = (place: Place) => <p role="status">{message?.place === place && message.text}</p>;
+
+  /** Replacing asks first, unless there is nothing to lose. */
+  const askToReplace = (lessons: number, action: Question['action']) => {
+    if (getAllProgress().length === 0) return action();
+    const { title, confirm, detail } = text.replace;
+    return setQuestion({ title, confirm, detail: detail(lessonsCompleted, lessons), action });
   };
 
-  const handleExport = async () => {
+  const importFile = async (file: File) => {
+    const fail = (error: unknown) =>
+      say('files', text.notImported(file.name, explain(error, language)));
     try {
-      exportToFile();
-      showStatus('success', 'Progreso exportado exitosamente');
+      const content = readJson(await readText(file));
+      const lessons = readExport(content).progress.filter(({ completed }) => completed).length;
+      await askToReplace(lessons, () =>
+        importProgress(content).then(() => say('files', text.imported(lessons)), fail),
+      );
     } catch (error) {
-      showStatus('error', 'Error al exportar el progreso');
+      fail(error);
     }
   };
 
-  const handleImportFile = async (file: File) => {
-    if (!file.name.endsWith('.json')) {
-      showStatus('error', 'Por favor selecciona un archivo JSON válido');
-      return;
-    }
-
-    setIsLoading(true);
-    try {
-      await importFromFile(file);
-      showStatus('success', 'Progreso importado exitosamente');
-    } catch (error) {
-      showStatus('error', `Error al importar: ${(error as Error).message}`);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const handleDrop = (e: React.DragEvent) => {
-    e.preventDefault();
-    setIsDragOver(false);
-    
-    const files = Array.from(e.dataTransfer.files);
-    if (files.length > 0) {
-      if (files[0]) handleImportFile(files[0]);
-    }
-  };
-
-  const handleCreateBackup = async () => {
+  const makeBackup = () => {
     try {
       createBackup();
-      setBackups(listBackups());
-      showStatus('success', 'Copia de seguridad creada exitosamente');
+      say('backups', text.backedUp);
     } catch (error) {
-      showStatus('error', `Error al crear copia: ${(error as Error).message}`);
+      say('backups', text.notBackedUp(explain(error, language)));
     }
   };
 
-  const handleRestoreBackup = async (backupKey: string) => {
-    setIsLoading(true);
-    try {
-      await restoreFromBackup(backupKey);
-      showStatus('success', 'Progreso restaurado exitosamente');
-    } catch (error) {
-      showStatus('error', `Error al restaurar: ${(error as Error).message}`);
-    } finally {
-      setIsLoading(false);
-    }
+  const askToRestore = ({ key, lessons }: Backup) =>
+    askToReplace(lessons ?? 0, () =>
+      restoreBackup(key).then(
+        () => say('backups', text.restored(lessons ?? 0)),
+        (error) => say('backups', text.notRestored(explain(error, language))),
+      ),
+    );
+
+  const askToDelete = ({ key, date }: Backup) => {
+    const { title, confirm, detail } = text.deleteBackup;
+    setQuestion({
+      title,
+      confirm,
+      detail: detail(formatDateTime(date, language)),
+      action: () => {
+        deleteBackup(key);
+        say('backups', text.deleted);
+      },
+    });
   };
 
-  const handleClearProgress = async () => {
-    setIsLoading(true);
-    try {
-      await clearAllProgress();
-      setBackups(listBackups());
-      showStatus('success', 'Todo el progreso ha sido eliminado');
-    } catch (error) {
-      showStatus('error', 'Error al eliminar el progreso');
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const confirmAndExecute = (action: () => void, _message: string) => {
-    setConfirmAction(() => action);
-    setShowConfirmModal(true);
+  const askToClear = () => {
+    const { title, confirm, detail, items } = text.clearAll;
+    setQuestion({
+      title,
+      confirm,
+      detail: (
+        <>
+          {detail}
+          <Items>
+            {items(lessonsCompleted, backups.length).map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </Items>
+        </>
+      ),
+      action: () =>
+        clearAllProgress().then(
+          () => say('clear', text.cleared),
+          (error) => say('clear', text.notCleared(explain(error, language))),
+        ),
+    });
   };
 
   return (
-    <div className={className}>
-      <DataManagementContainer>
-        <h1>🔧 Gestión de Datos</h1>
-        <p style={{ color: '#b8c5d6', marginBottom: '2rem' }}>
-          Gestiona tu progreso con herramientas de exportación, importación y respaldo
-        </p>
-
-        {statusMessage && (
-          <StatusMessage type={statusMessage.type}>
-            {statusMessage.message}
-          </StatusMessage>
-        )}
-
-        <ActionSection>
-          <h2>📤 Exportar e Importar</h2>
-          <ActionGrid>
-            <ActionCard>
-              <h3>Exportar Progreso</h3>
-              <p>Descarga tu progreso completo en formato JSON para respaldarlo o transferirlo a otro dispositivo.</p>
-              <Button variant="primary" onClick={handleExport} disabled={isLoading}>
-                📤 Exportar Datos
-              </Button>
-            </ActionCard>
-
-            <ActionCard>
-              <h3>Importar Progreso</h3>
-              <p>Carga un archivo de progreso previo para restaurar tu avance.</p>
-              
-              <FileDropZone
-                isDragOver={isDragOver}
-                onDragOver={(e) => {
-                  e.preventDefault();
-                  setIsDragOver(true);
-                }}
-                onDragLeave={() => setIsDragOver(false)}
-                onDrop={handleDrop}
-                onClick={() => document.getElementById('import-file')?.click()}
-              >
-                <input
-                  id="import-file"
-                  type="file"
-                  accept=".json"
-                  onChange={(e) => {
-                    const file = e.target.files?.[0];
-                    if (file) handleImportFile(file);
-                  }}
-                />
-                {isLoading ? (
-                  <>
-                    <div style={{ color: '#00d4ff', marginBottom: '1rem' }}>⏳ Importando...</div>
-                    <Progress value={50} max={100} variant="primary" />
-                  </>
-                ) : (
-                  <>
-                    <div style={{ color: '#00d4ff', marginBottom: '1rem' }}>
-                      {isDragOver ? '📁 Suelta el archivo aquí' : '📁 Arrastra o haz clic para subir'}
-                    </div>
-                    <div style={{ color: '#b8c5d6', fontSize: '0.9rem' }}>
-                      Formatos aceptados: JSON
-                    </div>
-                  </>
-                )}
-              </FileDropZone>
-            </ActionCard>
-          </ActionGrid>
-        </ActionSection>
-
-        <ActionSection>
-          <h2>💾 Copias de Seguridad Locales</h2>
-          <p style={{ color: '#b8c5d6', marginBottom: '1rem' }}>
-            Las copias se almacenan localmente en tu navegador y se pueden usar para restaurar tu progreso rápidamente.
-          </p>
-          
-          <div style={{ marginBottom: '1rem' }}>
-            <Button variant="secondary" onClick={handleCreateBackup} disabled={isLoading}>
-              💾 Crear Copia de Seguridad
-            </Button>
+    <Page title={text.title} intro={text.intro}>
+      <section aria-labelledby="stored">
+        <h2 id="stored">{text.stored}</h2>
+        <Figures>
+          <div>
+            <dt>{text.lessons}</dt>
+            <dd>{lessonsCompleted}</dd>
           </div>
-
-          {backups.length > 0 ? (
-            <Card title={`📦 Copias Disponibles (${backups.length})`}>
-              <BackupList>
-                {backups.map((backup) => (
-                  <BackupItem key={backup.key}>
-                    <div className="backup-info">
-                      <div className="backup-name">
-                        Respaldo - {backup.date.toLocaleDateString()}
-                      </div>
-                      <div className="backup-details">
-                        Creado: {backup.date.toLocaleString()} • 
-                        Perfil: {backup.profile || 'Sin nombre'}
-                      </div>
-                    </div>
-                    <div className="backup-actions">
-                      <Button 
-                        variant="success" 
-                        size="small"
-                        onClick={() => handleRestoreBackup(backup.key)}
-                        disabled={isLoading}
-                      >
-                        Restaurar
-                      </Button>
-                      <Button 
-                        variant="danger" 
-                        size="small"
-                        onClick={() => confirmAndExecute(
-                          () => {
-                            localStorage.removeItem(backup.key);
-                            setBackups(listBackups());
-                            showStatus('success', 'Copia de seguridad eliminada');
-                          },
-                          '¿Estás seguro de que quieres eliminar esta copia de seguridad?'
-                        )}
-                      >
-                        Eliminar
-                      </Button>
-                    </div>
-                  </BackupItem>
-                ))}
-              </BackupList>
-            </Card>
-          ) : (
-            <div style={{ 
-              textAlign: 'center', 
-              color: '#666', 
-              padding: '2rem',
-              background: 'rgba(255, 255, 255, 0.02)',
-              borderRadius: '8px',
-              border: '1px solid rgba(255, 255, 255, 0.1)'
-            }}>
-              No hay copias de seguridad disponibles
+          <div>
+            <dt>{text.since}</dt>
+            <dd>{formatDate(profile.createdAt, language)}</dd>
+          </div>
+          {profile.email && (
+            <div>
+              <dt>{text.email}</dt>
+              <dd>{profile.email}</dd>
             </div>
           )}
-        </ActionSection>
+        </Figures>
+      </section>
 
-        <ActionSection>
-          <h2>⚠️ Zona Peligrosa</h2>
-          <WarningCard>
-            <h3>Eliminar Todo el Progreso</h3>
-            <p>
-              Esta acción eliminará permanentemente todo tu progreso, incluyendo lecciones completadas, 
-              logros, estadísticas y configuraciones. Esta acción no se puede deshacer.
-            </p>
-            <div style={{ marginTop: '1rem' }}>
-              <Button 
-                variant="danger"
-                onClick={() => confirmAndExecute(
-                  handleClearProgress,
-                  '¿Estás COMPLETAMENTE seguro de que quieres eliminar TODO tu progreso? Esta acción no se puede deshacer.'
-                )}
-                disabled={isLoading}
-              >
-                🗑️ Eliminar Todo el Progreso
-              </Button>
-            </div>
-          </WarningCard>
-        </ActionSection>
+      <section aria-labelledby="files">
+        <h2 id="files">{text.files}</h2>
+        <Muted>{text.exportHelp}</Muted>
+        <Actions>
+          <Button type="button" onClick={() => downloadProgress(exportProgress())}>
+            {text.export}
+          </Button>
+        </Actions>
+        <Muted id="import-help">{text.importHelp}</Muted>
+        <FileZone>
+          {text.chooseFile}
+          <input
+            id="import-file"
+            type="file"
+            accept=".json,application/json"
+            aria-describedby="import-help"
+            onChange={({ target }) => {
+              const file = target.files?.[0];
+              if (file) void importFile(file);
+              // Otherwise choosing the same file again would not say anything
+              target.value = '';
+            }}
+          />
+        </FileZone>
+        {status('files')}
+      </section>
 
-        {/* Summary Card */}
-        {profile && (
-          <Card title="📊 Resumen de Datos">
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
-              <div>
-                <strong style={{ color: '#00d4ff' }}>Perfil:</strong>
-                <div style={{ color: '#b8c5d6' }}>{profile.name}</div>
-              </div>
-              <div>
-                <strong style={{ color: '#00d4ff' }}>Creado:</strong>
-                <div style={{ color: '#b8c5d6' }}>{profile.createdAt.toLocaleDateString()}</div>
-              </div>
-              <div>
-                <strong style={{ color: '#00d4ff' }}>Lecciones:</strong>
-                <div style={{ color: '#b8c5d6' }}>{profile.lessonsCompleted}</div>
-              </div>
-              <div>
-                <strong style={{ color: '#00d4ff' }}>Tiempo:</strong>
-                <div style={{ color: '#b8c5d6' }}>{Math.floor(profile.totalTimeSpent / 3600)}h</div>
-              </div>
-              <div>
-                <strong style={{ color: '#00d4ff' }}>Logros:</strong>
-                <div style={{ color: '#b8c5d6' }}>{profile.achievements.length}</div>
-              </div>
-              <div>
-                <strong style={{ color: '#00d4ff' }}>Racha:</strong>
-                <div style={{ color: '#b8c5d6' }}>{profile.currentStreak} días</div>
-              </div>
-            </div>
-          </Card>
+      <section aria-labelledby="backups">
+        <h2 id="backups">{text.backups}</h2>
+        <Muted>{text.backupsHelp}</Muted>
+        <Actions>
+          <Button type="button" onClick={makeBackup}>
+            {text.backup}
+          </Button>
+        </Actions>
+        {status('backups')}
+        {backups.length === 0 ? (
+          <p>{text.noBackups}</p>
+        ) : (
+          <Backups>
+            {backups.map((backup) => {
+              const date = formatDateTime(backup.date, language);
+              return (
+                <li key={backup.key}>
+                  <div>
+                    {date}
+                    <Muted>
+                      {backup.lessons === null ? text.unreadable : text.contents(backup.lessons)}
+                      {backup.profile && `, ${backup.profile}`}
+                    </Muted>
+                  </div>
+                  <Actions>
+                    {backup.lessons !== null && (
+                      <Button
+                        type="button"
+                        aria-label={text.restoreIt(date)}
+                        onClick={() => askToRestore(backup)}
+                      >
+                        {text.restore}
+                      </Button>
+                    )}
+                    <DangerButton
+                      type="button"
+                      aria-label={text.deleteIt(date)}
+                      onClick={() => askToDelete(backup)}
+                    >
+                      {text.delete}
+                    </DangerButton>
+                  </Actions>
+                </li>
+              );
+            })}
+          </Backups>
         )}
+      </section>
 
-        {/* Confirmation Modal */}
-        <ConfirmationModal show={showConfirmModal}>
-          <ModalContent>
-            <h3>Confirmar Acción</h3>
-            <p>
-              ¿Estás seguro de que quieres realizar esta acción? 
-              Algunos cambios no se pueden deshacer.
-            </p>
-            <div className="modal-actions">
-              <Button 
-                variant="secondary" 
-                onClick={() => setShowConfirmModal(false)}
-              >
-                Cancelar
-              </Button>
-              <Button 
-                variant="danger"
-                onClick={() => {
-                  confirmAction();
-                  setShowConfirmModal(false);
-                }}
-              >
-                Confirmar
-              </Button>
-            </div>
-          </ModalContent>
-        </ConfirmationModal>
-      </DataManagementContainer>
-    </div>
+      {damaged.length > 0 && (
+        <section aria-labelledby="damaged">
+          <h2 id="damaged">{text.damaged}</h2>
+          <p>{text.damagedHelp}</p>
+          <Actions>
+            <Button
+              type="button"
+              onClick={() => download('pointer-quest-damaged.txt', damaged.join('\n'))}
+            >
+              {text.downloadDamaged}
+            </Button>
+          </Actions>
+        </section>
+      )}
+
+      <section aria-labelledby="clear">
+        <h2 id="clear">{text.clear}</h2>
+        <Muted>{text.clearHelp}</Muted>
+        <Actions>
+          <DangerButton type="button" onClick={askToClear}>
+            {text.askClear}
+          </DangerButton>
+        </Actions>
+        {status('clear')}
+      </section>
+
+      <Dialog
+        title={question?.title ?? ''}
+        isOpen={question !== null}
+        onClose={() => setQuestion(null)}
+      >
+        <div>{question?.detail}</div>
+        <Confirm>
+          <Button type="button" onClick={() => setQuestion(null)}>
+            {text.cancel}
+          </Button>
+          <DangerButton
+            type="button"
+            onClick={() => {
+              setQuestion(null);
+              void question?.action();
+            }}
+          >
+            {question?.confirm}
+          </DangerButton>
+        </Confirm>
+      </Dialog>
+    </Page>
   );
 }
-
-export default DataManagement;

@@ -1,75 +1,78 @@
-import React, { createContext, useContext, useEffect, ReactNode } from 'react';
 import {
-  StudentProfile,
-  LessonProgress,
-  StudySession,
+  createContext,
+  useContext,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from 'react';
+import StorageNotice from '../progress/StorageNotice';
+import { downloadProgress } from '../progress/files';
+import { StudentProgressManager, studentProgress } from '../utils/studentProgress';
+
+export { studentProgress } from '../utils/studentProgress';
+export type {
   Achievement,
-  studentProgress
+  ExerciseProgress,
+  LessonProgress,
+  StudentProfile,
+  StudySession,
 } from '../utils/studentProgress';
 
-interface StudentProgressContextType {
-  // Changes whenever something is recorded
-  version: number;
+/** The functions are always the same ones, so an effect can depend on them. */
+const actions = (progress: StudentProgressManager) => ({
+  // Profile
+  initializeProfile: progress.initializeProfile,
+  updateProfile: progress.updateProfile,
 
-  // Profile management
-  profile: StudentProfile | null;
-  initializeProfile: (name: string, email?: string) => Promise<StudentProfile>;
-  updateProfile: (updates: Partial<StudentProfile>) => Promise<void>;
+  // Study session
+  startSession: progress.startSession,
+  endSession: progress.endSession,
 
-  // Session management
-  currentSession: StudySession | null;
-  startSession: () => StudySession;
-  endSession: (notes?: string) => Promise<StudySession | null>;
+  // Lessons
+  recordLessonProgress: progress.recordLessonProgress,
+  getLessonProgress: progress.getLessonProgress,
+  getAllProgress: progress.getAllProgress,
 
-  // Progress tracking
-  recordLessonProgress: (
-    lessonId: number,
-    score: number,
-    timeSpent: number,
-    exercises?: any[],
-    notes?: string
-  ) => Promise<void>;
-  getLessonProgress: (lessonId: number) => LessonProgress | null;
-  getAllProgress: () => LessonProgress[];
+  // What comes out of the lessons
+  getProgressStats: progress.getProgressStats,
+  getTopicProgress: progress.getTopicProgress,
+  getRecentActivity: progress.getRecentActivity,
+  getActivity: progress.getActivity,
 
-  // Statistics and analytics
-  getProgressStats: () => {
-    totalLessons: number;
-    completedLessons: number;
-    completionRate: number;
-    averageScore: number;
-    totalTimeSpent: number;
-    currentStreak: number;
-    longestStreak: number;
+  // Files and backups
+  exportProgress: progress.exportProgress,
+  importProgress: progress.importProgress,
+  createBackup: progress.createBackup,
+  listBackups: progress.listBackups,
+  restoreBackup: progress.restoreBackup,
+  deleteBackup: progress.deleteBackup,
+  clearAllProgress: progress.clearAllProgress,
+  getDamaged: progress.getDamaged,
+
+  dismissAchievementNotification: progress.dismissAchievementNotice,
+});
+
+const state = (progress: StudentProgressManager) => ({
+  profile: progress.getProfile(),
+  currentSession: progress.getCurrentSession(),
+  achievements: progress.getAchievements(),
+  /** Only the ones of this visit. */
+  unlockedAchievements: progress.getUnlockedAchievements(),
+  showAchievementNotification: progress.getAchievementNotice(),
+  /** Why what is done now is not being stored, or null if it is. */
+  storageProblem: progress.getProblem(),
+  /** Whether closing the page would lose something. */
+  hasUnsavedChanges: progress.hasUnsavedChanges(),
+});
+
+type StudentProgressContextType = ReturnType<typeof actions> &
+  ReturnType<typeof state> & {
+    /** Another number after each change. What the functions return does not change without it. */
+    version: number;
+    /** For the page that already explains the problem, so that it is not said twice. */
+    closeStorageNotice: () => void;
   };
-  getTopicProgress: () => Array<{
-    topic: string;
-    range: string;
-    completed: number;
-    total: number;
-    percentage: number;
-    averageScore: number;
-  }>;
-  getRecentActivity: (days?: number) => Array<{
-    date: Date;
-    lessonsCompleted: number;
-    timeSpent: number;
-    averageScore: number;
-  }>;
-
-  // Data management
-  exportProgress: () => ReturnType<typeof studentProgress.exportProgress>;
-  importProgress: (data: ReturnType<typeof studentProgress.exportProgress>) => Promise<void>;
-  clearAllProgress: () => Promise<void>;
-
-  // Achievement system
-  achievements: Achievement[];
-  unlockedAchievements: Achievement[];
-  
-  // UI State
-  showAchievementNotification: Achievement | null;
-  dismissAchievementNotification: () => void;
-}
 
 const StudentProgressContext = createContext<StudentProgressContextType | undefined>(undefined);
 
@@ -83,181 +86,38 @@ export function useStudentProgress() {
 
 interface StudentProgressProviderProps {
   children: ReactNode;
+  progress?: StudentProgressManager;
 }
 
-// Export everything needed from this module
-export { studentProgress } from '../utils/studentProgress';
-export type {
-  StudentProfile,
-  LessonProgress,
-  StudySession,
-  Achievement,
-  StudentPreferences,
-  ExerciseProgress
-} from '../utils/studentProgress';
+export function StudentProgressProvider({
+  children,
+  progress = studentProgress,
+}: StudentProgressProviderProps) {
+  const version = useSyncExternalStore(progress.subscribe, progress.getVersion);
+  // Once closed, the notice comes back with the next change that cannot be stored
+  const [closedAt, setClosedAt] = useState(-1);
 
-// Out of the provider so that they are always the same functions: effects depend on them
-const getLessonProgress = (lessonId: number): LessonProgress | null => {
-  return studentProgress.getLessonProgress(lessonId);
-};
-
-const getAllProgress = (): LessonProgress[] => {
-  return studentProgress.getAllProgress();
-};
-
-const getProgressStats = () => {
-  return studentProgress.getProgressStats();
-};
-
-const getTopicProgress = () => {
-  return studentProgress.getTopicProgress();
-};
-
-const getRecentActivity = (days: number = 7) => {
-  return studentProgress.getRecentActivity(days);
-};
-
-export function StudentProgressProvider({ children }: StudentProgressProviderProps) {
-  const [version, increaseVersion] = React.useReducer((current: number) => current + 1, 0);
-  const [profile, setProfile] = React.useState<StudentProfile | null>(null);
-  const [currentSession, setCurrentSession] = React.useState<StudySession | null>(null);
-  const [achievements, setAchievements] = React.useState<Achievement[]>([]);
-  const [unlockedAchievements, setUnlockedAchievements] = React.useState<Achievement[]>([]);
-  const [showAchievementNotification, setShowAchievementNotification] = React.useState<Achievement | null>(null);
-
-  // Initialize on mount
-  useEffect(() => {
-    const existingProfile = studentProgress.getProfile();
-    if (existingProfile) {
-      setProfile(existingProfile);
-      setAchievements(existingProfile.achievements);
-    }
-
-    // Listen for achievement unlocks
-    const handleAchievementUnlock = (event: CustomEvent<Achievement>) => {
-      const achievement = event.detail;
-      setUnlockedAchievements(prev => [...prev, achievement]);
-      setShowAchievementNotification(achievement);
-      
-      // Auto-dismiss after 5 seconds
-      setTimeout(() => {
-        setShowAchievementNotification(null);
-      }, 5000);
-    };
-
-    window.addEventListener('achievement-unlocked', handleAchievementUnlock as EventListener);
-
-    return () => {
-      window.removeEventListener('achievement-unlocked', handleAchievementUnlock as EventListener);
-    };
-  }, []);
-
-  // The manager changes its own objects, and React only repaints when it gets new ones
-  const refresh = () => {
-    const stored = studentProgress.getProfile();
-    setProfile(stored && { ...stored });
-    setAchievements(stored ? [...stored.achievements] : []);
-    increaseVersion();
-  };
-
-  const initializeProfile = async (name: string, email?: string): Promise<StudentProfile> => {
-    const newProfile = await studentProgress.initializeProfile(name, email);
-    refresh();
-    return newProfile;
-  };
-
-  const updateProfile = async (updates: Partial<StudentProfile>): Promise<void> => {
-    await studentProgress.updateProfile(updates);
-    refresh();
-  };
-
-  const startSession = (): StudySession => {
-    const session = studentProgress.startSession();
-    setCurrentSession(session);
-    return session;
-  };
-
-  const endSession = async (notes?: string): Promise<StudySession | null> => {
-    const session = await studentProgress.endSession(notes);
-    setCurrentSession(null);
-    refresh();
-    return session;
-  };
-
-  const recordLessonProgress = async (
-    lessonId: number,
-    score: number,
-    timeSpent: number,
-    exercises: any[] = [],
-    notes?: string
-  ): Promise<void> => {
-    await studentProgress.recordLessonProgress(lessonId, score, timeSpent, exercises, notes);
-    refresh();
-  };
-
-  const exportProgress = () => {
-    return studentProgress.exportProgress();
-  };
-
-  const importProgress = async (data: ReturnType<typeof studentProgress.exportProgress>): Promise<void> => {
-    await studentProgress.importProgress(data);
-    refresh();
-  };
-
-  const clearAllProgress = async (): Promise<void> => {
-    await studentProgress.clearAllProgress();
-    
-    // Reset state
-    refresh();
-    setUnlockedAchievements([]);
-    setCurrentSession(null);
-    setShowAchievementNotification(null);
-  };
-
-  const dismissAchievementNotification = (): void => {
-    setShowAchievementNotification(null);
-  };
-
-  const value: StudentProgressContextType = {
-    version,
-
-    // Profile management
-    profile,
-    initializeProfile,
-    updateProfile,
-
-    // Session management
-    currentSession,
-    startSession,
-    endSession,
-
-    // Progress tracking
-    recordLessonProgress,
-    getLessonProgress,
-    getAllProgress,
-
-    // Statistics and analytics
-    getProgressStats,
-    getTopicProgress,
-    getRecentActivity,
-
-    // Data management
-    exportProgress,
-    importProgress,
-    clearAllProgress,
-
-    // Achievement system
-    achievements,
-    unlockedAchievements,
-    
-    // UI State
-    showAchievementNotification,
-    dismissAchievementNotification
-  };
+  const functions = useMemo(() => actions(progress), [progress]);
+  const value = useMemo(
+    () => ({
+      ...functions,
+      ...state(progress),
+      version,
+      closeStorageNotice: () => setClosedAt(version),
+    }),
+    [functions, progress, version],
+  );
 
   return (
     <StudentProgressContext.Provider value={value}>
       {children}
+      {value.storageProblem && value.hasUnsavedChanges && closedAt < version && (
+        <StorageNotice
+          problem={value.storageProblem}
+          onDownload={() => downloadProgress(value.exportProgress())}
+          onClose={value.closeStorageNotice}
+        />
+      )}
     </StudentProgressContext.Provider>
   );
 }

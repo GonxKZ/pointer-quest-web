@@ -1,0 +1,233 @@
+{
+  "profile": {
+    "id": "hyk28zn6imjx4dcw0",
+    "name": "<img src=x>",
+    "email": "student@example.com",
+    "createdAt": "2026-01-02T17:00:00.000Z",
+    "lastActive": "2026-01-14T17:50:00.000Z",
+    "totalTimeSpent": 13680,
+    "lessonsCompleted": 9,
+    "currentStreak": 2,
+    "longestStreak": 2,
+    "achievements": [
+      {
+        "id": "first-lesson",
+        "name": "Getting Started",
+        "description": "Completed your first lesson",
+        "icon": "🎯",
+        "unlockedAt": "2026-01-02T17:20:00.000Z",
+        "type": "completion"
+      },
+      {
+        "id": "perfect-score",
+        "name": "Perfection",
+        "description": "Scored 100% on a lesson",
+        "icon": "💯",
+        "unlockedAt": "2026-01-03T18:05:00.000Z",
+        "type": "perfect"
+      },
+      {
+        "id": "milestone-5",
+        "name": "5 Lessons",
+        "description": "Completed 5 lessons",
+        "icon": "🏅",
+        "unlockedAt": "2026-01-08T17:30:00.000Z",
+        "type": "completion"
+      }
+    ],
+    "preferences": {
+      "theme": "auto",
+      "difficulty": "beginner",
+      "notifications": true,
+      "soundEffects": true,
+      "autoSave": true,
+      "showHints": true,
+      "codeStyle": "compact"
+    }
+  },
+  "progress": [
+    {
+      "lessonId": 1,
+      "completed": true,
+      "score": 90,
+      "timeSpent": 1200,
+      "attempts": 1,
+      "exercises": [],
+      "completedAt": "2026-01-02T17:20:00.000Z"
+    },
+    {
+      "lessonId": 2,
+      "completed": false,
+      "score": 75,
+      "timeSpent": 2100,
+      "attempts": 2,
+      "exercises": [],
+      "completedAt": "2026-01-02T17:45:00.000Z"
+    },
+    {
+      "lessonId": 3,
+      "completed": true,
+      "score": 100,
+      "timeSpent": 900,
+      "attempts": 1,
+      "exercises": [],
+      "completedAt": "2026-01-03T18:05:00.000Z"
+    },
+    {
+      "lessonId": 4,
+      "completed": true,
+      "score": 80,
+      "timeSpent": 1100,
+      "attempts": 1,
+      "exercises": [],
+      "completedAt": "2026-01-05T18:10:00.000Z"
+    },
+    {
+      "lessonId": 5,
+      "completed": true,
+      "score": 95,
+      "timeSpent": 1300,
+      "attempts": 1,
+      "exercises": [],
+      "completedAt": "2026-01-08T17:30:00.000Z"
+    },
+    {
+      "lessonId": 6,
+      "completed": true,
+      "score": 100,
+      "timeSpent": 280,
+      "attempts": 1,
+      "exercises": [],
+      "completedAt": "2026-01-09T17:30:00.000Z"
+    },
+    {
+      "lessonId": 40,
+      "completed": true,
+      "score": 85,
+      "timeSpent": 4200,
+      "attempts": 2,
+      "exercises": [],
+      "completedAt": "2026-01-13T19:00:00.000Z"
+    },
+    {
+      "lessonId": 7,
+      "completed": true,
+      "score": 70,
+      "timeSpent": 1600,
+      "attempts": 1,
+      "exercises": [],
+      "completedAt": "2026-01-13T19:40:00.000Z"
+    },
+    {
+      "lessonId": 8,
+      "completed": true,
+      "score": 88,
+      "timeSpent": 1000,
+      "attempts": 1,
+      "exercises": [],
+      "completedAt": "2026-01-14T17:15:00.000Z"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "2ca75ydk4mjx4dcw0",
+      "startTime": "2026-01-02T17:00:00.000Z",
+      "lessonIds": [1],
+      "totalScore": 90,
+      "exercisesCompleted": 0,
+      "timeSpent": 1200,
+      "endTime": "2026-01-02T17:20:00.000Z"
+    },
+    {
+      "id": "zp11h7ds9mjx532tc",
+      "startTime": "2026-01-02T17:20:00.000Z",
+      "lessonIds": [2],
+      "totalScore": 75,
+      "exercisesCompleted": 0,
+      "timeSpent": 1500,
+      "endTime": "2026-01-02T17:45:00.000Z"
+    },
+    {
+      "id": "5lvl8xuvhmjyllidc",
+      "startTime": "2026-01-03T17:50:00.000Z",
+      "lessonIds": [3],
+      "totalScore": 100,
+      "exercisesCompleted": 0,
+      "timeSpent": 900,
+      "endTime": "2026-01-03T18:05:00.000Z"
+    },
+    {
+      "id": "mmpddfhelmk1gjcv4",
+      "startTime": "2026-01-05T17:51:40.000Z",
+      "lessonIds": [4],
+      "totalScore": 80,
+      "exercisesCompleted": 0,
+      "timeSpent": 1100,
+      "endTime": "2026-01-05T18:10:00.000Z"
+    },
+    {
+      "id": "srnj3q06wmk5pb6ow",
+      "startTime": "2026-01-08T17:08:20.000Z",
+      "lessonIds": [5],
+      "totalScore": 95,
+      "exercisesCompleted": 0,
+      "timeSpent": 1300,
+      "endTime": "2026-01-08T17:30:00.000Z"
+    },
+    {
+      "id": "bavgzilolmk75cwe8",
+      "startTime": "2026-01-09T17:25:20.000Z",
+      "lessonIds": [6],
+      "totalScore": 100,
+      "exercisesCompleted": 0,
+      "timeSpent": 280,
+      "endTime": "2026-01-09T17:30:00.000Z"
+    },
+    {
+      "id": "8aakjy2hxmkbhmr9c",
+      "startTime": "2026-01-12T18:20:00.000Z",
+      "lessonIds": [40],
+      "totalScore": 50,
+      "exercisesCompleted": 0,
+      "timeSpent": 2400,
+      "endTime": "2026-01-12T19:00:00.000Z"
+    },
+    {
+      "id": "kzlia0j29mkcxfgw0",
+      "startTime": "2026-01-13T18:30:00.000Z",
+      "lessonIds": [40],
+      "totalScore": 85,
+      "exercisesCompleted": 0,
+      "timeSpent": 1800,
+      "endTime": "2026-01-13T19:00:00.000Z"
+    },
+    {
+      "id": "n0rp8tyb6mkcyz728",
+      "startTime": "2026-01-13T19:13:20.000Z",
+      "lessonIds": [7],
+      "totalScore": 70,
+      "exercisesCompleted": 0,
+      "timeSpent": 1600,
+      "endTime": "2026-01-13T19:40:00.000Z"
+    },
+    {
+      "id": "kvty3mscqmke9lfq8",
+      "startTime": "2026-01-14T16:58:20.000Z",
+      "lessonIds": [8],
+      "totalScore": 88,
+      "exercisesCompleted": 0,
+      "timeSpent": 1000,
+      "endTime": "2026-01-14T17:15:00.000Z"
+    },
+    {
+      "id": "mue7u1p7zmkeb30qo",
+      "startTime": "2026-01-14T17:40:00.000Z",
+      "lessonIds": [2],
+      "totalScore": 40,
+      "exercisesCompleted": 0,
+      "timeSpent": 600,
+      "endTime": "2026-01-14T17:50:00.000Z"
+    }
+  ],
+  "exportedAt": "2026-01-14T17:50:00.000Z"
+}
