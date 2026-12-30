@@ -1,4 +1,4 @@
-import { act, screen, waitFor, within } from '@testing-library/react';
+import { act, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { readText } from '../../progress/files';
 import {
@@ -78,7 +78,7 @@ test('when there is progress it asks before replacing it, and says what is lost'
   // The same file again, which the browser does not announce if the input still has it
   expect(input().value).toBe('');
   await userEvent.upload(input(), jsonFile(copy));
-  await waitFor(() => screen.getByRole('dialog'));
+  await screen.findByRole('dialog');
   await confirm('Replace');
   expect(await screen.findByText('2 completed lessons have been imported.')).toBeInTheDocument();
   expect(progress.getAllProgress().map(({ lessonId }) => lessonId)).toEqual([1, 2]);

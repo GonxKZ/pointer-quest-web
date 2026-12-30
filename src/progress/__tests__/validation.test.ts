@@ -63,7 +63,6 @@ test.each([
 test.each([
   ['nothing', null, ''],
   ['a list', [], ''],
-  ['another file', { name: 'package', version: '1.0.0' }, null],
   ['no lessons', old({ progress: undefined }), 'progress'],
   ['no sessions', old({ sessions: undefined }), 'sessions'],
   ['no word about the profile', old({ profile: undefined }), 'profile'],
@@ -99,9 +98,14 @@ test.each([
     'sessions[0].lessonIds[0]',
   ],
 ])('a file with %s is rejected, and the reason says where', (_what, file, path) => {
-  const reason = problem(file);
-  if (path === null) expect(reason).toEqual({ kind: 'version', version: '1.0.0' });
-  else expect(reason).toMatchObject({ kind: 'value', path });
+  expect(problem(file)).toMatchObject({ kind: 'value', path });
+});
+
+test('a file of something else says which version it has', () => {
+  expect(problem({ name: 'package', version: '1.0.0' })).toEqual({
+    kind: 'version',
+    version: '1.0.0',
+  });
 });
 
 test('the reason also says what was expected, in both languages', () => {

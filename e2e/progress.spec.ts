@@ -34,12 +34,15 @@ const stored = (page: Page) => page.evaluate(() => ({ ...localStorage }));
 /** To another page of the application without loading it again. */
 const goWithoutLoading = (page: Page, path: string) =>
   page.evaluate((to) => {
-    history.pushState(null, '', to);
-    dispatchEvent(new PopStateEvent('popstate'));
+    window.history.pushState(null, '', to);
+    window.dispatchEvent(new PopStateEvent('popstate'));
   }, path);
 
 const row = (page: Page, name: string) =>
   page.getByRole('row').filter({ has: page.getByRole('rowheader', { name, exact: true }) });
+
+// By its name: the closed accessibility panel is also in the page as a dialog
+const deleteDialog = (page: Page) => page.getByRole('dialog', { name: 'Delete all your data?' });
 
 for (const path of paths)
   test(`${path} opens and says that nothing is saved when the browser forbids it`, async ({
@@ -97,7 +100,7 @@ test('exporting, deleting and importing gives back the same without reloading', 
   const file = await (await download).path();
 
   await page.getByRole('button', { name: 'Delete everything…' }).click();
-  await page.getByRole('dialog').getByRole('button', { name: 'Delete everything' }).click();
+  await deleteDialog(page).getByRole('button', { name: 'Delete everything' }).click();
   await expect(page.getByText('Everything has been deleted.')).toBeVisible();
   // The settings of the page are not about the student
   const left = Object.keys(await stored(page)).filter((key) => !/theme|accessibility/.test(key));
@@ -166,13 +169,13 @@ test('the dialog keeps the focus, Escape closes it and the focus goes back', asy
   const button = page.getByRole('button', { name: 'Delete everything…' });
   await button.focus();
   await page.keyboard.press('Enter');
-  const dialog = page.getByRole('dialog', { name: 'Delete all your data?' });
+  const dialog = deleteDialog(page);
   await expect(dialog.getByRole('button', { name: 'Cancel' })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(dialog.getByRole('button', { name: 'Delete everything' })).toBeFocused();
 
   await page.keyboard.press('Escape');
-  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(dialog).toHaveCount(0);
   await expect(button).toBeFocused();
 });
 
@@ -202,7 +205,7 @@ test('nothing sticks out at 320 pixels', async ({ page }) => {
     expect.soft(await sticksOut(), path).toEqual([]);
   }
   await page.getByRole('button', { name: 'Delete everything…' }).click();
-  await expect(page.getByRole('dialog')).toBeVisible();
+  await expect(deleteDialog(page)).toBeVisible();
   expect(await sticksOut()).toEqual([]);
   await page.goto('/analytics');
   await page.getByText('The same numbers in a table').click();

@@ -6,6 +6,15 @@ const main = () => document.body.textContent;
 const section = (name: string) => within(screen.getByRole('region', { name }));
 const rows = (name: string) => rowsOf(section(name).getByRole('table'));
 
+/** Each figure with its name. */
+const figures = () => {
+  const list = within(screen.getByRole('region', { name: 'Figures' }));
+  const values = list.getAllByRole('definition');
+  return Object.fromEntries(
+    list.getAllByRole('term').map(({ textContent }, i) => [textContent, values[i].textContent]),
+  );
+};
+
 beforeEach(() => localStorage.clear());
 
 test('without any lesson it says where to start, and no figure is made up', async () => {
@@ -16,7 +25,13 @@ test('without any lesson it says where to start, and no figure is made up', asyn
     '/lessons/1',
   );
   expect(section('Your lessons').getByText(/no lesson yet/i)).toBeInTheDocument();
-  expect(section('Figures').getByText('No scores yet')).toBeInTheDocument();
+  expect(figures()).toEqual({
+    'Average score': 'No scores yet',
+    'Time in lessons': '0 s',
+    'Current streak': '0 days',
+    'Longest streak': '0 days',
+    'Last seven days': '0 of 5 lessons',
+  });
   expect(main()).not.toMatch(/NaN|Invalid|undefined|null/);
 });
 
@@ -35,13 +50,14 @@ test('every figure comes from the lessons', async () => {
     'href',
     '/lessons/3',
   );
-  const figures = section('Figures');
-  // 90 and 85. The lesson without a quiz does not count, and the one that is not passed neither
-  expect(figures.getByText('Average score').nextSibling).toHaveTextContent('87.5');
-  expect(figures.getByText('Time in lessons').nextSibling).toHaveTextContent('2 h 10 min');
-  expect(figures.getByText('Current streak').nextSibling).toHaveTextContent('3 days');
-  expect(figures.getByText('Longest streak').nextSibling).toHaveTextContent('3 days');
-  expect(figures.getByText('Last seven days').nextSibling).toHaveTextContent('2 of 5 lessons');
+  expect(figures()).toEqual({
+    // 90 and 85: neither the lesson without a quiz nor the one that is not passed count
+    'Average score': '87.5',
+    'Time in lessons': '2 h 10 min',
+    'Current streak': '3 days',
+    'Longest streak': '3 days',
+    'Last seven days': '2 of 5 lessons',
+  });
 
   expect(rows('Your lessons')).toEqual([
     ['Lesson 1', '90', '1', 'Jan 8, 2026'],

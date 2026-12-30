@@ -29,10 +29,10 @@ function Page() {
 beforeEach(() => {
   closed = 0;
   supportDialogs();
-  render(<Page />, { wrapper: ThemeProvider });
 });
 
 test('it has a title, and its content exists only while it is open', async () => {
+  render(<Page />, { wrapper: ThemeProvider });
   expect(screen.queryByText('Cancel')).toBeNull();
 
   await userEvent.click(screen.getByText('Open'));
@@ -46,6 +46,7 @@ test('it has a title, and its content exists only while it is open', async () =>
 });
 
 test('when the browser closes it, the page knows, and it can be opened again', async () => {
+  render(<Page />, { wrapper: ThemeProvider });
   await userEvent.click(screen.getByText('Open'));
   // This is what the browser does with Escape
   screen.getByRole<HTMLDialogElement>('dialog').close();

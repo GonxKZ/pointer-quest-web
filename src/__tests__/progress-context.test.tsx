@@ -22,6 +22,8 @@ const openPanel = () => render(<Panel />, { wrapper: StudentProgressProvider });
 const complete = (lesson: number, score: number | null = 90) =>
   act(() => progress.recordLessonProgress(lesson, score, 60));
 
+const dismiss = () => act(() => progress.dismissAchievementNotification());
+
 const ids = (achievements: Array<{ id: string }>) => achievements.map(({ id }) => id);
 
 beforeEach(() => localStorage.clear());
@@ -85,7 +87,7 @@ test('each achievement is announced once, one after the other', async () => {
   const shown: Array<string | undefined> = [];
   while (progress.showAchievementNotification) {
     shown.push(progress.showAchievementNotification.id);
-    act(() => progress.dismissAchievementNotification());
+    dismiss();
   }
   expect(shown).toEqual(['first-lesson', 'perfect-score', 'speed-demon']);
 
