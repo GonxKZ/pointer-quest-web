@@ -63,6 +63,7 @@ for (const width of [320, 375, 768, 1280]) {
   test(`at ${width} pixels nothing sticks out of the page`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto('/lessons');
+    await expect(cards(page)).toHaveCount(120);
     const columns = await cards(page).evaluateAll(
       (items) => new Set(items.map((item) => item.getBoundingClientRect().left)).size,
     );
@@ -83,7 +84,8 @@ for (const colorScheme of ['dark', 'light'] as const) {
     await openTexts(page, 1);
 
     await page.evaluate(axeSource);
-    const { violations } = await page.evaluate<AxeResults>("axe.run('main')");
+    // What is inside <main> is the list. The element itself belongs to the frame of every page
+    const { violations } = await page.evaluate<AxeResults>("axe.run('main > *')");
     expect(
       violations.map(({ id, nodes }) => `${id}: ${nodes.map(({ html }) => html).join('\n')}`),
     ).toEqual([]);
