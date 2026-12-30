@@ -91,8 +91,8 @@ export async function writeRecord(root, { folder, sources }, examples) {
 }
 
 /**
- * The lessons that change since a commit, or all of them if it is the check itself that changes. The
- * ones that change in the branch of the commit after this one leaves it do not count.
+ * The lessons that this branch has changed since it left the one of a commit, or all of them if what
+ * it changes is the check itself.
  */
 export async function changedLessons(root, commit) {
   const git = async (...args) => {
