@@ -25,7 +25,7 @@ Este documento resume decisiones técnicas, patrones aceptados y cómo resolver 
 GitHub ejecuta todo esto, menos lo último, en cada pull request, y no deja fusionar si algo falla. Dos listas apuntan lo que ya estaba mal cuando llegaron las comprobaciones:
 
 - `eslint-suppressions.json` dice cuántas infracciones de cada regla tenía cada archivo. Una más hace fallar el lint. Si corriges alguna, `npx eslint . --prune-suppressions` la descuenta.
-- `ignoreFiles`, en `knip.json`, nombra los módulos sin usar. No añadas ninguno: si nadie importa un archivo nuevo, sobra.
+- `ignoreFiles`, en `knip.json`, nombra los módulos sin usar. No añadas ninguno: si nadie importa un archivo nuevo, sobra. Lo que solo usan las pruebas va en una carpeta `__tests__` o en un archivo `testing.tsx`, que knip no cuenta.
 
 ## WebAssembly (useWebAssembly)
 
