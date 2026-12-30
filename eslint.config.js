@@ -19,14 +19,20 @@ export default defineConfig(
     extends: [js.configs.recommended],
     languageOptions: { globals: globals.node },
     rules: {
-      // Create React App checked these, and the recommended sets do not have them
+      // Create React App checked these too. Neither TypeScript nor the recommended sets do
       'array-callback-return': 'error',
       eqeqeq: ['error', 'smart'],
       'no-eval': 'error',
+      'no-extend-native': 'error',
       'no-implied-eval': 'error',
+      'no-loop-func': 'error',
       'no-new-func': 'error',
+      'no-new-wrappers': 'error',
+      'no-script-url': 'error',
       'no-self-compare': 'error',
+      'no-sequences': 'error',
       'no-template-curly-in-string': 'error',
+      'no-throw-literal': 'error',
     },
   },
   {
@@ -48,6 +54,12 @@ export default defineConfig(
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'error',
       'no-console': 'error',
+      // Every page has these, so TypeScript does not see that a variable of that name is missing
+      'no-restricted-globals': [
+        'error',
+        ...'blur close closed event external focus frames history length location name'.split(' '),
+        ...'open opener origin parent print screen scroll self status stop toolbar top'.split(' '),
+      ],
     },
   },
   {

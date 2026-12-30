@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    shell: bash # It sets pipefail. Without it, a pipe only fails when its last command does
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -85,7 +89,6 @@ jobs:
       - run: npm ci
       - run: npm run build
       - name: The entry file weighs less than 120 kB with gzip
-        shell: bash # It sets pipefail. Without it, a missing file weighs 0 bytes and passes
         run: |
           # With the files that it always needs, if there are any: the page names those too
           size=$(grep --only-matching --perl-regexp '(?<=")/assets/[^"]+\.js' build/index.html |
