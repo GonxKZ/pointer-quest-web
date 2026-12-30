@@ -6,7 +6,8 @@
       "hash": "1c485daa933c854a",
       "kind": "complete",
       "uses": [
-        "template struct Use<&ABISafeWrapper::createSafeWrapper<void (*)()>>;",
+        "auto wrapped = ABISafeWrapper::createSafeWrapper(+[](int number) { return number; });",
+        "int result = wrapped(1);",
         "template struct Use<&ABISafeWrapper::unsafeConvert<int, int>>;",
         "template struct Use<&ABISafeWrapper::createCdeclAdapter<int (*)(int, int, int)>>;"
       ],

@@ -54,7 +54,9 @@
         "template struct Use<&pointer_concepts::PolymorphicSmartPointer<std::unique_ptr<int>>::reset<int>>;",
         "template struct Use<&pointer_concepts::PolymorphicSmartPointer<std::unique_ptr<int>>::release<>>;",
         "template struct Use<&pointer_concepts::is_expired<std::weak_ptr<int>>>;",
-        "template struct Use<&pointer_concepts::try_lock<std::weak_ptr<int>>>;"
+        "template struct Use<&pointer_concepts::try_lock<std::weak_ptr<int>>>;",
+        "static_assert(pointer_concepts::Pointer<int*>);",
+        "static_assert(!pointer_concepts::ObservablePointer<std::unique_ptr<int>>);"
       ],
       "gcc": "ok",
       "clang": "ok"
