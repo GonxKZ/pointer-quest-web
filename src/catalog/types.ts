@@ -12,13 +12,13 @@ export interface LessonEntry {
   topic: TopicId;
   difficulty: Difficulty;
   minutes: number;
-  /** The languages in which the lesson itself can be read */
+  /** The language of most of the text of the lesson, or both if it can be chosen */
   languages: Language[];
   /** Other lessons about the same thing */
   related: number[];
   /** The lesson ends with the questionnaire that all of them share */
   quiz?: true;
-  /** Its C++, its figures or its questions have known mistakes. The list and the lesson say so */
+  /** Its C++, its figures or its questions have known mistakes, and the list says so */
   underReview?: true;
 }
 

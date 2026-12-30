@@ -1,6 +1,6 @@
 # Catálogo de lecciones
 
-`src/catalog/` dice de cada una de las 120 lecciones cómo se titula, de qué trata, qué nivel tiene, cuánto dura y en qué idioma está. La lista de `/lessons` sale de ahí. Si otra parte de la aplicación necesita uno de esos datos, lo pide al catálogo y no lo vuelve a escribir: así la lista y la página de la lección no pueden decir cosas distintas.
+`src/catalog/` dice de cada una de las 120 lecciones cómo se titula, de qué trata, qué nivel tiene, cuánto dura y en qué idioma está. La lista de `/lessons` sale de ahí. Si otra parte de la aplicación necesita uno de esos datos, lo pide al catálogo y no lo vuelve a escribir. Un dato que está en dos sitios acaba siendo distinto en cada uno.
 
 ```ts
 import { getLesson, lessons, topics } from '../catalog';
@@ -31,14 +31,23 @@ lessons.filter((lesson) => lesson.difficulty === 'expert').length; // 40
 | `id` | El número de la lección, el mismo de su dirección: `/lessons/7` |
 | `title`, `description` | En español (`es`) y en inglés (`en`). No se repiten entre lecciones |
 | `topic` | Uno de los identificadores de `topics.ts` |
-| `difficulty` | `beginner`, `intermediate`, `advanced` o `expert`. Es la única dificultad de la lección: no se declara en ningún otro sitio |
+| `difficulty` | `beginner`, `intermediate`, `advanced` o `expert`. Es la única que vale: la página de la lección no debe declarar otra |
 | `minutes` | Cuánto se tarda, a ojo. Más abajo se cuenta de dónde sale |
-| `languages` | Los idiomas en los que se puede leer la lección entera. Que falte uno no afecta a la ficha, que siempre está en los dos |
+| `languages` | El idioma de la mayor parte del texto de la lección, o los dos si se puede elegir. No quiere decir que todo esté en él: la 21 está en español, pero sus pestañas están en inglés. La ficha, en cambio, siempre está en los dos |
 | `related` | Otras lecciones que tratan lo mismo, por número |
 | `quiz` | Opcional. La lección acaba con el cuestionario común. La pone quien lo monta |
 | `underReview` | Opcional. La lección tiene errores conocidos |
 
 `quiz` y `underReview` solo admiten `true`. Cuando no se cumplen, se borra la línea.
+
+## Las páginas que todavía no siguen el catálogo
+
+Las páginas de las lecciones son anteriores al catálogo y escriben por su cuenta el título, el tema y el nivel. Hasta que la rama `fix/lesson-page` lo cambie, pueden no decir lo mismo que la lista. Donde más se nota es en el nivel, y el bueno es el de la ficha:
+
+- 41 páginas declaran el suyo. En 15 no es el de la ficha: 3, 4, 5, 7, 65, 67 a 70, 73, 79 y 82 a 85.
+- 19 no lo declaran, y la plantilla `LessonLayout` pone «Beginner» en todas, aunque ninguna es para principiantes: 11 a 22, 80, 81, 86 a 88, 93 y 94.
+
+Cuando esa rama entre, este apartado sobra.
 
 ## Lecciones en revisión
 
