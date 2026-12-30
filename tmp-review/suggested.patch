@@ -1,0 +1,233 @@
+diff --git a/e2e/lesson-scenes.spec.ts b/e2e/lesson-scenes.spec.ts
+index c63ff91..c09a454 100644
+--- a/e2e/lesson-scenes.spec.ts
++++ b/e2e/lesson-scenes.spec.ts
+@@ -197,6 +197,70 @@ test('/3d shows its title and its scene', async ({ page }) => {
+   expect(errors).toEqual([]);
+ });
+ 
++test('a still scene shows what changes and what somebody turns', async ({ page }) => {
++  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
++  await page.goto('/lessons/2');
++  const canvas = page.locator('main canvas');
++  await canvas.scrollIntoViewIfNeeded();
++  await expectRest(page);
++  const before = await canvas.screenshot();
++  await page.getByRole('button', { name: 'p = &x' }).click();
++  await expectRest(page);
++  expect(await canvas.screenshot()).not.toEqual(before);
++
++  // A drag that leaves the scene and goes on after it
++  const { x, y } = (await canvas.boundingBox())!;
++  await page.mouse.move(x + 60, y + 150);
++  await page.mouse.down();
++  await page.mouse.move(x - 5, y + 150);
++  await page.waitForTimeout(3_500);
++  const frames = await drawnFrames(page);
++  await page.mouse.move(x - 5, y + 50, { steps: 10 });
++  await expect.poll(() => drawnFrames(page)).toBeGreaterThan(frames);
++  await page.mouse.up();
++  await expectRest(page);
++});
++
++test('a still scene stays in its place', async ({ page }) => {
++  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
++  await page.goto('/lessons/113');
++  const canvas = page.locator('main canvas');
++  await canvas.scrollIntoViewIfNeeded();
++  await expectRest(page);
++  const before = await canvas.screenshot();
++  const frames = await drawnFrames(page);
++  await canvas.hover();
++  await page.mouse.move(0, 0);
++  await expectRest(page);
++  expect(await drawnFrames(page)).toBeGreaterThan(frames);
++  expect(await canvas.screenshot()).toEqual(before);
++});
++
++test('a still scene goes back to rest after a change in the page', async ({ page }) => {
++  // It changes its figures twice a second. The canvas renders again with every context of the page
++  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
++  await page.goto('/lessons/98');
++  await page.locator('main canvas').scrollIntoViewIfNeeded();
++  await expectRest(page);
++  await page.getByRole('button', { name: /^Current theme/ }).click();
++  await expectRest(page);
++});
++
++test('what somebody types is drawn without asking for another font', async ({ page }) => {
++  for (const lesson of [28, 31]) {
++    await page.goto(`/lessons/${lesson}`);
++    await expect.poll(() => drawnFrames(page)).toBeGreaterThan(0);
++    await page.locator('main input[type="text"]').fill('日本');
++    await page.waitForTimeout(1_000);
++  }
++  await page.goto('/lessons/13');
++  await expect.poll(() => drawnFrames(page)).toBeGreaterThan(0);
++  await page.getByPlaceholder('nombre_archivo.txt').fill('日本');
++  await page.getByRole('button', { name: 'Function Pointer' }).click();
++  await page.waitForTimeout(1_000);
++  expect(foreign).toEqual([]);
++});
++
+ test('a finger over a scene moves the page', async ({ page }) => {
+   await page.setViewportSize({ width: 375, height: 667 });
+   await page.goto('/lessons/14');
+diff --git a/src/components/scene/SceneCanvas.tsx b/src/components/scene/SceneCanvas.tsx
+index c882718..4d3c489 100644
+--- a/src/components/scene/SceneCanvas.tsx
++++ b/src/components/scene/SceneCanvas.tsx
+@@ -11,9 +11,9 @@ import {
+   type ReactNode,
+   type WheelEvent,
+ } from 'react';
+-import { Canvas, useFrame, useThree, type CanvasProps } from '@react-three/fiber';
++import { Canvas, useThree, type CanvasProps } from '@react-three/fiber';
+ import styled from 'styled-components';
+-import { ArrowHelper, type Object3D, type Texture } from 'three';
++import { ArrowHelper, Clock, type Object3D, type Texture } from 'three';
+ import { useAccessibility } from '../../accessibility/AccessibilityManager';
+ import { useApp } from '../../context/AppContext';
+ import ErrorBoundary from '../ErrorBoundary';
+@@ -60,47 +60,76 @@ type SceneObject = Object3D & { textRenderInfo?: { sdfTexture: Texture } | null
+ /** Milliseconds that a still scene has to show a change. Lesson 3 takes two seconds to make a variable vanish. */
+ const SETTLING = 2500;
+ 
++/** The clock of a still scene. It never moves, so an animation comes out in the same place, also if it adds `delta`. */
++class StoppedClock extends Clock {
++  override start() {}
++  override getDelta() {
++    return 0;
++  }
++}
++
+ /**
+- * Keeps a scene still. It is drawn when the lesson or its size change, or when somebody touches it, and always with the
+- * clock at zero, so that everything comes out in the same place. After that it rests. Otherwise lessons 98 to 105, 108
+- * and 109, which change their figures with a timer, would be drawn for ever.
++ * Keeps a scene still. It is drawn when the lesson or its size change, or when somebody touches it, and after that it
++ * rests. Otherwise lessons 98 to 105, 108 and 109, which change their figures with a timer, would be drawn for ever.
+  */
+-function Stillness({ scene: content }: { scene: ReactNode }) {
++function Stillness({
++  scene: content,
++  onRest,
++}: {
++  scene: ReactNode;
++  onRest: (resting: boolean) => void;
++}) {
+   const get = useThree((state) => state.get);
+   const size = useThree((state) => state.size);
++  const held = useRef(false);
+ 
+-  useFrame(({ clock }) => {
+-    // Every time, because fiber starts it again when the scene leaves its rest
+-    clock.stop();
+-    clock.elapsedTime = 0;
+-  }, -1); // Before the animations of the scene
++  useLayoutEffect(() => {
++    const { clock, set } = get();
++    set({ clock: new StoppedClock() });
++    return () => {
++      clock.start(); // Without it, the first frame would add all the time that the scene has been still
++      set({ clock });
++    };
++  }, [get]);
+ 
+   useEffect(() => {
+-    const { gl, scene, setFrameloop } = get();
++    const { gl, scene } = get();
+     const frame = gl.domElement.parentElement!;
+     let timer: number;
+     const rest = () => {
+-      let unfinished = false;
++      let unfinished = held.current;
+       scene.traverse((object: SceneObject) => {
+         if (object.textRenderInfo === null) unfinished = true;
+       });
+       if (unfinished) timer = window.setTimeout(rest, SETTLING);
+-      else setFrameloop('never');
++      else onRest(true);
+     };
+     const draw = () => {
+-      if (get().frameloop === 'never') setFrameloop('demand');
++      onRest(false);
+       window.clearTimeout(timer);
+       timer = window.setTimeout(rest, SETTLING);
+     };
++    // The camera follows a drag also outside the scene, where its movements do not get here
++    const hold = () => {
++      held.current = true;
++    };
++    const release = () => {
++      held.current = false;
++    };
+ 
+     draw();
+     const touches = ['pointerdown', 'pointermove', 'pointerup', 'wheel'];
+     touches.forEach((touch) => frame.addEventListener(touch, draw));
++    frame.addEventListener('pointerdown', hold);
++    const ends = ['pointerup', 'pointercancel'];
++    ends.forEach((end) => window.addEventListener(end, release));
+     return () => {
+       window.clearTimeout(timer);
+       touches.forEach((touch) => frame.removeEventListener(touch, draw));
++      frame.removeEventListener('pointerdown', hold);
++      ends.forEach((end) => window.removeEventListener(end, release));
+     };
+-  }, [get, size, content]);
++  }, [get, size, content, onRest]);
+   return null;
+ }
+ 
+@@ -138,6 +167,7 @@ const Scene = memo(
+     const frame = useRef<HTMLDivElement>(null);
+     const canvas = useRef<HTMLCanvasElement>(null);
+     const [inView, setInView] = useState(!('IntersectionObserver' in window));
++    const [resting, setResting] = useState(false);
+     const descriptionId = useId();
+ 
+     useEffect(() => {
+@@ -159,7 +189,8 @@ const Scene = memo(
+     }, [label, description, descriptionId]);
+ 
+     const wanted = still && frameloop === 'always' ? 'demand' : frameloop;
+-    const pace = inView ? wanted : 'never';
++    // Canvas renders with every context of the page and sets this again, so the rest of a still scene has to be in it
++    const pace = inView && !(still && resting) ? wanted : 'never';
+     return (
+       <Frame ref={frame} onWheelCapture={leaveTheWheelToThePage}>
+         <ErrorBoundary fallback={<SceneNotice label={label} description={description} />}>
+@@ -173,7 +204,9 @@ const Scene = memo(
+             {/* Without it, fiber passes the wait for the font to the page, and React hides the lesson */}
+             <Suspense fallback={null}>
+               {children}
+-              {still && pace === 'demand' && <Stillness scene={children} />}
++              {still && inView && wanted === 'demand' && (
++                <Stillness scene={children} onRest={setResting} />
++              )}
+             </Suspense>
+           </Canvas>
+           {description && (
+diff --git a/src/components/scene/__tests__/LessonStyles.test.tsx b/src/components/scene/__tests__/LessonStyles.test.tsx
+index 53bdb13..ec29283 100644
+--- a/src/components/scene/__tests__/LessonStyles.test.tsx
++++ b/src/components/scene/__tests__/LessonStyles.test.tsx
+@@ -13,13 +13,14 @@ function classNames(source: string): string[] {
+   );
+ }
+ 
+-it('has a rule for every class name of the lessons that use it', () => {
++it('leaves no class name of a lesson without a rule', () => {
+   render(<LessonStyles />);
+-  const rules = document.head.textContent!;
++  const shared = document.head.textContent!;
+ 
+   const missing = readdirSync(folder).flatMap((file) => {
+     const source = readFileSync(path.join(folder, file), 'utf8');
+-    if (!source.includes('<LessonStyles')) return [];
++    // A lesson that does not use these styles has to bring its own
++    const rules = source.includes('<LessonStyles') ? shared : source;
+     return [...new Set(classNames(source))]
+       .filter((name) => !new RegExp(`\\.${name}(?![\\w-])`).test(rules))
+       .map((name) => `${file}: ${name}`);
