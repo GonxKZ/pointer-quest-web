@@ -12,32 +12,7 @@ defaults:
     shell: bash
 
 jobs:
-  build:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - run: npm run build && mv build build-after
-      - run: python3 -I tmp-review/mutable.py && DISABLE_ESLINT_PLUGIN=true npm run build && mv build build-mutable && git checkout -- src
-      - run: git apply tmp-review/suggested.patch && npm run build && mv build build-fixed
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: builds-2
-          path: |
-            build-after
-            build-mutable
-            build-fixed
-          if-no-files-found: error
-          retention-days: 1
-
-  fixed-code:
+  finger:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -49,84 +24,11 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: git apply tmp-review/suggested.patch && git diff --stat
-      - run: npm run type-check
-        if: always()
-      - run: npm run lint
-        if: always()
-      - run: npx prettier --check src/components/scene e2e
-        if: always()
-      - run: npm test
-        if: always()
-      - name: Lesson 100 without its styles
-        if: always()
-        run: |
-          sed -i 's/<LessonStyles className="lesson-container">/<div className="lesson-container">/; s#</LessonStyles>#</div>#' src/lessons/Lesson100_*.tsx
-          ! npx react-scripts test --watchAll=false LessonStyles
-
-  fixed-browser:
-    needs: build
-    strategy:
-      fail-fast: false
-      matrix:
-        part: [1, 2, 3, 4]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    env:
-      PART: ${{ matrix.part }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
       - run: npx playwright install --only-shell chromium
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: builds-2
-      - run: git apply tmp-review/suggested.patch && mv build-fixed build
-      - run: npx playwright test lesson-scenes --reporter=list --shard="$PART/4"
+      - run: python3 -I tmp-review/mutable.py && DISABLE_ESLINT_PLUGIN=true npm run build
+      - run: npx playwright test -c tmp-review/playwright.config.ts finger
 
-  gaps:
-    needs: build
-    runs-on: ubuntu-24.04
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - run: npx playwright install --only-shell chromium
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: builds-2
-      - run: |
-          set +e
-          git apply --include='e2e/*' tmp-review/suggested.patch
-          new='a still scene|somebody types'
-          for mutant in after fixed wake-change wake-touch drawable clock fix-clock fix-drag; do
-            rm -rf build
-            case $mutant in
-              after|fixed) cp -r "build-$mutant" build ;;
-              *) cp -r build-mutable build; sed -i "s#<head>#<head><script>window.mutant='$mutant'</script>#" build/index.html ;;
-            esac
-            npx playwright test lesson-scenes --reporter=list --retries=0 --grep "$new" >out.txt 2>&1
-            echo "GAPS $mutant: exit $?"
-            grep -E '^ +(✓|✘|[0-9]+ (passed|failed))' out.txt
-            grep -E 'Error:|Received' out.txt | sort | uniq -c | head -6
-          done
-          true
-
-  # What brings the lesson 98 of a still page back, in the build that the pull request would put into production
-  context:
-    needs: build
+  simulations:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -141,28 +43,5 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --only-shell chromium
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: builds-2
-      - run: |
-          for build in after fixed; do
-            BUILD=build-$build npx playwright test -c tmp-review/playwright.config.ts context
-          done
-
-  dev-fixed:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    env:
-      DEV: 1
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - run: npx playwright install --only-shell chromium
-      - run: git apply tmp-review/suggested.patch
-      - run: npx playwright test -c tmp-review/playwright.config.ts dev --grep 'DEV (2|38|75|98|110) '
+      - run: npm run build
+      - run: npx playwright test -c tmp-review/playwright.config.ts simulations
