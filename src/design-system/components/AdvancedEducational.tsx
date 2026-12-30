@@ -7,9 +7,39 @@
 
 import React, { ReactNode } from 'react';
 import styled, { css, keyframes } from 'styled-components';
+import { useApp } from '../../context/AppContext';
 import { theme, mediaQuery } from '../theme';
 import { Button } from './Button';
 import { CodeBlockComponent } from './CodeBlock';
+
+const texts = {
+  en: {
+    severity: 'Severity',
+    severities: { low: 'low', medium: 'medium', high: 'high', extreme: 'extreme' },
+    problematicCode: 'Problematic code',
+    consequences: 'Potential consequences:',
+    performance: { slow: 'Slow', medium: 'Medium', fast: 'Fast', optimal: 'Optimal' },
+    time: 'Time',
+    memory: 'Memory',
+    cacheMisses: 'Cache misses',
+    benchmark: 'Benchmark this',
+    score: 'Score',
+    criticalError: 'Critical undefined behavior',
+  },
+  es: {
+    severity: 'Gravedad',
+    severities: { low: 'baja', medium: 'media', high: 'alta', extreme: 'extrema' },
+    problematicCode: 'Código con el problema',
+    consequences: 'Posibles consecuencias:',
+    performance: { slow: 'Lento', medium: 'Medio', fast: 'Rápido', optimal: 'Óptimo' },
+    time: 'Tiempo',
+    memory: 'Memoria',
+    cacheMisses: 'Fallos de caché',
+    benchmark: 'Medir este',
+    score: 'Puntuación',
+    criticalError: 'Comportamiento indefinido crítico',
+  },
+};
 
 // Danger zone animation for undefined behavior lessons
 const dangerPulse = keyframes`
@@ -161,6 +191,7 @@ export const UndefinedBehaviorWarning: React.FC<UndefinedBehaviorWarningProps> =
   consequences = [],
   children
 }) => {
+  const text = texts[useApp().state.language];
   return (
     <UBWarningContainer severity={severity}>
       <UBWarningHeader>
@@ -168,7 +199,7 @@ export const UndefinedBehaviorWarning: React.FC<UndefinedBehaviorWarningProps> =
         <div>
           <UBWarningTitle>{title}</UBWarningTitle>
           <div style={{ fontSize: theme.typography.fontSize.sm, color: theme.colors.text.muted }}>
-            Severity: {severity.toUpperCase()}
+            {`${text.severity}: ${text.severities[severity]}`}
           </div>
         </div>
       </UBWarningHeader>
@@ -179,7 +210,7 @@ export const UndefinedBehaviorWarning: React.FC<UndefinedBehaviorWarningProps> =
         {codeExample && (
           <CodeBlockComponent
             language="cpp"
-            title="⚠️ Problematic Code Example"
+            title={text.problematicCode}
           >
             {codeExample}
           </CodeBlockComponent>
@@ -188,7 +219,7 @@ export const UndefinedBehaviorWarning: React.FC<UndefinedBehaviorWarningProps> =
         {consequences.length > 0 && (
           <>
             <h5 style={{ color: theme.colors.error, margin: `${theme.spacing[4]} 0 ${theme.spacing[2]} 0` }}>
-              Potential Consequences:
+              {text.consequences}
             </h5>
             <ConsequencesList>
               {consequences.map((consequence, index) => (
@@ -205,31 +236,24 @@ export const UndefinedBehaviorWarning: React.FC<UndefinedBehaviorWarningProps> =
 };
 
 // Performance Comparison Component
+interface Approach {
+  name: string;
+  /** Without it there is no code card. */
+  code?: string;
+  performance: 'slow' | 'medium' | 'fast' | 'optimal';
+  description: string;
+  metrics?: {
+    time?: string;
+    memory?: string;
+    cacheMisses?: number;
+  };
+}
+
 interface PerformanceComparisonProps {
   title: string;
-  approaches?: Array<{
-    name: string;
-    code: string;
-    performance: 'slow' | 'medium' | 'fast' | 'optimal';
-    description: string;
-    metrics?: {
-      time?: string;
-      memory?: string;
-      cacheMisses?: number;
-    };
-  }>;
+  approaches?: Approach[];
   // Alternative prop name for backward compatibility
-  scenarios?: Array<{
-    name: string;
-    code: string;
-    performance: 'slow' | 'medium' | 'fast' | 'optimal';
-    description: string;
-    metrics?: {
-      time?: string;
-      memory?: string;
-      cacheMisses?: number;
-    };
-  }>;
+  scenarios?: Approach[];
   onRunBenchmark?: (approachIndex: number) => void;
   benchmarkResults?: Array<{
     time: number;
@@ -342,6 +366,7 @@ export const PerformanceComparison: React.FC<PerformanceComparisonProps> = ({
   onRunBenchmark,
   benchmarkResults = []
 }) => {
+  const text = texts[useApp().state.language];
   // Use approaches if provided, otherwise fallback to scenarios
   const comparisonData = approaches || scenarios || [];
   return (
@@ -349,10 +374,10 @@ export const PerformanceComparison: React.FC<PerformanceComparisonProps> = ({
       <ComparisonTitle>{title}</ComparisonTitle>
       
       <ApproachesGrid>
-        {comparisonData.map((approach, index) => (
+        {comparisonData.map(({ metrics = {}, ...approach }, index) => (
           <ApproachCard key={index} performance={approach.performance}>
             <PerformanceBadge performance={approach.performance}>
-              {approach.performance}
+              {text.performance[approach.performance]}
             </PerformanceBadge>
             
             <ApproachName>{approach.name}</ApproachName>
@@ -366,33 +391,35 @@ export const PerformanceComparison: React.FC<PerformanceComparisonProps> = ({
               {approach.description}
             </p>
             
-            <CodeBlockComponent
-              language="cpp"
-              showLineNumbers={false}
-              copyable={false}
-              maxHeight="200px"
-            >
-              {approach.code}
-            </CodeBlockComponent>
+            {approach.code && (
+              <CodeBlockComponent
+                language="cpp"
+                showLineNumbers={false}
+                copyable={false}
+                maxHeight="200px"
+              >
+                {approach.code}
+              </CodeBlockComponent>
+            )}
             
-            {approach.metrics && (
+            {(metrics.time || metrics.memory || metrics.cacheMisses !== undefined) && (
               <MetricsDisplay>
-                {approach.metrics.time && (
+                {metrics.time && (
                   <MetricItem>
-                    <span className="metric-value">{approach.metrics.time}</span>
-                    <span>Time</span>
+                    <span className="metric-value">{metrics.time}</span>
+                    <span>{text.time}</span>
                   </MetricItem>
                 )}
-                {approach.metrics.memory && (
+                {metrics.memory && (
                   <MetricItem>
-                    <span className="metric-value">{approach.metrics.memory}</span>
-                    <span>Memory</span>
+                    <span className="metric-value">{metrics.memory}</span>
+                    <span>{text.memory}</span>
                   </MetricItem>
                 )}
-                {approach.metrics.cacheMisses !== undefined && (
+                {metrics.cacheMisses !== undefined && (
                   <MetricItem>
-                    <span className="metric-value">{approach.metrics.cacheMisses}</span>
-                    <span>Cache Misses</span>
+                    <span className="metric-value">{metrics.cacheMisses}</span>
+                    <span>{text.cacheMisses}</span>
                   </MetricItem>
                 )}
               </MetricsDisplay>
@@ -405,7 +432,7 @@ export const PerformanceComparison: React.FC<PerformanceComparisonProps> = ({
                 size="sm"
                 style={{ marginTop: theme.spacing[2] }}
               >
-                🏃‍♂️ Benchmark This
+                🏃‍♂️ {text.benchmark}
               </Button>
             )}
             
@@ -420,7 +447,7 @@ export const PerformanceComparison: React.FC<PerformanceComparisonProps> = ({
               }}>
                 <div>⏱️ {benchmarkResults[index]?.time}ms</div>
                 <div>💾 {benchmarkResults[index]?.memory}KB</div>
-                <div>🏆 Score: {benchmarkResults[index]?.score}/100</div>
+                <div>🏆 {text.score}: {benchmarkResults[index]?.score}/100</div>
               </div>
             )}
           </ApproachCard>
@@ -776,21 +803,21 @@ const CriticalErrorContainer = styled.div`
     opacity: 0.7;
   }
   
-  &::after {
-    content: '🚨 CRITICAL UNDEFINED BEHAVIOR 🚨';
-    position: absolute;
-    top: -15px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #CC0000;
-    color: white;
-    padding: ${theme.spacing[1]} ${theme.spacing[3]};
-    border-radius: ${theme.borderRadius.full};
-    font-size: ${theme.typography.fontSize.xs};
-    font-weight: ${theme.typography.fontWeight.bold};
-    text-transform: uppercase;
-    letter-spacing: ${theme.typography.letterSpacing.wide};
-  }
+`;
+
+const CriticalErrorBanner = styled.strong`
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #CC0000;
+  color: white;
+  padding: ${theme.spacing[1]} ${theme.spacing[3]};
+  border-radius: ${theme.borderRadius.full};
+  font-size: ${theme.typography.fontSize.xs};
+  font-weight: ${theme.typography.fontWeight.bold};
+  text-transform: uppercase;
+  letter-spacing: ${theme.typography.letterSpacing.wide};
 `;
 
 const CriticalErrorContent = styled.div`
@@ -806,8 +833,10 @@ const CriticalErrorContent = styled.div`
 `;
 
 export const CriticalError: React.FC<CriticalErrorProps> = ({ children }) => {
+  const { language } = useApp().state;
   return (
     <CriticalErrorContainer>
+      <CriticalErrorBanner>{texts[language].criticalError}</CriticalErrorBanner>
       <CriticalErrorContent>{children}</CriticalErrorContent>
     </CriticalErrorContainer>
   );
