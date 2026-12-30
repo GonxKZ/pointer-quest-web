@@ -65,6 +65,10 @@ afterEach(() => {
 });
 
 describe('scenes', () => {
+  test('fiber builds them with the same three.js that this file imports', async () => {
+    expect(await draw(<mesh />)).toBeInstanceOf(THREE.Scene);
+  });
+
   test.each([
     ['memory', <MemoryScene />, ['STACK', 'int x = 42', 'HEAP', 'new int[5]', 'GLOBAL', 'static var']],
     ['ownership transfer', <OwnershipTransferDemo />, ['unique_ptr<T>', 'VÁLIDO', 'NULO']],
