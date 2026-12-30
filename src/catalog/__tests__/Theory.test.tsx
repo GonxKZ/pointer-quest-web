@@ -61,14 +61,19 @@ test('it shows the theory, the examples and the exercises', async () => {
 
 test('the text is in the language of the application if it is written in both', async () => {
   show(loadBoth, 'en');
-  expect(await screen.findByRole('heading', { name: 'Beginner level' })).toBeInTheDocument();
+  const title = await screen.findByRole('heading', { name: 'Beginner level' });
+  expect(title.matches(':lang(en)')).toBe(true);
   expect(screen.queryByText(/only available/)).not.toBeInTheDocument();
 });
 
 test('a text that is written in one language says so, and is shown all the same', async () => {
   show(loadSpanish, 'en');
   expect(await screen.findByText('This text is only available in Spanish.')).toBeInTheDocument();
-  expect(screen.getByRole('heading', { name: 'Nivel principiante' })).toBeInTheDocument();
+  const title = screen.getByRole('heading', { name: 'Nivel principiante' });
+  // Screen readers choose their voice by it, so the labels are in the language of the text too
+  expect(title.matches(':lang(es)')).toBe(true);
+  expect(screen.getByRole('group', { name: 'Código del ejemplo 1' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Ejercicios' })).toBeInTheDocument();
 });
 
 test('if the download fails it says so, and it can be tried again', async () => {

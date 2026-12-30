@@ -27,7 +27,9 @@ test.each([
       </ThemeProvider>
     </AppProvider>,
   );
-  expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument();
+  const heading = screen.getByRole('heading', { level: 1, name: title });
+  // Screen readers choose their voice by the language
+  expect(heading.matches(`:lang(${language})`)).toBe(true);
   expect(screen.getByRole('link', { name: home })).toHaveAttribute('href', '/');
   expect(screen.getByRole('link', { name: list })).toHaveAttribute('href', '/lessons');
 });

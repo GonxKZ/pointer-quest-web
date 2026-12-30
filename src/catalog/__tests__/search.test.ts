@@ -1,7 +1,10 @@
 import { lessons } from '..';
+import type { LessonEntry } from '..';
 import { searchLessons } from '../search';
 
 const idsOf = (query: string) => searchLessons(query).map((lesson) => lesson.id);
+const textOf = ({ title, description }: LessonEntry) =>
+  [title.es, title.en, description.es, description.en].join(' ');
 
 test('without words it finds every lesson', () => {
   expect(searchLessons('')).toEqual(lessons);
@@ -9,9 +12,7 @@ test('without words it finds every lesson', () => {
 });
 
 test('"weak" finds every lesson whose title or description names weak_ptr', () => {
-  const about = lessons.filter(({ title, description }) =>
-    [title.es, title.en, description.es, description.en].some((text) => text.includes('weak_ptr')),
-  );
+  const about = lessons.filter((lesson) => textOf(lesson).includes('weak_ptr'));
   const found = idsOf('weak');
 
   expect(about.length).toBeGreaterThan(3);
@@ -39,6 +40,15 @@ test('a number finds the lesson that has it, not those that contain its digits',
   expect(idsOf('5')).toContain(5);
   expect(idsOf('5')).not.toContain(15);
   expect(idsOf('5')).not.toContain(50);
+});
+
+test('a number also finds the lessons that name it', () => {
+  const numbersIn = (lesson: LessonEntry) => textOf(lesson).match(/\b\d+\b/g) ?? [];
+  const about = lessons.filter((lesson) => numbersIn(lesson).length > 0);
+  expect(about).not.toHaveLength(0);
+  for (const lesson of about) {
+    for (const number of numbersIn(lesson)) expect(idsOf(number)).toContain(lesson.id);
+  }
 });
 
 test('text that nobody wrote finds nothing', () => {

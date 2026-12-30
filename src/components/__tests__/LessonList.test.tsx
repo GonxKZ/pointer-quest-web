@@ -26,6 +26,7 @@ function Application({ language }: { language: Language }) {
   return (
     <>
       <button onClick={() => recordLessonProgress(5, 100, 60)}>Finish lesson 5</button>
+      <button onClick={() => recordLessonProgress(7, 40, 60)}>Fail lesson 7</button>
       <button onClick={() => navigate('/lessons')}>Lessons, in the menu</button>
       <button onClick={() => navigate(-1)}>Back</button>
       <span data-testid="address">{search}</span>
@@ -114,7 +115,9 @@ test('a card says in which languages its lesson can be read', () => {
 test('everything changes with the language of the application', () => {
   show('en');
   const { title, minutes } = getLesson(1)!;
-  expect(screen.getByRole('heading', { level: 1, name: 'Lessons' })).toBeInTheDocument();
+  // Screen readers choose their voice by the language
+  const heading = screen.getByRole('heading', { level: 1, name: 'Lessons' });
+  expect(heading.matches(':lang(en)')).toBe(true);
   expect(screen.getByRole('link', { name: `1 ${title.en}` })).toBeInTheDocument();
   expect(cards()[0]).toHaveTextContent(
     `Fundamentals, beginner level. About ${minutes} minutes, in Spanish and English.`,
@@ -160,8 +163,13 @@ test('the filters by difficulty and by topic leave their lessons', async () => {
   expect(numbers()).toEqual(lessonsWith((lesson) => lesson.difficulty === 'expert'));
 
   await user.selectOptions(difficulty, 'Todas');
-  await user.selectOptions(screen.getByRole('combobox', { name: 'Tema' }), 'Concurrencia');
+  const topic = screen.getByRole('combobox', { name: 'Tema' });
+  await user.selectOptions(topic, 'Concurrencia');
   expect(numbers()).toEqual(lessonsWith((lesson) => lesson.topic === 'concurrency'));
+
+  await user.click(screen.getByRole('button', { name: 'Quitar los filtros' }));
+  expect(topic).toHaveDisplayValue('Todos');
+  expect(cards()).toHaveLength(120);
 });
 
 test('the filter by state follows the progress of the student', async () => {
@@ -170,10 +178,14 @@ test('the filter by state follows the progress of the student', async () => {
   await user.selectOptions(state, 'Completadas');
   expect(screen.queryByRole('listitem')).not.toBeInTheDocument();
   expect(screen.getByRole('status')).toHaveTextContent('Ninguna lección coincide');
+  expect(screen.getByRole('main')).toHaveTextContent('Todavía no has completado ninguna.');
 
+  // Trying lesson 7 and failing is not completing it
+  await user.click(screen.getByRole('button', { name: 'Fail lesson 7' }));
   await user.click(screen.getByRole('button', { name: 'Finish lesson 5' }));
   await waitFor(() => expect(numbers()).toEqual([5]));
   expect(numbersThatSay('Completada')).toEqual([5]);
+  expect(screen.getByRole('main')).toHaveTextContent('Has completado 1 de 120.');
 
   await user.selectOptions(state, 'Por completar');
   expect(numbers()).toEqual(lessonsWith((lesson) => lesson.id !== 5));
