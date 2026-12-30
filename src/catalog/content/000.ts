@@ -19,7 +19,7 @@ const content000: LessonContent = {
       theory: [
         'Un puntero es una variable especial que almacena la dirección de otra variable. Es como una flecha que apunta a otra variable en memoria.',
         'Los punteros son como direcciones postales que nos dicen DÓNDE está algo en la memoria de la computadora. En lugar de tener el regalo (el valor), tienes la dirección exacta donde está guardado.',
-        '**Concepto Clave:**',
+        '**Concepto clave:**',
         [
           '**Variable normal**: Contiene el valor directamente',
           '**Puntero**: Contiene la dirección de memoria donde está el valor',
