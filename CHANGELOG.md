@@ -18,7 +18,7 @@ What changes in each version, for whoever uses or develops the project. The form
 
 ### Changed
 
-- Vite builds and serves the application, and Vitest runs its tests. They replace Create React App, which nobody maintains. `npm audit` goes from 109 warnings to none.
+- Vite builds and serves the application, and Vitest runs its tests. They replace Create React App, which nobody maintains. `npm audit` goes from more than a hundred warnings, six of them critical, to none.
 - React Router goes from version 6 to 7, jsPDF from 2 to 4 and TypeScript from 4.9 to 6.0.
 - It needs Node 22.22.2, 24.15, 26 or a later version of those lines.
 - `npm run build` no longer rewrites the lessons and does not need a Unix shell. It does not look at the types: `npm run verify` checks them first.
