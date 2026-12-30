@@ -148,6 +148,20 @@ describe('damaged data', () => {
     open();
     expect(stored()).toEqual(before);
   });
+
+  test('the data of the first version moves to its new place with the first change, and only then', async () => {
+    localStorage.setItem('pq-lesson-progress', JSON.stringify([lesson(1)]));
+    const progress = open();
+    await progress.recordLessonProgress(2, 90, 60);
+    expect(Object.keys(stored())).toEqual(['pq-progress']);
+
+    // A tab that has not been closed since then goes on writing where it did, and that is not deleted
+    const late = JSON.stringify([lesson(1), lesson(3)]);
+    localStorage.setItem('pq-lesson-progress', late);
+    await progress.recordLessonProgress(4, 90, 60);
+    expect(lessons(open())).toEqual([1, 2, 4]);
+    expect(localStorage.getItem('pq-lesson-progress')).toBe(late);
+  });
 });
 
 describe('export and import', () => {
@@ -211,12 +225,16 @@ describe('export and import', () => {
 
   test('importing takes the place of what there was, instead of mixing', async () => {
     const progress = await study();
+    expect(announced(progress)).toContain('first-lesson');
     await importFile(
       progress,
       JSON.stringify({ profile: null, progress: [lesson(7)], sessions: [] }),
     );
     expect(lessons(progress)).toEqual([7]);
     expect(lessons(open())).toEqual([7]);
+    // What had just been achieved belongs to the progress that is gone
+    expect(announced(progress)).toEqual([]);
+    expect(progress.getAchievementNotice()).toBeNull();
   });
 
   test('a file that is not valid says why and changes nothing', async () => {
@@ -322,6 +340,14 @@ describe('two tabs', () => {
     expect(lessons(open())).toEqual([1, 2]);
   });
 
+  test('what was achieved in one is not announced again in the other', async () => {
+    const [first, second] = [open(), open()];
+    await first.recordLessonProgress(1, 90, 600);
+    await second.recordLessonProgress(2, 90, 600);
+    expect(announced(first)).toEqual(['first-lesson']);
+    expect(announced(second)).toEqual([]);
+  });
+
   test('the older one does not take anything away when it closes', async () => {
     const [older, newer] = [tab(), tab()];
     older.startSession();
@@ -416,6 +442,10 @@ describe('counts', () => {
       exercises: [exercise],
       notes: 'my notes',
     });
+
+    now = new Date('2026-01-14T10:00:00');
+    await progress.recordLessonProgress(1, 95, 30);
+    expect(progress.getLessonProgress(1)).toMatchObject({ score: 95, completedAt: passed });
   });
 
   test('passing and failing the same lesson five times is not five lessons', async () => {
@@ -604,11 +634,13 @@ describe('backups', () => {
     expect(lessons(open())).toEqual([1]);
   });
 
-  test('two in the same moment are two', () => {
+  test('the most recent comes first, and two in the same moment are two', () => {
     const progress = open();
-    progress.createBackup();
-    progress.createBackup();
-    expect(progress.listBackups()).toHaveLength(2);
+    const first = progress.createBackup();
+    const second = progress.createBackup();
+    now = new Date('2026-01-11T10:00:00');
+    const third = progress.createBackup();
+    expect(progress.listBackups().map(({ key }) => key)).toEqual([third, second, first]);
   });
 
   test('a damaged one is listed, so that it can be deleted, and it does not get in', async () => {
