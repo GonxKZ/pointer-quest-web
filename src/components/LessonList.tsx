@@ -96,8 +96,7 @@ const Page = styled.div`
     line-height: 1.3;
   }
 
-  h1 + p,
-  h2 + p {
+  h1 + p {
     margin-top: 0.5rem;
   }
 
@@ -108,6 +107,10 @@ const Page = styled.div`
 
 const Section = styled.section`
   margin-top: 2.5rem;
+
+  > p {
+    margin-top: 0.5rem;
+  }
 `;
 
 const Button = styled.button`
@@ -398,7 +401,7 @@ export default function LessonList() {
         </Filters>
         <p role="status">{text.results(found.length)}</p>
         {(query || topic || difficulty || state) && <Button onClick={clear}>{text.clear}</Button>}
-        {underReviewCount > 0 && <p>{text.aboutReview}</p>}
+        {found.some((lesson) => lesson.underReview) && <p>{text.aboutReview}</p>}
 
         {found.length > 0 && (
           // Without the role, Safari does not announce as a list one that has no bullets

@@ -99,13 +99,17 @@ test('everything changes with the language of the application', () => {
   expect(screen.getByRole('main')).not.toHaveTextContent(/lección|lecciones|dificultad|minutos/i);
 });
 
-test('the lessons under review say so, and the list explains what that means', () => {
-  show();
+test('the lessons under review say so, and the list explains what that means', async () => {
+  const user = show();
   const underReview = lessonsWith((lesson) => Boolean(lesson.underReview));
   expect(numbersThatSay('En revisión')).toEqual(underReview);
   expect(screen.queryAllByText(/Tienen errores conocidos/)).toHaveLength(
     underReview.length > 0 ? 1 : 0,
   );
+
+  // Without lessons there is no mark to explain
+  await user.type(screen.getByRole('searchbox'), 'xyzzy');
+  expect(screen.queryByText(/Tienen errores conocidos/)).not.toBeInTheDocument();
 });
 
 test('the search leaves the lessons that match, says how many, and can be cleared', async () => {
