@@ -176,6 +176,9 @@ const focusRing = css`
 `;
 
 const Container = styled.div`
+  /* The width of the code must not widen the column where the block is, so that it scrolls */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   overflow: hidden;
   border: 1px solid ${colour('border')};
   border-radius: ${tokens.borderRadius.lg};
@@ -230,6 +233,11 @@ const Action = styled.button`
 const ScrollArea = styled.div`
   overflow: auto;
 
+  /* The application separates what can have the focus on narrow screens */
+  && {
+    margin: 0;
+  }
+
   ${focusRing}
 `;
 
@@ -260,6 +268,7 @@ const Numbers = styled.span`
   color: ${colour('muted')};
   text-align: right;
   white-space: pre;
+  -webkit-user-select: none;
   user-select: none;
 `;
 

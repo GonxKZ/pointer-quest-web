@@ -810,6 +810,8 @@ const CriticalErrorBanner = styled.strong`
   top: -15px;
   left: 50%;
   transform: translateX(-50%);
+  width: max-content;
+  max-width: 100%;
   background: #CC0000;
   color: white;
   padding: ${theme.spacing[1]} ${theme.spacing[3]};
