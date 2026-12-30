@@ -1,292 +1,449 @@
 /**
  * Pointer Quest Design System - CodeBlock Component
- * 
- * Standardized code block component for consistent C++ code presentation.
- * Features syntax highlighting, copy functionality, and educational annotations.
+ *
+ * Shows source code exactly as it was written. C and C++ are coloured in one pass over the text,
+ * so no rule ever works on what another one produced.
  */
 
-import React, { useState, ReactNode } from 'react';
-import styled, { css } from 'styled-components';
-import { theme } from '../theme';
-import { IconButton } from './Button';
+import React, { memo, useEffect, useRef, useState, type ReactNode } from 'react';
+import styled, { css, type DefaultTheme } from 'styled-components';
+import { useApp } from '../../context/AppContext';
+import { theme as tokens } from '../theme';
+import type { ThemeName } from '../themes';
 
-// CodeBlock props interface
+type NoteKind = 'info' | 'warning' | 'error' | 'success';
+
 export interface CodeBlockProps {
   children?: string;
   code?: string;
   language?: 'cpp' | 'c' | 'javascript' | 'typescript' | 'bash' | 'text';
   title?: string;
   filename?: string;
+  /** Lines to point out. The first one is 1. */
   highlightLines?: number[];
   showLineNumbers?: boolean;
+  /** Height from which the code scrolls. */
   maxHeight?: string;
   copyable?: boolean;
   editable?: boolean;
   onEdit?: (code: string) => void;
+  /** Notes about a line. They go under the code, so that they never cover it. */
   annotations?: Array<{
     line: number;
     content: ReactNode;
-    type?: 'info' | 'warning' | 'error' | 'success';
+    type?: NoteKind;
   }>;
   className?: string;
 }
 
-// Syntax highlighting themes for different languages
-const syntaxColors = {
-  keyword: '#569CD6',      // Blue for keywords (int, class, if, etc.)
-  string: '#CE9178',       // Orange for strings
-  comment: '#6A9955',      // Green for comments
-  number: '#B5CEA8',       // Light green for numbers
-  operator: '#D4D4D4',     // Light gray for operators
-  function: '#DCDCAA',     // Yellow for functions
-  type: '#4EC9B0',         // Teal for types
-  preprocessor: '#C586C0', // Purple for preprocessor directives
-  error: '#F44747',        // Red for errors
-  warning: '#FF8C00'       // Orange for warnings
+const texts = {
+  en: {
+    plainText: 'Text',
+    codeIn: (language: string) => `${language} code`,
+    copy: 'Copy',
+    copied: 'Copied',
+    notCopied: 'Could not copy',
+    edit: 'Edit',
+    save: 'Save',
+    line: 'Line',
+    kinds: { info: '', warning: ', warning', error: ', error', success: ', correct' },
+  },
+  es: {
+    plainText: 'Texto',
+    codeIn: (language: string) => `Código ${language}`,
+    copy: 'Copiar',
+    copied: 'Copiado',
+    notCopied: 'No se ha podido copiar',
+    edit: 'Editar',
+    save: 'Guardar',
+    line: 'Línea',
+    kinds: { info: '', warning: ', aviso', error: ', error', success: ', correcto' },
+  },
 };
 
-// Main container
-const CodeContainer = styled.div<{ maxHeight?: string }>`
-  background: ${theme.colors.background.code};
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: ${theme.borderRadius.lg};
+const languageNames = {
+  cpp: 'C++',
+  c: 'C',
+  javascript: 'JavaScript',
+  typescript: 'TypeScript',
+  bash: 'Bash',
+  text: '',
+};
+
+interface Palette {
+  background: string;
+  header: string;
+  border: string;
+  text: string;
+  muted: string;
+  focus: string;
+  keyword: string;
+  string: string;
+  comment: string;
+  number: string;
+  directive: string;
+  /** Band behind a line, and the colour of its edge. */
+  marks: Record<NoteKind, { band: string; edge: string }>;
+}
+
+/**
+ * The backgrounds are opaque because every lesson paints its own behind, and through a translucent
+ * one the contrast would depend on it.
+ */
+const palettes: Record<ThemeName, Palette> = {
+  dark: {
+    background: '#0a0d1a',
+    header: '#141829',
+    border: '#2f3650',
+    text: '#f8f8f2',
+    muted: '#a3b0c2',
+    focus: '#00d4ff',
+    keyword: '#6cb6f0',
+    string: '#e0a184',
+    comment: '#85b872',
+    number: '#b5cea8',
+    directive: '#d197cb',
+    marks: {
+      info: { band: '#0b2a38', edge: '#00d4ff' },
+      warning: { band: '#2e2812', edge: '#ffca28' },
+      error: { band: '#331a22', edge: '#ff6b6b' },
+      success: { band: '#0d2f26', edge: '#00ff88' },
+    },
+  },
+  light: {
+    background: '#f8fafc',
+    header: '#e9eef5',
+    border: '#c3cddb',
+    text: '#1a202c',
+    muted: '#4a5568',
+    focus: '#0b62a8',
+    keyword: '#0b4fa8',
+    string: '#9a2411',
+    comment: '#2c6136',
+    number: '#0a5c4a',
+    directive: '#81218a',
+    marks: {
+      info: { band: '#d9eefa', edge: '#0b62a8' },
+      warning: { band: '#fdf0c4', edge: '#a16207' },
+      error: { band: '#fde3e3', edge: '#c53030' },
+      success: { band: '#dcf5e5', edge: '#23774a' },
+    },
+  },
+  'high-contrast': {
+    background: '#000000',
+    header: '#000000',
+    border: '#ffffff',
+    text: '#ffffff',
+    muted: '#ffffff',
+    focus: '#ffff00',
+    keyword: '#7cc7ff',
+    string: '#ffb38a',
+    comment: '#8fe08f',
+    number: '#d7ffb0',
+    directive: '#ff9df5',
+    marks: {
+      info: { band: '#00334d', edge: '#00ffff' },
+      warning: { band: '#333300', edge: '#ffff00' },
+      error: { band: '#4d0000', edge: '#ff8080' },
+      success: { band: '#003300', edge: '#00ff00' },
+    },
+  },
+};
+
+const paletteOf = (theme: DefaultTheme): Palette =>
+  palettes['mode' in theme ? (theme.mode as ThemeName) : 'dark'];
+
+const colour =
+  (name: Exclude<keyof Palette, 'marks'>) =>
+  ({ theme }: { theme: DefaultTheme }) =>
+    paletteOf(theme)[name];
+
+const markColour =
+  (part: 'band' | 'edge') =>
+  ({ theme, $kind }: { theme: DefaultTheme; $kind: NoteKind }) =>
+    paletteOf(theme).marks[$kind][part];
+
+/** Of every line of code, in em. The numbers and the bands count on it to match their line. */
+const lineHeight = 1.6;
+
+// The ring that the application draws around what has the focus goes outside, where this box cuts it
+const focusRing = css`
+  &&:focus-visible {
+    outline: 3px solid ${colour('focus')};
+    outline-offset: -3px;
+    box-shadow: none;
+  }
+`;
+
+const Container = styled.div`
+  /* The width of the code must not widen the column where the block is, so that it scrolls */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   overflow: hidden;
+  border: 1px solid ${colour('border')};
+  border-radius: ${tokens.borderRadius.lg};
+  background: ${colour('background')};
+  color: ${colour('text')};
+  text-align: left;
+`;
+
+const Header = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: ${tokens.spacing[1]} ${tokens.spacing[3]};
+  padding: ${tokens.spacing[1]} ${tokens.spacing[1]} ${tokens.spacing[1]} ${tokens.spacing[4]};
+  border-bottom: 1px solid ${colour('border')};
+  background: ${colour('header')};
+  font-size: ${tokens.typography.fontSize.sm};
+`;
+
+const Name = styled.span`
+  color: ${colour('text')};
+  font-weight: ${tokens.typography.fontWeight.semibold};
+`;
+
+const Detail = styled.span`
+  color: ${colour('muted')};
+`;
+
+const Actions = styled.div`
+  display: flex;
+  align-items: center;
+  gap: ${tokens.spacing[2]};
+  margin-left: auto;
+`;
+
+const Action = styled.button`
+  padding: ${tokens.spacing[1]} ${tokens.spacing[3]};
+  border: 0;
+  border-radius: ${tokens.borderRadius.sm};
+  background: transparent;
+  color: ${colour('text')};
+  font: inherit;
+  cursor: pointer;
+
+  &:hover {
+    background: ${colour('background')};
+  }
+
+  ${focusRing}
+`;
+
+const ScrollArea = styled.div`
+  overflow: auto;
+
+  /* The application separates what can have the focus on narrow screens */
+  && {
+    margin: 0;
+  }
+
+  ${focusRing}
+`;
+
+/** As wide as its longest line, so that a band also reaches what is out of sight. */
+const Sheet = styled.div`
   position: relative;
-  font-family: ${theme.typography.fontFamily.code};
-  
-  ${props => props.maxHeight && css`
-    max-height: ${props.maxHeight};
-    overflow-y: auto;
-  `}
-`;
-
-// Header with title and actions
-const CodeHeader = styled.div`
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: ${theme.spacing[3]} ${theme.spacing[4]};
-  background: rgba(0, 0, 0, 0.3);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  font-size: ${theme.typography.fontSize.sm};
+  width: max-content;
+  min-width: 100%;
+  padding: ${tokens.spacing[4]} 0;
+  font-family: ${tokens.typography.fontFamily.code};
+  font-size: ${tokens.typography.fontSize.sm};
+  line-height: ${lineHeight};
 `;
 
-const CodeTitle = styled.div`
-  color: ${theme.colors.text.secondary};
-  font-weight: ${theme.typography.fontWeight.medium};
-  display: flex;
-  align-items: center;
-  gap: ${theme.spacing[2]};
-`;
-
-const LanguageBadge = styled.span<{ language: string }>`
-  background: ${theme.colors.primary[500]};
-  color: ${theme.colors.text.primary};
-  padding: ${theme.spacing[1]} ${theme.spacing[2]};
-  border-radius: ${theme.borderRadius.sm};
-  font-size: ${theme.typography.fontSize.xs};
-  font-weight: ${theme.typography.fontWeight.semibold};
-  text-transform: uppercase;
-`;
-
-const CodeActions = styled.div`
-  display: flex;
-  gap: ${theme.spacing[2]};
-  align-items: center;
-`;
-
-// Main code content area
-const CodeContent = styled.div<{ showLineNumbers: boolean }>`
-  position: relative;
-  overflow-x: auto;
-  
-  ${props => props.showLineNumbers && css`
-    padding-left: 3.5rem;
-  `}
-`;
-
-// Line numbers
-const LineNumbers = styled.div`
+const Band = styled.span<{ $kind: NoteKind }>`
   position: absolute;
+  right: 0;
   left: 0;
-  top: 0;
-  width: 3rem;
-  background: rgba(0, 0, 0, 0.2);
-  border-right: 1px solid rgba(255, 255, 255, 0.1);
-  padding: ${theme.spacing[4]} ${theme.spacing[2]};
-  font-size: ${theme.typography.fontSize.sm};
-  color: ${theme.colors.text.muted};
-  line-height: 1.5;
+  height: ${lineHeight}em;
+  border-left: 4px solid ${markColour('edge')};
+  background: ${markColour('band')};
+`;
+
+const Numbers = styled.span`
+  position: relative;
+  padding: 0 ${tokens.spacing[3]} 0 ${tokens.spacing[4]};
+  color: ${colour('muted')};
   text-align: right;
+  white-space: pre;
+  -webkit-user-select: none;
   user-select: none;
 `;
 
-// Code block
-const CodeBlock = styled.pre<{ highlightLines?: number[] }>`
+const Code = styled.pre`
+  position: relative;
   margin: 0;
-  padding: ${theme.spacing[4]};
-  color: ${theme.colors.text.code};
-  font-size: ${theme.typography.fontSize.sm};
-  line-height: 1.5;
+  padding: 0 ${tokens.spacing[4]};
+  font: inherit;
+  tab-size: 4;
   white-space: pre;
-  overflow-x: auto;
-  
-  /* Custom scrollbar */
-  &::-webkit-scrollbar {
-    height: 8px;
+
+  code {
+    font: inherit;
   }
-  
-  &::-webkit-scrollbar-track {
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: ${theme.borderRadius.sm};
+
+  .code-keyword {
+    color: ${colour('keyword')};
   }
-  
-  &::-webkit-scrollbar-thumb {
-    background: ${theme.colors.primary[500]};
-    border-radius: ${theme.borderRadius.sm};
-    
-    &:hover {
-      background: ${theme.colors.primary[400]};
-    }
+
+  .code-string {
+    color: ${colour('string')};
+  }
+
+  .code-comment {
+    color: ${colour('comment')};
+  }
+
+  .code-number {
+    color: ${colour('number')};
+  }
+
+  .code-directive {
+    color: ${colour('directive')};
   }
 `;
 
-// Editable code area
-const EditableCode = styled.textarea`
+const Editor = styled.textarea`
+  display: block;
   width: 100%;
-  height: 100%;
-  padding: ${theme.spacing[4]};
+  padding: ${tokens.spacing[4]};
+  border: 0;
   background: transparent;
-  border: none;
-  color: ${theme.colors.text.code};
-  font-family: ${theme.typography.fontFamily.code};
-  font-size: ${theme.typography.fontSize.sm};
-  line-height: 1.5;
-  resize: none;
-  outline: none;
-  
-  &:focus {
-    background: rgba(0, 212, 255, 0.05);
+  color: ${colour('text')};
+  font-family: ${tokens.typography.fontFamily.code};
+  font-size: ${tokens.typography.fontSize.sm};
+  line-height: ${lineHeight};
+  tab-size: 4;
+  white-space: pre;
+  resize: vertical;
+
+  ${focusRing}
+`;
+
+const Notes = styled.ul`
+  margin: 0;
+  padding: ${tokens.spacing[3]} ${tokens.spacing[4]};
+  border-top: 1px solid ${colour('border')};
+  font-size: ${tokens.typography.fontSize.sm};
+  list-style: none;
+`;
+
+const Note = styled.li<{ $kind: NoteKind }>`
+  padding: ${tokens.spacing[1]} 0 ${tokens.spacing[1]} ${tokens.spacing[3]};
+  border-left: 4px solid ${markColour('edge')};
+  color: ${colour('text')};
+
+  & + & {
+    margin-top: ${tokens.spacing[2]};
   }
 `;
 
-// Line highlighting
-const HighlightedLine = styled.div<{ type: 'highlight' | 'info' | 'warning' | 'error' | 'success' }>`
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 1.5em;
-  pointer-events: none;
-  
-  ${props => {
-    switch (props.type) {
-      case 'highlight':
-        return css`
-          background: rgba(0, 212, 255, 0.1);
-          border-left: 3px solid ${theme.colors.primary[500]};
-        `;
-      case 'info':
-        return css`
-          background: rgba(0, 150, 255, 0.1);
-          border-left: 3px solid ${theme.colors.info};
-        `;
-      case 'warning':
-        return css`
-          background: rgba(255, 202, 40, 0.1);
-          border-left: 3px solid ${theme.colors.warning};
-        `;
-      case 'error':
-        return css`
-          background: rgba(255, 107, 107, 0.1);
-          border-left: 3px solid ${theme.colors.error};
-        `;
-      case 'success':
-        return css`
-          background: rgba(0, 255, 136, 0.1);
-          border-left: 3px solid ${theme.colors.success};
-        `;
-    }
-  }}
-`;
+/**
+ * Without `and`, `or`, `not` and the other spellings of the operators: in the lessons those words
+ * are always prose.
+ */
+const keywords = new Set(
+  `alignas alignof asm auto bool break case catch char char8_t char16_t char32_t class co_await
+  co_return co_yield concept const const_cast consteval constexpr constinit continue decltype default
+  delete do double dynamic_cast else enum explicit export extern false final float for friend goto if
+  inline int long mutable namespace new noexcept nullptr operator override private protected public
+  register reinterpret_cast requires return short signed sizeof static static_assert static_cast
+  struct switch template this thread_local throw true try typedef typeid typename union unsigned using
+  virtual void volatile wchar_t while`.split(/\s+/),
+);
 
-// Annotation tooltip
-const AnnotationTooltip = styled.div<{ type: 'info' | 'warning' | 'error' | 'success' }>`
-  position: absolute;
-  right: ${theme.spacing[4]};
-  background: ${props => {
-    switch (props.type) {
-      case 'info': return theme.colors.info;
-      case 'warning': return theme.colors.warning;
-      case 'error': return theme.colors.error;
-      case 'success': return theme.colors.success;
-      default: return theme.colors.primary[500];
-    }
-  }};
-  color: ${props => props.type === 'warning' ? theme.colors.gray[900] : theme.colors.text.primary};
-  padding: ${theme.spacing[2]} ${theme.spacing[3]};
-  border-radius: ${theme.borderRadius.md};
-  font-size: ${theme.typography.fontSize.xs};
-  max-width: 200px;
-  z-index: ${theme.zIndex.tooltip};
-  box-shadow: ${theme.shadows.lg};
-  
-  &::before {
-    content: '';
-    position: absolute;
-    left: -6px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 0;
-    height: 0;
-    border-top: 6px solid transparent;
-    border-bottom: 6px solid transparent;
-    border-right: 6px solid currentColor;
+/**
+ * One alternative for each kind of token. The order counts: a quote inside a comment opens nothing,
+ * and the one of 1'000 is not a character.
+ */
+const cppToken = new RegExp(
+  [
+    String.raw`(?<comment>//(?:\\\n|[^\n])*|/\*[\s\S]*?(?:\*/|(?![\s\S])))`,
+    String.raw`(?<directive>^[ \t]*#[ \t]*\w+)(?:(?<gap>[ \t]*)(?<header><[^>\n]+>))?`,
+    String.raw`(?<string>(?:u8|[uUL])?(?:R"(?<mark>[^()\\\s]{0,16})\([\s\S]*?\)\k<mark>"|"(?:\\[\s\S]|[^"\\\n])*"|'(?:\\(?:x[\da-fA-F]+|[0-7]{1,3}|.)|[^'\\\n]){1,4}'))`,
+    String.raw`(?<number>(?:0[xX][\da-fA-F](?:'?[\da-fA-F])*|0[bB][01](?:'?[01])*|(?:\d(?:'?\d)*(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\w*)`,
+    String.raw`[\p{L}_][\p{L}\p{N}_]*`,
+  ].join('|'),
+  'gmu',
+);
+
+type TokenKind = 'comment' | 'directive' | 'string' | 'number' | 'keyword';
+
+/** Cuts the source into plain and coloured pieces. Put together again, they are the source. */
+function paintCpp(source: string): ReactNode[] {
+  const pieces: ReactNode[] = [];
+  let end = 0;
+  const add = (kind: TokenKind, text: string, start: number) => {
+    pieces.push(
+      source.slice(end, start),
+      <span key={start} className={`code-${kind}`}>
+        {text}
+      </span>,
+    );
+    end = start + text.length;
+  };
+  for (const { 0: text, index: start = 0, groups = {} } of source.matchAll(cppToken)) {
+    if (groups.directive) {
+      add('directive', groups.directive, start);
+      if (groups.header) add('string', groups.header, end + groups.gap.length);
+    } else if (groups.comment) add('comment', text, start);
+    else if (groups.string) add('string', text, start);
+    else if (groups.number) add('number', text, start);
+    else if (keywords.has(text)) add('keyword', text, start);
   }
-`;
+  pieces.push(source.slice(end));
+  return pieces;
+}
 
-// Copy notification
-const CopyNotification = styled.div<{ visible: boolean }>`
-  position: absolute;
-  top: ${theme.spacing[2]};
-  right: ${theme.spacing[2]};
-  background: ${theme.colors.success};
-  color: ${theme.colors.gray[900]};
-  padding: ${theme.spacing[2]} ${theme.spacing[3]};
-  border-radius: ${theme.borderRadius.md};
-  font-size: ${theme.typography.fontSize.sm};
-  font-weight: ${theme.typography.fontWeight.medium};
-  transform: ${props => props.visible ? 'translateY(0)' : 'translateY(-100%)'};
-  opacity: ${props => props.visible ? 1 : 0};
-  transition: all ${theme.animation.duration.normal} ${theme.animation.easing.easeInOut};
-  z-index: ${theme.zIndex.toast};
-`;
+/** Apart and memoized, because a lesson repaints all its blocks at each step of its animation. */
+const Source = memo(function Source({ code, isCpp }: { code: string; isCpp: boolean }) {
+  return (
+    <Code>
+      <code>{isCpp ? paintCpp(code) : code}</code>
+    </Code>
+  );
+});
 
-// Simple syntax highlighting for C++
-const highlightCppSyntax = (code: string): string => {
-  return code
-    // Keywords
-    .replace(/\b(int|char|float|double|bool|void|class|struct|enum|namespace|using|typedef|const|static|virtual|override|public|private|protected|if|else|for|while|do|switch|case|default|break|continue|return|new|delete|nullptr|true|false|auto|decltype|template|typename|std|include)\b/g, 
-      `<span style="color: ${syntaxColors.keyword}; font-weight: bold;">$1</span>`)
-    
-    // Preprocessor directives
-    .replace(/#\w+/g, `<span style="color: ${syntaxColors.preprocessor};">&</span>`)
-    
-    // Strings
-    .replace(/"([^"\\]|\\.)*"/g, `<span style="color: ${syntaxColors.string};">&</span>`)
-    .replace(/'([^'\\]|\\.)*'/g, `<span style="color: ${syntaxColors.string};">&</span>`)
-    
-    // Comments
-    .replace(/\/\/.*$/gm, `<span style="color: ${syntaxColors.comment}; font-style: italic;">&</span>`)
-    .replace(/\/\*[\s\S]*?\*\//g, `<span style="color: ${syntaxColors.comment}; font-style: italic;">&</span>`)
-    
-    // Numbers
-    .replace(/\b\d+\.?\d*\b/g, `<span style="color: ${syntaxColors.number};">&</span>`)
-    
-    // Operators
-    .replace(/[+\-*/%=<>!&|^~?:]/g, `<span style="color: ${syntaxColors.operator};">&</span>`);
-};
+/** Shows its content whole or, if it does not fit, lets it be moved with the keyboard too. */
+function Scroller({
+  name,
+  maxHeight,
+  children,
+}: {
+  name: string;
+  maxHeight?: string;
+  children: ReactNode;
+}) {
+  const area = useRef<HTMLDivElement>(null);
+  const sheet = useRef<HTMLDivElement>(null);
+  const [scrolls, setScrolls] = useState(false);
 
-// Main component
+  useEffect(() => {
+    if (!area.current || !sheet.current) return undefined;
+    const box = area.current;
+    const observer = new ResizeObserver(() =>
+      setScrolls(box.scrollWidth > box.clientWidth || box.scrollHeight > box.clientHeight),
+    );
+    observer.observe(box);
+    observer.observe(sheet.current);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <ScrollArea
+      ref={area}
+      role="group"
+      aria-label={name}
+      tabIndex={scrolls ? 0 : undefined}
+      style={{ maxHeight }}
+    >
+      <Sheet ref={sheet}>{children}</Sheet>
+    </ScrollArea>
+  );
+}
+
 export const CodeBlockComponent: React.FC<CodeBlockProps> = ({
   children,
   code,
@@ -300,157 +457,131 @@ export const CodeBlockComponent: React.FC<CodeBlockProps> = ({
   editable = false,
   onEdit,
   annotations = [],
-  className
+  className,
 }) => {
-  // Use code prop if provided, otherwise fallback to children
-  const sourceCode = code || children || '';
-  const [isEditing, setIsEditing] = useState(false);
-  const [editedCode, setEditedCode] = useState(sourceCode);
-  const [showCopyNotification, setShowCopyNotification] = useState(false);
+  const text = texts[useApp().state.language];
+  const [copy, setCopy] = useState<'copied' | 'notCopied'>();
+  const [draft, setDraft] = useState<string>();
 
-  const lines = sourceCode.split('\n');
-  const lineCount = lines.length;
+  useEffect(() => {
+    if (!copy) return undefined;
+    const timer = setTimeout(() => setCopy(undefined), 2_000);
+    return () => clearTimeout(timer);
+  }, [copy]);
 
-  const handleCopy = async () => {
+  const source = code || children || '';
+  // A line break at the end closes the last line, it does not open another one
+  const lineCount = source.replace(/\n$/, '').split('\n').length;
+  const languageName = languageNames[language];
+  const name = title || filename || (languageName ? text.codeIn(languageName) : text.plainText);
+  const marks = new Map<number, NoteKind>([
+    ...highlightLines.map((line): [number, NoteKind] => [line, 'info']),
+    ...annotations.map(({ line, type = 'info' }): [number, NoteKind] => [line, type]),
+  ]);
+
+  const copySource = async () => {
     try {
-      await navigator.clipboard.writeText(sourceCode);
-      setShowCopyNotification(true);
-      setTimeout(() => setShowCopyNotification(false), 2000);
-    } catch (err) {
-      /* eslint-disable no-console */
-      console.error('Failed to copy code:', err);
+      await navigator.clipboard.writeText(source);
+      setCopy('copied');
+    } catch {
+      // Without https there is no clipboard, and the browser can also refuse
+      setCopy('notCopied');
     }
   };
 
-  const handleEdit = () => {
-    if (isEditing && onEdit) {
-      onEdit(editedCode);
-    }
-    setIsEditing(!isEditing);
+  const save = () => {
+    if (draft !== undefined) onEdit?.(draft);
+    setDraft(undefined);
   };
-
-  const highlightedCode = language === 'cpp' ? highlightCppSyntax(sourceCode) : sourceCode;
 
   return (
-    <CodeContainer maxHeight={maxHeight} className={className}>
-      <CopyNotification visible={showCopyNotification}>
-        Copied to clipboard!
-      </CopyNotification>
-      
+    <Container className={className}>
       {(title || filename || copyable || editable) && (
-        <CodeHeader>
-          <CodeTitle>
-            {filename && <span>📄 {filename}</span>}
-            {title && <span>{title}</span>}
-            <LanguageBadge language={language}>{language}</LanguageBadge>
-          </CodeTitle>
-          
-          <CodeActions>
+        <Header>
+          <Name>{name}</Name>
+          {title && filename && <Detail>{filename}</Detail>}
+          {(title || filename) && languageName && <Detail>{languageName}</Detail>}
+          <Actions>
+            <Detail role="status">{copy && text[copy]}</Detail>
             {copyable && (
-              <IconButton
-                size="sm"
-                variant="ghost"
-                onClick={handleCopy}
-                title="Copy code"
-              >
-                📋
-              </IconButton>
+              <Action type="button" aria-label={`${text.copy}: ${name}`} onClick={copySource}>
+                {text.copy}
+              </Action>
             )}
-            
             {editable && (
-              <IconButton
-                size="sm"
-                variant={isEditing ? 'success' : 'ghost'}
-                onClick={handleEdit}
-                title={isEditing ? 'Save changes' : 'Edit code'}
+              <Action
+                type="button"
+                aria-label={`${draft === undefined ? text.edit : text.save}: ${name}`}
+                onClick={() => (draft === undefined ? setDraft(source) : save())}
               >
-                {isEditing ? '✅' : '✏️'}
-              </IconButton>
+                {draft === undefined ? text.edit : text.save}
+              </Action>
             )}
-          </CodeActions>
-        </CodeHeader>
+          </Actions>
+        </Header>
       )}
-      
-      <CodeContent showLineNumbers={showLineNumbers}>
-        {showLineNumbers && (
-          <LineNumbers>
-            {Array.from({ length: lineCount }, (_, i) => (
-              <div key={i + 1}>{i + 1}</div>
+      {draft === undefined ? (
+        <Scroller name={name} maxHeight={maxHeight}>
+          {[...marks]
+            .filter(([line]) => line >= 1 && line <= lineCount)
+            .map(([line, kind]) => (
+              <Band
+                key={line}
+                $kind={kind}
+                data-line={line}
+                aria-hidden="true"
+                style={{ top: `calc(${tokens.spacing[4]} + ${line - 1} * ${lineHeight}em)` }}
+              />
             ))}
-          </LineNumbers>
-        )}
-        
-        {isEditing ? (
-          <EditableCode
-            value={editedCode}
-            onChange={(e) => setEditedCode(e.target.value)}
-            rows={lineCount}
-          />
-        ) : (
-          <CodeBlock
-            highlightLines={highlightLines}
-            dangerouslySetInnerHTML={{
-              __html: highlightedCode
-            }}
-          />
-        )}
-        
-        {/* Line highlights and annotations */}
-        {highlightLines.map(lineNumber => (
-          <HighlightedLine
-            key={`highlight-${lineNumber}`}
-            type="highlight"
-            style={{
-              top: `${(lineNumber - 1) * 1.5}em`,
-            }}
-          />
-        ))}
-        
-        {annotations.map((annotation, index) => (
-          <div key={`annotation-${index}`}>
-            <HighlightedLine
-              type={annotation.type || 'info'}
-              style={{
-                top: `${(annotation.line - 1) * 1.5}em`,
-              }}
-            />
-            <AnnotationTooltip
-              type={annotation.type || 'info'}
-              style={{
-                top: `${(annotation.line - 1) * 1.5}em`,
-              }}
-            >
-              {annotation.content}
-            </AnnotationTooltip>
-          </div>
-        ))}
-      </CodeContent>
-    </CodeContainer>
+          {showLineNumbers && (
+            <Numbers aria-hidden="true">
+              {Array.from({ length: lineCount }, (_, index) => index + 1).join('\n')}
+            </Numbers>
+          )}
+          <Source code={source} isCpp={language === 'cpp' || language === 'c'} />
+        </Scroller>
+      ) : (
+        <Editor
+          aria-label={name}
+          value={draft}
+          onChange={(event) => setDraft(event.target.value)}
+          rows={draft.split('\n').length + 1}
+          spellCheck={false}
+        />
+      )}
+      {annotations.length > 0 && (
+        <Notes>
+          {annotations.map(({ line, content, type = 'info' }, index) => (
+            <Note key={index} $kind={type}>
+              <strong>{`${text.line} ${line}${text.kinds[type]}:`}</strong> {content}
+            </Note>
+          ))}
+        </Notes>
+      )}
+    </Container>
   );
 };
 
-// Inline code component
 export const InlineCode = styled.code`
-  background: ${theme.colors.background.code};
-  color: ${theme.colors.text.code};
-  padding: ${theme.spacing[1]} ${theme.spacing[2]};
-  border-radius: ${theme.borderRadius.sm};
-  font-family: ${theme.typography.fontFamily.code};
+  padding: ${tokens.spacing[1]} ${tokens.spacing[2]};
+  border: 1px solid ${colour('border')};
+  border-radius: ${tokens.borderRadius.sm};
+  background: ${colour('background')};
+  color: ${colour('text')};
+  font-family: ${tokens.typography.fontFamily.code};
   font-size: 0.9em;
-  border: 1px solid rgba(255, 255, 255, 0.1);
 `;
 
-// Code snippet for small examples
 export const CodeSnippet = styled.pre`
-  background: ${theme.colors.background.code};
-  color: ${theme.colors.text.code};
-  padding: ${theme.spacing[2]} ${theme.spacing[3]};
-  border-radius: ${theme.borderRadius.md};
-  font-family: ${theme.typography.fontFamily.code};
-  font-size: ${theme.typography.fontSize.sm};
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  margin: ${theme.spacing[2]} 0;
+  margin: ${tokens.spacing[2]} 0;
+  padding: ${tokens.spacing[2]} ${tokens.spacing[3]};
   overflow-x: auto;
+  border: 1px solid ${colour('border')};
+  border-radius: ${tokens.borderRadius.md};
+  background: ${colour('background')};
+  color: ${colour('text')};
+  font-family: ${tokens.typography.fontFamily.code};
+  font-size: ${tokens.typography.fontSize.sm};
   line-height: 1.4;
 `;
 

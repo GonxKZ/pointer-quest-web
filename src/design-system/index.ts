@@ -105,6 +105,15 @@ export {
   CodeBlockComponent as CodeBlock
 } from './components/CodeBlock';
 
+// Quiz of a lesson
+export {
+  Quiz
+} from './components/Quiz';
+export type {
+  QuizProps,
+  QuizQuestion
+} from './components/Quiz';
+
 // Interactive Components
 export {
   InteractiveSection,
