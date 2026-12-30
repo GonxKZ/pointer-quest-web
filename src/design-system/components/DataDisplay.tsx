@@ -1,35 +1,54 @@
 /**
  * Data Display Components
  * Card, Badge, Metric, Progress components for dashboard and analytics
+ *
+ * Their colours come from the active theme. A bar that has no name takes the title of its card.
  */
 
 import * as React from 'react';
-import styled, { css, keyframes } from 'styled-components';
+import styled, { css, keyframes, type DefaultTheme } from 'styled-components';
+import { useApp } from '../../context/AppContext';
+import { defaultTheme } from '../themes';
 import { BadgeVariant, BaseComponentProps } from '../types/designSystem';
 
-// Default theme values as fallbacks
-const defaultTheme = {
-  colors: {
-    primary: { 500: '#00D4FF' },
-    secondary: { 500: '#4ECDC4' },
-    gray: {
-      50: '#FAFAFA',
-      100: '#F5F5F5',
-      200: '#EEEEEE',
-      300: '#E0E0E0',
-      600: '#757575',
-      700: '#424242',
-      900: '#212121'
-    },
-    success: '#00FF88',
-    warning: '#FFCA28',
-    error: '#FF6B6B',
-    info: '#00D4FF'
-  },
-  spacing: {
-    borderRadius: '8px'
+const texts = {
+  en: { progress: 'Progress' },
+  es: { progress: 'Progreso' },
+};
+
+interface Themed {
+  theme: DefaultTheme;
+}
+
+/** Those of the active theme or, where there is no provider, those of the default one. */
+export const colorsOf = ({ theme }: Themed): DefaultTheme['colors'] =>
+  theme.colors ?? defaultTheme.colors;
+
+/**
+ * The theme keeps the colour of each state with its borders. In the light theme they are not dark
+ * enough for a text, so here they only paint lines, dots and bars.
+ */
+export const accentOf = (props: Themed, variant?: string): string => {
+  const { border, text } = colorsOf(props);
+  switch (variant) {
+    case 'success':
+      return border.success;
+    case 'warning':
+      return border.warning;
+    case 'error':
+    case 'danger':
+      return border.error;
+    case 'secondary':
+      return text.secondary;
+    default:
+      return border.focus;
   }
 };
+
+const borderRadius = '8px';
+
+/** Title of the card around, for the bars that do not bring a name. */
+const CardTitle = React.createContext<string | undefined>(undefined);
 
 // ===== CARD COMPONENT =====
 export interface CardProps extends BaseComponentProps {
@@ -47,32 +66,29 @@ const cardAnimation = keyframes`
 `;
 
 const CardContainer = styled.div<{
-  variant: CardProps['variant'];
-  padding: CardProps['padding'];
-  interactive: boolean;
+  $variant: CardProps['variant'];
+  $padding: CardProps['padding'];
+  $interactive: boolean;
 }>`
-  background: ${({ variant }) => 
-    variant === 'flat' 
-      ? 'transparent'
-      : variant === 'outlined' 
-        ? defaultTheme.colors.gray[50]
-        : defaultTheme.colors.gray[100]
-  };
-  
-  border: ${({ variant }) =>
-    variant === 'outlined' 
-      ? `1px solid ${defaultTheme.colors.gray[300]}`
-      : variant === 'flat' 
-        ? 'none'
-        : `1px solid ${defaultTheme.colors.gray[200]}`
-  };
+  background: ${(props) => {
+    switch (props.$variant) {
+      case 'outlined':
+      case 'flat':
+        return 'transparent';
+      case 'elevated':
+        return colorsOf(props).background.elevated;
+      default:
+        return colorsOf(props).background.surface;
+    }
+  }};
+  color: ${(props) => colorsOf(props).text.primary};
 
-  border-radius: ${({ variant }) =>
-    variant === 'flat' ? '0' : defaultTheme.spacing.borderRadius
-  };
+  border: ${(props) =>
+    props.$variant === 'flat' ? 'none' : `1px solid ${colorsOf(props).border.primary}`};
+  border-radius: ${({ $variant }) => ($variant === 'flat' ? '0' : borderRadius)};
 
-  box-shadow: ${({ variant }) => {
-    switch (variant) {
+  box-shadow: ${({ $variant }) => {
+    switch ($variant) {
       case 'elevated':
         return '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)';
       case 'outlined':
@@ -83,35 +99,43 @@ const CardContainer = styled.div<{
     }
   }};
 
-  padding: ${({ padding }) => {
-    switch (padding) {
-      case 'none': return '0';
-      case 'small': return '12px';
-      case 'large': return '32px';
-      default: return '20px';
+  padding: ${({ $padding }) => {
+    switch ($padding) {
+      case 'none':
+        return '0';
+      case 'small':
+        return '12px';
+      case 'large':
+        return '32px';
+      default:
+        return '20px';
     }
   }};
 
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   animation: ${cardAnimation} 0.3s ease-out;
 
-  ${({ interactive }) => interactive && css`
-    cursor: pointer;
+  ${({ $interactive }) =>
+    $interactive &&
+    css`
+      cursor: pointer;
 
-    &:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-    }
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow:
+          0 8px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
 
-    &:active {
-      transform: translateY(-1px);
-    }
+      &:active {
+        transform: translateY(-1px);
+      }
 
-    &:focus-visible {
-      outline: 2px solid ${defaultTheme.colors.primary[500]};
-      outline-offset: 2px;
-    }
-  `}
+      &:focus-visible {
+        outline: 2px solid ${(props) => colorsOf(props).border.focus};
+        outline-offset: 2px;
+      }
+    `}
 `;
 
 export const Card: React.FC<CardProps> = ({
@@ -126,9 +150,9 @@ export const Card: React.FC<CardProps> = ({
   ...props
 }) => (
   <CardContainer
-    variant={variant}
-    padding={padding}
-    interactive={interactive}
+    $variant={variant}
+    $padding={padding}
+    $interactive={interactive}
     className={className}
     onClick={onClick}
     role={onClick ? 'button' : undefined}
@@ -143,7 +167,7 @@ export const Card: React.FC<CardProps> = ({
     {...props}
   >
     {title && <h3 style={{ margin: '0 0 16px 0', color: 'inherit' }}>{title}</h3>}
-    {children}
+    <CardTitle.Provider value={title}>{children}</CardTitle.Provider>
   </CardContainer>
 );
 
@@ -154,65 +178,50 @@ export interface BadgeProps extends BaseComponentProps {
 }
 
 const BadgeContainer = styled.span<{
-  variant: BadgeProps['variant'];
-  size: BadgeProps['size'];
+  $variant: BadgeProps['variant'];
+  $size: BadgeProps['size'];
 }>`
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.4em;
   font-weight: 600;
-  border-radius: ${defaultTheme.spacing.borderRadius};
+  border: 1px solid ${(props) => accentOf(props, props.$variant)};
+  border-radius: ${borderRadius};
+  background: ${(props) => colorsOf(props).background.elevated};
+  color: ${(props) => colorsOf(props).text.primary};
   line-height: 1;
   white-space: nowrap;
 
-  font-size: ${({ size }) => {
-    switch (size) {
-      case 'small': return '0.75rem';
-      case 'large': return '1rem';
-      default: return '0.875rem';
+  font-size: ${({ $size }) => {
+    switch ($size) {
+      case 'small':
+        return '0.75rem';
+      case 'large':
+        return '1rem';
+      default:
+        return '0.875rem';
     }
   }};
 
-  padding: ${({ size }) => {
-    switch (size) {
-      case 'small': return '4px 8px';
-      case 'large': return '8px 16px';
-      default: return '6px 12px';
+  padding: ${({ $size }) => {
+    switch ($size) {
+      case 'small':
+        return '4px 8px';
+      case 'large':
+        return '8px 16px';
+      default:
+        return '6px 12px';
     }
   }};
 
-  background-color: ${({ variant }) => {
-    switch (variant) {
-      case 'success': return defaultTheme.colors.success;
-      case 'warning': return defaultTheme.colors.warning;
-      case 'error': return defaultTheme.colors.error;
-      case 'danger': return defaultTheme.colors.error;
-      case 'info': return defaultTheme.colors.info;
-      case 'secondary': return defaultTheme.colors.secondary[500];
-      case 'primary': return defaultTheme.colors.primary[500];
-      default: return defaultTheme.colors.primary[500];
-    }
-  }};
-
-  color: ${({ variant }) => {
-    switch (variant) {
-      case 'warning': return defaultTheme.colors.gray[900];
-      default: return defaultTheme.colors.gray[50];
-    }
-  }};
-
-  border: 1px solid ${({ variant }) => {
-    switch (variant) {
-      case 'success': return defaultTheme.colors.success;
-      case 'warning': return defaultTheme.colors.warning;
-      case 'error': return defaultTheme.colors.error;
-      case 'danger': return defaultTheme.colors.error;
-      case 'info': return defaultTheme.colors.info;
-      case 'secondary': return defaultTheme.colors.secondary[500];
-      case 'primary': return defaultTheme.colors.primary[500];
-      default: return defaultTheme.colors.primary[500];
-    }
-  }};
+  &::before {
+    content: '';
+    width: 0.5em;
+    height: 0.5em;
+    border-radius: 50%;
+    background: ${(props) => accentOf(props, props.$variant)};
+  }
 `;
 
 export const Badge: React.FC<BadgeProps> = ({
@@ -222,12 +231,7 @@ export const Badge: React.FC<BadgeProps> = ({
   className,
   ...props
 }) => (
-  <BadgeContainer
-    variant={variant}
-    size={size}
-    className={className}
-    {...props}
-  >
+  <BadgeContainer $variant={variant} $size={size} className={className} {...props}>
     {children}
   </BadgeContainer>
 );
@@ -236,7 +240,8 @@ export const Badge: React.FC<BadgeProps> = ({
 export interface MetricProps extends BaseComponentProps {
   label: string;
   value: string | number;
-  variant?: 'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'error' | 'danger' | 'info';
+  variant?:
+    'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'error' | 'danger' | 'info';
   change?: {
     value: number;
     type: 'increase' | 'decrease';
@@ -256,46 +261,47 @@ const MetricHeader = styled.div`
   display: flex;
   align-items: center;
   gap: 8px;
-  color: ${defaultTheme.colors.gray[600]};
+  color: ${(props) => colorsOf(props).text.secondary};
   font-size: 0.875rem;
   font-weight: 500;
 `;
 
 const MetricValue = styled.div`
-  color: ${defaultTheme.colors.gray[900]};
+  color: ${(props) => colorsOf(props).text.primary};
   font-size: 2rem;
   font-weight: 700;
   line-height: 1.2;
 `;
 
-const MetricChange = styled.div<{ changeType: 'increase' | 'decrease' }>`
+const MetricChange = styled.div`
   display: flex;
   align-items: center;
   gap: 4px;
   font-size: 0.875rem;
   font-weight: 500;
-  color: ${({ changeType }) => 
-    changeType === 'increase' 
-      ? defaultTheme.colors.success
-      : defaultTheme.colors.error
-  };
+  color: ${(props) => colorsOf(props).text.secondary};
+`;
+
+const ChangeArrow = styled.span<{ $variant: string }>`
+  color: ${(props) => accentOf(props, props.$variant)};
 `;
 
 const formatValue = (value: string | number, format?: MetricProps['format']): string => {
   if (typeof value === 'string') return value;
-  
+
   switch (format) {
     case 'percentage':
       return `${value}%`;
-    case 'time':
+    case 'time': {
       const hours = Math.floor(value / 3600);
       const minutes = Math.floor((value % 3600) / 60);
       if (hours > 0) return `${hours}h ${minutes}m`;
       return `${minutes}m`;
+    }
     case 'currency':
       return new Intl.NumberFormat('en-US', {
         style: 'currency',
-        currency: 'USD'
+        currency: 'USD',
       }).format(value);
     case 'number':
     default:
@@ -318,13 +324,13 @@ export const Metric: React.FC<MetricProps> = ({
       {icon}
       {label}
     </MetricHeader>
-    <MetricValue>
-      {formatValue(value, format)}
-    </MetricValue>
+    <MetricValue>{formatValue(value, format)}</MetricValue>
     {change && (
-      <MetricChange changeType={change.type}>
-        <span>{change.type === 'increase' ? '↗' : '↘'}</span>
-        {Math.abs(change.value)}%
+      <MetricChange>
+        <ChangeArrow aria-hidden="true" $variant={change.type === 'increase' ? 'success' : 'error'}>
+          {change.type === 'increase' ? '↗' : '↘'}
+        </ChangeArrow>
+        <span>{`${change.type === 'increase' ? '+' : '−'}${Math.abs(change.value)}%`}</span>
         {change.period && <span>vs {change.period}</span>}
       </MetricChange>
     )}
@@ -338,7 +344,10 @@ export interface ProgressProps extends BaseComponentProps {
   variant?: 'default' | 'primary' | 'success' | 'warning' | 'error' | 'danger' | 'info';
   size?: 'small' | 'medium' | 'large';
   showLabel?: boolean;
+  /** Written over the bar. It is also its name, unless there is an `aria-label`. */
   label?: string;
+  /** Name of a bar whose label is already written next to it. */
+  'aria-label'?: string;
   animated?: boolean;
 }
 
@@ -361,61 +370,49 @@ const ProgressLabel = styled.div`
   align-items: center;
   font-size: 0.875rem;
   font-weight: 500;
-  color: ${defaultTheme.colors.gray[700]};
+  color: ${(props) => colorsOf(props).text.secondary};
 `;
 
-const ProgressTrack = styled.div<{
-  size: ProgressProps['size'];
-}>`
+const ProgressTrack = styled.div<{ $size: ProgressProps['size'] }>`
   width: 100%;
-  background-color: ${defaultTheme.colors.gray[200]};
-  border-radius: ${defaultTheme.spacing.borderRadius};
+  background: ${(props) => colorsOf(props).background.active};
+  border-radius: ${borderRadius};
   overflow: hidden;
-  
-  height: ${({ size }) => {
-    switch (size) {
-      case 'small': return '4px';
-      case 'large': return '12px';
-      default: return '8px';
+
+  height: ${({ $size }) => {
+    switch ($size) {
+      case 'small':
+        return '4px';
+      case 'large':
+        return '12px';
+      default:
+        return '8px';
     }
   }};
 `;
 
 const ProgressFill = styled.div<{
-  value: number;
-  max: number;
-  variant: ProgressProps['variant'];
-  animated: boolean;
+  $variant: ProgressProps['variant'];
+  $animated: boolean;
 }>`
   height: 100%;
   transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   border-radius: inherit;
-  
-  width: ${({ value, max }) => Math.min((value / max) * 100, 100)}%;
-  
-  background: ${({ variant, animated }) => {
-    const color = (() => {
-      switch (variant) {
-        case 'primary': return defaultTheme.colors.primary[500];
-        case 'success': return defaultTheme.colors.success;
-        case 'warning': return defaultTheme.colors.warning;
-        case 'error': return defaultTheme.colors.error;
-        case 'danger': return defaultTheme.colors.error;
-        case 'info': return defaultTheme.colors.info;
-        default: return defaultTheme.colors.primary[500];
-      }
-    })();
-    
-    if (animated) {
+
+  background: ${(props) => {
+    const color = accentOf(props, props.$variant);
+    if (props.$animated) {
       return `linear-gradient(45deg, ${color} 25%, transparent 25%, transparent 50%, ${color} 50%, ${color} 75%, transparent 75%, transparent)`;
     }
     return color;
   }};
 
-  ${({ animated }) => animated && css`
-    background-size: 20px 20px;
-    animation: ${progressAnimation} 2s linear infinite;
-  `}
+  ${({ $animated }) =>
+    $animated &&
+    css`
+      background-size: 20px 20px;
+      animation: ${progressAnimation} 2s linear infinite;
+    `}
 `;
 
 export const Progress: React.FC<ProgressProps> = ({
@@ -425,32 +422,33 @@ export const Progress: React.FC<ProgressProps> = ({
   size = 'medium',
   showLabel = true,
   label,
+  'aria-label': ariaLabel,
   animated = false,
   className,
   ...props
 }) => {
-  const percentage = Math.min((value / max) * 100, 100);
-  
+  const { language } = useApp().state;
+  const cardTitle = React.useContext(CardTitle);
+  const percentage = max > 0 ? Math.min(Math.max((value / max) * 100, 0), 100) : 0;
+  const shown = Math.round(percentage);
+
   return (
     <ProgressContainer className={className} {...props}>
       {showLabel && (
         <ProgressLabel>
-          <span>{label || 'Progress'}</span>
-          <span>{Math.round(percentage)}%</span>
+          <span>{label}</span>
+          <span>{`${shown}%`}</span>
         </ProgressLabel>
       )}
-      <ProgressTrack size={size}>
-        <ProgressFill
-          value={value}
-          max={max}
-          variant={variant}
-          animated={animated}
-          role="progressbar"
-          aria-valuenow={value}
-          aria-valuemin={0}
-          aria-valuemax={max}
-          aria-label={label}
-        />
+      <ProgressTrack
+        $size={size}
+        role="progressbar"
+        aria-label={ariaLabel || label || cardTitle || texts[language].progress}
+        aria-valuenow={shown}
+        aria-valuemin={0}
+        aria-valuemax={100}
+      >
+        <ProgressFill $variant={variant} $animated={animated} style={{ width: `${percentage}%` }} />
       </ProgressTrack>
     </ProgressContainer>
   );
