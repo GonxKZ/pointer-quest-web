@@ -1,0 +1,1256 @@
+{
+  "public/sw.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/3d/FunctionPointer3D.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    }
+  },
+  "src/3d/MemoryLifecycleVisualizer.tsx": {
+    "no-case-declarations": {
+      "count": 3
+    }
+  },
+  "src/3d/MemoryVisualizer3D.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    }
+  },
+  "src/3d/SmartPointerVisualizations.tsx": {
+    "no-case-declarations": {
+      "count": 1
+    }
+  },
+  "src/App.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 6
+    }
+  },
+  "src/accessibility/AccessibilityManager.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/components/AccessibilityAuditor.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 13
+    }
+  },
+  "src/components/AccessibilityPanel.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/components/AnalyticsPage.tsx": {
+    "jsx-a11y/label-has-associated-control": {
+      "count": 1
+    }
+  },
+  "src/components/CodeEditor.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/components/DataManagement.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "src/components/EducationalAnimations.tsx": {
+    "prefer-const": {
+      "count": 1
+    }
+  },
+  "src/components/Lazy3DComponents.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    }
+  },
+  "src/components/LessonList.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    }
+  },
+  "src/components/LessonRouter.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    }
+  },
+  "src/components/LessonView.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    }
+  },
+  "src/components/PerformanceMonitor.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    }
+  },
+  "src/components/VirtualNarrator.tsx": {
+    "prefer-const": {
+      "count": 1
+    }
+  },
+  "src/context/AppContext.tsx": {
+    "no-case-declarations": {
+      "count": 3
+    }
+  },
+  "src/context/StudentProgressContext.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    }
+  },
+  "src/context/ThemeContext.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    }
+  },
+  "src/design-system/components/DataDisplay.tsx": {
+    "no-case-declarations": {
+      "count": 2
+    }
+  },
+  "src/design-system/theme.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    }
+  },
+  "src/design-system/themes.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    }
+  },
+  "src/design-system/types/designSystem.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 6
+    }
+  },
+  "src/design-system/types/lesson.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 7
+    }
+  },
+  "src/design-system/utils/accessibility.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    }
+  },
+  "src/design-system/utils/performance.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 12
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "src/design-system/utils/responsive.ts": {
+    "no-useless-assignment": {
+      "count": 10
+    }
+  },
+  "src/hooks/useMemoryManagement.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    }
+  },
+  "src/hooks/useStudentProgress.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 3
+    },
+    "preserve-caught-error": {
+      "count": 2
+    }
+  },
+  "src/hooks/useWebAssembly.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 7
+    },
+    "no-empty": {
+      "count": 3
+    }
+  },
+  "src/lessons/Lesson01_RawPtr.tsx": {
+    "no-useless-escape": {
+      "count": 2
+    }
+  },
+  "src/lessons/Lesson03_DanglingPtr.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "src/lessons/Lesson04_HeapOwnership.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    },
+    "no-restricted-properties": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson05_DeleteUB.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "src/lessons/Lesson06_ArrayAllocation.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 3
+    }
+  },
+  "src/lessons/Lesson07_ConstPointers.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 3
+    },
+    "no-restricted-properties": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson08_DoublePointer.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 3
+    },
+    "no-restricted-properties": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson09_ParameterOutput.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 4
+    }
+  },
+  "src/lessons/Lesson100_AdvancedPointerPatterns.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 10
+    },
+    "no-restricted-properties": {
+      "count": 4
+    }
+  },
+  "src/lessons/Lesson101_IntrusiveRefCounting.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 9
+    },
+    "no-restricted-properties": {
+      "count": 4
+    }
+  },
+  "src/lessons/Lesson102_LambdaCapturesWithPointers.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 9
+    },
+    "no-restricted-properties": {
+      "count": 5
+    }
+  },
+  "src/lessons/Lesson103_UndefinedBehaviorMuseum.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 8
+    },
+    "no-restricted-properties": {
+      "count": 7
+    }
+  },
+  "src/lessons/Lesson104_MemoryAlignmentMastery.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 9
+    },
+    "no-restricted-properties": {
+      "count": 5
+    }
+  },
+  "src/lessons/Lesson105_CompilerOptimizationInsights.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 9
+    },
+    "no-restricted-properties": {
+      "count": 6
+    }
+  },
+  "src/lessons/Lesson106_AdvancedDebuggingTechniques.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 9
+    },
+    "no-restricted-properties": {
+      "count": 19
+    },
+    "no-useless-escape": {
+      "count": 7
+    },
+    "react-hooks/exhaustive-deps": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson107_PerformanceProfiling.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 8
+    },
+    "no-restricted-properties": {
+      "count": 2
+    }
+  },
+  "src/lessons/Lesson108_CrossPlatformConsiderations.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 10
+    },
+    "no-restricted-properties": {
+      "count": 1
+    },
+    "no-useless-escape": {
+      "count": 4
+    }
+  },
+  "src/lessons/Lesson109_ModernCppFeaturesIntegration.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 10
+    },
+    "no-restricted-properties": {
+      "count": 1
+    },
+    "no-useless-escape": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson10_UniquePtr.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    },
+    "no-restricted-properties": {
+      "count": 2
+    }
+  },
+  "src/lessons/Lesson110_EnterprisePatternsCapstone.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 13
+    }
+  },
+  "src/lessons/Lesson111_ReleaseManagementPatterns.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 10
+    }
+  },
+  "src/lessons/Lesson112_StdFunctionPointerCallbacks.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 11
+    }
+  },
+  "src/lessons/Lesson113_AdvancedTemplateMetaprogramming.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 11
+    },
+    "no-useless-escape": {
+      "count": 4
+    }
+  },
+  "src/lessons/Lesson114_ConcurrencyPatternsAdvanced.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 9
+    },
+    "no-useless-escape": {
+      "count": 3
+    }
+  },
+  "src/lessons/Lesson115_EmbeddedSystemsOptimization.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 10
+    },
+    "no-useless-escape": {
+      "count": 3
+    }
+  },
+  "src/lessons/Lesson116_GameEngineArchitecture.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 9
+    },
+    "no-useless-escape": {
+      "count": 4
+    }
+  },
+  "src/lessons/Lesson117_NetworkProgrammingPointers.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 5
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 12
+    }
+  },
+  "src/lessons/Lesson118_DatabaseIntegrationPatterns.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 5
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 11
+    },
+    "no-useless-escape": {
+      "count": 5
+    }
+  },
+  "src/lessons/Lesson119_TestingValidationStrategies.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 6
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    },
+    "no-useless-escape": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson11_UniquePtrArray.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    },
+    "jsx-a11y/label-has-associated-control": {
+      "count": 3
+    },
+    "no-restricted-properties": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson120_MastersFinalExamination.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 7
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    },
+    "jsx-a11y/click-events-have-key-events": {
+      "count": 1
+    },
+    "jsx-a11y/no-static-element-interactions": {
+      "count": 1
+    },
+    "no-console": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson12_UniquePtrMovable.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 3
+    }
+  },
+  "src/lessons/Lesson13_CustomDeleter.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    },
+    "jsx-a11y/label-has-associated-control": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson14_SharedPtr.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 3
+    }
+  },
+  "src/lessons/Lesson15_SharedPtrCycle.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 3
+    }
+  },
+  "src/lessons/Lesson16_WeakPtr.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 3
+    }
+  },
+  "src/lessons/Lesson17_MakeShared.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 6
+    },
+    "no-restricted-properties": {
+      "count": 2
+    }
+  },
+  "src/lessons/Lesson18_EnableSharedFromThis.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 5
+    }
+  },
+  "src/lessons/Lesson19_AliasingConstructor.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 5
+    }
+  },
+  "src/lessons/Lesson20_PointersVsReferences.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 5
+    },
+    "no-useless-escape": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson21_ConstDeep.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 5
+    },
+    "no-useless-escape": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson22_FunctionPointers.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 5
+    }
+  },
+  "src/lessons/Lesson23_MemberDataPointers.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "src/lessons/Lesson24_PointerArithmetic.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 8
+    }
+  },
+  "src/lessons/Lesson25_Span.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    },
+    "jsx-a11y/label-has-associated-control": {
+      "count": 4
+    },
+    "no-useless-escape": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson26_VectorInvalidation.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "src/lessons/Lesson27_DequeStability.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    },
+    "prefer-const": {
+      "count": 2
+    }
+  },
+  "src/lessons/Lesson28_CastLaboratory.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    },
+    "no-restricted-properties": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson29_Alignment.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    },
+    "jsx-a11y/label-has-associated-control": {
+      "count": 2
+    }
+  },
+  "src/lessons/Lesson30_PlacementNew.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    },
+    "jsx-a11y/label-has-associated-control": {
+      "count": 2
+    }
+  },
+  "src/lessons/Lesson31_CInterfaces.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    },
+    "no-useless-escape": {
+      "count": 2
+    }
+  },
+  "src/lessons/Lesson32_ExceptionLeaks.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 4
+    }
+  },
+  "src/lessons/Lesson33_SharedPtrCustomDeleter.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 3
+    }
+  },
+  "src/lessons/Lesson34_SharedPtrArray.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    },
+    "no-restricted-properties": {
+      "count": 1
+    },
+    "no-useless-escape": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson35_NotNull.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    },
+    "no-restricted-properties": {
+      "count": 2
+    },
+    "no-useless-escape": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson36_ExplicitOwnership.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    },
+    "no-useless-escape": {
+      "count": 2
+    }
+  },
+  "src/lessons/Lesson37_CyclicSharedPtr.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 9
+    }
+  },
+  "src/lessons/Lesson38_AtomicSharedPtr.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 9
+    }
+  },
+  "src/lessons/Lesson39_VirtualDestructors.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "src/lessons/Lesson40_DeleterState.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 8
+    }
+  },
+  "src/lessons/Lesson41_ConstCastTraps.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 8
+    }
+  },
+  "src/lessons/Lesson42_FactoryPatterns.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 8
+    },
+    "no-useless-escape": {
+      "count": 26
+    }
+  },
+  "src/lessons/Lesson43_MakeSharedPerformance.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 8
+    },
+    "no-useless-escape": {
+      "count": 4
+    }
+  },
+  "src/lessons/Lesson44_ObserverPattern.tsx": {
+    "jsx-a11y/label-has-associated-control": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson45_CommandPattern.tsx": {
+    "jsx-a11y/label-has-associated-control": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson46_PimplIdiom.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 8
+    }
+  },
+  "src/lessons/Lesson47_StrategyPattern.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    },
+    "no-restricted-properties": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson50_VectorUniquePtrReallocation.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    },
+    "no-useless-escape": {
+      "count": 2
+    }
+  },
+  "src/lessons/Lesson51_SharedPtrMultipleInheritance.tsx": {
+    "no-useless-escape": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson52_InteractiveSignatureAnalyzer.tsx": {
+    "no-useless-escape": {
+      "count": 5
+    }
+  },
+  "src/lessons/Lesson53_LambdaCapturesSmartPointers.tsx": {
+    "no-useless-escape": {
+      "count": 2
+    }
+  },
+  "src/lessons/Lesson54_InteriorPointersStringViewSpan.tsx": {
+    "no-useless-escape": {
+      "count": 4
+    }
+  },
+  "src/lessons/Lesson55_OwnershipAuditSystem.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    },
+    "no-useless-escape": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson57_CInteropRAIIWrappers.tsx": {
+    "no-useless-escape": {
+      "count": 7
+    }
+  },
+  "src/lessons/Lesson60_FinalExamination.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson61_StrictAliasing.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 7
+    },
+    "no-useless-escape": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson62_BitCast.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 6
+    },
+    "no-restricted-properties": {
+      "count": 1
+    },
+    "no-useless-escape": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson63_Launder.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 7
+    },
+    "no-useless-escape": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson64_PlacementNew.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 7
+    },
+    "no-useless-escape": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson65_AdvancedPlacementNew.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 7
+    },
+    "no-restricted-properties": {
+      "count": 1
+    },
+    "no-useless-escape": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson66_TypePunning.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 6
+    },
+    "no-useless-escape": {
+      "count": 4
+    }
+  },
+  "src/lessons/Lesson67_MemoryAliasing.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 6
+    },
+    "no-useless-escape": {
+      "count": 4
+    }
+  },
+  "src/lessons/Lesson68_ObjectLifetime.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 5
+    },
+    "no-useless-escape": {
+      "count": 4
+    }
+  },
+  "src/lessons/Lesson69_LowLevelMemory.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 5
+    },
+    "no-useless-escape": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson70_AdvancedMemoryPatterns.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 7
+    }
+  },
+  "src/lessons/Lesson71_WeakPtr.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 5
+    },
+    "no-restricted-properties": {
+      "count": 4
+    },
+    "no-useless-escape": {
+      "count": 2
+    }
+  },
+  "src/lessons/Lesson72_StringView.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 5
+    },
+    "no-restricted-properties": {
+      "count": 6
+    },
+    "no-useless-escape": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson73_Span.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 7
+    }
+  },
+  "src/lessons/Lesson74_PMR.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 7
+    }
+  },
+  "src/lessons/Lesson75_CustomDeleters.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 7
+    }
+  },
+  "src/lessons/Lesson76_ResourceGuards.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 7
+    }
+  },
+  "src/lessons/Lesson77_StringOptimization.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 7
+    }
+  },
+  "src/lessons/Lesson78_MemoryArenas.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 8
+    }
+  },
+  "src/lessons/Lesson79_MemoryTracking.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 8
+    },
+    "no-restricted-properties": {
+      "count": 3
+    },
+    "no-useless-escape": {
+      "count": 4
+    }
+  },
+  "src/lessons/Lesson80_MemoryDebugging.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 7
+    },
+    "no-restricted-properties": {
+      "count": 11
+    }
+  },
+  "src/lessons/Lesson81_VirtualDestructors.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 7
+    },
+    "no-restricted-properties": {
+      "count": 2
+    },
+    "no-useless-escape": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson82_MakeShared.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 7
+    }
+  },
+  "src/lessons/Lesson83_RAIIHandles.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 7
+    },
+    "no-useless-escape": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson84_ResourcePooling.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 7
+    },
+    "no-useless-escape": {
+      "count": 2
+    }
+  },
+  "src/lessons/Lesson85_SmartHandlePatterns.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 7
+    }
+  },
+  "src/lessons/Lesson86_RAIIScopeGuards.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 4
+    }
+  },
+  "src/lessons/Lesson87_ExceptionSafeRAII.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 4
+    },
+    "no-useless-escape": {
+      "count": 4
+    }
+  },
+  "src/lessons/Lesson88_RAIILifetimeManagement.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 4
+    },
+    "no-useless-escape": {
+      "count": 2
+    }
+  },
+  "src/lessons/Lesson89_ResourceOwnership.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 7
+    }
+  },
+  "src/lessons/Lesson90_AdvancedRAIIPatterns.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson91_TaggedPointers.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson92_PointerCompression.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    },
+    "no-useless-escape": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson93_PimplIdiom.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    },
+    "no-useless-escape": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson94_OpaquePointers.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    },
+    "no-useless-escape": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson95_HandleSystems.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    },
+    "no-useless-escape": {
+      "count": 2
+    }
+  },
+  "src/lessons/Lesson96_MemoryMappedFiles.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 9
+    }
+  },
+  "src/lessons/Lesson97_ThreadSafePointers.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    },
+    "no-useless-escape": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson98_AtomicSmartPointers.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 9
+    },
+    "no-restricted-properties": {
+      "count": 1
+    }
+  },
+  "src/lessons/Lesson99_LockFreeDataStructures.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 10
+    },
+    "no-restricted-properties": {
+      "count": 4
+    }
+  },
+  "src/lessons/LessonDemoWasm.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    },
+    "no-restricted-properties": {
+      "count": 8
+    }
+  },
+  "src/translations/3d-visualization.es.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    }
+  },
+  "src/translations/errors.es.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    }
+  },
+  "src/types/index.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    }
+  },
+  "src/types/styled-components.d.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 3
+    }
+  },
+  "src/utils/InstancingManager.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    },
+    "prefer-const": {
+      "count": 1
+    }
+  },
+  "src/utils/WasmPerformanceAdapter.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 8
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 5
+    }
+  },
+  "src/utils/accessibility-testing.ts": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/utils/logger.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 20
+    }
+  },
+  "src/utils/pwaUtils.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    }
+  },
+  "src/utils/studentProgress.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    }
+  },
+  "src/utils/three/index.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 23
+    }
+  },
+  "src/utils/three/optimized-imports.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 3
+    }
+  },
+  "src/visualization/StepEngine.tsx": {
+    "@typescript-eslint/ban-ts-comment": {
+      "count": 1
+    }
+  },
+  "src/visualization/StepPanel.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    }
+  }
+}

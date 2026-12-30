@@ -22,7 +22,7 @@ import {
 import { get3DTranslation, getEducationalContent, getTopicByDifficulty, LEARNING_PATH } from '../index';
 
 // The real Text downloads a font, and Html and OrbitControls need a page on screen
-jest.mock('@react-three/drei', () => {
+vi.mock('@react-three/drei', () => {
   const Shape = ({ children }: { children?: React.ReactNode }) => <mesh>{children}</mesh>;
   return {
     Text: ({ children }: { children: React.ReactNode }) => <group name={[children].flat().join('')} />,
@@ -65,6 +65,10 @@ afterEach(() => {
 });
 
 describe('scenes', () => {
+  test('fiber builds them with the same three.js that this file imports', async () => {
+    expect(await draw(<mesh />)).toBeInstanceOf(THREE.Scene);
+  });
+
   test.each([
     ['memory', <MemoryScene />, ['STACK', 'int x = 42', 'HEAP', 'new int[5]', 'GLOBAL', 'static var']],
     ['ownership transfer', <OwnershipTransferDemo />, ['unique_ptr<T>', 'VÁLIDO', 'NULO']],

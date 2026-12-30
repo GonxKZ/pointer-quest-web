@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`the diagram of a step does not change by accident 1`] = `
 <svg
@@ -57,7 +57,7 @@ exports[`the diagram of a step does not change by accident 1`] = `
   </text>
   <g
     data-block="true"
-    style="opacity: 0; transform: scale(0.95) ;"
+    style="opacity: 0; transform: scale(0.95);"
     transform="translate(60, 62)"
   >
     <rect
@@ -93,7 +93,7 @@ exports[`the diagram of a step does not change by accident 1`] = `
   </g>
   <g
     data-block="true"
-    style="opacity: 0; transform: scale(0.95) ;"
+    style="opacity: 0; transform: scale(0.95);"
     transform="translate(60, 110)"
   >
     <rect
@@ -129,7 +129,7 @@ exports[`the diagram of a step does not change by accident 1`] = `
   </g>
   <g
     data-block="true"
-    style="opacity: 0; transform: scale(0.95) ;"
+    style="opacity: 0; transform: scale(0.95);"
     transform="translate(390, 62)"
   >
     <rect

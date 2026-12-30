@@ -39,20 +39,20 @@ describe('useWebAssembly hook', () => {
 
 describe('useAnimationLoop hook', () => {
   beforeEach(() => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
   });
 
   afterEach(() => {
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   test('calls onAnimate repeatedly when active and stops on cleanup', () => {
-    const onAnimate = jest.fn();
+    const onAnimate = vi.fn();
     const { result, unmount } = renderHook(() => useAnimationLoop(onAnimate, true));
 
     act(() => {
       // advance ~48ms -> about 3 frames at 16ms
-      jest.advanceTimersByTime(48);
+      vi.advanceTimersByTime(48);
     });
 
     expect(onAnimate).toHaveBeenCalled();
@@ -63,7 +63,7 @@ describe('useAnimationLoop hook', () => {
 
     const callCount = onAnimate.mock.calls.length;
     act(() => {
-      jest.advanceTimersByTime(100);
+      vi.advanceTimersByTime(100);
     });
     expect(onAnimate.mock.calls.length).toBe(callCount);
 

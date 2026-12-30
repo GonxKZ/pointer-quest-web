@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import { AppProvider } from '../../context/AppContext';
 import { EducationalPointerSceneWithLoading } from '../Lazy3DComponents';
 
-jest.mock('@react-three/drei', () => ({ Text: () => null, Html: () => null, OrbitControls: () => null }));
+vi.mock('@react-three/drei', () => ({ Text: () => null, Html: () => null, OrbitControls: () => null }));
 
 test('a scene says what it is loading until it arrives', async () => {
   render(<EducationalPointerSceneWithLoading topic="basic" />, { wrapper: AppProvider });

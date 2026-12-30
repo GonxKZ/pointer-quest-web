@@ -1,21 +1,31 @@
 # Pointer Quest Web – Guía de Desarrollo y Solución de Errores
 
-Este documento resume decisiones técnicas, patrones aceptados y cómo resolver rápidamente los errores más comunes (incluyendo los reportados en `errores_formato_bloque.txt`).
+Este documento resume decisiones técnicas, patrones aceptados y cómo resolver rápidamente los errores más comunes.
 
 ## Comandos útiles
 
-- Verificación completa (type-check + build):
-  - `npm run verify`
-- Análisis estático (TS):
+- Desarrollo, con Vite. La página se actualiza al guardar:
+  - `npm start`
+- Tipos:
   - `npm run type-check`
-- Build producción (CRA):
-  - `npm run build`
-- Auditor rápido de patrones (Repo Doctor):
-  - `npm run doctor`
-- Lint (no bloqueante):
+- Compilación para publicar, en `build/`. Vite no mira los tipos:
+  - `npm run build`, o `npm run verify` para comprobar antes los tipos
+- Pruebas de los componentes, con Vitest:
+  - `npm test`, o `npm test -- src/App.test.tsx` para una sola
+  - `npx vitest` las repite al guardar
+- Pruebas en un navegador, con Playwright, sobre lo que haya en `build/`:
+  - `npm run e2e`
+- Lint:
   - `npm run lint` o `npm run lint:fix`
+- Archivos y dependencias que nadie usa, con knip:
+  - `npm run unused`
 - (Opcional) reconstruir WASM (si cambias Rust):
   - `npm run build:wasm` (requiere `wasm-pack` y toolchain de Rust instalados)
+
+GitHub ejecuta todo esto, menos lo último, en cada pull request, y no deja fusionar si algo falla. Dos listas apuntan lo que ya estaba mal cuando llegaron las comprobaciones:
+
+- `eslint-suppressions.json` dice cuántas infracciones de cada regla tenía cada archivo. Una más hace fallar el lint. Si corriges alguna, `npx eslint . --prune-suppressions` la descuenta.
+- `ignoreFiles`, en `knip.json`, nombra los módulos sin usar. No añadas ninguno: si nadie importa un archivo nuevo, sobra. Lo que solo usan las pruebas va en una carpeta `__tests__` o en un archivo `testing.tsx`, que knip no cuenta.
 
 ## WebAssembly (useWebAssembly)
 
@@ -47,9 +57,7 @@ Este documento resume decisiones técnicas, patrones aceptados y cómo resolver 
 - `AccessibilityAnnouncer`: obtener instancia con `AccessibilityAnnouncerClass.getInstance()` y llamar `announce()`.
 - Evitar `console.*` en producción; usar `utils/logger` que sólo emite en `NODE_ENV=development`.
 
-## Repo Doctor (patrones comunes)
-
-`npm run doctor` inspecciona patrones propensos a errores y sugiere correcciones:
+## Patrones que dan errores
 
 - `<SectionTitle level={…}>` → quitar `level`.
 - `<line geometry={…}>` → usar `<Line points={[…]} />`.
@@ -74,7 +82,7 @@ Este documento resume decisiones técnicas, patrones aceptados y cómo resolver 
 
 ## Troubleshooting rápido
 
-1) `tsc` falla: ejecuta `npm run doctor` y corrige lo reportado; después `npm run type-check`.
+1) `tsc` falla: busca en el código los patrones de arriba y repite `npm run type-check`.
 2) Fallos con líneas 3D: convierte `<line geometry={…}>` en `<Line points={[...]} />`.
 3) Métricas comparativas: usa `PerformanceMonitor` (métricas sueltas) o `PerformanceComparison` (enfoques comparados) con `approaches`.
 4) WASM no inicializa en local: se usa fallback JS; asegúrate de que el `<canvas id>` sea correcto y visible.

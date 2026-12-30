@@ -1,18 +1,19 @@
 name: security
 
 on:
+  # ci.yml calls it in every pull request and in every push to master
   workflow_call:
-  # It runs on its own until ci.yml calls it
-  pull_request:
-  push:
-    branches: [master]
-  # A new CodeQL query can find a problem in code that has not changed
+  # A new CodeQL query or a new advisory can find a problem in code that has not changed
   schedule:
     - cron: "37 4 * * 3"
   workflow_dispatch:
 
 permissions:
   contents: read
+
+defaults:
+  run:
+    shell: bash # It sets pipefail. Without it, a pipe only fails when its last command does
 
 # In a call, github.workflow is the name of the caller, which already holds the group without the prefix
 concurrency:
@@ -57,8 +58,22 @@ jobs:
           fail-on-scopes: runtime, development, unknown
           # The app can be published under MIT with all of these. Any other stops here until somebody reads it
           allow-licenses: >-
-            0BSD, Apache-2.0, BlueOak-1.0.0, BSD-2-Clause, BSD-3-Clause, CC-BY-4.0, CC0-1.0,
-            ISC, MIT, MPL-2.0, Python-2.0, Unicode-3.0, Zlib
+            0BSD, Apache-2.0, BlueOak-1.0.0, BSD-2-Clause, BSD-2-Clause-Views, BSD-3-Clause, CC-BY-4.0,
+            CC0-1.0, ISC, MIT, MPL-2.0, Python-2.0, Unicode-3.0, Zlib
+
+  audit:
+    name: Published dependencies
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - name: Look for known vulnerabilities in what reaches the browser
+        run: npm audit --omit=dev
 
   codeql:
     name: CodeQL (${{ matrix.language }})
@@ -90,6 +105,8 @@ jobs:
         env:
           FINDINGS: ${{ runner.temp }}/findings
         run: |
+          # jq reads an empty report without a word, so first each one has to have a run
+          for report in "$FINDINGS"/*.sarif; do jq --exit-status '.runs | length > 0' "$report" >/dev/null; done
           jq --raw-output '.runs[].results[] | "\(.locations[0].physicalLocation | "\(.artifactLocation.uri):\(.region.startLine)"): \(.message.text) (\(.ruleId))"' \
             "$FINDINGS"/*.sarif >findings.txt
           cat findings.txt

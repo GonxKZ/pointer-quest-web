@@ -1,16 +1,9 @@
-import path from 'path';
-
 // Mock drei/fiber para evitar side-effects en importación
-jest.mock('@react-three/drei', () => ({}));
-jest.mock('@react-three/fiber', () => ({ Canvas: () => null }));
+vi.mock('@react-three/drei', () => ({}));
+vi.mock('@react-three/fiber', () => ({ Canvas: () => null }));
 
-const lessons = [
-  '../lessons/Lesson01_RawPtr',
-  '../lessons/Lesson13_CustomDeleter',
-];
+const lessons = import.meta.glob(['../lessons/Lesson01_RawPtr.tsx', '../lessons/Lesson13_CustomDeleter.tsx']);
 
-test.each(lessons)('imports %s module successfully', async (rel) => {
-  const file = path.resolve(__dirname, rel + '.tsx').replace(/\\/g, '/');
-  const mod = await import(file);
-  expect(mod).toBeTruthy();
+test.each(Object.entries(lessons))('imports %s module successfully', async (_file, load) => {
+  expect(await load()).toHaveProperty('default');
 });

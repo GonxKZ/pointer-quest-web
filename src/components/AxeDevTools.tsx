@@ -8,12 +8,18 @@
 import { useEffect } from 'react';
 import * as axeCore from 'axe-core';
 
+declare global {
+  interface Window {
+    runAxeAudit?: (target?: Element) => Promise<axeCore.AxeResults | undefined>;
+  }
+}
+
 interface AxeDevToolsProps {
   enabled?: boolean;
   runOnMount?: boolean;
   runOnChange?: boolean;
   element?: Element;
-  config?: any;
+  config?: axeCore.RunOptions;
 }
 
 export function AxeDevTools({
@@ -34,44 +40,35 @@ export function AxeDevTools({
       'scope-attr-valid': { enabled: true },
       'skip-link': { enabled: true }
     },
-    tags: ['wcag2a', 'wcag2aa', 'wcag21aa'],
     reporter: 'v2'
   }
 }: AxeDevToolsProps): null {
   
-  const runAxeAudit = async (target: Element = document.body): Promise<any | undefined> => {
+  const runAxeAudit = async (target: Element = document.body) => {
     if (!enabled) return undefined;
     
     try {
       console.group('🔍 Axe-core Accessibility Audit');
       console.log('Running accessibility tests...');
       
-      const results: any = await axeCore.run(target, config);
-      
-      if (!results || typeof results !== 'object') {
-        console.log('No results returned from axe-core');
-        return undefined;
-      }
-      
-      // Type assertion to ensure results has expected properties
-      const axeResults = results as any;
+      const axeResults = await axeCore.run(target, config);
       
       // Log summary
-      console.log(`✅ Passes: ${axeResults.passes?.length || 0}`);
-      console.log(`❌ Violations: ${axeResults.violations?.length || 0}`);
-      console.log(`⚠️ Incomplete: ${axeResults.incomplete?.length || 0}`);
+      console.log(`✅ Passes: ${axeResults.passes.length}`);
+      console.log(`❌ Violations: ${axeResults.violations.length}`);
+      console.log(`⚠️ Incomplete: ${axeResults.incomplete.length}`);
       
       // Log violations with details
-      if (axeResults.violations?.length > 0) {
+      if (axeResults.violations.length > 0) {
         console.group('❌ Violations');
-        axeResults.violations.forEach((violation: any) => {
+        axeResults.violations.forEach((violation) => {
           console.group(`${violation.impact?.toUpperCase() || 'UNKNOWN'}: ${violation.id}`);
           console.log(`Description: ${violation.description}`);
           console.log(`Help: ${violation.help}`);
           console.log(`Help URL: ${violation.helpUrl}`);
           console.log(`Tags: ${violation.tags.join(', ')}`);
           
-          violation.nodes.forEach((node: any, index: number) => {
+          violation.nodes.forEach((node, index) => {
             console.group(`Element ${index + 1}`);
             console.log('Target:', node.target);
             console.log('HTML:', node.html);
@@ -102,18 +99,18 @@ export function AxeDevTools({
       }
       
       // Log incomplete tests
-      if (axeResults.incomplete?.length > 0) {
+      if (axeResults.incomplete.length > 0) {
         console.group('⚠️ Incomplete Tests');
-        axeResults.incomplete.forEach((incomplete: any) => {
+        axeResults.incomplete.forEach((incomplete) => {
           console.log(`${incomplete.id}: ${incomplete.description}`);
         });
         console.groupEnd();
       }
       
       // Log passes (only in verbose mode)
-      if (process.env.REACT_APP_AXE_VERBOSE === 'true' && axeResults.passes?.length > 0) {
+      if (import.meta.env.VITE_AXE_VERBOSE === 'true' && axeResults.passes.length > 0) {
         console.group('✅ Passed Tests');
-        axeResults.passes.forEach((pass: any) => {
+        axeResults.passes.forEach((pass) => {
           console.log(`${pass.id}: ${pass.description}`);
         });
         console.groupEnd();
@@ -169,7 +166,7 @@ export function AxeDevTools({
   // Add global function for manual testing
   useEffect(() => {
     if (enabled) {
-      (window as any).runAxeAudit = runAxeAudit;
+      window.runAxeAudit = runAxeAudit;
       
       // Add keyboard shortcut for manual audit (Ctrl+Shift+A)
       const handleKeyDown = (event: KeyboardEvent) => {
@@ -182,7 +179,7 @@ export function AxeDevTools({
       document.addEventListener('keydown', handleKeyDown);
       
       return () => {
-        delete (window as any).runAxeAudit;
+        delete window.runAxeAudit;
         document.removeEventListener('keydown', handleKeyDown);
       };
     }
@@ -194,4 +191,3 @@ export function AxeDevTools({
 }
 
 export default AxeDevTools;
-/* eslint-disable no-console */

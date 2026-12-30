@@ -1,31 +1,24 @@
 import React from 'react';
 import { render, screen, act } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import CodeEditor, { Terminal } from '../components/CodeEditor';
 
 describe('CodeEditor', () => {
-  beforeAll(() => {
-    Object.assign(navigator, {
-      clipboard: {
-        writeText: jest.fn().mockResolvedValue(undefined),
-      },
-    });
-  });
-
   test('renders code and copies to clipboard', async () => {
+    const user = userEvent.setup();
     render(<CodeEditor code={'int x = 42;'} language="cpp" onChange={() => {}} />);
     screen.getByText(/cpp/i);
-    screen.getByText(/copiar/i).click();
-    await act(async () => Promise.resolve());
-    expect((navigator.clipboard.writeText as jest.Mock).mock.calls[0][0]).toContain('int x');
+    await user.click(screen.getByText(/copiar/i));
+    expect(await navigator.clipboard.readText()).toContain('int x');
   });
 });
 
 describe('Terminal', () => {
   beforeEach(() => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
   });
   afterEach(() => {
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   test('executes steps and updates progress', async () => {
@@ -33,7 +26,7 @@ describe('Terminal', () => {
     const runBtn = screen.getByRole('button', { name: /ejecutar/i });
     await act(async () => {
       runBtn.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-      jest.advanceTimersByTime(2000);
+      vi.advanceTimersByTime(2000);
       await Promise.resolve();
     });
     expect(screen.getByText(/g\+\+ punteros_basicos\.cpp/)).toHaveTextContent('Ejecutando...');

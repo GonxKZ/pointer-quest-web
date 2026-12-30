@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#00d4ff" />
     <meta name="color-scheme" content="dark light" />
@@ -17,14 +17,14 @@
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Pointer Quest - Master C++ Pointers" />
     <meta property="og:description" content="Interactive C++ pointers and memory management learning platform with 3D visualizations and hands-on exercises." />
-    <meta property="og:image" content="%PUBLIC_URL%/logo512.png" />
+    <meta property="og:image" content="/logo512.png" />
     <meta property="og:url" content="https://pointerquest.dev" />
     
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Pointer Quest - Master C++ Pointers" />
     <meta name="twitter:description" content="Interactive C++ pointers and memory management learning platform with 3D visualizations and hands-on exercises." />
-    <meta name="twitter:image" content="%PUBLIC_URL%/logo512.png" />
+    <meta name="twitter:image" content="/logo512.png" />
     
     <!-- Apple/Android PWA Meta Tags -->
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -34,25 +34,16 @@
     
     <!-- Microsoft Tags -->
     <meta name="msapplication-TileColor" content="#00d4ff" />
-    <meta name="msapplication-config" content="%PUBLIC_URL%/browserconfig.xml" />
+    <meta name="msapplication-config" content="/browserconfig.xml" />
     
     <!-- Security headers must be set by the HTTP server, not via meta tags. -->
     
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <link rel="apple-touch-icon" href="/logo192.png" />
     <!--
       manifest.json provides metadata used when your web app is installed on a
       user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
     -->
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
-
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
+    <link rel="manifest" href="/manifest.json" />
     <title>Pointer Quest - Interactive C++ Learning Platform</title>
     
     <!-- Color blindness SVG filters -->
@@ -89,6 +80,7 @@
       </div>
     </noscript>
     <div id="root" role="application" aria-label="Pointer Quest Interactive Learning Platform"></div>
+    <script type="module" src="/src/index.tsx"></script>
     <!-- 
       Pointer Quest - Interactive C++ Learning Platform
       Built with React, TypeScript, Three.js, and WebAssembly

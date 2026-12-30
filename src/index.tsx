@@ -1,18 +1,20 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import isPropValid from '@emotion/is-prop-valid';
+import { StyleSheetManager } from 'styled-components';
 import App from './App';
-import reportWebVitals from './reportWebVitals';
+
+// Without this, styled-components 6 writes the props of every styled element in the page, and React complains
+const shouldForwardProp = (name: string, target: unknown) =>
+  typeof target !== 'string' || isPropValid(name);
 
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement
 );
 root.render(
   <React.StrictMode>
-    <App />
+    <StyleSheetManager shouldForwardProp={shouldForwardProp}>
+      <App />
+    </StyleSheetManager>
   </React.StrictMode>
 );
-
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals())
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();

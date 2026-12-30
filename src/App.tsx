@@ -593,7 +593,9 @@ function App() {
           <AccessibilityProvider>
             <GlobalStyle />
             <AppContainer>
-              <Router>
+              {/* Otherwise the page changes in a React transition. The old one would stay, without a notice,
+                  while the new one loads, and would never leave if it kept repainting */}
+              <Router useTransitions={false}>
                 <AppContent />
               </Router>
             </AppContainer>

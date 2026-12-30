@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { pages } from './support/pages';
 
@@ -43,6 +44,24 @@ for (const path of [...pages, '/lessons/12', '/lessons/60']) {
   });
 }
 
+// When the router changes the page in a transition, React waits for the old one to stop repainting.
+// Before #13, the panel of lesson 61 never stops
+test('the menu leaves a lesson', async ({ page }) => {
+  await page.goto('/lessons/61');
+  await expect(page.getByRole('heading', { name: 'Strict Aliasing Rules' })).toBeVisible();
+  await page.getByRole('link', { name: 'Pointer Quest' }).click();
+  await expect(page.getByRole('heading', { name: 'Pointer Quest' })).toBeVisible();
+});
+
+test('a page whose code takes long to arrive says that it is loading', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Pointer Quest' })).toBeVisible();
+  // The server never answers
+  await page.route('**/assets/ProgressDashboard-*.js', () => {});
+  await page.getByRole('link', { name: 'Progress' }).click();
+  await expect(page.getByText('Loading progress dashboard...')).toBeVisible();
+});
+
 test('the theme follows the system until somebody chooses one, which stays after a reload', async ({
   page,
 }) => {
@@ -53,6 +72,10 @@ test('the theme follows the system until somebody chooses one, which stays after
   await expect(page.locator('body')).toHaveClass(/pq-theme-dark/);
 
   await page.getByRole('button', { name: /^Current theme/ }).click();
+  await expect(page.locator('body')).toHaveClass(/pq-theme-light/);
+
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.emulateMedia({ colorScheme: 'dark' });
   await expect(page.locator('body')).toHaveClass(/pq-theme-light/);
 
   await page.reload();
@@ -68,5 +91,18 @@ for (const stored of ['null', '{}', 'light']) {
     );
     await page.goto('/');
     await expect(page.getByRole('main').getByRole('heading').first()).toBeVisible();
+  });
+}
+
+for (const [format, wholeFile] of [
+  ['PNG', /^\x89PNG.*IEND.{4}$/s],
+  ['PDF', /^%PDF-.*%%EOF\s*$/s],
+] as const) {
+  test(`the report of a step downloads as a ${format} file`, async ({ page }) => {
+    await page.goto('/lessons/1');
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: `Exportar ${format}` }).click();
+    const file = readFileSync(await (await download).path(), 'latin1');
+    expect(wholeFile.test(file), `${file.length} bytes`).toBe(true);
   });
 }
