@@ -2,7 +2,7 @@ import { act, render, renderHook, screen, waitFor } from '@testing-library/react
 import userEvent from '@testing-library/user-event';
 import { StudentProgressProvider, useStudentProgress } from '../context/StudentProgressContext';
 import { useLessonProgress, useProgressStats, useStudySession } from '../hooks/useStudentProgress';
-import { fillStorage, renderPage, study } from '../progress/testing';
+import { blockStorage, fillStorage, renderPage, study } from '../progress/testing';
 import { StudentProgressManager, studentProgress } from '../utils/studentProgress';
 
 let progress: ReturnType<typeof useStudentProgress>;
@@ -180,8 +180,20 @@ describe('a lesson', () => {
   });
 });
 
-describe('when there is no room to save', () => {
-  test('a notice says so over any page, and it goes away when it is closed or there is room', async () => {
+describe('when nothing can be saved', () => {
+  test('with the storage forbidden, a notice says so once there is something to lose', async () => {
+    const allow = blockStorage();
+    try {
+      renderPage(<Panel />, await study());
+      expect(screen.queryByRole('alert')).toBeNull();
+      await complete(1);
+      expect(screen.getByRole('alert')).toHaveTextContent('Your progress is not being saved');
+    } finally {
+      allow();
+    }
+  });
+
+  test('with no room, a notice says so over any page until it is closed or there is room', async () => {
     const manager = await study([8, 1, 90, 10]);
     renderPage(<Panel />, manager);
     expect(screen.queryByRole('alert')).toBeNull();

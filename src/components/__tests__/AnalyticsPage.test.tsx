@@ -9,10 +9,11 @@ const someWeeks = () =>
 
 const inTable = () => rowsOf(screen.getByRole('table', { name: 'The same numbers in a table' }));
 
+/** How high each mark is, out of 100. Each version of jsdom keeps a different number of decimals. */
 const heights = (chart: string) =>
   within(screen.getByRole('img', { name: new RegExp(`^${chart}`) }))
     .getAllByTestId('value')
-    .map((mark) => mark.style.height || mark.style.bottom);
+    .map(({ style }) => Number(parseFloat(style.height || style.bottom).toFixed(1)));
 
 beforeEach(() => localStorage.clear());
 
@@ -49,9 +50,9 @@ test('each number is the one that comes from the lessons', async () => {
 test('each chart draws its numbers to scale', async () => {
   renderPage(<AnalyticsPage />, await someWeeks());
   // Of 2 lessons, of 45 minutes and of 100 points
-  expect(heights('Lessons completed')).toEqual(['50%', '100%']);
-  expect(heights('Time')).toEqual([`${(10 / 45) * 100}%`, `${(20 / 45) * 100}%`, '100%']);
-  expect(heights('Average score')).toEqual(['90%', '50%', '80%']);
+  expect(heights('Lessons completed')).toEqual([50, 100]);
+  expect(heights('Time')).toEqual([22.2, 44.4, 100]);
+  expect(heights('Average score')).toEqual([90, 50, 80]);
 });
 
 test('the chosen period changes the charts and the table', async () => {
@@ -81,9 +82,12 @@ test('pointing at a day says its numbers', async () => {
   renderPage(<AnalyticsPage />, await someWeeks());
   const chart = screen.getByRole('img', { name: /^Time/ });
   expect(screen.getByText('1 h 15 min in all')).toBeInTheDocument();
-  await userEvent.hover(within(chart).getAllByTestId('value')[2]);
+  const [, , bar] = within(chart).getAllByTestId('value');
+  await userEvent.hover(bar);
   expect(screen.getByText('Jan 14, 2026: 45 min')).toBeInTheDocument();
   expect(screen.getByText('Jan 14, 2026: 2')).toBeInTheDocument();
+  await userEvent.unhover(bar);
+  expect(screen.getByText('1 h 15 min in all')).toBeInTheDocument();
 
   await userEvent.click(screen.getByRole('button', { name: '13 weeks' }));
   await userEvent.hover(within(chart).getAllByTestId('value')[1]);

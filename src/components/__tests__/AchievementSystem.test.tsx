@@ -33,7 +33,6 @@ test('nothing says that a locked one is completed', async () => {
 
 test('the ones of this visit are marked as new', async () => {
   const progress = await study([8, 1, 90, 10]);
-  localStorage.setItem('kept', localStorage.getItem('pq-progress')!);
   const { unmount } = renderPage(<AchievementGallery />, progress);
   expect(item('First step')).toHaveTextContent('New');
   unmount();
