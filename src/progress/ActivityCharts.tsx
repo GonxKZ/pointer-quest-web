@@ -131,36 +131,39 @@ interface ActivityChartsProps {
 export function ActivityCharts({ activity, isWeekly }: ActivityChartsProps) {
   const { language } = useApp().state;
   const text = texts[language];
-  const [pointed, setPointed] = useState<number | null>(null);
+  const [pointedTime, setPointedTime] = useState<number | null>(null);
+  // By its date, because the period can change with the keyboard while the pointer stays where it is
+  const pointed = activity.findIndex(({ date }) => date.getTime() === pointedTime);
   const number = (value: number) => formatNumber(value, language);
   const numberOrNone = (value: number | null) => (value === null ? '—' : number(value));
   const day = (date: Date) => formatDate(date, language);
   const when = (date: Date) => (isWeekly ? `${text.week} ${day(date)}` : day(date));
 
   const chart = ({ title, summary, values, format, top, isScore }: ChartProps) => {
-    const value = pointed === null ? null : values[pointed];
+    const value = pointed < 0 ? null : values[pointed];
     return (
       <div>
         <h3>{title}</h3>
         <Muted>
-          {pointed === null
+          {pointed < 0
             ? summary
             : `${when(activity[pointed].date)}: ${value === null ? '—' : format(value)}`}
         </Muted>
         <Plot
           role="img"
           aria-label={`${title}. ${summary}`}
-          onPointerLeave={() => setPointed(null)}
+          onPointerLeave={() => setPointedTime(null)}
         >
           <Top>{format(top)}</Top>
           {isScore && <PassLine />}
           {values.map((height, i) => {
             const position = `${((height ?? 0) / top) * 100}%`;
+            const start = activity[i].date.getTime();
             return (
               <Slot
-                key={activity[i].date.getTime()}
+                key={start}
                 data-pointed={i === pointed || undefined}
-                onPointerEnter={() => setPointed(i)}
+                onPointerEnter={() => setPointedTime(start)}
               >
                 {isScore && height !== null && (
                   <Dot data-testid="value" style={{ bottom: position }} />

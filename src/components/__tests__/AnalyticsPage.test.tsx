@@ -90,6 +90,20 @@ test('pointing at a day says its numbers', async () => {
   expect(screen.getByText('Seven days from Jan 9, 2026: 1 h 15 min')).toBeInTheDocument();
 });
 
+test('a shorter period, chosen while the pointer rests on a day, keeps saying that day', async () => {
+  renderPage(<AnalyticsPage />, await someWeeks());
+  await userEvent.click(screen.getByRole('button', { name: '30 days' }));
+  const chart = screen.getByRole('img', { name: /^Time/ });
+  await userEvent.hover(within(chart).getAllByTestId('value')[3]);
+  expect(screen.getByText('Jan 14, 2026: 45 min')).toBeInTheDocument();
+
+  await userEvent.tab({ shift: true });
+  expect(screen.getByRole('button', { name: '7 days' })).toHaveFocus();
+  await userEvent.keyboard('{Enter}');
+  expect(inTable()).toHaveLength(7);
+  expect(screen.getByText('Jan 14, 2026: 45 min')).toBeInTheDocument();
+});
+
 test('two visits with the same data show the same', async () => {
   const visit = (progress: StudentProgressManager) => {
     const { container, unmount } = renderPage(<AnalyticsPage />, progress);

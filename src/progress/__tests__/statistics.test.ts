@@ -126,6 +126,11 @@ describe('activity', () => {
     expect(recentActivity([studied(1, on(8, 90, 60, 23))], 7, january(15, 0))).toEqual([]);
   });
 
+  test('midnight is only of the day that starts', () => {
+    const days = recentActivity([studied(1, on(10, 90, 60, 0))], 7, january(15));
+    expect(days.map(({ date }) => date)).toEqual([january(10, 0)]);
+  });
+
   test('for a chart, the days without study are there too, in order', () => {
     const days = activity(lessons, 7, 1, january(15));
     expect(days.map(({ date }) => date.getDate())).toEqual([9, 10, 11, 12, 13, 14, 15]);

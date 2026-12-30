@@ -109,7 +109,7 @@ export const Table = styled.table`
 /** Some figures with their names, one next to the other. */
 export const Figures = styled.dl`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), auto));
   gap: 1.25rem 2rem;
 
   dt {

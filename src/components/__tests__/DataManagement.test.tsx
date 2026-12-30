@@ -70,7 +70,7 @@ test('when there is progress it asks before replacing it, and says what is lost'
 
   await userEvent.upload(input(), jsonFile(copy));
   expect(await screen.findByRole('dialog', { name: 'Replace your progress?' })).toHaveTextContent(
-    /You have 1 completed lesson.*will be replaced with the 2 completed lessons/,
+    /What you have now \(1 completed lesson\) will be replaced with .* copy has \(2 completed lessons\)/,
   );
   await confirm('Cancel');
   expect(progress.getAllProgress().map(({ lessonId }) => lessonId)).toEqual([7]);
@@ -138,7 +138,7 @@ test('before deleting everything it says exactly what goes away', async () => {
       .getAllByRole('listitem')
       .map((item) => item.textContent),
   ).toEqual([
-    'your progress: 2 completed lessons and their achievements',
+    'your progress: 2 completed lessons, their achievements and when you studied',
     'your profile, with the name and the email address',
     '1 backup, and any copy of data that could not be read',
   ]);
@@ -188,6 +188,15 @@ test('what could not be read is offered as it was', async () => {
   await press('Download what could not be read');
   expect(downloads[0].name).toMatch(/\.txt$/);
   expect(await readText(new File([downloads[0].blob], 'damaged'))).toBe('{"lessonId":"two"}');
+});
+
+test('the date when it started is there only if something has started', async () => {
+  const progress = await study();
+  renderPage(<DataManagement />, progress);
+  expect(screen.queryByText('Since')).toBeNull();
+  await act(() => progress.recordLessonProgress(1, 90, 60));
+  expect(screen.getByText('Since')).toBeInTheDocument();
+  expect(screen.getByText('Jan 15, 2026')).toBeInTheDocument();
 });
 
 test('with everything readable there is nothing about damaged data', async () => {

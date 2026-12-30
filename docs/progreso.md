@@ -18,7 +18,7 @@ El tema y los ajustes de accesibilidad van en otras claves y no son parte del pr
 
 ## Qué se guarda y qué se calcula
 
-De cada lección se guarda si está completada y desde cuándo, la mejor nota, el tiempo, los ejercicios, las notas de quien estudia y cada intento con su fecha. Del perfil, el nombre, el correo y la fecha en que empezó. La web no pide ni el nombre ni el correo: se crea un perfil vacío, y solo se rellena si se importa un archivo que los trae.
+De cada lección se guarda si está completada y desde cuándo, la mejor nota, el tiempo, los ejercicios, las notas de quien estudia y cada intento con su fecha. De cada sesión de estudio, cuándo empezó y terminó y qué lecciones se hicieron, aunque ninguna página las enseña. Del perfil, el nombre, el correo y la fecha en que empezó. La web no pide ni el nombre ni el correo: se crea un perfil vacío, y solo se rellena si se importa un archivo que los trae.
 
 Todo lo demás sale de las lecciones cada vez que se enseña: porcentajes, nota media, rachas, logros y gráficas. Ningún contador se guarda, así que no puede decir algo distinto de lo que hay.
 

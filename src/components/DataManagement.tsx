@@ -19,7 +19,7 @@ const texts = {
     title: 'Your data',
     intro:
       'Your progress is kept only in this browser, on this device: nobody else receives it. Clearing the data of the browser deletes it, so keep a copy.',
-    stored: 'What is stored',
+    progress: 'Your progress',
     lessons: 'Completed lessons',
     email: 'Email address',
     since: 'Since',
@@ -67,7 +67,7 @@ const texts = {
     replace: {
       title: 'Replace your progress?',
       detail: (now: number, then: number) =>
-        `You have ${lessonsEn(now)}, and what is stored will be replaced with the ${lessonsEn(then)} of this copy. If you may need it, download your progress first.`,
+        `What you have now (${lessonsEn(now)}) will be replaced with what this copy has (${lessonsEn(then)}). In case you need it later, download your progress first.`,
       confirm: 'Replace',
     },
     deleteBackup: {
@@ -79,7 +79,7 @@ const texts = {
       title: 'Delete all your data?',
       detail: 'This goes away from this browser and cannot be recovered:',
       items: (completed: number, backups: number) => [
-        `your progress: ${lessonsEn(completed)} and their achievements`,
+        `your progress: ${lessonsEn(completed)}, their achievements and when you studied`,
         'your profile, with the name and the email address',
         `${count('backup', 'backups')(backups)}, and any copy of data that could not be read`,
       ],
@@ -103,7 +103,7 @@ const texts = {
     title: 'Tus datos',
     intro:
       'Tu progreso se guarda solo en este navegador, en este dispositivo: nadie más lo recibe. Si borras los datos del navegador se borra también, así que guarda una copia.',
-    stored: 'Qué hay guardado',
+    progress: 'Tu progreso',
     lessons: 'Lecciones completadas',
     email: 'Correo',
     since: 'Desde el',
@@ -155,7 +155,7 @@ const texts = {
     replace: {
       title: '¿Sustituir tu progreso?',
       detail: (now: number, then: number) =>
-        `Tienes ${lessonsEs(now)}, y lo que hay guardado se sustituirá por las ${lessonsEs(then)} de esta copia. Si puedes necesitarlo, descarga antes tu progreso.`,
+        `Lo que tienes ahora (${lessonsEs(now)}) se sustituirá por lo que tiene esta copia (${lessonsEs(then)}). Por si lo necesitas más adelante, descarga antes tu progreso.`,
       confirm: 'Sustituir',
     },
     deleteBackup: {
@@ -167,7 +167,7 @@ const texts = {
       title: '¿Eliminar todos tus datos?',
       detail: 'Desaparece de este navegador y no se podrá recuperar:',
       items: (completed: number, backups: number) => [
-        `tu progreso: ${lessonsEs(completed)} y sus logros`,
+        `tu progreso: ${lessonsEs(completed)}, sus logros y cuándo estudiaste`,
         'tu perfil, con el nombre y el correo',
         `${count('copia', 'copias')(backups)}, y lo que se hubiera apartado por no poder leerse`,
       ],
@@ -284,6 +284,7 @@ export default function DataManagement() {
   const backups = listBackups();
   const damaged = getDamaged();
   const { lessonsCompleted } = profile;
+  const hasLessons = getAllProgress().length > 0;
 
   const say = (place: Place, words: Words) => setMessage({ place, words });
   const status = (place: Place) => (
@@ -292,7 +293,7 @@ export default function DataManagement() {
 
   /** Replacing asks first, unless there are no lessons to lose. */
   const askToReplace = (lessons: number, action: Question['action']) => {
-    if (getAllProgress().length === 0) return action();
+    if (!hasLessons) return action();
     const { title, confirm, detail } = text.replace;
     return setQuestion({ title, confirm, detail: detail(lessonsCompleted, lessons), action });
   };
@@ -366,17 +367,20 @@ export default function DataManagement() {
 
   return (
     <Page title={text.title} intro={text.intro}>
-      <section aria-labelledby="stored">
-        <h2 id="stored">{text.stored}</h2>
+      <section aria-labelledby="progress">
+        <h2 id="progress">{text.progress}</h2>
         <Figures>
           <div>
             <dt>{text.lessons}</dt>
             <dd>{lessonsCompleted}</dd>
           </div>
-          <div>
-            <dt>{text.since}</dt>
-            <dd>{formatDate(profile.createdAt, language)}</dd>
-          </div>
+          {/* Until the first lesson nothing is stored, and the profile is a new one in each visit */}
+          {hasLessons && (
+            <div>
+              <dt>{text.since}</dt>
+              <dd>{formatDate(profile.createdAt, language)}</dd>
+            </div>
+          )}
           {profile.email && (
             <div>
               <dt>{text.email}</dt>

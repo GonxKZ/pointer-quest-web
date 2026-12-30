@@ -85,9 +85,7 @@ export function renderPage(
       <Speak language={language} />
       <ThemeProvider>
         <StudentProgressProvider progress={progress}>
-          <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-            {page}
-          </MemoryRouter>
+          <MemoryRouter>{page}</MemoryRouter>
         </StudentProgressProvider>
       </ThemeProvider>
     </AppProvider>
