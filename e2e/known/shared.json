@@ -16,7 +16,7 @@
     "main div + div > h4:has(+ div[style*='font-size'])": "UndefinedBehaviorWarning writes an h4, whatever comes before"
   },
   "label-content-name-mismatch": {
-    "#3d-controls > button:nth-child(2)": "Frame: the button says «Vista 3D» and is called «Switch to 3D visualization mode»",
+    "[id='3d-controls'] > button:nth-child(2)": "Frame: the button says «Vista 3D» and is called «Switch to 3D visualization mode»",
     "main button[aria-label^='Exportar ']": "StepPanel: its two buttons say «Export» and are called «Exportar»"
   },
   "landmark-main-is-top-level": {
