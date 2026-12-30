@@ -1,3 +1,4 @@
+/* eslint-disable -- the service worker of 2d89f2d, which the tests need as it was */
 /**
  * Pointer Quest PWA Service Worker
  * Implements caching strategies for offline functionality and performance
