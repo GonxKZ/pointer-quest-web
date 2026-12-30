@@ -1,0 +1,19 @@
+{
+  "color-contrast": {
+    "main div:nth-child(2) > h4": "«std::vector Structure»: #e0e6ed on #8f8f8f has a contrast of 2.57 and needs 4.5",
+    "main div:nth-child(5) > span": "«deque»: #2ed573 on #b8cdd1 has a contrast of 1.16 and needs 4.5",
+    "main div:nth-child(2) > div:nth-child(2) > div:nth-child(2) strong": "«View Mode:»: #e0e6ed on #cccccc has a contrast of 1.27 and needs 4.5",
+    "main select": "«push_front() - deque only»: #e0e6ed on #8f8f8f has a contrast of 2.57 and needs 4.5",
+    "main input[value='5']": "«5»: #e0e6ed on #8f8f8f has a contrast of 2.57 and needs 4.5",
+    "main div:nth-child(2) > div:nth-child(5)": "«Key Differences:»: #00d4ff on #b8cdd1 has a contrast of 1.06 and needs 4.5"
+  },
+  "heading-order": {
+    "main h3": "«📚 Container Stability Theory»: an h3 right after an h1"
+  },
+  "scrollable-region-focusable": {
+    "main pre:nth-child(2)": "«// Block-based storage struct deque { Block**…»: it scrolls and the keyboard cannot reach it"
+  },
+  "select-name": {
+    "main select": "«push_front() - deque only»: the field has no name"
+  }
+}

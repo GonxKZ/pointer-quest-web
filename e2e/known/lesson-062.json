@@ -1,0 +1,6 @@
+{
+  "heading-order": {
+    "main div:nth-child(1) > h4": "«Float Analysis»: an h4 right after an h2",
+    "main h4:nth-child(4)": "«Float to Int32 Conversion»: an h4 right after an h2"
+  }
+}

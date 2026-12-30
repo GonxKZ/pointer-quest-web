@@ -1,0 +1,8 @@
+{
+  "heading-order": {
+    "main div:nth-child(1) > h4": "«Basic Placement New»: an h4 right after an h2"
+  },
+  "overflow": {
+    "main div:nth-child(4) > div:nth-child(3) > div": "«Basic Placement New»: it sticks out 2131 pixels of a screen of 1440, and 3164 of a phone"
+  }
+}

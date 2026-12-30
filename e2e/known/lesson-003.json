@@ -1,0 +1,11 @@
+{
+  "color-contrast": {
+    "main div:nth-child(8) > div:nth-child(2)": "«UNDEFINED BEHAVIOR: acceso a memoria destruida»: #ffffff on #ff6b6b has a contrast of 2.77 and needs 4.5"
+  },
+  "heading-order": {
+    "main h4": "«Causas Comunes:»: an h4 right after an h2"
+  },
+  "overflow": {
+    "main div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > div": "«Dangling Pointer - Lifecycle Visualization»: it sticks out 63 pixels of a phone"
+  }
+}

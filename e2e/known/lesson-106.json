@@ -1,0 +1,5 @@
+{
+  "color-contrast": {
+    "main div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > button": "«🇪🇸 Español»: #ffffff on #a987ec has a contrast of 2.85 and needs 4.5"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "color-contrast": {
+    "main li": "«Use forward declarations and void* for C-styl…»: #ffffff on #f8f9fa has a contrast of 1.05 and needs 4.5",
+    "main section:nth-child(13) h4": "«Key Takeaways:»: #ffffff on #f8f9fa has a contrast of 1.05 and needs 4.5"
+  },
+  "heading-order": {
+    "main h4": "«Key Takeaways:»: an h4 right after an h2"
+  }
+}

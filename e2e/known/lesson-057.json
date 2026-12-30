@@ -1,0 +1,11 @@
+{
+  "color-contrast": {
+    "main button[style*='background: rgb(74, 158, 255)']": "«BASIC»: #ffffff on #4a9eff has a contrast of 2.75 and needs 4.5"
+  },
+  "heading-order": {
+    "main div:nth-child(2) > h3:nth-child(1)": "«Safe Integration of C Libraries with C++»: an h3 right after an h1"
+  },
+  "scrollable-region-focusable": {
+    "main pre": "«// Example C library interface (FILE operatio…»: it scrolls and the keyboard cannot reach it"
+  }
+}

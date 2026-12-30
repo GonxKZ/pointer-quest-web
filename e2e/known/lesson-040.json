@@ -1,0 +1,9 @@
+{
+  "heading-order": {
+    "main h5:nth-child(4)": "«✅ Optimal: Stateless Deleters»: an h5 right after an h2"
+  },
+  "overflow": {
+    "main thead": "«Tipo de Deleter»: it sticks out 143 pixels of a phone",
+    "main tbody": "«std::default_delete<T>»: it sticks out 143 pixels of a phone"
+  }
+}

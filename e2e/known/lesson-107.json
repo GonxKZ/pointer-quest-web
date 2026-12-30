@@ -1,0 +1,17 @@
+{
+  "color-contrast": {
+    "main div[style*='font-size: 0.9rem']": "«CPU Utilization»: #00d4ff on #616161 has a contrast of 3.49 and needs 4.5",
+    "main h4[style*='color: rgb(0, 212, 255)']": "«Top Performance Hotspots»: #00d4ff on #616161 has a contrast of 3.49 and needs 4.5",
+    "main div[style*='color: rgb(0, 212, 255)']": "«45.619»: #00d4ff on #616161 has a contrast of 3.49 and needs 4.5",
+    "main div[style*='color: rgb(155, 89, 182)']": "«256.7 MB»: #9b59b6 on #616161 has a contrast of 1.32 and needs 4.5",
+    "main li:nth-child(3) > strong": "«Instrumentation Strategy:»: #00d4ff on #616161 has a contrast of 3.49 and needs 4.5",
+    "main li:nth-child(4) > strong": "«Multi-dimensional Analysis:»: #00d4ff on #616161 has a contrast of 3.49 and needs 4.5",
+    "main li:nth-child(5) > strong": "«Production Integration:»: #00d4ff on #616161 has a contrast of 3.49 and needs 4.5",
+    "main div:nth-child(3) > div:nth-child(3) > div": "«3.2%»: #ff4757 on #616161 has a contrast of 1.85 and needs 3",
+    "main div:nth-child(3) > div:nth-child(2) > div:nth-child(1) > div": "«45.623»: #2ed573 on #616161 has a contrast of 3.2 and needs 4.5",
+    "main div:nth-child(3) > div:nth-child(2) > div:nth-child(4) > div": "«12.3%»: #ffa500 on #616161 has a contrast of 3.13 and needs 4.5"
+  },
+  "heading-order": {
+    "main div:nth-child(2) > h4": "«Top Performance Hotspots»: an h4 right after an h2"
+  }
+}

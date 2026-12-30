@@ -73,8 +73,8 @@ const readKnown = (file: string): Known =>
 async function findProblems(page: Page, known: Known) {
   // Some buttons float over the page, and what they cover depends on where it is
   await page.mouse.move(0, 0);
-  await page.mouse.wheel(0, -100_000);
-  await expect.poll(() => scrolled(page)).toBe(0);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect.poll(() => page.evaluate(() => window.scrollX + window.scrollY)).toBe(0);
 
   await page.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' });
   return page.evaluate(async (known) => {
@@ -96,7 +96,10 @@ async function findProblems(page: Page, known: Known) {
       return range.getBoundingClientRect().right;
     };
     const findOverflow = (parent: Element) => {
-      if (/auto|scroll/.test(getComputedStyle(parent).overflowX)) return;
+      const { overflowX } = getComputedStyle(parent);
+      // What scrolls can be reached, and what is cut down to a pixel is for screen readers
+      if (/auto|scroll/.test(overflowX) || (overflowX === 'hidden' && parent.clientWidth <= 1))
+        return;
       for (const node of parent.childNodes) {
         const element = node instanceof Element ? node : parent;
         const excess = Math.round(rightOf(node) - document.documentElement.clientWidth);
@@ -232,12 +235,23 @@ test('ten lessons opened twice leave no nodes behind', async ({ page }) => {
       window.history.pushState({}, '', to);
       window.dispatchEvent(new PopStateEvent('popstate'));
     }, path);
+  // The first of them can still show the scene as it was
+  const waitForFrames = async () => {
+    await canvas.scrollIntoViewIfNeeded();
+    const before = await drawnFrames(page);
+    await expect.poll(() => drawnFrames(page)).toBeGreaterThan(before + 2);
+  };
   const nodesAfterTheRound = async () => {
-    for (const lesson of [1, 14, 25, 38, 52, 61, 75, 96, 105, 117]) {
-      const before = await drawnFrames(page);
+    for (const lesson of [1, 2, 25, 38, 52, 61, 75, 96, 105, 117]) {
       await visit(`/lessons/${lesson}`);
-      await canvas.scrollIntoViewIfNeeded();
-      await expect.poll(() => drawnFrames(page)).toBeGreaterThan(before);
+      await waitForFrames();
+      if (lesson === 2) {
+        // Its arrow goes before the scene does, but three.js still remembers who has drawn it
+        await page.getByRole('button', { name: 'p = &x' }).click();
+        await waitForFrames();
+        await page.getByRole('button', { name: 'Reset', exact: true }).click();
+        await waitForFrames();
+      }
       await visit('/lessons');
       await expect(canvas).toHaveCount(0);
     }

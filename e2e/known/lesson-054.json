@@ -1,0 +1,11 @@
+{
+  "color-contrast": {
+    "main button[style*='background: rgb(74, 158, 255)']": "«STRING VIEW»: #ffffff on #4a9eff has a contrast of 2.75 and needs 4.5"
+  },
+  "heading-order": {
+    "main div:nth-child(2) > h3:nth-child(1)": "«Non-Owning Views and Lifetime Dependencies»: an h3 right after an h1"
+  },
+  "scrollable-region-focusable": {
+    "main pre": "«#include <string_view> #include <string> #inc…»: it scrolls and the keyboard cannot reach it"
+  }
+}

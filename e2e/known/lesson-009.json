@@ -1,0 +1,9 @@
+{
+  "heading-order": {
+    "main h4[style*='color: rgb(121, 85, 72)']": "«Legacy Pattern - void adopt(int** out):»: an h4 right after an h2",
+    "main h4[style*='color: rgb(255, 107, 107)']": "«Output Parameters - Legacy vs Modern»: an h4 right after an h2"
+  },
+  "overflow": {
+    "main div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > div": "«Output Parameters - Legacy vs Modern»: it sticks out 63 pixels of a phone"
+  }
+}

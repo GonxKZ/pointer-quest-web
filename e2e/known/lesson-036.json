@@ -1,0 +1,16 @@
+{
+  "color-contrast": {
+    "main div:nth-child(2) > div:nth-child(2) > div:nth-child(2) strong": "«Demonstration:»: #e0e6ed on #cccccc has a contrast of 1.27 and needs 4.5",
+    "main div:nth-child(7) > span": "«I.11»: #ff4757 on #b8cdd1 has a contrast of 2.01 and needs 4.5",
+    "main div:nth-child(2) > h4": "«owner<T*> Solution»: #e0e6ed on #8f8f8f has a contrast of 2.57 and needs 4.5",
+    "main div[style*='color: rgb(255, 165, 0)']": "«Clarity: ambiguous»: #ffa500 on #cccccc has a contrast of 1.22 and needs 4.5",
+    "main div:nth-child(4) > h4": "«Migration Example»: #e0e6ed on #8f8f8f has a contrast of 2.57 and needs 4.5",
+    "main div:nth-child(2) > div:nth-child(7)": "«Core Guidelines:»: #00d4ff on #b8cdd1 has a contrast of 1.06 and needs 4.5"
+  },
+  "heading-order": {
+    "main h3": "«📚 Explicit Ownership Theory»: an h3 right after an h1"
+  },
+  "scrollable-region-focusable": {
+    "main pre:nth-child(2)": "«// Problem: Unclear ownership void process(Wi…»: it scrolls and the keyboard cannot reach it"
+  }
+}

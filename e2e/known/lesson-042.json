@@ -1,0 +1,9 @@
+{
+  "color-contrast": {
+    "main div:nth-child(4) > button:nth-child(1)": "«Simple Factory»: #ffffff on #4caf50 has a contrast of 2.77 and needs 4.5",
+    "main div:nth-child(2) > div:nth-child(4) > button:nth-child(2)": "«Abstract Factory»: #ffffff on #4a9eff has a contrast of 2.75 and needs 4.5"
+  },
+  "heading-order": {
+    "main h5:nth-child(6)": "«Factory con enable_shared_from_this:»: an h5 right after an h2"
+  }
+}

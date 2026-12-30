@@ -1,0 +1,39 @@
+{
+  "color-contrast": {
+    "[aria-labelledby='accessibility-panel-title'] label > div:last-child": "Frame: the accessibility panel is white also with the dark theme, and its hints are #b8c5d6, 1.75 to 1",
+    "[aria-labelledby='accessibility-panel-title'] div[style*='0.9em']": "Frame: the date of the last report in that panel, for the same reason",
+    "[aria-labelledby='accessibility-panel-title'] div[type] > div:last-child": "Frame: the names of its four kinds of problem, white on almost white",
+    "span[language]": "CodeBlock: the name of the language, white on its colour",
+    "main span[difficulty]": "LessonHeader: the level of the lesson, white on its colour",
+    "main div[performance] .metric-value": "PerformanceComparison: its figures, on the colour of the card",
+    "main h4 + div > button:nth-child(5):last-child": "SystemButton: the chosen one, white on its colour",
+    "main h3 + div:has(> button:nth-child(6):last-child) > button:first-child": "TabButton: the chosen one, for the same reason"
+  },
+  "heading-order": {
+    "main h4[style*='font-size: 1.125rem']": "LearningObjectives writes an h4 after an h1",
+    "main h4:has(+ div > span:first-child + span:last-child)": "PerformanceMonitor writes an h4, whatever comes before",
+    "main h4:has(+ div > div[performance])": "PerformanceComparison writes an h4, whatever comes before",
+    "main div[severity] h4": "UndefinedBehaviorWarning writes an h4, whatever comes before"
+  },
+  "landmark-main-is-top-level": {
+    "#main-content": "Frame: #root says that it is an application, and the main content cannot be inside another region"
+  },
+  "landmark-unique": {
+    "#root > nav": "Frame: there are several navigations, and most have no name"
+  },
+  "overflow": {
+    "[aria-labelledby='accessibility-panel-title']": "Frame: the closed panel waits out of the screen, where the keyboard still reaches it",
+    "#navigation nav > div > div:last-child": "Frame: the progress bar does not fit in the navigation",
+    "#navigation nav > div > div:nth-child(2)": "Frame: the links do not fit in a phone",
+    "main header > div:last-child > *": "LessonHeader: the level, the time and the progress do not fit in one row of a phone",
+    "main div[performance]": "PerformanceComparison: its cards do not get narrower than their code",
+    "main [aria-label='Visualización paso a paso'] h2 + div": "StepPanel: its buttons do not fit in a phone next to a long title"
+  },
+  "scrollable-region-focusable": {
+    "pre[highlightlines]": "CodeBlock: the code scrolls and the keyboard cannot reach it",
+    "div:has(> pre[highlightlines])": "CodeBlock: so does the box with the code and the numbers of its lines"
+  },
+  "skip-link": {
+    "a[href='#search']": "Frame: nothing in the page is called #search"
+  }
+}

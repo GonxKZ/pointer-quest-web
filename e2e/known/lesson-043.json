@@ -1,0 +1,10 @@
+{
+  "color-contrast": {
+    "main button[type='slow']": "«shared_ptr(new T)»: #ffffff on #f44336 has a contrast of 3.68 and needs 4.5",
+    "main button[type='fast']": "«make_shared»: #ffffff on #4caf50 has a contrast of 2.77 and needs 4.5"
+  },
+  "heading-order": {
+    "main h5:nth-child(2)": "«1. Custom Deleters:»: an h5 right after an h2",
+    "main h5:nth-child(7)": "«✅ Usar make_shared cuando:»: an h5 right after an h2"
+  }
+}

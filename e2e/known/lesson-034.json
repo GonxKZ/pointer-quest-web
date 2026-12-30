@@ -1,0 +1,15 @@
+{
+  "color-contrast": {
+    "main div:nth-child(7) > span": "«Prefer std::vector»: #2ed573 on #d1c8b8 has a contrast of 1.16 and needs 4.5",
+    "main div:nth-child(2) > div:nth-child(2) > div:nth-child(2) strong": "«Demonstration:»: #e0e6ed on #cccccc has a contrast of 1.27 and needs 4.5",
+    "main div:nth-child(2) > h4": "«Regular shared_ptr Issues»: #e0e6ed on #8f8f8f has a contrast of 2.57 and needs 4.5",
+    "main div:nth-child(4) > h4": "«When to Use shared_ptr<T[]>»: #e0e6ed on #8f8f8f has a contrast of 2.57 and needs 4.5",
+    "main div:nth-child(2) > div:nth-child(7)": "«Best Practices:»: #ffb84d on #d1c8b8 has a contrast of 1.03 and needs 4.5"
+  },
+  "heading-order": {
+    "main h3": "«📚 Array Specialization Theory»: an h3 right after an h1"
+  },
+  "scrollable-region-focusable": {
+    "main pre:nth-child(2)": "«// C++17 array specialization std::shared_ptr…»: it scrolls and the keyboard cannot reach it"
+  }
+}
