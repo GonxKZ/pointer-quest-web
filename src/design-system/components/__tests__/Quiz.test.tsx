@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { render, screen, within } from '@testing-library/react';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import { AppProvider, useApp } from '../../../context/AppContext';
@@ -144,6 +144,26 @@ describe('Quiz', () => {
     const last = within(screen.getByRole('group', { name: /Enunciado 5$/ }));
     expect(last.getByRole('radio', { name: 'Copies (tu respuesta)' })).toBeChecked();
     expect(last.getByRole('radio', { name: 'Moves (respuesta correcta)' })).not.toBeChecked();
+  });
+
+  it('starts again when it becomes another quiz', async () => {
+    function TwoQuizzes() {
+      const [id, setId] = useState('first');
+      return (
+        <>
+          <Quiz id={id} questions={questions} />
+          <button onClick={() => setId('second')}>Next</button>
+        </>
+      );
+    }
+    const user = userEvent.setup();
+    const reported = show(<TwoQuizzes />);
+    await answer(user, [0, 1, 2, 0, 1]);
+    await grade(user);
+    await user.click(screen.getByRole('button', { name: 'Next' }));
+    await grade(user);
+    expect(screen.getByRole('status')).toHaveTextContent('Missing: 1, 2, 3, 4, 5.');
+    expect(reported.map(({ source }) => source)).toEqual(['first']);
   });
 
   it('paints nothing without questions', () => {

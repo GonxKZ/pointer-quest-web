@@ -163,7 +163,7 @@ const GradeButton = styled.button`
   ${focusRing}
 `;
 
-export const Quiz: React.FC<QuizProps> = ({ id, questions }) => {
+function QuizForm({ id, questions }: QuizProps) {
   const text = texts[useApp().state.language];
   const { report } = useLessonResult();
   const [answers, setAnswers] = useState<Record<string, number>>({});
@@ -265,4 +265,7 @@ export const Quiz: React.FC<QuizProps> = ({ id, questions }) => {
       )}
     </Form>
   );
-};
+}
+
+/** With another id it is another quiz, and nothing is left of the answers to the one before. */
+export const Quiz: React.FC<QuizProps> = (props) => <QuizForm key={props.id} {...props} />;
