@@ -4,7 +4,7 @@ Las lecciones enseñan más de 600 ejemplos de C++. `tools/cpp` los compila todo
 
 ## Ejecutarla
 
-Hacen falta Node y Docker. Los compiladores van en una imagen de Docker, así que el resultado no depende del ordenador. La primera vez tarda unos minutos en construirla.
+Hacen falta Node y Docker. En Windows, ejecútala dentro de WSL. Los compiladores van en una imagen de Docker, así que el resultado no depende del ordenador. La primera vez tarda unos minutos en construirla.
 
 ```bash
 node tools/cpp/check.mjs                         # las 120 lecciones

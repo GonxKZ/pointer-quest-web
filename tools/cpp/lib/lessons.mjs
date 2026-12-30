@@ -1,5 +1,5 @@
 import { execFile } from 'node:child_process';
-import { access, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { promisify } from 'node:util';
 
@@ -85,14 +85,17 @@ export async function writeRecord(root, { folder, sources, missing, uncovered },
   await writeFile(file, await prettier.format(text, { ...style, parser: 'json' }));
 }
 
-/** The lessons that change since a commit, or all of them if it is the check itself that changes. */
+/**
+ * The lessons that change since a commit, or all of them if it is the check itself that changes. The
+ * ones that change in the branch of the commit after this one leaves it do not count.
+ */
 export async function changedLessons(root, commit) {
   const git = async (...args) => {
     const { stdout } = await promisify(execFile)('git', ['-C', root, ...args]);
     return stdout.split('\n').filter(Boolean);
   };
   const files = [
-    ...(await git('diff', '--name-only', '--no-renames', commit, '--')),
+    ...(await git('diff', '--name-only', '--no-renames', '--merge-base', commit, '--')),
     ...(await git('ls-files', '--others', '--exclude-standard')),
   ];
   const all = await listLessons(root);
@@ -116,11 +119,12 @@ async function filter(list, matches) {
   return list.filter((_, index) => kept[index]);
 }
 
+/** The text of a file, or `undefined` if it is not there. */
 async function read(root, file) {
-  const full = path.join(root, file);
-  const exists = await access(full).then(
-    () => true,
-    () => false,
-  );
-  return exists ? readFile(full, 'utf8') : undefined;
+  try {
+    return await readFile(path.join(root, file), 'utf8');
+  } catch (error) {
+    if (error.code === 'ENOENT') return undefined;
+    throw error;
+  }
 }

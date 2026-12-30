@@ -16,6 +16,14 @@ describe('lessons', () => {
     await writeFile(path.join(root, file), text);
   };
   const git = (...args) => execFileSync('git', ['-C', root, ...args], { encoding: 'utf8' });
+  const commit = () => {
+    git('add', '.');
+    git('-c', 'user.name=x', '-c', 'user.email=x@example.com', 'commit', '--quiet', '-m', 'x');
+  };
+  const restore = () => {
+    git('checkout', '--quiet', '.');
+    git('clean', '--quiet', '--force', '-d');
+  };
 
   before(async () => {
     root = await mkdtemp(path.join(tmpdir(), 'pointer-quest-lessons-'));
@@ -35,8 +43,7 @@ describe('lessons', () => {
     );
     await write('tools/cpp/lessons/012/moves.cpp', 'int main() {}\n');
     git('init', '--quiet');
-    git('add', '.');
-    git('-c', 'user.name=x', '-c', 'user.email=x@example.com', 'commit', '--quiet', '-m', 'x');
+    commit();
   });
   after(() => rm(root, { recursive: true, force: true }));
 
@@ -68,6 +75,17 @@ describe('lessons', () => {
     assert.deepEqual(lesson.uncovered, ['src/catalog/content/001.ts']);
   });
 
+  it('forgets the files that are gone', async () => {
+    const own = 'src/lessons/Lesson120_Exam.tsx';
+    const sources = [own, 'src/examples/gone.ts'];
+    await write('tools/cpp/lessons/120/expected.json', JSON.stringify({ sources, examples: [] }));
+    const lesson = await readLesson(root, 120);
+    assert.deepEqual(lesson.missing, ['src/examples/gone.ts']);
+
+    await writeRecord(root, lesson, []);
+    assert.deepEqual((await readLesson(root, 120)).sources, [own]);
+  });
+
   it('writes the record the way Prettier leaves it', async () => {
     const lesson = await readLesson(root, 1);
     const examples = [{ name: 'example', hash: '0', uses: ['template struct A<int>;'] }];
@@ -92,8 +110,7 @@ describe('lessons', () => {
 
   it('finds the lessons that change since a commit', async () => {
     const changed = async (...files) => {
-      git('checkout', '--quiet', '.');
-      git('clean', '--quiet', '--force', '-d');
+      restore();
       for (const file of files) await write(file, `${cpp}// changed\n`);
       return changedLessons(root, 'HEAD');
     };
@@ -105,5 +122,16 @@ describe('lessons', () => {
     assert.deepEqual(await changed('src/examples/stack.ts'), [12]);
     assert.deepEqual(await changed('tools/cpp/image/prelude.h'), [0, 1, 12, 120]);
     assert.deepEqual(await changed('.github/workflows/cpp.yml'), [0, 1, 12, 120]);
+  });
+
+  it('leaves out the lessons that change in the other branch', async () => {
+    restore();
+    git('switch', '--quiet', '--create', 'other');
+    await write('src/lessons/Lesson120_Exam.tsx', `${cpp}// changed there\n`);
+    commit();
+    git('switch', '--quiet', '-');
+    await write('src/lessons/Lesson01_RawPtr.tsx', `${cpp}// changed here\n`);
+
+    assert.deepEqual(await changedLessons(root, 'other'), [1]);
   });
 });

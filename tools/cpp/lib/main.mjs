@@ -56,6 +56,7 @@ async function read(args, root) {
   });
   if (values.since && positionals.length > 0) throw new Error('Use --since or lessons, not both.');
   const all = await listLessons(root);
+  if (all.length === 0) throw new Error('There are no lessons in src/lessons.');
   let numbers = all;
   if (values.since) numbers = await changedLessons(root, values.since);
   else if (positionals.length > 0) numbers = all.filter(isIn(positionals, all));

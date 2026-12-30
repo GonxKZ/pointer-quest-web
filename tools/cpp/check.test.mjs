@@ -186,6 +186,28 @@ describe('check', () => {
     );
   });
 
+  it('fails when a file with C++ of the lesson is gone', async () => {
+    assert.equal((await check('--update', '1')).code, 0);
+    await rm(file('src/catalog/content/001.ts'));
+    const { code, output } = await check('1');
+
+    assert.equal(code, 1);
+    assert.match(
+      output,
+      /^src\/catalog\/content\/001\.ts: lesson 1: it is one of its sources and is not there$/m,
+    );
+  });
+
+  it('does not pass because the lessons are somewhere else', async (test) => {
+    const empty = await mkdtemp(path.join(tmpdir(), 'pointer-quest-check-'));
+    test.after(() => rm(empty, { recursive: true }));
+    await mkdir(path.join(empty, 'src/lessons'), { recursive: true });
+    const { code, output } = await run([], { root: empty });
+
+    assert.equal(code, 2);
+    assert.match(output, /^There are no lessons in src\/lessons\.$/m);
+  });
+
   it('rejects what it does not understand', async () => {
     const wrong = ['x', '3', '2-1', '--unknown', '--since HEAD 1', '--shard 0/2', '--shard 3/2'];
     for (const args of wrong) {
